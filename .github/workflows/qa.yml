@@ -1,0 +1,28 @@
+name: QA crawl
+# Samples sections across all families on the live site (desktop 1280 + phone 390) and writes a summary to the job page. No secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: 'Sections to sample'
+        required: false
+        default: '300'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node scripts/ai/qa_crawl.js --n "${{ inputs.n }}" --conc 4 --out qa-out
+      - name: Summary
+        if: always()
+        run: |
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"; cat qa-out/summary.json >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-out, path: qa-out }
