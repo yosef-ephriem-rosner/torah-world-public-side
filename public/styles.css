@@ -177,3 +177,6 @@ footer{margin-top:30px;padding:18px 16px;border-top:1px solid var(--line);color:
 .finder{max-width:100%;padding-inline:2px}.finder input{min-width:0}.finder button{flex:none}
 
 @media(max-width:700px){header#top{padding:6px 10px;gap:4px 8px;min-height:0}.brand{order:1}.brand small{display:none}header#top .right{order:2;margin-inline-start:auto}header#top nav{order:3;flex:1 0 100%;flex-wrap:nowrap;gap:4px}#sform{flex:1;min-width:0;display:flex}#sform input{width:100%;min-width:0}}
+/* loading skeleton for the text card */
+@keyframes shimmer{to{background-position:-200% 0}}
+#text:empty{min-height:420px;background:linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--line) 55%,transparent) 50%,transparent 100%) 0 0/200% 100%,repeating-linear-gradient(transparent 0 22px,color-mix(in srgb,var(--line) 60%,transparent) 22px 38px);animation:shimmer 1.4s linear infinite;border-radius:18px;opacity:.7}
