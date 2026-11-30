@@ -73,17 +73,18 @@ function normTags(a) { return [...new Set((Array.isArray(a) ? a : String(a || ''
 const packIdx = new Map(); // book id -> { t, idx } (cached per isolate for 5 minutes; idx null = book has no packs)
 async function getPackIndex(env, work) {
   const c = packIdx.get(work); if (c && Date.now() - c.t < 300000) return c.idx;
-  const o = await env.R2.get('packs/' + work + '/index.json'); const idx = o ? await o.json() : null;
+  const o = await r2get(env, 'packs/' + work + '/index.json'); const idx = o ? await o.json() : null;
   packIdx.set(work, { t: Date.now(), idx }); return idx;
 }
 async function getSectionDoc(env, work, sec) {
   const idx = await getPackIndex(env, work), e = idx && idx.secs && idx.secs[sec];
-  if (e) { const o = await env.R2.get('packs/' + work + '/' + idx.files[e[0]], { range: { offset: e[1], length: e[2] } }); if (o) return await o.json(); }
-  const o = await env.R2.get('sections/' + work.replace('-', '/') + '/' + sec + '.json'); return o ? await o.json() : null;
+  if (e) { const o = await r2get(env, 'packs/' + work + '/' + idx.files[e[0]], { range: { offset: e[1], length: e[2] } }); if (o) return await o.json(); }
+  const o = await r2get(env, 'sections/' + work.replace('-', '/') + '/' + sec + '.json'); return o ? await o.json() : null;
 }
 
 // ---- links / linksin / placement: packed (linkpacks/<book>/<kind>.index.json + bin files named in the index) or one file per section
 const kindIdx = new Map();
+const r2get = async (env, k, o) => { try { return await env.R2.get(k, o); } catch (e) { return await env.R2.get(k, o); } };
 const packDir = kind => kind === 'clauses' ? 'clausepacks/' : 'linkpacks/';
 async function getKindIndex(env, work, kind) {
   const k = work + '|' + kind, c = kindIdx.get(k); if (c && Date.now() - c.t < 300000) return c.idx;
@@ -92,7 +93,7 @@ async function getKindIndex(env, work, kind) {
 }
 async function getKindDoc(env, work, kind, sec) {
   const idx = await getKindIndex(env, work, kind), e = idx && idx.secs && idx.secs[sec];
-  if (e) { const o = await env.R2.get(packDir(kind) + work + '/' + idx.files[e[0]], { range: { offset: e[1], length: e[2] } }); if (o) return await o.json(); }
+  if (e) { const o = await r2get(env, packDir(kind) + work + '/' + idx.files[e[0]], { range: { offset: e[1], length: e[2] } }); if (o) return await o.json(); }
   if (kind === 'clauses') { const o = await env.R2.get('clauses/' + work.replace('-', '/') + '/' + sec + '.json'); return o ? await o.json() : null; }
   const o = await env.R2.get(kind + '/' + work + '/' + sec + '.json'); return o ? await o.json() : null;
 }

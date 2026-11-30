@@ -12,7 +12,7 @@ async function api(path, opt = {}) {
 }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
 const GEM = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], TENS = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
-function gem(n) { if (n === 15) return 'טו'; if (n === 16) return 'טז'; let s = ''; if (n >= 100) { s += ['', 'ק', 'ר', 'ש', 'ת'][Math.floor(n / 100)]; n %= 100; if (n === 15) return s + 'טו'; if (n === 16) return s + 'טז'; } return s + TENS[Math.floor(n / 10)] + GEM[n % 10]; }
+function gem(n) { let s = ''; while (n >= 400) { s += 'ת'; n -= 400; } if (n >= 100) { s += ['', 'ק', 'ר', 'ש'][Math.floor(n / 100)]; n %= 100; } if (n === 15) return s + 'טו'; if (n === 16) return s + 'טז'; return s + TENS[Math.floor(n / 10)] + GEM[n % 10]; }
 // ---------- i18n
 const I = {
   en: { learn: 'Learn', tanach: 'Tanach', mishna: 'Mishna', gemara: 'Gemara', chavrusa: 'Chavrusa', search: 'Search', login: 'Log in', logout: 'Log out', commentary: 'Commentary', links: 'Links', notes: 'Notes & Q&A', addnote: 'Add note / question', add: 'Post', cancel: 'Cancel', answer: 'Answer', comment: 'Comment', accept: 'Accept', dup: 'Duplicate?', del: 'Delete', verse: 'Verse', seg: 'Segment' },
@@ -154,7 +154,7 @@ async function loadCatalog() {
     for (const b of cat.books) {
       const daf = b.type === 'daf';
       WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, he: (b.cat === 'Talmud' ? 'גמרא ' : '') + b.he, en: (b.cat === 'Talmud' ? 'Gemara ' : '') + b.title, type: b.type, secs: b.secs,
-        label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => (b.secWordEn || 'Chapter') + ' ' + (b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s)), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries };
+        label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries };
     }
   } catch { /* keep the built-in books */ }
 }
@@ -400,9 +400,11 @@ const tzSetCfg = (cfg) => localStorage.setItem('tzcfg:' + tzKind(), JSON.stringi
 // is the Vilna-style page the chosen layout for this book?
 function tzOn() {
   if (S.W.type === 'daf') return dafView() !== 'simple';
+  if (S.data.segments.length > 250) return false;
   const kind = tzKind(), v = localStorage.getItem('tzview:' + kind) || (kind !== 'other' && innerWidth >= 760 ? 'page' : 'simple');
   if (v !== 'page') return false;
-  const c = tzCfg(); return c.inner.length + c.outer.length > 0;
+  const c = tzCfg(); if (c.inner.length + c.outer.length === 0) return false;
+  const on = new Set([...c.inner, ...c.outer]); return S.data.comments.some(x => on.has(x.who));
 }
 function mefarshimModal() {
   const cfg = tzCfg(), av = tzAvail(), val = w => cfg.inner.includes(w) ? 'i' : cfg.outer.includes(w) ? 'o' : '';
@@ -416,6 +418,15 @@ function mefarshimModal() {
 }
 async function renderText() {
   const box = $('#text'); box.innerHTML = ''; box.className = 'card page ' + S.work;
+  const full = S.data.segments, big = S.W.type !== 'daf' && full.length > 250;
+  if (big) { S.vis = S.vis || 120; S.data.segments = full.slice(0, S.vis); }
+  try { await renderTextInner(box); } finally { S.data.segments = full; }
+  if (big && S.vis < full.length) {
+    const more = h(`<div class="morebar"><button class="ghost" id="showmore">Show the next 120 of ${full.length - S.vis} remaining sections ▾</button></div>`);
+    box.append(more); $('#showmore', more).onclick = () => { S.vis += 120; renderText().then(paintHighlights); };
+  }
+}
+async function renderTextInner(box) {
   const { nc } = counts();
   if (S.W.type === 'daf' && dafView() === 'simple') renderSimple(box, nc);
   else if (S.W.type === 'daf' || tzOn()) await renderDaf(box, nc);
