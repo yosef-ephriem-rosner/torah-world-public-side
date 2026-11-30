@@ -1,0 +1,41 @@
+name: AI links
+# Generates and publishes suggested connections (pasuk paraphrases, Gemara/Mishnah <-> Mishneh Torah/Shulchan Arukh/Tur, Tosefta <-> Mishnah).
+# Merges into R2 linkpacks (links + linksin). ONE job at a time (uploads share the Cloudflare API limit): concurrency group below.
+# Run: Actions -> "AI links" -> Run workflow (dry = no upload). Method + measured precision: docs/reports/ai-links.md
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run (no upload)'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+permissions:
+  contents: read
+concurrency:
+  group: r2-links-upload
+  cancel-in-progress: false
+jobs:
+  ai-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci
+      - name: Run
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['id'])")
+          fi
+          if [ "${{ inputs.dry }}" = "true" ]; then export DRY=1; fi
+          bash scripts/ai/run_all.sh ai-work
+      - name: Summary
+        run: wc -l ai-work/all_ok.jsonl >> "$GITHUB_STEP_SUMMARY"
