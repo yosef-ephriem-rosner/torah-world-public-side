@@ -101,7 +101,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
 ::highlight(dhlink){background:#ffe58a;color:#000}
 b.dh{cursor:pointer;text-decoration:underline dotted}
 
-.cn{font-weight:700;font-size:.8em;color:var(--accent,#1f4e79);background:rgba(31,78,121,.08);border-radius:3px;padding:0 3px}
+.cn{font-weight:700;font-size:.8em;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:3px;padding:0 3px}
 .tzlist{max-height:55vh;overflow:auto;margin:8px 0}.tzrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.2)}.tzrow select{margin-inline-start:auto}
 .linkbtn{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 
@@ -173,3 +173,5 @@ details.cm[open]>summary{border-bottom:1px solid var(--line);background:color-mi
 footer{margin-top:30px;padding:18px 16px;border-top:1px solid var(--line);color:var(--mut)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.hero{border-radius:18px;padding:30px 12px 20px;margin-inline:6px}.feat{padding:11px 12px}.cat{padding:4px 10px 10px;border-radius:14px}}
+
+.finder{max-width:100%;padding-inline:2px}.finder input{min-width:0}.finder button{flex:none}
