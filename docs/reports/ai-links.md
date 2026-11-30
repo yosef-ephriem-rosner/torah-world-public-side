@@ -30,6 +30,10 @@ Combined `halakha-*`: 70 judged, 64 correct (91 %). Combined `parallel-*`: 48 ju
 ## Published (see counts in the final section of PROJECT_STATE.md)
 pasuk 228, halakha-gemara 591, halakha-mishnah 900, parallel-tosefta 1016, parallel-gemara-mishnah 274 = 3,009 forward links (+ the same number of incoming links in `linksin`).
 
+## Verification
+Live via `/api/links` (random sample of 120 published links): 120/120 forward and 120/120 incoming present (e.g. `bavli-taanit 15a:9` -> `halakhah-mishneh-torah-fasts 4:6`, conf 0.8, `tosefta-bava-batra 7:10` -> `mishnah-bava-batra 8:4`). Upload notes: a first publish pass lost part of the incoming links (dedupe key ignored the other side's work/sec) and was redone with `--only-kind linksin`; a hang in the pack phase is resumable with `finish_upload.py`.
+Related data fix done in the same session: `bavli-shabbat` Ran -> page level (`placement_restore.py`), see `docs/reports/qa-20261130.md`.
+
 ## Not done / ideas
 - Commentary-to-base word anchors (idea 4): the dibur hamatchil highlight in the UI already covers the main case; no new data was produced.
 - Recall of `pasuk`: a quote of only part of a long verse is not found when verse coverage < 0.75 (e.g. Joel 2:13 quoted inside a segment whose best match is Psalms 103:8).

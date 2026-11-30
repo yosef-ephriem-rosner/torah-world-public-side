@@ -33,16 +33,17 @@ def merge(docs, add, kind_tags, work, now):
     for sec, links in add.items():
         d = docs.get(sec) or {'schema': 1, 'work': work, 'sec': sec, 'generated': now, 'links': []}
         keep = [l for l in d['links'] if not (l.get('source') == 'model' and l.get('kind') in kind_tags)]
-        have = {(l['from'].get('idx'), tgt_key(l['to'])) for l in keep}
+        fk = lambda l: (l['from'].get('work'), l['from'].get('sec'), l['from'].get('idx'), tgt_key(l['to']))   # linksin: other side's work/sec are part of the identity
+        have = {fk(l) for l in keep}
         for l in links:
-            if (l['from'].get('idx'), tgt_key(l['to'])) in have: continue   # string-match / Sefaria already has it
+            if fk(l) in have: continue   # string-match / Sefaria already has it
             keep.append(l)
         d['links'] = keep; d['generated'] = now; docs[sec] = d; mod.append(sec) if sec not in mod else None
     return mod
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('approved'); ap.add_argument('--kind', default=''); ap.add_argument('--cache', default='cache'); ap.add_argument('--out', default='out')
-    ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--books', default='')
+    ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--only-kind', default='', help='links or linksin'); ap.add_argument('--books', default='')
     a = ap.parse_args(); load_titles(); now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     fwd = collections.defaultdict(lambda: collections.defaultdict(list)); inv = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in open(a.approved, encoding='utf-8'):
@@ -56,6 +57,7 @@ def main():
     kinds = {l['kind'] for t in fwd.values() for ls in t.values() for l in ls}
     ups = []; packs = {}
     for kind, tab in (('links', fwd), ('linksin', inv)):
+        if a.only_kind and a.only_kind != kind: continue
         for book, add in tab.items():
             if only and book not in only: continue
             docs = existing(kind, book, a.cache)
