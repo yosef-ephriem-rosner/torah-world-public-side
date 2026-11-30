@@ -394,6 +394,7 @@ function tzCfg() {
   const raw = saved || d, keep = l => (l || []).filter(w => av.has(w));
   const out = { inner: keep(raw.inner), outer: keep(raw.outer), custom: !!saved };
   if (!out.inner.length && !out.outer.length && !saved) { const top = tzAvail().slice(0, 3).map(x => x.who); out.inner = top.slice(0, 1); out.outer = top.slice(1); }
+  else if (!saved && (!out.inner.length || !out.outer.length) && S.W.type !== 'daf') { const used = new Set([...out.inner, ...out.outer]), fill = tzAvail().map(x => x.who).find(w => !used.has(w)); if (fill) (out.inner.length ? out.outer : out.inner).push(fill); }
   return out;
 }
 const tzSetCfg = (cfg) => localStorage.setItem('tzcfg:' + tzKind(), JSON.stringify({ inner: cfg.inner, outer: cfg.outer }));
