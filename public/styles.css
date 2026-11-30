@@ -175,3 +175,5 @@ footer{margin-top:30px;padding:18px 16px;border-top:1px solid var(--line);color:
 @media(max-width:600px){.hero{border-radius:18px;padding:30px 12px 20px;margin-inline:6px}.feat{padding:11px 12px}.cat{padding:4px 10px 10px;border-radius:14px}}
 
 .finder{max-width:100%;padding-inline:2px}.finder input{min-width:0}.finder button{flex:none}
+
+@media(max-width:700px){header#top{padding:6px 10px;gap:4px 8px;min-height:0}.brand{order:1}.brand small{display:none}header#top .right{order:2;margin-inline-start:auto}header#top nav{order:3;flex:1 0 100%;flex-wrap:nowrap;gap:4px}#sform{flex:1;min-width:0;display:flex}#sform input{width:100%;min-width:0}}
