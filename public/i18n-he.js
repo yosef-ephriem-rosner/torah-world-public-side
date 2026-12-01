@@ -81,6 +81,7 @@
     [/^([֐-׿][֐-׿״׳ \-.,]*) \((?:Daf|Chapter|Page|Siman|Halakha|Section|Perek) [^)]*\)$/, m => m[1]],
     [/^(\d+) more on other parts of this (?:segment|verse|mishnah)$/, m => m[1] + " נוספים בחלקים אחרים"],
     [/^([\u0590-\u05FF][^A-Za-z·]*) · [A-Za-z].*$/, m => m[1].trim()],
+    [/^(.+) \/ Register$/, m => m[1] + " / הרשמה"],
     [/^Mefarshim on this phrase:\s*$/, () => "מפרשים על ביטוי זה:"]
   ];
   const ABOUT = (opts) => `<h1 style="font-size:30px">אודות ורישיונות</h1>
