@@ -54,6 +54,10 @@
     "Find a book… (e.g. Berakhot, תהילים)": "חיפוש ספר… (למשל ברכות, תהילים)", "Now / Sun–Thu 20:00–21:30": "עכשיו / א׳–ה׳ 20:00–21:30", "e.g. Gemara Berakhos 2a, iyun": "למשל גמרא ברכות ב ע״א, עיון",
     "min 6 characters": "לפחות 6 תווים", "optional: Berakhot 2a": "אופציונלי: ברכות ב ע״א", "pace, style (iyun / bekius), notes": "קצב, סגנון (עיון / בקיאות), הערות",
     "Bookmark": "סימנייה", "Choose mefarshim": "בחירת מפרשים", "Dark / light": "כהה / בהיר", "Interface language": "שפת הממשק",
+    "Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.": "לחצו על כל פסוק או שורה כדי לפתוח את מפרשיו, ההפניות והערות הקהילה. סמנו מילים כדי לצרף להן הערה או שאלה בדיוק על אותן מילים. הערות יכולות להיות פרטיות, ציבוריות, לאנשי מקצוע בלבד או לקבוצה בלבד. כל אחד יכול לענות, להגיב ולהצביע. כל טקסט ומפרש מציג את מקורו ורישיונו מתחת לעמוד.",
+    "צורת הדף · Printed page (fixed)": "צורת הדף (קבועה)", "צורת הדף · Vilna-style page with mefarshim": "צורת הדף בסגנון וילנא עם מפרשים", "ניקוד · Nikud (vowels)": "ניקוד", "טעמים · Cantillation marks": "טעמי המקרא",
+    "כתב רש״י · Rashi script (off = regular letters)": "כתב רש״י (כבוי = אותיות רגילות)", "חברותא · Chavrusa board": "לוח חברותא", "מפרשים · Mefarshim on the page": "מפרשים על הדף", "תרגום אונקלוס · Onkelos": "תרגום אונקלוס",
+    "Text:": "טקסט:", "Gemara": "גמרא", "Mishna": "משנה", "Mishnah": "משנה", "Tanach": "תנ״ך", "Tanakh": "תנ״ך", "Yerushalmi": "ירושלמי", "Tosefta": "תוספתא", "Midrash": "מדרש", "Halakhah": "הלכה", "Responsa": "שו״ת", "Musar": "מוסר", "Chasidut": "חסידות", "Kabbalah": "קבלה", "Jewish Thought": "מחשבת ישראל", "Liturgy": "תפילה", "Talmud Bavli": "תלמוד בבלי",
     "Torah World": "עולם התורה", "Sort": "מיון", "relevance": "רלוונטיות", "reading order": "סדר קריאה", "Search tips": "טיפים לחיפוש", "Did you mean:": "אולי התכוונתם:",
     "Several words: all must appear (closest first)": "כמה מילים: כולן חייבות להופיע (הקרובות ביותר קודם)", "\"in quotes\": exact phrase": "במירכאות: ביטוי מדויק", "-word: leave a word out": "-מילה: הוצאת מילה מהחיפוש", "near:3 : all words within 3 words": "near:3 : כל המילים בטווח של 3 מילים",
     "You can type in Latin letters (bereshis, shema yisroel) and misspell: close spellings are found too": "אפשר להקליד באותיות לטיניות (bereshis, shema yisroel) וגם לטעות באיות: איותים קרובים יימצאו גם הם", "Statistics": "סטטיסטיקה", "Edit": "עריכה", "Delete": "מחיקה", "Reply": "תגובה", "Answer": "תשובה", "Comment": "הערה", "Cancel": "ביטול", "Save": "שמירה", "Post": "פרסום", "Send": "שליחה"
@@ -76,6 +80,7 @@
     [/^(.+) · ([֐-׿][֐-׿״׳ \-]*)$/, m => m[2]],
     [/^([֐-׿][֐-׿״׳ \-.,]*) \((?:Daf|Chapter|Page|Siman|Halakha|Section|Perek) [^)]*\)$/, m => m[1]],
     [/^(\d+) more on other parts of this (?:segment|verse|mishnah)$/, m => m[1] + " נוספים בחלקים אחרים"],
+    [/^([\u0590-\u05FF][^A-Za-z·]*) · [A-Za-z].*$/, m => m[1].trim()],
     [/^Mefarshim on this phrase:\s*$/, () => "מפרשים על ביטוי זה:"]
   ];
   const ABOUT = (opts) => `<h1 style="font-size:30px">אודות ורישיונות</h1>
