@@ -249,6 +249,32 @@ function renderLinksTab(tb, sel) {
 
 // ---------- preferences, theme, text flags
 const pref = { get: (k, d) => { try { const v = localStorage.getItem('p:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('p:' + k, JSON.stringify(v)); } catch { } } };
+// ---------- color schemes (classic / royal / family), each with light + dark
+const SCHEMES = [
+  ['classic', 'Classic', 'Calm blue and paper', ['#1f4e79', '#f5f3ed', '#8a5a10']],
+  ['royal', 'Royal · the King’s gift', 'Sapphire, gold and ivory: Torah as a priceless jewel', ['#16275c', '#fbf7ee', '#c9a24a']],
+  ['family', 'Family · warm & friendly', 'Honey, terracotta and cream: Torah as our home and life', ['#b4472a', '#fff6ea', '#d89a2b']]
+];
+const SCHEME_TAG = { royal: 'The Torah — the King’s treasure, entrusted to us.', family: 'Torah is our family’s life — come learn together.' };
+const TC = { classic: '#1f4e79', royal: '#14224f', family: '#b4472a' };
+function applyScheme(n, save) {
+  n = SCHEMES.some(x => x[0] === n) ? n : 'classic';
+  if (n === 'classic') delete document.documentElement.dataset.scheme; else document.documentElement.dataset.scheme = n;
+  if (save) localStorage.scheme = n;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = TC[n];
+  const tag = $('#schemetag'); if (tag) tag.textContent = SCHEME_TAG[n] || 'Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.';
+}
+function schemePop() {
+  const pop = $('#schemepop'), btn = $('#scheme'), cur = localStorage.scheme || 'classic';
+  if (!pop.hidden) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
+  pop.innerHTML = '<div class="sphead">Color scheme</div>' + SCHEMES.map(([id, name, d, sw]) => `<button role="menuitemradio" aria-checked="${cur === id}" data-sc="${id}" class="scopt ${cur === id ? 'on' : ''}"><span class="sw">${sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span><b>${name}</b><small>${d}</small></span></button>`).join('');
+  pop.hidden = false; btn.setAttribute('aria-expanded', 'true');
+  $$('.scopt', pop).forEach(b => b.onclick = () => { applyScheme(b.dataset.sc, true); pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
+}
+$('#scheme').onclick = e => { e.stopPropagation(); schemePop(); };
+document.addEventListener('click', e => { const pop = $('#schemepop'); if (pop && !pop.hidden && !e.target.closest('.schemewrap')) { pop.hidden = true; $('#scheme').setAttribute('aria-expanded', 'false'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const pop = $('#schemepop'); if (pop && !pop.hidden) { pop.hidden = true; $('#scheme').setAttribute('aria-expanded', 'false'); $('#scheme').focus(); } } });
+applyScheme(localStorage.scheme || 'classic');
 $('#theme').onclick = () => { const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const nx = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = nx; try { localStorage.theme = nx; } catch { } };
 const NIKUD_RE = /[ְ-ׇֽֿׁׂׅׄ]/g, TAAM_RE = /[֑-֯]/g;
 function flags() { const type = S && S.W ? S.W.type : 'chumash', nk = localStorage.getItem('nikud:' + type) ?? (type === 'daf' ? localStorage.getItem('nikud') : null); return { nikud: nk == null ? type !== 'daf' : nk === '1', taamim: type === 'daf' ? false : pref.get('taamim', true) }; }
@@ -295,7 +321,7 @@ $('#sform').onsubmit = e => { e.preventDefault(); const q = $('#sq').value.trim(
 function home() {
   document.title = 'Torah World · עולם התורה';
   const bc = booksByCat(), recent = pref.get('recent', []).filter(r => WORKS[r.work]).slice(0, 6), total = Object.keys(WORKS).length;
-  app.innerHTML = `<div class="hero"><h1>עולם התורה</h1><p class="mut">Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.</p>
+  app.innerHTML = `<div class="hero"><h1>עולם התורה</h1><p class="mut" id="schemetag">Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.</p>
     <form class="finder" id="finder" role="search" aria-label="Find a book"><input id="bookq" type="search" placeholder="Find a book… (e.g. Berakhot, תהילים)" aria-label="Find a book" autocomplete="off"><button>Find</button></form>
     <div class="mut" style="font-size:13px">${total} books · press <kbd>/</kbd> to search the texts</div></div>
   <section class="starts"><h2>Start here</h2><div class="startrow">${[['tanakh-genesis', '1', 'בראשית', 'Genesis'], ['tanakh-psalms', '1', 'תהילים', 'Psalms'], ['mishnah-berakhot', '1', 'משנה ברכות', 'Mishnah'], ['bavli-berakhot', '2a', 'גמרא ברכות', 'Gemara'], ['halakhah-shulchan-arukh-orach-chayim', '1', 'שולחן ערוך', 'Halakhah'], ['chasidut-tanya', '1.1', 'תניא', 'Chasidut']].filter(x => WORKS[x[0]]).map(x => `<a class="start" href="#/read/${x[0]}/${x[1]}"><b class="he">${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div></section>
@@ -305,6 +331,7 @@ function home() {
   <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" ${i < 3 ? 'open' : ''}><summary>${title} <span class="count">${n} books</span></summary>${Object.entries(bc[c]).map(([g, list]) => `<div class="grpbox"><div class="mut" style="margin:8px 0 4px;font-size:13px">${HEGROUP[g] || g}</div><div class="chips">${list.map(([id, w]) => `<a class="chip" data-q="${esc((w.he + ' ' + w.en).toLowerCase())}" href="#/read/${id}/${w.secs[0]}">${esc(w.he.replace(/^גמרא |^משנה /, ''))}</a>`).join('')}</div></div>`).join('')}</details>`; }).join('')}</div>
   <h2 style="font-size:18px;margin:18px 0 6px">חברותא</h2><div class="grid"><a class="card tile" href="#/chavrusa"><b>חברותא</b><div class="mut">Find a learning partner — now or scheduled</div></a></div>
   <details class="card" style="font-size:14px"><summary><b>How it works</b></summary><p>Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.</p><p class="mut">Keyboard: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next section · <kbd>Esc</kbd> close.</p></details>`;
+  applyScheme(localStorage.scheme || 'classic');
   const q = $('#bookq'), chips = $$('#cats .chip'), cats = $$('#cats details.cat');
   q.oninput = () => { const v = q.value.trim().toLowerCase(); chips.forEach(c => c.hidden = !!v && !c.dataset.q.includes(v)); $$('#cats .grpbox').forEach(g => g.hidden = !!v && !$$('.chip:not([hidden])', g).length); cats.forEach(d => { if (v) d.open = true; d.hidden = !!v && !$$('.chip:not([hidden])', d).length; }); };
   $('#finder').onsubmit = e => { e.preventDefault(); const vis = chips.filter(c => !c.hidden); if (q.value.trim() && vis.length === 1) location.hash = vis[0].getAttribute('href'); else if (q.value.trim() && !vis.length) location.hash = '#/search?q=' + encodeURIComponent(q.value.trim()); else if (vis.length) vis[0].focus(); };
