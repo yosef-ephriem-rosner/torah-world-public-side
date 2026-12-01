@@ -298,6 +298,7 @@ function home() {
   app.innerHTML = `<div class="hero"><h1>עולם התורה</h1><p class="mut">Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.</p>
     <form class="finder" id="finder" role="search" aria-label="Find a book"><input id="bookq" type="search" placeholder="Find a book… (e.g. Berakhot, תהילים)" aria-label="Find a book" autocomplete="off"><button>Find</button></form>
     <div class="mut" style="font-size:13px">${total} books · press <kbd>/</kbd> to search the texts</div></div>
+  <section class="starts"><h2>Start here</h2><div class="startrow">${[['tanakh-genesis', '1', 'בראשית', 'Genesis'], ['tanakh-psalms', '1', 'תהילים', 'Psalms'], ['mishnah-berakhot', '1', 'משנה ברכות', 'Mishnah'], ['bavli-berakhot', '2a', 'גמרא ברכות', 'Gemara'], ['halakhah-shulchan-arukh-orach-chayim', '1', 'שולחן ערוך', 'Halakhah'], ['chasidut-tanya', '1.1', 'תניא', 'Chasidut']].filter(x => WORKS[x[0]]).map(x => `<a class="start" href="#/read/${x[0]}/${x[1]}"><b class="he">${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div></section>
   <div class="feats"><a class="feat" href="#/search"><span class="ic">⌕</span><span><b>Search the texts</b><span class="d">Words and phrases across all ${total} books</span></span></a><a class="feat" href="#/mefarshim"><span class="ic">❖</span><span><b>Mefarshim shelf</b><span class="d">Read each commentary on its own</span></span></a><a class="feat" href="#/chavrusa"><span class="ic">⚭</span><span><b>Find a chavrusa</b><span class="d">Learn with a partner, now or scheduled</span></span></a><a class="feat" href="#/bookmarks"><span class="ic">★</span><span><b>Bookmarks</b><span class="d">Pick up where you left off</span></span></a></div>
   ${bookmarks().filter(b => WORKS[b.work]).length ? `<section class="recent"><h2>Bookmarks</h2><div class="chips">${bookmarks().filter(b => WORKS[b.work]).slice(0, 8).map(b => `<a class="chip" href="#/read/${b.work}/${b.sec}">${esc(secLabel(b.work, b.sec))}</a>`).join('')}</div><p><a href="#/bookmarks">All bookmarks</a></p></section>` : ''}
   ${recent.length ? `<section class="recent"><h2>Continue reading</h2><div class="chips">${recent.map(r => `<a class="chip" href="#/read/${r.work}/${r.sec}">${esc(secLabel(r.work, r.sec))}</a>`).join('')}</div></section>` : ''}
@@ -334,7 +335,7 @@ async function readPage(work, sec, sel) {
       <details class="view" id="viewmenu"><summary>⚙ View</summary><div class="viewpanel">
         ${type !== 'daf' && tzAvail().length ? `<h4>Layout</h4><select id="tview" aria-label="Page layout"><option value="page" ${tzOn() ? 'selected' : ''}>צורת הדף · Vilna-style page with mefarshim</option><option value="simple" ${tzOn() ? '' : 'selected'}>Simple text</option></select>` : ''}
         ${type === 'daf' ? `<h4>Layout</h4><select id="dview" aria-label="Page layout"><option value="page" ${dafView() === 'page' ? 'selected' : ''}>צורת הדף · Printed page (fixed)</option><option value="live" ${dafView() === 'live' ? 'selected' : ''}>Adaptive layout (fits window)</option><option value="simple" ${dafView() === 'simple' ? 'selected' : ''}>Simple text (best on phones)</option></select>` : ''}
-        <h4>Text</h4>${chk('lnk', 'ניקוד · Nikud (vowels)', f.nikud)}${type === 'chumash' ? chk('ltaam', 'טעמים · Cantillation marks', f.taamim) : ''}${W.targum ? chk('ltg', 'תרגום אונקלוס · Onkelos', localStorage.targum === '1') : ''}${chk('lbrk', 'Short lines · one phrase per line (simple layout)', pref.get('brk', false))}
+        <h4>Text</h4>${chk('lnk', 'ניקוד · Nikud (vowels)', f.nikud)}${type === 'chumash' ? chk('ltaam', 'טעמים · Cantillation marks', f.taamim) : ''}${W.targum ? chk('ltg', 'תרגום אונקלוס · Onkelos', localStorage.targum === '1') : ''}${chk('lrs', 'כתב רש״י · Rashi script (off = regular letters)', pref.get('rs', true))}${chk('lbrk', 'Short lines · one phrase per line (simple layout)', pref.get('brk', false))}
         <div class="sizer" id="sizer1"><span class="mut" style="font-size:13px;flex:1">Text size</span><button class="ghost sm" id="tdown" aria-label="Smaller text">A−</button><button class="ghost sm" id="tup" aria-label="Larger text">A+</button></div>
         <div class="sizer"><span class="mut" style="font-size:13px;flex:1">Commentary size</span><button class="ghost sm" id="cdown" aria-label="Smaller commentary text">A−</button><button class="ghost sm" id="cup" aria-label="Larger commentary text">A+</button></div>
         <h4>Show</h4>${chk('lmk', 'Markers (◆ commentary, ★ notes)', pref.get('mk', true))}${chk('lhl', 'Highlights of notes', pref.get('hl', true))}${chk('lsb', 'Side panel', pref.get('sb', true))}
@@ -358,6 +359,7 @@ async function readPage(work, sec, sel) {
   if ($('#tview')) $('#tview').onchange = e => { localStorage.setItem('tzview:' + tzKind(), e.target.value); renderText().then(paintHighlights); };
   $('#tzbtn').onclick = mefarshimModal;
   if ($('#dview')) $('#dview').onchange = e => { localStorage.dafView = e.target.value; applyView(); renderText().then(paintHighlights); };
+  $('#lrs').onchange = e => { pref.set('rs', e.target.checked); renderText().then(paintHighlights); };
   $('#lbrk').onchange = e => { pref.set('brk', e.target.checked); renderText().then(paintHighlights); };
   $('#lnk').onchange = e => { localStorage.setItem('nikud:' + type, e.target.checked ? '1' : '0'); renderText().then(paintHighlights); };
   $('#bm').onclick = () => { const on = toggleBookmark(work, sec); $('#bm').textContent = on ? '★' : '☆'; $('#bm').setAttribute('aria-pressed', on); toast(on ? 'Bookmarked' : 'Bookmark removed'); };
@@ -477,22 +479,22 @@ async function renderDaf(box, nc) {
   const nm = l => l.map(w => HEWHO[w] || w).join(' · ') || '—';
   box.insertAdjacentHTML('afterbegin', `<div class="mut dafkey" style="text-align:center;font-size:12px">${view === 'page' ? 'צורת הדף' : 'Live layout'} · ${esc(nm(cfg.inner))} (inner) · ${esc(nm(cfg.outer))} (outer) — click any part for notes &amp; the full commentary · <button class="linkbtn" id="tzopen">⚙ Mefarshim</button></div>`);
   const tzb = $('#tzopen', box); if (tzb) tzb.onclick = mefarshimModal;
-  const holder = document.createElement('div'); holder.id = 'daf';
+  const rs = pref.get('rs', true); const holder = document.createElement('div'); holder.id = 'daf'; if (rs) holder.className = 'rs';
   const wrap = document.createElement('div'); wrap.className = 'pagewrap'; wrap.append(holder); box.append(wrap);
   if (view === 'page') await ensureLayouts(S.work);
-  const fixed = view === 'page', avail = box.clientWidth - 12;
+  const bcs = getComputedStyle(box), inW = box.clientWidth - (parseFloat(bcs.paddingLeft) || 0) - (parseFloat(bcs.paddingRight) || 0), fixed = view === 'page', avail = inW - 2; box.classList.add('tz');
   const s = window.__PRECOMPUTE ? 1 : (fixed ? Math.max(PAGE_MIN, Math.min(1.15, avail / PAGE_W)) : 1);
-  const width = fixed ? Math.round(PAGE_W * s) : Math.max(520, Math.min(960, box.clientWidth - 30));
-  const stored = fixed && isDefault && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0)] : null;
+  const width = fixed ? Math.round(PAGE_W * s) : Math.max(Math.min(520, inW), Math.min(960, inW - 2));
+  const stored = fixed && isDefault && rs && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f2'] : null;
   const k = fixed ? s : 1, px = v => (v * k) + 'px';
   const opts = {
     contentWidth: width + 'px', mainWidth: '46%', padding: { vertical: px(8), horizontal: px(14) }, innerPadding: px(4), outerPadding: px(4),
-    fontFamily: { main: '"Frank Ruhl Libre",serif', inner: '"Noto Rashi Hebrew","Frank Ruhl Libre",serif', outer: '"Noto Rashi Hebrew","Frank Ruhl Libre",serif' },
+    fontFamily: { main: '"Frank Ruhl Libre",serif', inner: '"Frank Ruhl Libre",serif', outer: '"Frank Ruhl Libre",serif' },
     fontSize: { main: px(19), side: px(13) }, lineHeight: { main: px(27), side: px(17) }
   };
   if (stored) opts.preSpacers = { start: stored.start * k, inner: stored.inner * k, outer: stored.outer * k, end: stored.end * k, exception: stored.exception };
   const r = dafRenderer(holder, opts);
-  try { await document.fonts.load('19px "Frank Ruhl Libre"'); await document.fonts.load('700 19px "Frank Ruhl Libre"'); await document.fonts.load('13px "Noto Rashi Hebrew"'); await document.fonts.ready; } catch { }
+  try { await document.fonts.load('19px "Frank Ruhl Libre"'); await document.fonts.load('700 19px "Frank Ruhl Libre"'); await document.fonts.load('13px "Noto Rashi Hebrew"'); await document.fonts.load('13px "Frank Ruhl Libre"'); await document.fonts.ready; } catch { }
   if (!holder.isConnected) return;
   r.render(main, side(cfg.inner), side(cfg.outer), amud);
   window.__lastDaf = r;

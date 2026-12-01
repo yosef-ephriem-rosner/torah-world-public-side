@@ -19,7 +19,7 @@ let BOOKS = { 'bavli-berakhot': dafs('2a', '64a'), 'bavli-shabbat': dafs('2a', '
   }
   let bad = [];
   for (const [work, secs] of Object.entries(BOOKS)) { if (only && work !== only) continue; for (const nik of [0, 1]) for (const sec of secs) {
-    const key = work + '|' + sec + '|' + nik; if (out[key]) continue;
+    const key = work + '|' + sec + '|' + nik + '|f2'; if (out[key]) continue;
     await pg.evaluate(([n]) => { localStorage.nikud = n ? '1' : '0'; localStorage.dafView = 'page'; window.__dafDone = null; }, [nik]);
     await pg.evaluate(s => { location.hash = '#/read/' + s; }, work + '/' + sec);
     try {
