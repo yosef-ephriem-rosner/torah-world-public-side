@@ -552,7 +552,7 @@ function linkCount(sel, xr) {
 function renderSide() {
   const { data, sel, W } = S, side = $('#side');
   const hidden = new Set(pref.get('hiddenWho', []));
-  const whoBlock = (who, list, open) => { const d = h(`<details class="cm" ${open ? 'open' : ''}><summary>${esc(HEWHO[who] || who)} <span class="mut">${esc(who)} · ${list.length}</span></summary><div class="cmt-tools"><a href="#/shelf/${S.work}/${encodeURIComponent(S.sec)}/${encodeURIComponent(who)}">Read ${esc(who)} on its own page ↗</a></div></details>`); list.forEach(c => { const x = document.createElement('div'); x.className = 'cmt'; x.innerHTML = dhBold(c.he, who); d.append(x); }); return d; };
+  const whoBlock = (who, list, open) => { const d = h(`<details class="cm" ${open ? 'open' : ''}><summary>${esc(HEWHO[who] || who)} <span class="mut">${HEWHO[who] ? esc(who) + ' · ' : ''}${list.length}</span></summary><div class="cmt-tools"><a href="#/shelf/${S.work}/${encodeURIComponent(S.sec)}/${encodeURIComponent(who)}">Read ${esc(who)} on its own page ↗</a></div></details>`); list.forEach(c => { const x = document.createElement('div'); x.className = 'cmt'; x.innerHTML = dhBold(c.he, who); d.append(x); }); return d; };
   if (!sel) {
     side.innerHTML = `<div class="inner"><p class="mut">Click a ${t('seg').toLowerCase()} to see its commentary and links. Select words to attach a note to them.</p><div id="pgc"></div><h2 style="font-size:17px">${t('notes')} — ${W.label(S.sec)}</h2><div id="nb"></div></div>`;
     const pg = data.comments.filter(c => c.idx === 0);
