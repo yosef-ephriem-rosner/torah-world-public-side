@@ -277,3 +277,8 @@ html[dir=rtl] .hero p.mut,html[dir=rtl] .feat span.d,html[dir=rtl] .feat b{text-
 html[dir=rtl] .finder button{margin-inline-start:0}
 html[dir=rtl] kbd{unicode-bidi:isolate;direction:ltr}
 input[dir=auto],textarea[dir=auto]{unicode-bidi:plaintext}
+
+mark.fz{background:color-mix(in srgb,var(--hl) 45%,transparent);border-bottom:2px dotted var(--acc2);border-radius:2px}
+.suggest{font-size:16px}.sugchip{margin-inline-start:6px}
+.pill.fzp{background:color-mix(in srgb,var(--acc2) 15%,transparent);color:var(--ink)}
+details.tips{font-size:12.5px}details.tips summary{cursor:pointer;color:var(--acc)}details.tips ul{margin:6px 0 0;padding-inline-start:18px;color:var(--mut)}

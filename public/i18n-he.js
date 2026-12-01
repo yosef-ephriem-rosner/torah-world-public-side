@@ -54,7 +54,9 @@
     "Find a book… (e.g. Berakhot, תהילים)": "חיפוש ספר… (למשל ברכות, תהילים)", "Now / Sun–Thu 20:00–21:30": "עכשיו / א׳–ה׳ 20:00–21:30", "e.g. Gemara Berakhos 2a, iyun": "למשל גמרא ברכות ב ע״א, עיון",
     "min 6 characters": "לפחות 6 תווים", "optional: Berakhot 2a": "אופציונלי: ברכות ב ע״א", "pace, style (iyun / bekius), notes": "קצב, סגנון (עיון / בקיאות), הערות",
     "Bookmark": "סימנייה", "Choose mefarshim": "בחירת מפרשים", "Dark / light": "כהה / בהיר", "Interface language": "שפת הממשק",
-    "Torah World": "עולם התורה", "Statistics": "סטטיסטיקה", "Edit": "עריכה", "Delete": "מחיקה", "Reply": "תגובה", "Answer": "תשובה", "Comment": "הערה", "Cancel": "ביטול", "Save": "שמירה", "Post": "פרסום", "Send": "שליחה"
+    "Torah World": "עולם התורה", "Sort": "מיון", "relevance": "רלוונטיות", "reading order": "סדר קריאה", "Search tips": "טיפים לחיפוש", "Did you mean:": "אולי התכוונתם:",
+    "Several words: all must appear (closest first)": "כמה מילים: כולן חייבות להופיע (הקרובות ביותר קודם)", "\"in quotes\": exact phrase": "במירכאות: ביטוי מדויק", "-word: leave a word out": "-מילה: הוצאת מילה מהחיפוש", "near:3 : all words within 3 words": "near:3 : כל המילים בטווח של 3 מילים",
+    "You can type in Latin letters (bereshis, shema yisroel) and misspell: close spellings are found too": "אפשר להקליד באותיות לטיניות (bereshis, shema yisroel) וגם לטעות באיות: איותים קרובים יימצאו גם הם", "Statistics": "סטטיסטיקה", "Edit": "עריכה", "Delete": "מחיקה", "Reply": "תגובה", "Answer": "תשובה", "Comment": "הערה", "Cancel": "ביטול", "Save": "שמירה", "Post": "פרסום", "Send": "שליחה"
   };
   // patterns: [regex, replacement function]
   const P = [
