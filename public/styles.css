@@ -268,3 +268,12 @@ footer{margin-top:30px;padding:18px 16px;border-top:1px solid var(--line);color:
 :root[data-scheme=family] .sg.sel{background:color-mix(in srgb,var(--hl) 60%,transparent)}
 :root[data-scheme=family] .drop,:root[data-scheme=family] #schemepop{border-radius:22px}
 :root[data-scheme=family] footer{border-top:0;background:color-mix(in srgb,var(--g1) 50%,transparent);border-radius:26px 26px 0 0}
+
+/* direction-safe cards and mixed text */
+.start{text-align:center;align-items:center}
+bdi,.ltr{unicode-bidi:isolate}
+html[dir=rtl] .start::after{inset-inline-end:auto;inset-inline-start:-18px}
+html[dir=rtl] .hero p.mut,html[dir=rtl] .feat span.d,html[dir=rtl] .feat b{text-align:start}
+html[dir=rtl] .finder button{margin-inline-start:0}
+html[dir=rtl] kbd{unicode-bidi:isolate;direction:ltr}
+input[dir=auto],textarea[dir=auto]{unicode-bidi:plaintext}

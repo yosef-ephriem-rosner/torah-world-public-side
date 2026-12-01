@@ -20,7 +20,48 @@ const I = {
 };
 let lang = localStorage.lang || 'en';
 const t = k => I[lang][k] || I.en[k] || k;
-function applyLang() { document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); $$('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph)); }
+
+// ---------- Hebrew interface: translate visible UI text after each render (data such as book/commentator names stays as is)
+const LRI = '⁦', RLI = '⁧', PDI = '⁩';
+function heTr(str) {
+  const t = str.replace(/\s+/g, ' ').trim(); if (!t || !window.HE) return null;
+  let r = HE.E[t]; if (r) return r;
+  for (const [re, f] of HE.P) { const m = re.exec(t); if (m) return f(m); }
+  return null;
+}
+const TR_SKIP = 'script,style,#daf,.sg,.cmt,.cs,.cn,.he,.quote,.w';
+function trDom(root) {
+  root = root || document.body; if (!root || !root.nodeType) return;
+  const he = lang === 'he';
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest(TR_SKIP) ? 1 : 2 });
+  const nodes = []; for (let n; (n = w.nextNode());) nodes.push(n);
+  for (const n of nodes) {
+    if (n.__en !== undefined) {
+      if (!he) { n.nodeValue = n.__en; delete n.__en; delete n.__he; continue; }
+      if (n.nodeValue === n.__he) continue;
+      delete n.__en; delete n.__he;
+    }
+    if (!he) continue;
+    const r = heTr(n.nodeValue); if (!r) continue;
+    const lead = n.nodeValue.match(/^\s*/)[0], trail = n.nodeValue.match(/\s*$/)[0];
+    n.__en = n.nodeValue; n.nodeValue = n.__he = lead + r + trail;
+  }
+  const els = root.querySelectorAll ? [...root.querySelectorAll('[placeholder],[aria-label],[title]'), ...(root.matches && root.matches('[placeholder],[aria-label],[title]') ? [root] : [])] : [];
+  for (const e of els) for (const a of ['placeholder', 'aria-label', 'title']) {
+    const k = '__en_' + a; if (!e.hasAttribute(a)) continue;
+    if (e[k] !== undefined) { if (!he) { e.setAttribute(a, e[k]); delete e[k]; delete e['__he_' + a]; } else if (e.getAttribute(a) !== e['__he_' + a]) { delete e[k]; } else continue; }
+    if (!he) continue; const r = heTr(e.getAttribute(a)); if (r) { e[k] = e.getAttribute(a); e['__he_' + a] = r; e.setAttribute(a, r); }
+  }
+  (root.querySelectorAll ? root.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea') : []).forEach(i => { if (!i.hasAttribute('dir')) i.setAttribute('dir', 'auto'); });
+}
+let trQ = 0;
+new MutationObserver(() => { if (lang !== 'he' || trQ) return; trQ = requestAnimationFrame(() => { trQ = 0; trDom(); }); }).observe(document.documentElement, { childList: true, subtree: true });
+function setFooter() {
+  const f = document.querySelector('footer'); if (!f) return;
+  if (f.__enHtml === undefined) f.__enHtml = f.innerHTML;
+  f.innerHTML = lang === 'he' && window.HE ? HE.FOOTLINKS + HE.FOOT : f.__enHtml;
+}
+function applyLang() { document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); $$('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph)); setFooter(); trDom(); }
 $('#lang').onclick = () => { lang = lang === 'en' ? 'he' : 'en'; localStorage.lang = lang; applyLang(); renderWho(); route(); };
 // ---------- works
 const rng = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
@@ -41,6 +82,7 @@ const whoSort = (a, b) => whoRank(a) - whoRank(b) || a.localeCompare(b);
 const HEWHO = { Rashi: 'רש״י', Onkelos: 'אונקלוס', 'Ibn Ezra': 'אבן עזרא', Ramban: 'רמב״ן', Rashbam: 'רשב״ם', Sforno: 'ספורנו', 'Or HaChaim': 'אור החיים', Bartenura: 'ברטנורא', Rambam: 'רמב״ם', 'Tosafot Yom Tov': 'תוספות יום טוב', 'Ikar Tosafot Yom Tov': 'עיקר תוספות יום טוב', Tosafot: 'תוספות', Rashba: 'רשב״א', Ritva: 'ריטב״א', Meiri: 'מאירי' };
 const LEVELS = { student: 'Student', working_man: 'Working man (baal habayis)', avreich: 'Avreich / kollel', talmid_chacham: 'Talmid chacham', rav: 'Rav / posek', rosh_yeshiva: 'Rosh yeshiva' };
 const PROS = ['avreich', 'rav', 'talmid_chacham', 'rosh_yeshiva'];
+const optLabel = (W, s) => lang === 'he' ? W.label(s) : `${W.lab2(s)} (${RLI}${W.label(s)}${PDI})`;
 const secLabel = (w, s) => { w = ALIAS[w] || w; const W = WORKS[w]; return W ? W.he + ' · ' + W.label(s) : w + ' ' + s; };
 const ago = ts => { const d = Math.floor(Date.now() / 1000) - ts; return d < 60 ? 'now' : d < 3600 ? Math.floor(d / 60) + 'm' : d < 86400 ? Math.floor(d / 3600) + 'h' : Math.floor(d / 86400) + 'd'; };
 // ---------- auth
@@ -354,7 +396,7 @@ async function readPage(work, sec, sel) {
   app.innerHTML = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> › <span>${esc(catName)}</span> › <span>${esc(W.group ? (HEGROUP[W.group] || W.group) : '')}</span></nav>
     <div class="rbar" id="rbar"><h1 class="he">${esc(W.he)} · ${esc(W.label(sec))}</h1>
       <div class="pager"><button class="ghost icon" id="prev" aria-label="Previous ${type === 'daf' ? 'page' : 'section'} (arrow key)" ${i ? '' : 'disabled'}>◀</button>
-        <select id="secsel" aria-label="Go to ${type === 'daf' ? 'page' : 'chapter'}">${W.secs.map(s => `<option value="${s}" ${s === sec ? 'selected' : ''}>${W.label(s)} (${W.lab2(s)})</option>`).join('')}</select>
+        <select id="secsel" aria-label="Go to ${type === 'daf' ? 'page' : 'chapter'}">${W.secs.map(s => `<option value="${s}" ${s === sec ? 'selected' : ''}>${optLabel(W, s)}</option>`).join('')}</select>
         <button class="ghost icon" id="next" aria-label="Next ${type === 'daf' ? 'page' : 'section'} (arrow key)" ${i < W.secs.length - 1 ? '' : 'disabled'}>▶</button></div>
       <button class="ghost icon" id="bm" aria-label="Bookmark this page" aria-pressed="${isBookmarked(work, sec)}" title="Bookmark">${isBookmarked(work, sec) ? '★' : '☆'}</button>
       <button class="ghost only-sheet" id="opensb" aria-label="Open commentary and notes panel">☰ Panel</button>
@@ -746,6 +788,7 @@ async function searchPage(q) {
 async function aboutPage() {
   document.title = 'About & licenses — Torah World';
   const opts = Object.entries(WORKS).sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0)).map(([id, w]) => `<option value="${esc(id)}">${esc(w.he)} — ${esc(w.en)}</option>`).join('');
+  if (lang === 'he' && window.HE) { document.title = 'אודות ורישיונות — עולם התורה'; app.innerHTML = HE.ABOUT(opts); } else
   app.innerHTML = `<h1 style="font-size:30px">About &amp; licenses</h1>
   <div class="card"><h2 style="font-size:19px">What this is</h2><p>Torah World is a free, non-commercial site for learning Tanach, Mishnah, Gemara and many other sefarim with their mefarshim, with notes, questions and answers anchored to exact words, and a chavrusa board.</p>
   <h2 style="font-size:19px">Where the texts come from</h2><p>All texts and commentaries come from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a>'s official open data export. Every text keeps its own license (Public Domain, CC0, CC-BY, CC-BY-SA or CC-BY-NC) and its own credit, shown below for each book and also under every page you read. Texts whose license is unknown or restricted are not copied. Because some texts are CC-BY-NC, the whole site is <b>non-commercial</b>.</p>
@@ -753,10 +796,10 @@ async function aboutPage() {
   <p class="mut"><a href="#/terms">Terms</a> · <a href="#/privacy">Privacy</a></p></div>
   <div class="card"><h2 style="font-size:19px">Sources &amp; licenses by book</h2><div class="row"><label for="abook">Book</label><select id="abook">${opts}</select></div><div id="alic" class="mut">Choose a book.</div></div>`;
   const show = async () => {
-    const id = $('#abook').value, box = $('#alic'); box.innerHTML = 'Loading…';
+    const id = $('#abook').value, box = $('#alic'); box.innerHTML = lang === 'he' ? 'טוען…' : 'Loading…';
     try {
       const m = await api('/manifest?work=' + encodeURIComponent(id)), lic = x => `${esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
-      box.innerHTML = `<table class="lic"><thead><tr><th>Text</th><th>Version</th><th>License</th></tr></thead><tbody><tr><td><b>${esc(m.book || id)}</b></td><td>${esc(m.base.version)}</td><td>${lic(m.base)}</td></tr>${m.commentaries.map(c => `<tr><td>${esc(c.who)}</td><td>${esc(c.version || '')}</td><td>${lic(c)}</td></tr>`).join('')}</tbody></table>${m.skipped.length ? `<p class="mut" style="font-size:13px">Not included (no allowed license): ${esc([...new Set(m.skipped.map(s => s.title))].join(', '))}</p>` : ''}`;
+      box.innerHTML = `<table class="lic"><thead><tr><th>${lang === 'he' ? 'טקסט' : 'Text'}</th><th>${lang === 'he' ? 'מהדורה' : 'Version'}</th><th>${lang === 'he' ? 'רישיון' : 'License'}</th></tr></thead><tbody><tr><td><b>${esc(m.book || id)}</b></td><td>${esc(m.base.version)}</td><td>${lic(m.base)}</td></tr>${m.commentaries.map(c => `<tr><td>${esc(c.who)}</td><td>${esc(c.version || '')}</td><td>${lic(c)}</td></tr>`).join('')}</tbody></table>${m.skipped.length ? `<p class="mut" style="font-size:13px">Not included (no allowed license): ${esc([...new Set(m.skipped.map(s => s.title))].join(', '))}</p>` : ''}`;
     } catch (e) { box.textContent = 'No license list is available for this book yet (' + e.message + ').'; }
   };
   $('#abook').onchange = show; show();
@@ -766,8 +809,8 @@ const TEXTS = {
   privacy: ['Privacy (draft)', ['This page is a draft and not legal advice.', 'What we store: your chosen username, your self-declared level, a salted hash of your passcode (we cannot read your passcode), your notes, questions, answers, votes, groups you join, and your chavrusa posts and messages.', 'We do not ask for your email or real name and we use no advertising or tracking cookies. One sign-in cookie keeps you logged in (90 days). Your reading preferences (text size, dark mode, recent pages, bookmarks) are stored only in your own browser.', 'Cloudflare hosts the site and processes the web requests, which can include technical data such as IP addresses.', 'Private notes are visible only to you; public notes are visible to everyone; "professionals only" and "group only" notes are visible to the people those labels allow.', 'To delete an account or notes, delete your notes in the site or ask the site owner.']]
 };
 function textPage(k) {
-  const [title, paras] = TEXTS[k]; document.title = title + ' — Torah World';
-  app.innerHTML = `<h1 style="font-size:30px">${title}</h1><div class="card">${paras.map(p => `<p>${p}</p>`).join('')}<p class="mut"><a href="#/about">About &amp; licenses</a> · <a href="#/terms">Terms</a> · <a href="#/privacy">Privacy</a></p></div>`;
+  const [title, paras] = lang === 'he' && window.HE ? HE.TEXTS[k] : TEXTS[k]; document.title = title + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
+  app.innerHTML = `<h1 style="font-size:30px">${title}</h1><div class="card">${paras.map(p => `<p>${p}</p>`).join('')}<p class="mut"><a href="#/about">${lang === 'he' ? 'אודות ורישיונות' : 'About &amp; licenses'}</a> · <a href="#/terms">${lang === 'he' ? 'תנאי שימוש' : 'Terms'}</a> · <a href="#/privacy">${lang === 'he' ? 'פרטיות' : 'Privacy'}</a></p></div>`;
 }
 
 // ---------- bookmarks (kept in this browser)
