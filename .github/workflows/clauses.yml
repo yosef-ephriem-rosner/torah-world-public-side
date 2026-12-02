@@ -8,6 +8,11 @@ on:
         required: true
         default: '["Tanakh","Mishnah"]'
         type: string
+      books:
+        description: 'Optional: comma list of book ids (overrides group)'
+        required: false
+        default: ''
+        type: string
 permissions:
   contents: read
 jobs:
@@ -31,4 +36,4 @@ jobs:
           if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['id'])")
           fi
-          python3 scripts/clauses/build.py --group "${{ matrix.group }}" --out out --cache cache
+          if [ -n "${{ inputs.books }}" ]; then python3 scripts/clauses/build.py --books "${{ inputs.books }}" --out out --cache cache; else python3 scripts/clauses/build.py --group "${{ matrix.group }}" --out out --cache cache; fi
