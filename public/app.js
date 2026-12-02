@@ -189,7 +189,9 @@ document.addEventListener('click', e => { const d = e.target.closest && e.target
 const HEGROUP = { Torah: 'תורה', Prophets: 'נביאים', Writings: 'כתובים', 'Seder Zeraim': 'סדר זרעים', 'Seder Moed': 'סדר מועד', 'Seder Nashim': 'סדר נשים', 'Seder Nezikin': 'סדר נזיקין', 'Seder Kodashim': 'סדר קדשים', 'Seder Tahorot': 'סדר טהרות' };
 const CAT_TITLES = { Tanakh: 'Tanach · תנ״ך', Mishnah: 'Mishna · משנה', Talmud: 'Gemara · גמרא', Yerushalmi: 'Yerushalmi · ירושלמי', Tosefta: 'Tosefta · תוספתא', Midrash: 'Midrash · מדרש', Halakhah: 'Halakhah · הלכה', Kabbalah: 'Kabbalah · קבלה', Chasidut: 'Chasidut · חסידות', Musar: 'Musar · מוסר', Liturgy: 'Liturgy · תפילה' };
 function catList() { const seen = []; for (const w of Object.values(WORKS)) if (!seen.includes(w.cat)) seen.push(w.cat); const base = ['Tanakh', 'Mishnah', 'Talmud']; return [...base.filter(c => seen.includes(c)), ...seen.filter(c => !base.includes(c))].map(c => [c, CAT_TITLES[c] || c]); }
+let HIER = {};
 async function loadCatalog() {
+  try { HIER = await (await fetch('/hier.json')).json(); } catch { HIER = {}; }
   try {
     const cat = await (await fetch('/api/catalog')).json(); if (!cat.books || !cat.books.length) return;
     for (const k of Object.keys(WORKS)) delete WORKS[k];
@@ -199,6 +201,30 @@ async function loadCatalog() {
         label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries };
     }
   } catch { /* keep the built-in books */ }
+}
+
+// ---------- hierarchy: family > group > sub-group > book (> chapter), from Sefaria's table of contents (hier.json)
+const pathOf = (id, w) => { const h = HIER[id]; if (h && h.length) return h.map(([en, he]) => ({ en, he })); return (w.group || '').split(' / ').filter(Boolean).map(g => ({ en: g, he: HEGROUP[g] || '' })); };
+function treeOf(cat) {
+  const root = { kids: new Map(), books: [], ord: 1e9 };
+  for (const [id, w] of Object.entries(WORKS)) if (w.cat === cat) {
+    let n = root; for (const p of pathOf(id, w)) { if (!n.kids.has(p.en)) n.kids.set(p.en, { en: p.en, he: p.he, kids: new Map(), books: [], ord: 1e9 }); n = n.kids.get(p.en); }
+    n.books.push([id, w]);
+  }
+  const fin = n => { n.books.sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0)); let o = n.books.length ? n.books[0][1].order ?? 0 : 1e9; for (const k of n.kids.values()) o = Math.min(o, fin(k)); n.ord = o; n.list = [...n.kids.values()].sort((a, b) => a.ord - b.ord); return o; };
+  fin(root); return root;
+}
+const countBooks = n => n.books.length + n.list.reduce((a, k) => a + countBooks(k), 0);
+const nodeName = n => lang === 'he' ? (n.he || n.en) : (n.en + (n.he && n.he !== n.en ? ' · ' + n.he : ''));
+const bookChip = ([id, w]) => `<a class="chip" data-q="${esc((w.he + ' ' + w.en).toLowerCase())}" href="#/read/${id}/${w.secs[0]}">${esc(w.he.replace(/^גמרא |^משנה /, ''))}</a>`;
+function nodeHTML(n, depth) {
+  let out = '';
+  if (n.books.length) out += `<div class="chips">${n.books.map(bookChip).join('')}</div>`;
+  for (const k of n.list) {
+    if (!k.list.length) out += `<div class="grpbox"><div class="mut grplabel">${esc(nodeName(k))}</div><div class="chips">${k.books.map(bookChip).join('')}</div></div>`;
+    else out += `<details class="sub d${depth}" ${depth === 0 && countBooks(k) <= 40 ? 'open' : ''}><summary>${esc(nodeName(k))} <span class="count">${countBooks(k)}</span></summary>${nodeHTML(k, depth + 1)}</details>`;
+  }
+  return out;
 }
 function booksByCat() {
   const out = {}; for (const [id, w] of Object.entries(WORKS)) { ((out[w.cat] = out[w.cat] || {})[w.group] = out[w.cat][w.group] || []).push([id, w]); }
@@ -217,21 +243,20 @@ const PARSHIYOT = {
 let MENU = [], menuPath = [];
 function menuTree() {
   const bc = booksByCat();
-  return catList().filter(([c]) => bc[c]).map(([c, title]) => {
-    const groups = Object.entries(bc[c]), book = ([id, w]) => {
-      const he = w.he.replace(/^גמרא |^משנה /, ''), href = `#/read/${id}/${w.secs[0]}`;
-      if (PARSHIYOT[id]) return { label: he, sub: w.en, kids: [{ label: 'כל הספר · Whole book', href }, ...PARSHIYOT[id].map(([h, e, ch, v]) => ({ label: h, sub: e, href: `#/read/${id}/${ch}/${v}` }))] };
-      return { label: he, href };
-    };
-    if (groups.length === 1) return { label: title, kids: groups[0][1].map(book) };
-    return { label: title, kids: groups.map(([g, list]) => ({ label: HEGROUP[g] || g, kids: list.map(book) })) };
-  });
+  const book = ([id, w]) => {
+    const he = w.he.replace(/^גמרא |^משנה /, ''), href = `#/read/${id}/${w.secs[0]}`;
+    if (PARSHIYOT[id]) return { label: he, sub: w.en, kids: () => [{ label: 'כל הספר · Whole book', href }, ...PARSHIYOT[id].map(([h, e, ch, v]) => ({ label: h, sub: e, href: `#/read/${id}/${ch}/${v}` }))] };
+    if (w.type !== 'daf' && w.secs.length > 1 && w.secs.length <= 90) return { label: he, sub: w.en, kids: () => [{ label: 'כל הספר · Whole book', href }, ...w.secs.map(sc => ({ label: w.label(sc), href: `#/read/${id}/${encodeURIComponent(sc)}` }))] };
+    return { label: he, href };
+  };
+  const conv = n => [...n.list.map(k => ({ label: k.he || k.en, sub: k.he ? k.en : '', kids: () => conv(k) })), ...n.books.map(book)];
+  return catList().filter(([c]) => bc[c]).map(([c, title]) => ({ label: title, kids: () => conv(treeOf(c)) }));
 }
 function menuRender() {
   const drop = $('.menu .drop'); if (!drop) return;
   const ae = document.activeElement && drop.contains(document.activeElement) ? document.activeElement : null, fc = ae && ae.dataset ? [ae.dataset.c, ae.dataset.k] : null, sc = [...drop.querySelectorAll('.mcol')].map(x => x.scrollTop);
   const cols = [MENU]; let cur = MENU;
-  for (const i of menuPath) { const it = cur[i]; if (it && it.kids) { cols.push(it.kids); cur = it.kids; } else break; }
+  for (const i of menuPath) { const it = cur[i]; if (it && it.kids) { if (typeof it.kids === 'function') it.kids = it.kids(); cols.push(it.kids); cur = it.kids; } else break; }
   drop.innerHTML = cols.map((items, ci) => `<div class="mcol" data-c="${ci}">${items.map((it, k) => it.href ? `<a class="mi" href="${it.href}" data-c="${ci}" data-k="${k}">${esc(it.label)}${it.sub ? ` <small>${esc(it.sub)}</small>` : ''}</a>` : `<button type="button" class="mi has ${menuPath[ci] === k ? 'on' : ''}" data-c="${ci}" data-k="${k}" aria-expanded="${menuPath[ci] === k}">${esc(it.label)}${it.sub ? ` <small>${esc(it.sub)}</small>` : ''} <span class="arr" aria-hidden="true">▸</span></button>`).join('')}</div>`).join('');
   drop.querySelectorAll('.mcol').forEach((x, i) => { if (sc[i]) x.scrollTop = sc[i]; });
   if (fc) { const t = drop.querySelector(`.mi[data-c="${fc[0]}"][data-k="${fc[1]}"]`); if (t) t.focus({ preventScroll: true }); }
@@ -370,12 +395,12 @@ function home() {
   <div class="feats"><a class="feat" href="#/search"><span class="ic">⌕</span><span><b>Search the texts</b><span class="d">Words and phrases across all ${total} books</span></span></a><a class="feat" href="#/mefarshim"><span class="ic">❖</span><span><b>Mefarshim shelf</b><span class="d">Read each commentary on its own</span></span></a><a class="feat" href="#/chavrusa"><span class="ic">⚭</span><span><b>Find a chavrusa</b><span class="d">Learn with a partner, now or scheduled</span></span></a><a class="feat" href="#/bookmarks"><span class="ic">★</span><span><b>Bookmarks</b><span class="d">Pick up where you left off</span></span></a></div>
   ${bookmarks().filter(b => WORKS[b.work]).length ? `<section class="recent"><h2>Bookmarks</h2><div class="chips">${bookmarks().filter(b => WORKS[b.work]).slice(0, 8).map(b => `<a class="chip" href="#/read/${b.work}/${b.sec}">${esc(secLabel(b.work, b.sec))}</a>`).join('')}</div><p><a href="#/bookmarks">All bookmarks</a></p></section>` : ''}
   ${recent.length ? `<section class="recent"><h2>Continue reading</h2><div class="chips">${recent.map(r => `<a class="chip" href="#/read/${r.work}/${r.sec}">${esc(secLabel(r.work, r.sec))}</a>`).join('')}</div></section>` : ''}
-  <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" ${i < 3 ? 'open' : ''}><summary>${title} <span class="count">${n} books</span></summary>${Object.entries(bc[c]).map(([g, list]) => `<div class="grpbox"><div class="mut" style="margin:8px 0 4px;font-size:13px">${HEGROUP[g] || g}</div><div class="chips">${list.map(([id, w]) => `<a class="chip" data-q="${esc((w.he + ' ' + w.en).toLowerCase())}" href="#/read/${id}/${w.secs[0]}">${esc(w.he.replace(/^גמרא |^משנה /, ''))}</a>`).join('')}</div></div>`).join('')}</details>`; }).join('')}</div>
+  <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" ${i < 3 ? 'open' : ''}><summary>${title} <span class="count">${n} books</span></summary>${nodeHTML(treeOf(c), 0)}</details>`; }).join('')}</div>
   <h2 style="font-size:18px;margin:18px 0 6px">חברותא</h2><div class="grid"><a class="card tile" href="#/chavrusa"><b>חברותא</b><div class="mut">Find a learning partner — now or scheduled</div></a></div>
   <details class="card" style="font-size:14px"><summary><b>How it works</b></summary><p>Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.</p><p class="mut">Keyboard: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next section · <kbd>Esc</kbd> close.</p></details>`;
   applyScheme(localStorage.scheme || 'classic');
   const q = $('#bookq'), chips = $$('#cats .chip'), cats = $$('#cats details.cat');
-  q.oninput = () => { const v = q.value.trim().toLowerCase(); chips.forEach(c => c.hidden = !!v && !c.dataset.q.includes(v)); $$('#cats .grpbox').forEach(g => g.hidden = !!v && !$$('.chip:not([hidden])', g).length); cats.forEach(d => { if (v) d.open = true; d.hidden = !!v && !$$('.chip:not([hidden])', d).length; }); };
+  q.oninput = () => { const v = q.value.trim().toLowerCase(); chips.forEach(c => c.hidden = !!v && !c.dataset.q.includes(v)); $$('#cats .grpbox').forEach(g => g.hidden = !!v && !$$('.chip:not([hidden])', g).length); $$('#cats details.sub').forEach(d => { d.hidden = !!v && !$$('.chip:not([hidden])', d).length; if (v) d.open = true; }); cats.forEach(d => { if (v) d.open = true; d.hidden = !!v && !$$('.chip:not([hidden])', d).length; }); };
   $('#finder').onsubmit = e => { e.preventDefault(); const vis = chips.filter(c => !c.hidden); if (q.value.trim() && vis.length === 1) location.hash = vis[0].getAttribute('href'); else if (q.value.trim() && !vis.length) location.hash = '#/search?q=' + encodeURIComponent(q.value.trim()); else if (vis.length) vis[0].focus(); };
 }
 // ---------- reader

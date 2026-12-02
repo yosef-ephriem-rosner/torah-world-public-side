@@ -284,3 +284,13 @@ mark.fz{background:color-mix(in srgb,var(--hl) 45%,transparent);border-bottom:2p
 details.tips{font-size:12.5px}details.tips summary{cursor:pointer;color:var(--acc)}details.tips ul{margin:6px 0 0;padding-inline-start:18px;color:var(--mut)}
 
 html[dir=rtl] .start span{display:none}
+
+/* nested groups on the home page */
+details.sub{margin:8px 0 4px;border-inline-start:3px solid color-mix(in srgb,var(--c,var(--acc)) 45%,transparent);padding-inline-start:12px;border-radius:4px}
+details.sub>summary{cursor:pointer;font-weight:600;padding:6px 2px;list-style:none;display:flex;gap:8px;align-items:center}
+details.sub>summary::-webkit-details-marker{display:none}
+details.sub>summary::before{content:"\25B8";color:var(--mut);transition:transform .15s}
+details.sub[open]>summary::before{transform:rotate(90deg)}
+html[dir=rtl] details.sub>summary::before{content:"\25C2"}html[dir=rtl] details.sub[open]>summary::before{transform:rotate(-90deg)}
+details.sub.d1>summary,details.sub.d2>summary{font-weight:500;font-size:14.5px}
+.grplabel{margin:8px 0 4px;font-size:13px}
