@@ -121,7 +121,10 @@ def load_versions(entries, log, min_text=True):
     """download all versions of one title; return allowed ones (list of dict) ; log skipped"""
     out = []
     for e in entries:
-        d = fetch(e['json_url']); lic, rank = norm_license(d.get('license'))
+        try: d = fetch(e['json_url'], tries=2)
+        except RuntimeError as ex:
+            log.append({'title': e['title'], 'version': e['versionTitle'], 'reason': 'listed in books.json but not downloadable (404)'}); continue
+        lic, rank = norm_license(d.get('license'))
         if lic is None:
             log.append({'title': e['title'], 'version': e['versionTitle'], 'reason': f"license not allowed: {d.get('license')!r}"}); continue
         txt = d.get('text')
