@@ -136,11 +136,11 @@ const HAND = {
   'kesubos ketubot kesuvos ketuvot': 'כתובות', 'nedarim': 'נדרים', 'nazir': 'נזיר', 'sotah sota': 'סוטה', 'gittin gitin': 'גיטין', 'kiddushin kidushin': 'קידושין', 'bava baba': 'בבא', 'kama kamma': 'קמא',
   'metzia metziah': 'מציעא', 'basra batra': 'בתרא', 'sanhedrin': 'סנהדרין', 'makkos makkot': 'מכות', 'avodah avoda': 'עבודה', 'zarah zara': 'זרה', 'horayos horayot': 'הוריות',
   'zevachim': 'זבחים', 'menachos menachot': 'מנחות', 'chullin chulin': 'חולין', 'bechoros bekhorot': 'בכורות', 'arachin erechin': 'ערכין', 'temurah': 'תמורה', 'kereisos keritot': 'כריתות', 'meilah': 'מעילה', 'niddah nida': 'נדה',
-  'avos avot': 'אבות', 'pirkei': 'פרקי', 'shulchan': 'שלחן', 'aruch': 'ערוך', 'tefillah tefila': 'תפלה', 'amidah': 'עמידה', 'kaddish kadish': 'קדיש', 'kedusha kedushah': 'קדושה',
+  'avos avot': 'אבות', 'pirkei': 'פרקי', 'shulchan': 'שלחן', 'aruch': 'ערוך', 'tefillah tefila tefilla tfila': 'תפלה', 'amidah': 'עמידה', 'kaddish kadish': 'קדיש', 'kedusha kedushah': 'קדושה',
   'kiddush kidush': 'קדוש', 'havdalah havdala': 'הבדלה', 'tzedakah tzedaka': 'צדקה', 'teshuvah teshuva': 'תשובה', 'emunah emuna': 'אמונה', 'bitachon': 'בטחון', 'simcha simchah': 'שמחה', 'chesed': 'חסד',
   'hashgacha hashgachah': 'השגחה', 'moshiach mashiach': 'משיח', 'geulah geula': 'גאולה', 'olam': 'עולם', 'haba': 'הבא', 'neshama neshamah': 'נשמה', 'avraham': 'אברהם', 'yitzchak': 'יצחק',
   'yaakov yakov': 'יעקב', 'moshe': 'משה', 'aharon': 'אהרן', 'dovid david': 'דוד', 'shlomo': 'שלמה', 'eliyahu': 'אליהו', 'yeshayahu': 'ישעיהו', 'yirmiyahu': 'ירמיהו', 'tehillim': 'תהלים', 'mishlei': 'משלי',
-  'koheles kohelet': 'קהלת', 'eichah': 'איכה', 'rus ruth': 'רות', 'esther': 'אסתר', 'daniel': 'דניאל', 'ezra': 'עזרא', 'nechemiah': 'נחמיה', 'hakadosh': 'הקדוש', 'hu': 'הוא', 'baruch': 'ברוך',
+  'koheles kohelet': 'קהלת', 'eichah': 'איכה', 'rus ruth': 'רות', 'esther': 'אסתר', 'daniel': 'דניאל', 'ezra': 'עזרא', 'nechemiah': 'נחמיה', 'hakadosh': 'הקדוש', 'hara': 'הרע', 'lashon': 'לשון', 'kibbud kibud': 'כבוד', 'hu': 'הוא', 'baruch': 'ברוך',
   'atah': 'אתה', 'melech': 'מלך', 'haolam': 'העולם', 'adon': 'אדון', 'echad': 'אחד', 'veahavta': 'ואהבת', 'lereacha': 'לרעך', 'kamocha': 'כמוך',
 };
 const HANDMAP = {}; for (const ks in HAND) for (const k of ks.split(' ')) HANDMAP[k] = words(HAND[ks]);
@@ -223,7 +223,7 @@ async function fuzzyTerms(env, m, word, layers, want = 6, variantOnly = false) {
       const d = lev(word, t, same ? 3 : maxD); if (d > (same ? 3 : maxD)) continue;
       if (same && d > 2 && t.length < 5) continue;
       if (variantOnly && !(same && d <= 1)) continue;
-      cands.push({ t, d, sameSk: same, ds, df, r: d * 10 + ds * 3 - Math.log10(df + 1) });
+      cands.push({ t, d, sameSk: same, ds, df, r: d * 10 + ds * 1.5 - Math.log10(df + 1) * 2 });
     }
   }
   cands.sort((a, b) => a.r - b.r); return cands.slice(0, want);
@@ -259,7 +259,7 @@ function slotHit(slot, tw, pref) {
 function analyze(text, spec, L, X) {
   const { plain, out } = tokens(text), units = spec.units, pref = spec.pref; const n = out.length; if (!n) return null;
   if (spec.excl.size) for (const t of out) if (spec.excl.has(t.w) || (pref && keysOf(t.w).some(k => spec.excl.has(k)))) return null;
-  const occ = []; const matched = new Set(); let anyFz = false;
+  const occ = []; const matched = new Set(); let anyFz = false, fzRank = 99;
   for (const u of units) {
     const pos = [], sl = u.slots, k = sl.length;
     for (let i = 0; i + k <= n; i++) {
@@ -285,7 +285,7 @@ function analyze(text, spec, L, X) {
     }
   }
   const marks = []; let tfs = [];
-  occ.forEach((ps, ui) => { tfs.push(ps.length); for (const p of ps) { if (marks.length > 60) break; for (let i = p.s; i <= p.e; i++) { const tk = out[i], f = p.fzs[i - p.s]; marks.push([tk.a, tk.b, f ? 1 : 0]); if (f) { matched.add(tk.w); anyFz = true; } } } });
+  occ.forEach((ps, ui) => { tfs.push(ps.length); for (const p of ps) { if (marks.length > 60) break; for (let i = p.s; i <= p.e; i++) { const tk = out[i], f = p.fzs[i - p.s]; marks.push([tk.a, tk.b, f ? 1 : 0]); if (f) { matched.add(tk.w); anyFz = true; fzRank = Math.min(fzRank, f - 1); } } } });
   marks.sort((a, b) => a[0] - b[0]);
   // BM25 over units
   const k1 = 1.2, b = 0.75, avg = L === 'base' ? X.avgdl : X.avgdl * 1.6, norm = 1 - b + b * n / avg; let sc = 0;
@@ -298,7 +298,7 @@ function analyze(text, spec, L, X) {
   const fpos = best.lo; mult *= 1 + 0.25 * Math.max(0, 1 - fpos / 10);          // hit in the first words
   if (L === 'base') mult *= 1.25;                                                  // base text over commentary
   if (X.pop) mult *= 1 + 0.025 * X.pop;                                            // number of commentators on this segment
-  if (anyFz) mult *= 0.55;
+  if (anyFz) mult *= 0.55 / (1 + 0.3 * fzRank);
   return { plain, marks, first: out[best.lo].a, score: sc * mult, fuzzy: anyFz, matched: [...matched] };
 }
 const FIN2 = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
@@ -394,7 +394,7 @@ export async function searchText(env, url) {
       if (cs.length) best.set(s, cs);
     }));
     if (best.size) {
-      for (const [s, cs] of best) { for (const c of cs) s.alts.set(c.t, 1); exp.push({ from: disp([...s.alts.keys()][0]), to: cs.map(c => disp(c.t)), kind: lowSet.has(s) ? 'typo' : 'variant' }); }
+      for (const [s, cs] of best) { cs.forEach((c, ci) => s.alts.set(c.t, 1 + ci)); exp.push({ from: disp([...s.alts.keys()][0]), to: cs.map(c => disp(c.t)), kind: lowSet.has(s) ? 'typo' : 'variant' }); }
       const r2 = await runSpec(ctx, spec); fuzzyUsed = true;
       const hk = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || ''), seen = new Set(res.hits.map(hk));
       const extra = r2.hits.filter(h => !seen.has(hk(h)));
@@ -413,7 +413,7 @@ export async function searchText(env, url) {
       for (const [ui, si] of flat.slice(0, 8)) {
         const u2 = spec.units.map((u, i) => i !== ui ? u : (u.ph ? { ...u, slots: u.slots.map((s, j) => j === si ? { wild: true, alts: new Map(), df: 0 } : s) } : null)).filter(Boolean);
         if (!u2.length) continue;
-        const r3 = await runSpec(ctx, { ...spec, units: u2 }, false, true); const miss = spec.units[ui].slots[si]; const mw = miss.w || [...miss.alts.keys()][0];
+        const r3 = await runSpec(ctx, { ...spec, units: u2 }); const miss = spec.units[ui].slots[si]; const mw = miss.w || [...miss.alts.keys()][0];
         for (const h of r3.hits) all.push({ ...h, relaxed: true, missing: mw });
         if (all.length >= limit) break;
       }
@@ -421,7 +421,7 @@ export async function searchText(env, url) {
     }
   }
   if (parsed.latin.length) { const hq = unitsToQuery(spec, parsed, new Map(), new Set()); if (hq) suggest.unshift({ q: hq, why: 'transliteration' }); if (hq) translit.splice(0, translit.length, hq); }
-  return { text: res.hits, more: res.more, next: res.next || '', ...(suggest.length ? { suggest } : {}), meta: { v: m.v, ms: Date.now() - t0, cand: ctx.cand + 0, secs: ctx.secs, words: spec.units.reduce((a, u) => a + u.slots.length, 0), sort, ...(translit.length ? { translit: translit.join(' ') } : {}), ...(exp.length ? { expanded: exp } : {}), fuzzyUsed, ...(relaxed ? { relaxed: true } : {}) } };
+  return { text: res.hits, more: res.more, next: res.next || '', ...(suggest.length ? { suggest } : {}), meta: { v: m.v, ms: Date.now() - t0, cand: ctx.cand + 0, secs: (ctx.secsAll || 0) + ctx.secs, words: spec.units.reduce((a, u) => a + u.slots.length, 0), sort, ...(translit.length ? { translit: translit.join(' ') } : {}), ...(exp.length ? { expanded: exp } : {}), fuzzyUsed, ...(relaxed ? { relaxed: true } : {}) } };
 }
 function unitsToQuery(spec, parsed, best, lowSet) {
   const w = s => { const b = lowSet.has(s) && best.get(s); return disp(b ? b[0].t : (s.w || [...s.alts.keys()][0] || '')); };
@@ -455,7 +455,8 @@ function scanSeq(curs, rs, from, cap, mult, whoOk) {    // sequential scan in gi
   }
   return { vals, done: true };
 }
-async function runSpec(ctx, spec, fuzzyPass = false, relaxedPass = false) {
+async function runSpec(ctx, spec) {
+  ctx.secsAll = (ctx.secsAll || 0) + (ctx.secs || 0); ctx.secs = 0;      // each pass has its own section-fetch budget
   const { env, m, limit, layers, whoSet, sort } = ctx; const t = layers.slice(); const total = m.segments;
   for (const u of spec.units) for (const s of u.slots) { s.df = 0; }
   // slot df for fuzzy decisions = postings across considered layers

@@ -10,7 +10,7 @@ const env = { R2: { async get(k, opt) {
   else { const r = await fetch('http://127.0.0.1:8765/get?key=' + encodeURIComponent(k)); if (!r.ok) return null; b = Buffer.from(await r.arrayBuffer()); if (!b.length) return null; if (opt && opt.range) b = b.subarray(opt.range.offset, opt.range.offset + opt.range.length); }
   return { json: async () => JSON.parse(b.toString()), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) };
 } } };
-const Q = JSON.parse(fs.readFileSync(qfile, 'utf8')); const rows = [];
+const FOLD = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }; const Q = JSON.parse(fs.readFileSync(qfile, 'utf8')); for (const q of Q) q.must = q.must.map(w => w.replace(/[ךםןףץ]/g, c => FOLD[c])); const rows = [];
 const plain = h => W(h.he.replace(/<[^>]*>/g, ' ').replace(/&amp;|&lt;|&gt;|&quot;/g, ' '));
 const relevant = (h, q) => {
   if (q.expect.includes(`${h.work}/${h.sec}/${h.idx}`) && h.kind === 'base') return true;
