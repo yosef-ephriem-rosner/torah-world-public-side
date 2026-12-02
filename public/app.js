@@ -204,6 +204,8 @@ async function loadCatalog() {
 }
 
 // ---------- hierarchy: family > group > sub-group > book (> chapter), from Sefaria's table of contents (hier.json)
+const shortHe = w => w.he.replace(/^גמרא /, '').replace(/^משנה (?!תורה)/, '').replace(/^משנה תורה, /, '');
+const shortEn = w => w.en.replace(/^Gemara /, '').replace(/^Mishneh Torah, /, '');
 const pathOf = (id, w) => { const h = HIER[id]; if (h && h.length) return h.map(([en, he]) => ({ en, he })); return (w.group || '').split(' / ').filter(Boolean).map(g => ({ en: g, he: HEGROUP[g] || '' })); };
 function treeOf(cat) {
   const root = { kids: new Map(), books: [], ord: 1e9 };
@@ -216,7 +218,7 @@ function treeOf(cat) {
 }
 const countBooks = n => n.books.length + n.list.reduce((a, k) => a + countBooks(k), 0);
 const nodeName = n => lang === 'he' ? (n.he || n.en) : (n.en + (n.he && n.he !== n.en ? ' · ' + n.he : ''));
-const bookChip = ([id, w]) => `<a class="chip" data-q="${esc((w.he + ' ' + w.en).toLowerCase())}" href="#/read/${id}/${w.secs[0]}">${esc(w.he.replace(/^גמרא |^משנה /, ''))}</a>`;
+const bookChip = ([id, w]) => `<a class="chip" data-q="${esc((w.he + ' ' + w.en).toLowerCase())}" href="#/read/${id}/${w.secs[0]}">${esc(shortHe(w))}</a>`;
 function nodeHTML(n, depth) {
   let out = '';
   if (n.books.length) out += `<div class="chips">${n.books.map(bookChip).join('')}</div>`;
@@ -244,9 +246,9 @@ let MENU = [], menuPath = [];
 function menuTree() {
   const bc = booksByCat();
   const book = ([id, w]) => {
-    const he = w.he.replace(/^גמרא |^משנה /, ''), href = `#/read/${id}/${w.secs[0]}`;
-    if (PARSHIYOT[id]) return { label: he, sub: w.en, kids: () => [{ label: 'כל הספר · Whole book', href }, ...PARSHIYOT[id].map(([h, e, ch, v]) => ({ label: h, sub: e, href: `#/read/${id}/${ch}/${v}` }))] };
-    if (w.type !== 'daf' && w.secs.length > 1 && w.secs.length <= 90) return { label: he, sub: w.en, kids: () => [{ label: 'כל הספר · Whole book', href }, ...w.secs.map(sc => ({ label: w.label(sc), href: `#/read/${id}/${encodeURIComponent(sc)}` }))] };
+    const he = shortHe(w), href = `#/read/${id}/${w.secs[0]}`;
+    if (PARSHIYOT[id]) return { label: he, sub: shortEn(w), kids: () => [{ label: 'כל הספר · Whole book', href }, ...PARSHIYOT[id].map(([h, e, ch, v]) => ({ label: h, sub: e, href: `#/read/${id}/${ch}/${v}` }))] };
+    if (w.type !== 'daf' && w.secs.length > 1 && w.secs.length <= 90) return { label: he, sub: shortEn(w), kids: () => [{ label: 'כל הספר · Whole book', href }, ...w.secs.map(sc => ({ label: w.label(sc), href: `#/read/${id}/${encodeURIComponent(sc)}` }))] };
     return { label: he, href };
   };
   const conv = n => [...n.list.map(k => ({ label: k.he || k.en, sub: k.he ? k.en : '', kids: () => conv(k) })), ...n.books.map(book)];
