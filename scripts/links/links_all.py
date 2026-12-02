@@ -78,12 +78,15 @@ def main():
         if a.placement_only and BOOKS[book]['kind'] == 'other': continue
         print('==', book, flush=True)
         if BOOKS[book]['kind'] in ('talmud', 'mishnah') or (a.placement_only and BOOKS[book]['kind'] == 'tanakh'):
-            subprocess.run([sys.executable, '-I', os.path.join(here, 'validate.py'), '--book', book, '--cache', a.cache, '--out', a.out, '--catalog'], check=True, stdout=subprocess.DEVNULL)
-            rep = json.load(open(os.path.join(a.out, f'reports/links/{book}.json')))
-            for sec, doc in placement.build(book, a.cache, rep).items():
-                fn = os.path.join(a.out, 'placement', book, sec + '.json'); os.makedirs(os.path.dirname(fn), exist_ok=True)
-                json.dump(doc, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); ups.append((f'placement/{book}/{sec}.json', fn))
-            for f in (f'reports/links/{book}.json', f'reports/links/{book}.placement.json'): ups.append((f, os.path.join(a.out, f)))
+            try:
+                subprocess.run([sys.executable, '-I', os.path.join(here, 'validate.py'), '--book', book, '--cache', a.cache, '--out', a.out, '--catalog'], check=True, stdout=subprocess.DEVNULL)
+                rep = json.load(open(os.path.join(a.out, f'reports/links/{book}.json')))
+                for sec, doc in placement.build(book, a.cache, rep).items():
+                    fn = os.path.join(a.out, 'placement', book, sec + '.json'); os.makedirs(os.path.dirname(fn), exist_ok=True)
+                    json.dump(doc, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); ups.append((f'placement/{book}/{sec}.json', fn))
+                for f in (f'reports/links/{book}.json', f'reports/links/{book}.placement.json'): ups.append((f, os.path.join(a.out, f)))
+            except Exception as ex:  # content-c: extras (minor tractates etc.) may not validate; keep links without placement
+                print('validate/placement failed, links only:', book, ex, flush=True)
         if a.placement_only:
             if not a.no_upload:
                 ok = r2.put_many(ups); ups = [u for u, k in zip(ups, ok) if not k]
