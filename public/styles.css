@@ -309,7 +309,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-f
 :root[data-scheme=royal] .art-royal{display:block;inset-inline-end:28px;top:26px;filter:drop-shadow(0 8px 14px #1b3a8a55);animation:floaty 7s ease-in-out infinite}
 :root[data-scheme=royal] .art-classic,:root[data-scheme=family] .art-classic,:root:not([data-scheme]) .art-royal{display:none}
 :root:not([data-scheme]) .art-classic{display:block}
-:root[data-scheme=family] .art-family{display:block;inset-inline-start:12px;bottom:4px;opacity:.95}
+:root[data-scheme=family] .art-family{display:block;inset-inline-end:22px;top:14px;opacity:.97;animation:floaty 8s ease-in-out infinite}
 :root[data-scheme=royal] .heroart::before{content:"";position:absolute;inset-inline-start:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#c9a24a33,transparent 70%)}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
