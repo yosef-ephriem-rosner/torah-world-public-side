@@ -11,3 +11,10 @@ Method: Range-read of the `license` field of all 11,757 non-merged version files
 ## English layer (proposal, not yet uploaded)
 Allowed English versions: Tanakh = JPS 1917 (Public Domain, 39 books; also JPS 1985 CC-BY-NC, Koren CC-BY-NC excluded by rule); Mishnah = Mishnah Yomit (Kulp, CC-BY, 126 tractates), Sefaria Community Translation (CC0), Open Mishnah (CC-BY-SA); Bavli = Sefaria Community Translation (CC0, partial), Soncino Minor Tractates (CC-BY); William Davidson English (Steinsaltz, CC-BY-NC) deliberately NOT used.
 Proposed shape: parallel file `en/<book-id>/<sec>.json` = `{schema:1, work, sec, version, license, source, segments:[...]}` with segments aligned 1:1 to the base `segments`; the Worker serves it on demand and the reader adds a toggle.
+
+## Result (2026-12-02)
+- 210 new books live in R2 + catalog (808 -> 1018): Halakhah 115, Talmud (minor tractates, Rishonim, guides) 39, Tanakh mefarshim 38, Mishnah 10, Midrash 8; 32,691 sections; 67 attached commentaries (most new works are standalone texts).
+- Links (Sefaria official + string-match) and link packs built for all of them (linksin pass run), clauses built (`clausepacks/`), search index extended (workflow search_index 'extra').
+- Live check (Playwright): Mishnah Berurah, Chizkuni, Tractate Soferim, Bamidbar Rabbah, Peninei Halakhah Shabbat render with text, no page errors.
+- Known limits: Mishnah Berurah is only the allowed 'On Your Way' version (other versions licence unknown); Kessef Mishneh, Sifra, Ba'al HaTurim etc. have no allowed Hebrew version, so they stay skipped; Tosefta/Reference works not added; ~45 commentaries on existing MT/Midrash books not matched by title (case/naming) - todo; validation/placement skipped for extras.
+- NOT done: AI links for new books; English translation layer (needs data-shape agreement, no parent session was reachable; proposal above).
