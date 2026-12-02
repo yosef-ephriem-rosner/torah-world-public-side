@@ -295,3 +295,59 @@ html[dir=rtl] details.sub>summary::before{content:"\25C2"}html[dir=rtl] details.
 details.sub.d1>summary,details.sub.d2>summary{font-weight:500;font-size:14.5px}
 .grplabel{margin:8px 0 4px;font-size:13px}
 :root[data-scheme=royal] header#top #sform input{color:var(--ink);background:var(--card);border-color:#c9a24a88}:root[data-scheme=royal] header#top #sform input::placeholder{color:var(--mut)}
+
+/* ===================== GRAPHICS v3 ===================== */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}.ic.fill{fill:currentColor}
+:root{--ease:cubic-bezier(.2,.7,.2,1);--t-fast:.14s;--t:.28s}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
+/* hero art */
+.hero{overflow:hidden}
+.heroart{position:absolute;inset:0;pointer-events:none;z-index:0}.heroart .art{position:absolute;display:none}
+.hero>*:not(.heroart){position:relative;z-index:1}
+.art-classic{color:var(--acc);inset-inline-end:18px;bottom:6px;opacity:.5}
+:root[data-scheme=royal] .art-royal{display:block;inset-inline-end:28px;top:26px;filter:drop-shadow(0 8px 14px #1b3a8a55);animation:floaty 7s ease-in-out infinite}
+:root[data-scheme=royal] .art-classic,:root[data-scheme=family] .art-classic,:root:not([data-scheme]) .art-royal{display:none}
+:root:not([data-scheme]) .art-classic{display:block}
+:root[data-scheme=family] .art-family{display:block;inset-inline-start:12px;bottom:4px;opacity:.95}
+:root[data-scheme=royal] .heroart::before{content:"";position:absolute;inset-inline-start:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#c9a24a33,transparent 70%)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite}.tw.t2{animation-delay:1.1s}.tw.t3{animation-delay:2.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-10px)}}
+.steam{animation:steam 3s ease-in-out infinite}.steam.s2{animation-delay:1.4s}
+@media(max-width:760px){.heroart .art{opacity:.22!important;transform:scale(.7)}}
+@media(prefers-reduced-motion:reduce){.tw,.steam,:root[data-scheme=royal] .art-royal{animation:none!important}}
+/* library tiles */
+.library{max-width:980px;margin:22px auto 6px}.sech{font:700 15px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px;display:flex;align-items:center;gap:12px}
+.sech::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.libtile{display:flex;align-items:center;gap:12px;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--acc) 5%,var(--card)));color:var(--ink);cursor:pointer;font:inherit;position:relative;overflow:hidden}
+.libtile:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 12px 24px -16px #0008}
+.libic{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-size:22px}
+.libtx b{display:block;font-size:15px}.libtx small{display:block;font-size:12px;color:var(--mut);line-height:1.25}
+.libn{margin-inline-start:auto;font-size:12px;color:var(--mut);background:color-mix(in srgb,var(--line) 40%,transparent);border-radius:999px;padding:2px 9px}
+:root[data-scheme=royal] .libic{background:linear-gradient(145deg,#1b3a8a,#102060);color:#f1d68a}
+:root[data-scheme=royal][data-theme=dark] .libic{background:linear-gradient(145deg,#2a3a8a,#17215c)}
+:root[data-scheme=family] .libtile{border-radius:22px}:root[data-scheme=family] .libic{border-radius:50%}
+.cat>summary .cic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c,var(--acc)) 14%,transparent);color:var(--c,var(--acc));font-size:18px}
+details.cat.flash{animation:flash 1.3s var(--ease)}@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c,var(--acc)) 60%,transparent)}100%{box-shadow:0 0 0 18px transparent}}
+/* command palette */
+.cmdbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12px}.cmdbtn kbd{font-size:11px;background:transparent;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.8}
+@media(max-width:760px){.cmdbtn kbd{display:none}}
+.cmdwrap>div{max-width:620px;padding:0;overflow:hidden;border-radius:18px}
+.cmdk{display:block}.cmdrow{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:18px}
+.cmdrow input{flex:1;border:0;outline:0;background:transparent;font-size:17px;color:var(--ink);min-width:0}.cmdrow kbd{font-size:11px}
+#cmdl{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+#cmdl li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;cursor:pointer}
+#cmdl li.on,#cmdl li:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+#cmdl .ci{color:var(--acc)}#cmdl .cl{font-weight:600}#cmdl small{margin-inline-start:auto;color:var(--mut)}#cmdl li.none{color:var(--mut);cursor:default}
+/* reading progress bar */
+#rprog{position:fixed;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2,var(--acc)));transform:scaleX(0);transform-origin:left;z-index:60;opacity:0;transition:opacity .2s}
+html[dir=rtl] #rprog{transform-origin:right}
+/* richer surfaces */
+.card.page{background-image:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--acc2) 5%,transparent),transparent 40%),radial-gradient(circle at 92% 96%,color-mix(in srgb,var(--acc) 4%,transparent),transparent 45%)}
+button#bm .ic{font-size:18px}button#bm[aria-pressed=true]{color:var(--acc2)}
+.rbar #bm,.rbar #tzbtn{border-radius:12px}
+dialog,#modal>div{animation:pop .22s var(--ease) both}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+a.chip,button.libtile,.feat,.start{transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),border-color var(--t)}

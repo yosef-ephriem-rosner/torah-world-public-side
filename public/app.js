@@ -318,6 +318,84 @@ function renderLinksTab(tb, sel) {
 
 // ---------- preferences, theme, text flags
 const pref = { get: (k, d) => { try { const v = localStorage.getItem('p:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('p:' + k, JSON.stringify(v)); } catch { } } };
+
+// ---------- graphics: line icons, hero art, library tiles, command palette, reading progress
+const ICONS = {
+  tanakh: '<path d="M5 4v16M19 4v16"/><circle cx="5" cy="4" r="1.4"/><circle cx="5" cy="20" r="1.4"/><circle cx="19" cy="4" r="1.4"/><circle cx="19" cy="20" r="1.4"/><path d="M5 7.5h14M5 16.5h14M8.5 11h7M8.5 13.5h7"/>',
+  mishnah: '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>',
+  gemara: '<rect x="4" y="3" width="16" height="18" rx="2"/><rect x="9" y="7" width="6" height="10"/><path d="M6.5 6.5h1M6.5 9.5h1M6.5 12.5h1M16.5 6.5h1M16.5 9.5h1M16.5 12.5h1"/>',
+  yerushalmi: '<path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/><path d="M3 20h18"/>',
+  tosefta: '<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><path d="M13 3v8l2-1.5 2 1.5V3"/>',
+  midrash: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.7 1.8 1.8.7-1.8.7L18 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+  halakhah: '<path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M19 7l-3 7a3.5 3.5 0 0 0 6 0z"/>',
+  responsa: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>',
+  musar: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  chasidut: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1 1 1.5 2 1.5C11 8 11 5 12 3z"/>',
+  kabbalah: '<circle cx="12" cy="4.5" r="1.8"/><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/><circle cx="12" cy="13" r="1.8"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/><circle cx="12" cy="20.5" r="1.8"/><path d="M12 6.3l-4 2M12 6.3l4 2M8.5 10l3 2M15.5 10l-3 2M12 14.8l-4 2M12 14.8l4 2M8.8 18.4l2 1.2M15.2 18.4l-2 1.2"/>',
+  thought: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  liturgy: '<path d="M12 3c.8 1.6 2 2.3 2 3.8a2 2 0 0 1-4 0C10 5.3 11.2 4.6 12 3z"/><rect x="9" y="10" width="6" height="11" rx="1"/>',
+  temple: '<path d="M3 20h18M4 8l8-4 8 4M6 8v10M10 8v10M14 8v10M18 8v10"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>',
+  jump: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const FAMILY_ICON = { Tanakh: 'tanakh', Mishnah: 'mishnah', Talmud: 'gemara', Yerushalmi: 'yerushalmi', Tosefta: 'tosefta', Midrash: 'midrash', Halakhah: 'halakhah', Responsa: 'responsa', Musar: 'musar', Chasidut: 'chasidut', Kabbalah: 'kabbalah', 'Jewish Thought': 'thought', Liturgy: 'liturgy', 'Second Temple': 'temple' };
+const FAMILY_DESC = { Tanakh: 'Torah · Prophets · Writings', Mishnah: 'The six orders', Talmud: 'Bavli · with all mefarshim', Yerushalmi: 'The Talmud of the Land of Israel', Tosefta: 'Beraitot of the Tannaim', Midrash: 'Rabbah · Aggadah · Halakhah', Halakhah: 'Rambam · Shulchan Arukh · Tur', Responsa: 'Geonim · Rishonim · Acharonim', Musar: 'Character and growth', Chasidut: 'Breslov · Chabad · and more', Kabbalah: 'Zohar · Arizal · Ramchal', 'Jewish Thought': 'Philosophy and hashkafa', Liturgy: 'Siddur · Haggadah · Piyutim', 'Second Temple': 'Apocrypha · Philo · Josephus' };
+const ico = (n, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
+const HERO_ART = `<div class="heroart" aria-hidden="true">
+ <svg class="art art-royal" viewBox="0 0 220 150" width="220" height="150"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa2ff"/><stop offset="1" stop-color="#1b3a8a"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d9ff"/><stop offset="1" stop-color="#3556b8"/></linearGradient><linearGradient id="gC" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2447a8"/><stop offset="1" stop-color="#0f1f5c"/></linearGradient><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset="1" stop-color="#b98a1c"/></linearGradient></defs>
+  <g transform="translate(110 78)"><polygon points="-52,-18 -30,-48 30,-48 52,-18 0,50" fill="url(#gA)"/><polygon points="-52,-18 -22,-18 0,50" fill="url(#gC)"/><polygon points="52,-18 22,-18 0,50" fill="#16308a" opacity=".85"/><polygon points="-22,-18 22,-18 0,50" fill="url(#gB)" opacity=".9"/><polygon points="-30,-48 -22,-18 -52,-18" fill="#9db8ff"/><polygon points="30,-48 22,-18 52,-18" fill="#6f8fe6"/><polygon points="-30,-48 30,-48 22,-18 -22,-18" fill="#d6e2ff"/><polyline points="-52,-18 -22,-18 0,50 22,-18 52,-18" fill="none" stroke="url(#gG)" stroke-width="2" stroke-linejoin="round"/><polygon points="-52,-18 -30,-48 30,-48 52,-18" fill="none" stroke="url(#gG)" stroke-width="2.4" stroke-linejoin="round"/></g>
+  <g fill="url(#gG)"><path class="tw t1" d="M28 36l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="tw t2" d="M190 30l2.4 6.4 6.4 2.4-6.4 2.4-2.4 6.4-2.4-6.4-6.4-2.4 6.4-2.4z"/><path class="tw t3" d="M178 118l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="tw t2" d="M38 112l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z"/></g></svg>
+ <svg class="art art-family" viewBox="0 0 240 150" width="240" height="150"><defs><radialGradient id="fL" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="120" cy="38" r="62" fill="url(#fL)"/><path d="M120 0v22" stroke="#8a5a2a" stroke-width="2"/><path d="M104 36a16 16 0 0 1 32 0z" fill="#d89a2b"/><rect x="108" y="36" width="24" height="5" rx="2" fill="#c4532f"/>
+  <rect x="20" y="124" width="200" height="8" rx="4" fill="#b9825a"/><rect x="34" y="132" width="8" height="14" fill="#9a6a44"/><rect x="198" y="132" width="8" height="14" fill="#9a6a44"/>
+  <g><rect x="56" y="100" width="72" height="12" rx="3" fill="#c4532f"/><rect x="62" y="88" width="62" height="12" rx="3" fill="#d89a2b"/><rect x="52" y="76" width="68" height="12" rx="3" fill="#4f6b2f"/><rect x="58" y="112" width="70" height="12" rx="3" fill="#8f3320"/><path d="M62 94h50M58 106h56M64 82h44" stroke="#fff6ea" stroke-opacity=".5" stroke-width="1.2"/></g>
+  <g transform="translate(160 96)"><path d="M0 8h30v12a10 10 0 0 1-10 10H10A10 10 0 0 1 0 20z" fill="#fffdf9" stroke="#b4472a" stroke-width="2"/><path d="M30 12h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#b4472a" stroke-width="2"/><path class="steam s1" d="M8 2c-3-3 3-5 0-8" fill="none" stroke="#b9825a" stroke-width="1.6" stroke-linecap="round"/><path class="steam s2" d="M18 2c-3-3 3-5 0-8" fill="none" stroke="#b9825a" stroke-width="1.6" stroke-linecap="round"/></g>
+  <g transform="translate(196 96)"><path d="M6 28h22l-3 -14H9z" fill="#c4532f"/><path d="M17 14c-8-2-12-9-10-16 8 0 12 6 10 16z" fill="#4f6b2f"/><path d="M17 14c8-3 12-9 10-15-8 0-12 6-10 15z" fill="#6f8f45"/></g></svg>
+ <svg class="art art-classic" viewBox="0 0 220 150" width="220" height="150"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M20 130V70a30 30 0 0 1 60 0v60M80 130V90a30 30 0 0 1 60 0v40M140 130V70a30 30 0 0 1 60 0v60"/><path d="M10 130h200"/><path d="M50 40v10M110 60v10M170 40v10"/></g></svg>
+</div>`;
+function libraryTiles(bc) {
+  return `<section class="library" aria-label="Library"><h2 class="sech">${lang === 'he' ? 'הספרייה' : 'Library'}</h2><div class="libgrid">${catList().filter(([c]) => bc[c]).map(([c, title]) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); const parts = String(title).split(' · '); return `<button class="libtile" data-cat="${esc(c)}"><span class="libic">${ico(FAMILY_ICON[c] || 'mishnah')}</span><span class="libtx"><b>${esc(lang === 'he' ? (parts[1] || parts[0]) : parts[0])}</b><small>${esc(FAMILY_DESC[c] || '')}</small></span><span class="libn">${n}</span></button>`; }).join('')}</div></section>`;
+}
+function openFamily(c) {
+  const t = [...$$('#cats details.cat')].find(d => d.dataset.cat === c); if (!t) return;
+  t.open = true; t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1400);
+}
+// command palette (Ctrl/Cmd+K): jump to any book, search the texts, switch scheme/language
+function cmdk() {
+  const items = Object.entries(WORKS).map(([id, w]) => ({ id, label: shortHe(w), sub: shortEn(w), href: `#/read/${id}/${encodeURIComponent(w.secs[0])}`, q: (w.he + ' ' + w.en + ' ' + id).toLowerCase(), cat: w.cat }));
+  const actions = [
+    { label: lang === 'he' ? 'מעבר לאנגלית' : 'Switch to Hebrew interface', sub: 'עב', act: () => $('#lang').click(), q: 'language hebrew english עברית' },
+    { label: 'Color scheme: Classic', sub: '', act: () => applyScheme('classic', true), q: 'scheme theme classic color' },
+    { label: 'Color scheme: Royal', sub: 'the King’s gift', act: () => applyScheme('royal', true), q: 'scheme theme royal gold color' },
+    { label: 'Color scheme: Family', sub: 'warm & friendly', act: () => applyScheme('family', true), q: 'scheme theme family warm color' },
+    { label: 'Toggle dark mode', sub: '', act: () => $('#theme').click(), q: 'dark light mode night' },
+    { label: 'Mefarshim shelf', sub: '', href: '#/mefarshim', q: 'mefarshim commentary shelf' }, { label: 'Chavrusa', sub: '', href: '#/chavrusa', q: 'chavrusa partner' }, { label: 'Bookmarks', sub: '', href: '#/bookmarks', q: 'bookmarks saved' }
+  ];
+  const d = modal(`<div class="cmdk"><div class="cmdrow">${ico('search')}<input id="cmdq" type="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="${lang === 'he' ? 'חיפוש ספר, פעולה או טקסט…' : 'Jump to a book, action, or search the texts…'}" aria-label="${lang === 'he' ? 'חיפוש מהיר' : 'Quick search'}"><kbd>Esc</kbd></div><ul id="cmdl" role="listbox"></ul></div>`);
+  d.classList.add('cmdwrap'); const q = $('#cmdq', d), ul = $('#cmdl', d); let sel = 0, cur = [];
+  const draw = () => {
+    const v = q.value.trim().toLowerCase(); const toks = v.split(/\s+/).filter(Boolean);
+    const score = it => { if (!toks.length) return it.cat === 'Tanakh' || it.cat === 'Talmud' ? 1 : 0.5; let sc = 0; for (const t of toks) { const i = it.q.indexOf(t); if (i < 0) return -1; sc += i === 0 ? 3 : (it.q.includes(' ' + t) ? 2 : 1); } return sc; };
+    const list = [...actions.map(a => ({ ...a, kind: 'act' })), ...items.map(i => ({ ...i, kind: 'book' }))].map(it => ({ it, sc: score(it) })).filter(x => x.sc >= 0).sort((a, b) => b.sc - a.sc).slice(0, 9).map(x => x.it);
+    if (v) list.push({ kind: 'search', label: (lang === 'he' ? 'חיפוש בטקסטים: ' : 'Search the texts for ') + q.value.trim(), sub: '', href: '#/search?q=' + encodeURIComponent(q.value.trim()) });
+    cur = list; sel = Math.min(sel, list.length - 1); if (sel < 0) sel = 0;
+    ul.innerHTML = list.map((it, i) => `<li role="option" aria-selected="${i === sel}" class="${i === sel ? 'on' : ''}" data-i="${i}"><span class="ci">${ico(it.kind === 'search' ? 'search' : it.kind === 'act' ? 'sliders' : (FAMILY_ICON[it.cat] || 'mishnah'))}</span><span class="cl">${esc(it.label)}</span><small>${esc(it.sub || '')}</small></li>`).join('') || `<li class="none">${lang === 'he' ? 'אין תוצאות' : 'No results'}</li>`;
+  };
+  const go = i => { const it = cur[i]; if (!it) return; closeModal(); if (it.href) location.hash = it.href; else if (it.act) it.act(); };
+  q.oninput = () => { sel = 0; draw(); };
+  q.onkeydown = e => { if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, cur.length - 1); draw(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); } else if (e.key === 'Enter') { go(sel); e.preventDefault(); } };
+  ul.onclick = e => { const li = e.target.closest('li[data-i]'); if (li) go(+li.dataset.i); };
+  draw(); q.focus();
+}
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if ($('#cmdq')) closeModal(); else cmdk(); } });
+document.addEventListener('click', e => { const t = e.target.closest('.libtile'); if (t) openFamily(t.dataset.cat); if (e.target.closest('#cmdbtn')) cmdk(); });
+// thin reading-progress bar at the top of the window
+(function () { let bar = document.createElement('div'); bar.id = 'rprog'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar); const upd = () => { const d = document.documentElement, max = d.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; bar.style.opacity = /^#\/read\//.test(location.hash) && max > 200 ? 1 : 0; }; addEventListener('scroll', upd, { passive: true }); addEventListener('hashchange', () => setTimeout(upd, 200)); addEventListener('resize', upd); setTimeout(upd, 500); })();
+
 // ---------- color schemes (classic / royal / family), each with light + dark
 const SCHEMES = [
   ['classic', 'Classic', 'Calm blue and paper', ['#1f4e79', '#f5f3ed', '#8a5a10']],
@@ -390,14 +468,15 @@ $('#sform').onsubmit = e => { e.preventDefault(); const q = $('#sq').value.trim(
 function home() {
   document.title = 'Torah World · עולם התורה';
   const bc = booksByCat(), recent = pref.get('recent', []).filter(r => WORKS[r.work]).slice(0, 6), total = Object.keys(WORKS).length;
-  app.innerHTML = `<div class="hero"><h1>עולם התורה</h1><p class="mut" id="schemetag">Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.</p>
+  app.innerHTML = `<div class="hero">${HERO_ART}<h1>עולם התורה</h1><p class="mut" id="schemetag">Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.</p>
     <form class="finder" id="finder" role="search" aria-label="Find a book"><input id="bookq" type="search" placeholder="Find a book… (e.g. Berakhot, תהילים)" aria-label="Find a book" autocomplete="off"><button>Find</button></form>
     <div class="mut" style="font-size:13px">${total} books · press <kbd>/</kbd> to search the texts</div></div>
   <section class="starts"><h2>Start here</h2><div class="startrow">${[['tanakh-genesis', '1', 'בראשית', 'Genesis'], ['tanakh-psalms', '1', 'תהילים', 'Psalms'], ['mishnah-berakhot', '1', 'משנה ברכות', 'Mishnah'], ['bavli-berakhot', '2a', 'גמרא ברכות', 'Gemara'], ['halakhah-shulchan-arukh-orach-chayim', '1', 'שולחן ערוך', 'Halakhah'], ['chasidut-tanya', '1.1', 'תניא', 'Chasidut']].filter(x => WORKS[x[0]]).map(x => `<a class="start" href="#/read/${x[0]}/${x[1]}"><b class="he">${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div></section>
+  ${libraryTiles(bc)}
   <div class="feats"><a class="feat" href="#/search"><span class="ic">⌕</span><span><b>Search the texts</b><span class="d">Words and phrases across all ${total} books</span></span></a><a class="feat" href="#/mefarshim"><span class="ic">❖</span><span><b>Mefarshim shelf</b><span class="d">Read each commentary on its own</span></span></a><a class="feat" href="#/chavrusa"><span class="ic">⚭</span><span><b>Find a chavrusa</b><span class="d">Learn with a partner, now or scheduled</span></span></a><a class="feat" href="#/bookmarks"><span class="ic">★</span><span><b>Bookmarks</b><span class="d">Pick up where you left off</span></span></a></div>
   ${bookmarks().filter(b => WORKS[b.work]).length ? `<section class="recent"><h2>Bookmarks</h2><div class="chips">${bookmarks().filter(b => WORKS[b.work]).slice(0, 8).map(b => `<a class="chip" href="#/read/${b.work}/${b.sec}">${esc(secLabel(b.work, b.sec))}</a>`).join('')}</div><p><a href="#/bookmarks">All bookmarks</a></p></section>` : ''}
   ${recent.length ? `<section class="recent"><h2>Continue reading</h2><div class="chips">${recent.map(r => `<a class="chip" href="#/read/${r.work}/${r.sec}">${esc(secLabel(r.work, r.sec))}</a>`).join('')}</div></section>` : ''}
-  <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" ${i < 3 ? 'open' : ''}><summary>${title} <span class="count">${n} books</span></summary>${nodeHTML(treeOf(c), 0)}</details>`; }).join('')}</div>
+  <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" data-cat="${esc(c)}" ${i < 3 ? 'open' : ''}><summary><span class="cic">${ico(FAMILY_ICON[c] || 'mishnah')}</span>${title} <span class="count">${n} books</span></summary>${nodeHTML(treeOf(c), 0)}</details>`; }).join('')}</div>
   <h2 style="font-size:18px;margin:18px 0 6px">חברותא</h2><div class="grid"><a class="card tile" href="#/chavrusa"><b>חברותא</b><div class="mut">Find a learning partner — now or scheduled</div></a></div>
   <details class="card" style="font-size:14px"><summary><b>How it works</b></summary><p>Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.</p><p class="mut">Keyboard: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next section · <kbd>Esc</kbd> close.</p></details>`;
   applyScheme(localStorage.scheme || 'classic');
@@ -425,7 +504,7 @@ async function readPage(work, sec, sel) {
       <div class="pager"><button class="ghost icon" id="prev" aria-label="Previous ${type === 'daf' ? 'page' : 'section'} (arrow key)" ${i ? '' : 'disabled'}>◀</button>
         <select id="secsel" aria-label="Go to ${type === 'daf' ? 'page' : 'chapter'}">${W.secs.map(s => `<option value="${s}" ${s === sec ? 'selected' : ''}>${optLabel(W, s)}</option>`).join('')}</select>
         <button class="ghost icon" id="next" aria-label="Next ${type === 'daf' ? 'page' : 'section'} (arrow key)" ${i < W.secs.length - 1 ? '' : 'disabled'}>▶</button></div>
-      <button class="ghost icon" id="bm" aria-label="Bookmark this page" aria-pressed="${isBookmarked(work, sec)}" title="Bookmark">${isBookmarked(work, sec) ? '★' : '☆'}</button>
+      <button class="ghost icon" id="bm" aria-label="Bookmark this page" aria-pressed="${isBookmarked(work, sec)}" title="Bookmark">${ico('star', isBookmarked(work, sec) ? 'fill' : '')}</button>
       <button class="ghost only-sheet" id="opensb" aria-label="Open commentary and notes panel">☰ Panel</button>
       <button class="ghost" id="tzbtn" aria-label="מפרשים – choose mefarshim to show" title="Choose mefarshim">מפרשים</button>
       <details class="view" id="viewmenu"><summary>⚙ View</summary><div class="viewpanel">
@@ -458,7 +537,7 @@ async function readPage(work, sec, sel) {
   $('#lrs').onchange = e => { pref.set('rs', e.target.checked); renderText().then(paintHighlights); };
   $('#lbrk').onchange = e => { pref.set('brk', e.target.checked); renderText().then(paintHighlights); };
   $('#lnk').onchange = e => { localStorage.setItem('nikud:' + type, e.target.checked ? '1' : '0'); renderText().then(paintHighlights); };
-  $('#bm').onclick = () => { const on = toggleBookmark(work, sec); $('#bm').textContent = on ? '★' : '☆'; $('#bm').setAttribute('aria-pressed', on); toast(on ? 'Bookmarked' : 'Bookmark removed'); };
+  $('#bm').onclick = () => { const on = toggleBookmark(work, sec); $('#bm').innerHTML = ico('star', on ? 'fill' : ''); $('#bm').setAttribute('aria-pressed', on); toast(on ? 'Bookmarked' : 'Bookmark removed'); };
   $('#opensb').onclick = () => { $('#side').classList.add('open'); $('#bd').hidden = false; };
   $('#bd').onclick = () => { if (S.sel) selectSeg(null); $('#side').classList.remove('open'); $('#bd').hidden = true; };
   applyView();
