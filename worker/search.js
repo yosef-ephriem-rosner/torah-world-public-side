@@ -1,5 +1,6 @@
 // Full-text search over the static index in R2 (search/manifest.json + search/<v>/<family>/<key>.bin). Built by scripts/build_search_index.py, see docs/SEARCH_DESIGN.md.
-// searchText(env, url) -> { text:[{work,sec,idx,he,kind,who}], more, next, meta } | null (null = no index yet -> caller falls back to D1 LIKE search)
+// searchText(env, url) -> { text:[{work,sec,idx,he,kind,who,score?,fuzzy?,matched?}], more, next, suggest?, meta } | null (null = no index yet -> caller falls back to D1 LIKE search)
+// v2: BM25-style relevance ranking, misspelling/variant tolerance (consonant-skeleton dictionary), transliteration, AND/phrase/near:N/-exclusion syntax.
 const CODE = {}; 'אבגדהוזחטיכלמנסעפצקרשת'.split('').forEach((c, i) => { CODE[c] = i + 1; });
 const FINAL = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
 const PREFIX = 'ובהכלמש';
@@ -7,7 +8,7 @@ const REMOVE = /[֑-ׇֽֿׁׂׅׄ‍"'׳״]/g;
 const TOKEN = /[֑-ׇֽֿׁׂׅׄא-ת‍"'׳״]+/g;
 const TAGS = /<[^>]*>/g, BR = /<br\s*\/?>/gi;
 const strip = s => s.replace(BR, ' ').replace(TAGS, '');
-const BLOCK = 128, MAX_SECS = 14, MAX_CAND = 4000;
+const BLOCK = 128;
 const fold = w => w.replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]);
 export const words = s => strip(s).replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]).replace(/[^א-ת]+/g, ' ').trim().split(' ').filter(Boolean);
 const keysOf = w => { const o = [w]; for (let i = 0; i < 2 && w.length >= 3 && PREFIX.includes(w[0]); i++) { w = w.slice(1); o.push(w); } return o; };
@@ -22,6 +23,7 @@ async function manifest(env) {
     const m = await o.json(); const secStart = [], secBook = [], secName = [], secN = [], bookIx = {};
     m.books.forEach((b, bi) => { bookIx[b.id] = bi; let s = b.lo; b.secs.forEach((sec, i) => { secStart.push(s); secBook.push(bi); secName.push(sec); secN.push(b.n[i]); s += b.n[i]; }); });
     m.secStart = secStart; m.secBook = secBook; m.secName = secName; m.secN = secN; m.bookIx = bookIx;
+    m.dict = m.prior = (m.schema || 1) >= 2;
     m.whoById = {}; m.whoByName = {}; m.who.forEach(w => { m.whoById[w.id] = w; m.whoByName[w.name] = w; });
     return m;
   })().finally(() => { MAN_P = null; });
@@ -97,33 +99,217 @@ function seek(c, target) {
   return Infinity;
 }
 
+// ---- consonant skeleton (MUST match skel() in scripts/build_search_index.py): fold confusable letters, drop non-initial ו י א ה, collapse doubles; letters as chr(96+code)
+const HEB = 'אבגדהוזחטיכלמנסעפצקרשת';
+const SK_FOLD = { 'ח': 'כ', 'ק': 'כ', 'ט': 'ת', 'ס': 'ש', 'ע': 'א' }, SK_DROP = 'ויאה';
+function skel(w) {
+  let o = '', last = '';
+  for (let i = 0; i < w.length; i++) { let c = SK_FOLD[w[i]] || w[i]; if (i && SK_DROP.includes(c)) continue; if (c === last) continue; o += String.fromCharCode(96 + CODE[c]); last = c; }
+  return o;
+}
+const skelKeys = sk => { const k = [sk.slice(0, 2)]; if (sk.length >= 3) k.push(sk.slice(1, 3), sk[0] + sk[2]); return [...new Set(k)]; };
+const dec = a => { let o = ''; for (let i = 0; i < a.length; i++) o += HEB[a.charCodeAt(i) - 97]; return o; };
+function lev(a, b, max) {            // Damerau-Levenshtein (adjacent transposition) with early exit; returns max+1 when > max
+  const n = a.length, m = b.length; if (Math.abs(n - m) > max) return max + 1;
+  let p2 = null, p1 = Array.from({ length: m + 1 }, (_, j) => j);
+  for (let i = 1; i <= n; i++) {
+    const cur = [i]; let mn = i;
+    for (let j = 1; j <= m; j++) {
+      let v = Math.min(p1[j] + 1, cur[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+      cur[j] = v; if (v < mn) mn = v;
+    }
+    if (mn > max) return max + 1; p2 = p1; p1 = cur;
+  }
+  return p1[m];
+}
+
+// ---- transliteration (Latin -> Hebrew skeleton candidates) + small hand dictionary of very common names
+const HAND = {
+  'bereshis bereishis bereishit bereshit breishis breishit bereisheet beresheet': 'בראשית', 'shemos shemot': 'שמות', 'vayikra vayikro': 'ויקרא', 'bamidbar bemidbar': 'במדבר', 'devarim dvarim': 'דברים',
+  'shema shma': 'שמע', 'yisroel yisrael yisroeil': 'ישראל', 'hashem': 'השם', 'elokim elohim': 'אלהים', 'torah toirah': 'תורה', 'mitzvah mitzva': 'מצוה', 'mitzvos mitzvot mitzvoth': 'מצות',
+  'mashiv': 'משיב', 'haruach haruah': 'הרוח', 'hageshem': 'הגשם', 'moreed morid': 'מוריד', 'rosh': 'ראש', 'hashana hashanah': 'השנה', 'yom': 'יום', 'kippur kipur': 'כפור',
+  'shabbos shabbat shabbath shabbes': 'שבת', 'pesach': 'פסח', 'sukkos sukkot succos': 'סוכות', 'shavuos shavuot': 'שבועות', 'chanukah chanuka hanukkah': 'חנוכה', 'purim': 'פורים',
+  'gemara gemoro': 'גמרא', 'mishna mishnah': 'משנה', 'talmud': 'תלמוד', 'halacha halachah halakha': 'הלכה', 'aggadah agadah': 'אגדה', 'midrash': 'מדרש', 'rashi': 'רשי', 'rambam': 'רמבם', 'ramban': 'רמבן',
+  'berachos berakhot brachos berachot': 'ברכות', 'peah': 'פאה', 'demai': 'דמאי', 'kilayim kilaim': 'כלאים', 'shviis sheviit': 'שביעית', 'terumos terumot': 'תרומות', 'maasros maaserot': 'מעשרות',
+  'eruvin eiruvin': 'עירובין', 'pesachim': 'פסחים', 'shekalim': 'שקלים', 'yoma yuma': 'יומא', 'sukkah succah': 'סוכה', 'beitzah beitza beza': 'ביצה', 'taanis taanit': 'תענית', 'megillah megilla': 'מגילה',
+  'kesubos ketubot kesuvos ketuvot': 'כתובות', 'nedarim': 'נדרים', 'nazir': 'נזיר', 'sotah sota': 'סוטה', 'gittin gitin': 'גיטין', 'kiddushin kidushin': 'קידושין', 'bava baba': 'בבא', 'kama kamma': 'קמא',
+  'metzia metziah': 'מציעא', 'basra batra': 'בתרא', 'sanhedrin': 'סנהדרין', 'makkos makkot': 'מכות', 'avodah avoda': 'עבודה', 'zarah zara': 'זרה', 'horayos horayot': 'הוריות',
+  'zevachim': 'זבחים', 'menachos menachot': 'מנחות', 'chullin chulin': 'חולין', 'bechoros bekhorot': 'בכורות', 'arachin erechin': 'ערכין', 'temurah': 'תמורה', 'kereisos keritot': 'כריתות', 'meilah': 'מעילה', 'niddah nida': 'נדה',
+  'avos avot': 'אבות', 'pirkei': 'פרקי', 'shulchan': 'שלחן', 'aruch': 'ערוך', 'tefillah tefila tefilla tfila': 'תפלה', 'amidah': 'עמידה', 'kaddish kadish': 'קדיש', 'kedusha kedushah': 'קדושה',
+  'kiddush kidush': 'קדוש', 'havdalah havdala': 'הבדלה', 'tzedakah tzedaka': 'צדקה', 'teshuvah teshuva': 'תשובה', 'emunah emuna': 'אמונה', 'bitachon': 'בטחון', 'simcha simchah': 'שמחה', 'chesed': 'חסד',
+  'hashgacha hashgachah': 'השגחה', 'moshiach mashiach': 'משיח', 'geulah geula': 'גאולה', 'olam': 'עולם', 'haba': 'הבא', 'neshama neshamah': 'נשמה', 'avraham': 'אברהם', 'yitzchak': 'יצחק',
+  'yaakov yakov': 'יעקב', 'moshe': 'משה', 'aharon': 'אהרן', 'dovid david': 'דוד', 'shlomo': 'שלמה', 'eliyahu': 'אליהו', 'yeshayahu': 'ישעיהו', 'yirmiyahu': 'ירמיהו', 'tehillim': 'תהלים', 'mishlei': 'משלי',
+  'koheles kohelet': 'קהלת', 'eichah': 'איכה', 'rus ruth': 'רות', 'esther': 'אסתר', 'daniel': 'דניאל', 'ezra': 'עזרא', 'nechemiah': 'נחמיה', 'hakadosh': 'הקדוש', 'hara': 'הרע', 'lashon': 'לשון', 'kibbud kibud': 'כבוד', 'hu': 'הוא', 'baruch': 'ברוך',
+  'atah': 'אתה', 'melech': 'מלך', 'haolam': 'העולם', 'adon': 'אדון', 'echad': 'אחד', 'veahavta': 'ואהבת', 'lereacha': 'לרעך', 'kamocha': 'כמוך',
+};
+const HANDMAP = {}; for (const ks in HAND) for (const k of ks.split(' ')) HANDMAP[k] = words(HAND[ks]);
+function latinSkeletons(word) {          // -> {vars:[skeleton], exp:expected term length}
+  let w = word.toLowerCase().replace(/['’`]/g, ''), toks = [], i = 0; const V = 'aeiou';
+  while (i < w.length) {
+    const c = w[i], d = w.slice(i, i + 2);
+    if (V.includes(c)) { let j = i; while (j < w.length && (V.includes(w[j]) || (w[j] === 'y' && j > i))) j++; toks.push({ v: w.slice(i, j) }); i = j; continue; }
+    if (d === 'sh') { toks.push({ c: ['ש'] }); i += 2; } else if (d === 'ch' || d === 'kh') { toks.push({ c: ['כ'] }); i += 2; } else if (d === 'th') { toks.push({ c: ['ת'] }); i += 2; }
+    else if (d === 'ts' || d === 'tz') { toks.push({ c: ['צ'] }); i += 2; } else if (d === 'ck') { toks.push({ c: ['כ'] }); i += 2; } else if (d === 'ph') { toks.push({ c: ['פ'] }); i += 2; } else if (d === 'gh') { toks.push({ c: ['ג'] }); i += 2; }
+    else if (c === 'z' && w[i + 1] === 'z') { toks.push({ c: ['צ'] }); i += 2; }
+    else {
+      const M = { b: ['ב'], v: ['ב', 'ו'], g: ['ג'], d: ['ד'], h: ['ה', 'כ'], z: ['ז'], k: ['כ'], q: ['כ'], l: ['ל'], m: ['מ'], n: ['נ'], s: ['ש'], t: ['ת'], p: ['פ'], f: ['פ'], r: ['ר'], c: ['כ'], x: ['כ'], j: ['ג'], w: ['ו'], y: ['י'] };
+      if (M[c]) toks.push({ c: M[c] }); i++;
+    }
+  }
+  // build variants (cap 24): per consonant alternatives, final s also ת, h non-initial may vanish
+  let vars = [{ s: '', n: 0 }]; let first = true, mid = 0, trailVowel = false;
+  toks.forEach((t, ti) => {
+    const last = ti === toks.length - 1;
+    if (t.v !== undefined) { if (first) { vars = vars.map(x => ({ s: x.s + 'א', n: x.n + 1 })); first = false; } else if (last) trailVowel = true; else mid += /[oui]/.test(t.v) ? 0.5 : 0; return; }
+    let alts = t.c.slice(); const ch = alts[0];
+    if (ch === 'ש' && last && w.endsWith('s')) alts.push('ת');
+    if (ch === 'ת' && last && w.endsWith('s')) { /* final s handled above */ }
+    const nv = []; for (const x of vars) for (const a of alts) { if (a === 'ה' && !first) { nv.push({ s: x.s, n: x.n }); continue; } nv.push({ s: x.s + a, n: x.n + 1 }); }
+    vars = nv.slice(0, 24); first = false;
+  });
+  const sks = new Set(); let minN = 99;
+  for (const x of vars) { let h = ''; for (const c of x.s) h += c; const sk = skel(h); if (sk.length >= 2) { sks.add(sk); minN = Math.min(minN, x.n); } }
+  return { vars: [...sks], exp: (minN === 99 ? 3 : minN) + (trailVowel ? 1 : 0) + mid };
+}
+const LATIN = /^[A-Za-z'’`\-]+$/;
+
+// ---- query parsing: "phrase", -exclude, near:N, plain words (AND)
+function parseQuery(q, P) {
+  let phraseAll = P.get('phrase') === '1'; q = q.trim();
+  if (/^["“„].*["”]$/.test(q)) { phraseAll = true; q = q.slice(1, -1); }
+  let near = 0; const units = [], excl = []; const latin = [];
+  const re = /(?:^|\s)-(?=\S)([^\s"“]+)|["“„]([^"”“]*)["”]?|near:(\d+)|(\S+)/g; let m, n = 0;
+  const tokenWords = tok => { if (LATIN.test(tok) && /[A-Za-z]/.test(tok)) { const k = tok.toLowerCase().replace(/['’`]/g, ''); latin.push(tok); const h = HANDMAP[k]; return h ? { w: h, hand: true } : { lat: k }; } return { w: words(tok) }; };
+  const flat = []; // sequence of {kind:'w'|'ph'|'ex', words|lat}
+  while ((m = re.exec(q)) && n++ < 40) {
+    if (m[1] !== undefined) { const t = tokenWords(m[1]); if (t.w) excl.push(...t.w); continue; }
+    if (m[3] !== undefined) { near = Math.min(50, Math.max(1, +m[3])); continue; }
+    if (m[2] !== undefined) { const ws = []; for (const t of m[2].split(/\s+/).filter(Boolean)) { const r = tokenWords(t); if (r.w) ws.push(...r.w); else ws.push({ lat: r.lat }); } if (ws.length) flat.push({ kind: 'ph', ws }); continue; }
+    if (m[4] !== undefined) { const t = tokenWords(m[4]); if (t.w) { if (t.w.length) flat.push(t.w.length > 1 && m[4].match(/[־\-]/) ? { kind: 'ph', ws: t.w } : { kind: 'w', ws: t.w }); } else flat.push({ kind: 'lw', lat: t.lat }); }
+  }
+  if (phraseAll) { const ws = []; for (const u of flat) { if (u.lat) ws.push({ lat: u.lat }); else ws.push(...u.ws); } return { units: ws.length ? [{ ph: true, slots: ws.map(w => typeof w === 'string' ? { w } : { lat: w.lat }) }] : [], excl, near, latin }; }
+  for (const u of flat) {
+    if (u.kind === 'lw') units.push({ ph: false, slots: [{ lat: u.lat }] });
+    else if (u.kind === 'w') for (const w of u.ws) units.push({ ph: false, slots: [{ w }] }); // hand-dictionary multiword -> separate AND words
+    else units.push({ ph: true, slots: u.ws.map(w => typeof w === 'string' ? { w } : { lat: w.lat }) });
+  }
+  return { units: units.slice(0, 10), excl: excl.slice(0, 8), near, latin };
+}
+
+// ---- dictionary (fuzzy) + prior
+const DICT = new Map();
+async function dictShard(env, m, key) {
+  const k = m.v + '/d/' + key; if (DICT.has(k)) return DICT.get(k);
+  const l = (await locs(env, m, 'd'))[key]; let txt = '';
+  if (l) { const o = await env.R2.get('search/' + m.v + '/d/p' + l[0] + '.bin', { range: { offset: l[1], length: l[2] } }); if (o) txt = new TextDecoder().decode(await o.arrayBuffer()); }
+  DICT.set(k, txt); if (DICT.size > 40) DICT.delete(DICT.keys().next().value); return txt;
+}
+// [{sk, terms:[[term(hebrew), dfb, dfc]]}] for skeletons reachable within one edit of the first letters
+async function dictLines(env, m, sk) {
+  const txts = await Promise.all(skelKeys(sk).map(k => dictShard(env, m, k))); const seen = new Set(), out = [];
+  for (const t of txts) for (const ln of t.split('\n')) { if (!ln || seen.has(ln)) continue; seen.add(ln); out.push(ln); }
+  return out;
+}
+async function fuzzyTerms(env, m, word, layers, want = 6, variantOnly = false) {      // -> [{t, d, sameSk, df}] best first
+  if (!m.dict) return []; const sk = skel(word); if (sk.length < 2) return [];
+  const maxSk = sk.length >= 7 ? 2 : 1, maxD = word.length >= 6 ? 2 : 1, lines = await dictLines(env, m, sk), cands = [];
+  for (const ln of lines) {
+    const bar = ln.indexOf('|'), S = ln.slice(0, bar); if (Math.abs(S.length - sk.length) > maxSk) continue;
+    const same = S === sk, ds = same ? 0 : lev(sk, S, maxSk); if (ds > maxSk) continue;
+    for (const e of ln.slice(bar + 1).split(';')) {
+      const [te, b, c] = e.split(','); const t = dec(te); if (t === word) continue;
+      const df = (layers.includes('base') ? +b : 0) + (layers.includes('comm') ? +c : 0); if (!df) continue;
+      const d = lev(word, t, same ? 3 : maxD); if (d > (same ? 3 : maxD)) continue;
+      if (same && d > 2 && t.length < 5) continue;
+      if (variantOnly && !(same && d <= 1)) continue;
+      cands.push({ t, d, sameSk: same, ds, df, r: d * 10 + ds * 1.5 - Math.log10(df + 1) * 2 });
+    }
+  }
+  cands.sort((a, b) => a.r - b.r); return cands.slice(0, want);
+}
+async function translitTerms(env, m, lat, layers, want = 3) {   // Latin word -> Hebrew terms via skeleton dictionary (length-closest, then df)
+  if (!m.dict) return []; const { vars, exp } = latinSkeletons(lat), cands = new Map();
+  for (const sk of vars) {
+    const lines = await dictLines(env, m, sk);
+    for (const ln of lines) { const bar = ln.indexOf('|'); if (ln.slice(0, bar) !== sk) continue; for (const e of ln.slice(bar + 1).split(';')) { const [te, b, c] = e.split(','); const df = (layers.includes('base') ? +b : 0) + (layers.includes('comm') ? +c : 0) + (+b + +c) * 0.05; if (df < 1) continue; const t = dec(te); const r = Math.abs(t.length - exp) - Math.log10(df + 1) * 0.35; if (!cands.has(t) || cands.get(t).r > r) cands.set(t, { t, r, df }); } }
+  }
+  return [...cands.values()].sort((a, b) => a.r - b.r).slice(0, want);
+}
+const PRIOR = new Map();
+async function priorOf(env, m) {
+  if (!m.prior) return null; if (!PRIOR.has(m.v)) PRIOR.set(m.v, env.R2.get('search/' + m.v + '/prior.bin').then(o => o ? o.arrayBuffer().then(b => new Uint8Array(b)) : null).catch(() => null));
+  if (PRIOR.size > 2) PRIOR.delete(PRIOR.keys().next().value); return PRIOR.get(m.v);
+}
+
 // ---- matching helpers
 function tokens(text) {
   const plain = strip(text), out = []; let m; TOKEN.lastIndex = 0;
   while ((m = TOKEN.exec(plain))) { const w = fold(m[0]); if (w) out.push({ w, a: m.index, b: m.index + m[0].length }); }
   return { plain, out };
 }
-function matchTok(t, qw, pref) { return t === qw || (pref && keysOf(t).includes(qw)); }
-function findMatch(text, qw, phrase, pref) {      // -> {plain, marks:[[a,b]...]} or null
-  const { plain, out } = tokens(text);
-  if (phrase) {
-    for (let i = 0; i + qw.length <= out.length; i++) {
-      let ok = true; for (let j = 0; j < qw.length; j++) if (!matchTok(out[i + j].w, qw[j], pref)) { ok = false; break; }
-      if (ok) return { plain, marks: out.slice(i, i + qw.length).map(t => [t.a, t.b]), first: out[i].a };
-    }
-    return null;
-  }
-  const marks = []; const seen = new Set();
-  for (const t of out) for (const w of qw) if (matchTok(t.w, w, pref)) { marks.push([t.a, t.b]); seen.add(w); break; }
-  return seen.size === new Set(qw).size ? { plain, marks, first: marks[0][0] } : null;
+// slot = {alts: Map(term -> fuzzy?1:0), wild?}; token matches by equality, or (pref, exact alt) by prefix-stripped forms
+function slotHit(slot, tw, pref) {
+  if (slot.wild) return 0;
+  const f = slot.alts.get(tw); if (f !== undefined) return f;
+  if (pref) { const ks = keysOf(tw); for (let i = 1; i < ks.length; i++) { const g = slot.alts.get(ks[i]); if (g === 0) return 0; } }
+  return -1;
 }
+// analyse one text against the query units -> null | {plain, marks:[[a,b,fz]], first, score, fuzzy, matched, ...}
+function analyze(text, spec, L, X) {
+  const { plain, out } = tokens(text), units = spec.units, pref = spec.pref; const n = out.length; if (!n) return null;
+  if (spec.excl.size) for (const t of out) if (spec.excl.has(t.w) || (pref && keysOf(t.w).some(k => spec.excl.has(k)))) return null;
+  const occ = []; const matched = new Set(); let anyFz = false, fzRank = 99;
+  for (const u of units) {
+    const pos = [], sl = u.slots, k = sl.length;
+    for (let i = 0; i + k <= n; i++) {
+      let ok = true, fz = 0; const fzs = [];
+      for (let j = 0; j < k; j++) { const h = slotHit(sl[j], out[i + j].w, pref); if (h < 0) { ok = false; break; } if (h) fz = 1; fzs.push(h); }
+      if (ok) pos.push({ s: i, e: i + k - 1, fz, fzs });
+    }
+    if (!pos.length) return null; occ.push(pos);
+  }
+  // closest window containing one occurrence of every unit
+  let best = null;
+  if (units.length === 1) best = { lo: occ[0][0].s, hi: occ[0][0].e, pick: [occ[0][0]], ordered: true };
+  else {
+    const ev = []; occ.forEach((ps, ui) => ps.forEach(p => ev.push({ s: p.s, e: p.e, ui, p }))); ev.sort((a, b) => a.s - b.s || a.e - b.e);
+    const cnt = new Array(units.length).fill(0), cur = new Array(units.length); let have = 0, l = 0;
+    for (let r = 0; r < ev.length; r++) {
+      const x = ev[r]; if (cnt[x.ui]++ === 0) have++; cur[x.ui] = x;
+      while (cnt[ev[l].ui] > 1) { cnt[ev[l].ui]--; l++; }
+      if (have === units.length) {
+        let lo = Infinity, hi = -1; const pick = []; for (let ui = 0; ui < units.length; ui++) { const q = ev.slice(l, r + 1).filter(y => y.ui === ui).pop(); pick.push(q.p); lo = Math.min(lo, q.s); hi = Math.max(hi, q.e); }
+        if (!best || hi - lo < best.hi - best.lo) best = { lo, hi, pick, ordered: pick.every((p, i) => !i || p.s > pick[i - 1].e) };
+      }
+    }
+  }
+  const marks = []; let tfs = [];
+  occ.forEach((ps, ui) => { tfs.push(ps.length); for (const p of ps) { if (marks.length > 60) break; for (let i = p.s; i <= p.e; i++) { const tk = out[i], f = p.fzs[i - p.s]; marks.push([tk.a, tk.b, f ? 1 : 0]); if (f) { matched.add(tk.w); anyFz = true; fzRank = Math.min(fzRank, f - 1); } } } });
+  marks.sort((a, b) => a[0] - b[0]);
+  // BM25 over units
+  const k1 = 1.2, b = 0.75, avg = L === 'base' ? X.avgdl : X.avgdl * 1.6, norm = 1 - b + b * n / avg; let sc = 0;
+  units.forEach((u, ui) => { const tf = tfs[ui]; sc += (u.idf[L] || 1) * (tf * (k1 + 1)) / (tf + k1 * norm); });
+  const span = best.hi - best.lo + 1, ideal = units.reduce((a, u) => a + u.slots.length, 0);
+  if (spec.near && units.length > 1 && span - (ideal - units.length) - 1 > spec.near) return null;   // near:N = first and last matched word at most N words apart
+  let mult = 1;
+  if (units.length > 1) { const prox = Math.min(1, ideal / span); mult *= 1 + 0.9 * prox * prox; if (best.ordered) mult *= 1.1; if (span === ideal && best.ordered) mult *= 1.5; }   // adjacent in query order = implicit phrase
+  else if (units[0].ph) mult *= 1.4;
+  const fpos = best.lo; mult *= 1 + 0.25 * Math.max(0, 1 - fpos / 10);          // hit in the first words
+  if (L === 'base') mult *= 1.25;                                                  // base text over commentary
+  if (X.pop) mult *= 1 + 0.025 * X.pop;                                            // number of commentators on this segment
+  if (anyFz) mult *= 0.55 / (1 + 0.3 * fzRank);
+  return { plain, marks, first: out[best.lo].a, score: sc * mult, fuzzy: anyFz, matched: [...matched] };
+}
+const FIN2 = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
+const disp = w => w.replace(/[כמנפצ]$/, c => FIN2[c]);         // folded word -> display form (final letter restored)
 const escH = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function snippet(mt, span = 110) {
   const { plain, marks } = mt; let a = Math.max(0, mt.first - span), b = Math.min(plain.length, mt.first + span * 2);
   if (a > 0) { const s = plain.indexOf(' ', a); if (s >= 0 && s < mt.first) a = s + 1; }
   if (b < plain.length) { const s = plain.lastIndexOf(' ', b); if (s > mt.first) b = s; }
   let out = a > 0 ? '… ' : '', p = a;
-  for (const [x, y] of marks) { if (y <= a || x >= b) continue; const xs = Math.max(x, a), ys = Math.min(y, b); out += escH(plain.slice(p, xs)) + '<mark>' + escH(plain.slice(xs, ys)) + '</mark>'; p = ys; }
+  for (const [x, y, fz] of marks) { if (y <= a || x >= b || x < p) continue; const xs = Math.max(x, a), ys = Math.min(y, b); out += escH(plain.slice(p, xs)) + (fz ? '<mark class="fz">' : '<mark>') + escH(plain.slice(xs, ys)) + '</mark>'; p = ys; }
   return out + escH(plain.slice(p, b)) + (b < plain.length ? ' …' : '');
 }
 
@@ -140,18 +326,38 @@ async function sectionDoc(env, book, sec) {
   const o = await env.R2.get('sections/' + book.replace('-', '/') + '/' + sec + '.json'); return o ? o.json() : null;
 }
 
-// ---- main
+// ---- cursors: union of alternative terms for one slot
+function useek(u, t) { if (u.members.length === 1) return seek(u.members[0], t); let mn = Infinity; for (const c of u.members) { const v = seek(c, t); if (v < mn) mn = v; } return mn; }
+async function openSlot(env, m, fam, famX, slot, pref) {   // -> {count, members} or null when no alternative exists
+  const members = [];
+  const ents = [...slot.alts].map(([t, fz]) => ({ t, fz }));
+  const sh = await Promise.all(ents.map(e => shard(env, m, e.fz || !pref ? fam : famX, keyOf(e.t, (m.split[e.fz || !pref ? fam : famX] || [])))));
+  ents.forEach((e, i) => { const c = openTerm(sh[i], e.t); if (c) members.push(c); });
+  return members.length ? { count: members.reduce((a, c) => a + c.count, 0), members } : null;
+}
+function scanRange(curs, lo, hi, cap, mult, whoOk, out) {  // leap-frog intersection over [lo,hi); pushes values; returns true if the range is exhausted (not capped)
+  curs = curs.slice().sort((a, b) => a.count - b.count); const lead = curs[0]; let v = lo, got = 0;
+  for (;;) {
+    const x = useek(lead, v); if (x >= hi) return true;
+    let ok = true;
+    for (let k = 1; k < curs.length; k++) { const y = useek(curs[k], x); if (y !== x) { v = y; ok = false; break; } }
+    if (v === Infinity) return true;
+    if (!ok) continue; v = x + 1;
+    if (whoOk && !whoOk.has(x % mult)) continue;
+    out.push(x); if (++got >= cap) return false;
+  }
+}
+const idfOf = (N, n) => Math.log(1 + (N - n + 0.5) / (n + 0.5));
+
+// ================= main =================
+const MAX_SECS = 24, SCAN_FULL = 6000, SLICES = 16, SLICE_CAP = 200;
 export async function searchText(env, url) {
-  const t0 = Date.now(); const P = url.searchParams;
+  const t0 = Date.now(), P = url.searchParams;
   const m = await manifest(env); if (!m) return null;
-  let q = (P.get('q') || '').trim(), phrase = P.get('phrase') === '1';
-  if (/^["“„].*["”]$/.test(q)) { phrase = true; q = q.slice(1, -1); }
-  const pref = P.get('pref') === '1';
-  const qw = words(q).slice(0, 12), lookup = [...new Set(qw.filter(w => w.length >= 2 && w.length <= 24))];
-  if (!lookup.length) return { text: [], more: false, meta: { note: 'query too short' } };
+  const q = (P.get('q') || '').trim(), pref = P.get('pref') === '1';
   const limit = Math.min(30, Math.max(1, +P.get('limit') || 10));
   let layer = P.get('layer') || 'all'; if (!['base', 'comm', 'all'].includes(layer)) layer = 'all';
-  // restrict by book / category
+  const sort = P.get('sort') === 'reading' || /^[bc]:/.test(P.get('after') || '') ? 'reading' : 'relevance', fuzzyOn = P.get('fuzzy') !== '0';
   const bs = (P.get('book') || '').split(',').filter(Boolean), cs = (P.get('cat') || '').split(',').filter(Boolean);
   let ranges = null;
   if (bs.length || cs.length) {
@@ -162,69 +368,164 @@ export async function searchText(env, url) {
   }
   const whoSet = (P.get('who') || '').split(',').filter(Boolean).map(w => m.whoByName[w]?.id).filter(Boolean);
   if ((P.get('who') || '') && !whoSet.length) return { text: [], more: false, meta: { note: 'no such commentator' } };
-  const after = P.get('after') || '', aKind = after.startsWith('c:') ? 'comm' : 'base', aVal = +after.slice(2) || 0;
-  const layers = layer === 'all' ? (aKind === 'comm' ? ['comm'] : ['base', 'comm']) : [layer];
-  const out = []; let more = false, next = '', fetched = 0, cand = 0;
-  for (const L of layers) {
-    const r = await runLayer(env, m, L, lookup, qw, phrase, pref, ranges, whoSet, after && L === aKind ? aVal : 0, limit - out.length, MAX_SECS - fetched);
-    fetched += r.fetched; cand += r.cand; out.push(...r.hits);
-    if (r.more) { more = true; next = (L === 'comm' ? 'c:' : 'b:') + r.next; break; }
+  const parsed = parseQuery(q, P);
+  if (!parsed.units.length) return { text: [], more: false, meta: { note: 'query too short' } };
+  const layers = layer === 'all' ? ['base', 'comm'] : [layer];
+  const ctx = { env, m, P, limit, pref, layers, ranges, whoSet, sort, after: P.get('after') || '', prior: await priorOf(env, m), secs: 0, cand: 0 };
+  const exp = [];                                                      // expansions {from,to:[..]}
+  // 1. build the query units (Latin words -> Hebrew terms)
+  const translit = [];
+  for (const u of parsed.units) for (const s of u.slots) {
+    if (s.lat) { const hs = await translitTerms(env, m, s.lat, layers); s.alts = new Map(hs.map(h => [h.t, 0])); s.tr = s.lat; if (hs.length) translit.push(disp(hs[0].t)); }
+    else { s.alts = new Map([[s.w, 0]]); if (s.w.length < 2 || s.w.length > 24) s.noIdx = true; }
   }
-  return { text: out, more, next, meta: { v: m.v, ms: Date.now() - t0, cand, secs: fetched, words: qw.length } };
+  const spec = { units: parsed.units, excl: new Set(parsed.excl), near: parsed.near, pref };
+  const out = { text: [], more: false, next: '' };
+  let res = await runSpec(ctx, spec);
+  let exact = res.hits.length, fuzzyUsed = false, suggest = [];
+  // 2. misspelling tolerance: words with <=2 hits get dictionary expansions; exact results always rank first
+  if (fuzzyOn && res.hits.length < limit && !ctx.after) {
+    const cand = []; for (const u of spec.units) for (const s of u.slots) if (!s.noIdx && !s.wild) cand.push(s);
+    const anyLow = cand.some(s => s.df <= 2), lows = cand.filter(s => s.df <= 2 || (!anyLow && s.df <= 300));   // typo-like words get the full expansion; if none is rare, common-ish words only get spelling variants
+    const best = new Map(), lowSet = new Set();
+    await Promise.all(lows.map(async s => {
+      const base = s.alts.size ? [...s.alts.keys()][0] : ''; if (!base) return; const low = s.df <= 2; if (low) lowSet.add(s);
+      const cs = await fuzzyTerms(env, m, base, layers, spec.units.length > 1 ? 4 : 6, !low);   // rare/unknown word: full edit-distance expansion; common word: only spelling (ktiv) variants of the same skeleton
+      if (cs.length) best.set(s, cs);
+    }));
+    if (best.size) {
+      for (const [s, cs] of best) { cs.forEach((c, ci) => s.alts.set(c.t, 1 + ci)); exp.push({ from: disp([...s.alts.keys()][0]), to: cs.map(c => disp(c.t)), kind: lowSet.has(s) ? 'typo' : 'variant' }); }
+      const r2 = await runSpec(ctx, spec); fuzzyUsed = true;
+      const hk = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || ''), seen = new Set(res.hits.map(hk));
+      const extra = r2.hits.filter(h => !seen.has(hk(h)));
+      res = { hits: res.hits.concat(extra.filter(h => h.fuzzy).sort((a, b) => b.score - a.score)).slice(0, limit), more: r2.more, next: r2.next, cand: r2.cand };
+      const sq = unitsToQuery(spec, parsed, best, lowSet);
+      if (sq && exact < 3 && lowSet.size) suggest.push({ q: sq, why: 'spelling: ' + [...best].filter(([s]) => lowSet.has(s)).map(([s, cs]) => disp([...s.alts.keys()][0]) + ' → ' + disp(cs[0].t)).join(', ') });
+    }
+  }
+  // 3. phrase from memory with one wrong word: drop/wildcard one word
+  let relaxed = false;
+  if (fuzzyOn && res.hits.length === 0 && !ctx.after) {
+    const flat = []; spec.units.forEach((u, ui) => u.slots.forEach((s, si) => { if (!s.noIdx) flat.push([ui, si]); }));
+    const total = spec.units.reduce((a, u) => a + u.slots.length, 0);
+    if (total >= 3) {
+      const all = [];
+      for (const [ui, si] of flat.slice(0, 8)) {
+        const u2 = spec.units.map((u, i) => i !== ui ? u : (u.ph ? { ...u, slots: u.slots.map((s, j) => j === si ? { wild: true, alts: new Map(), df: 0 } : s) } : null)).filter(Boolean);
+        if (!u2.length) continue;
+        const r3 = await runSpec(ctx, { ...spec, units: u2 }); const miss = spec.units[ui].slots[si]; const mw = miss.w || [...miss.alts.keys()][0];
+        for (const h of r3.hits) all.push({ ...h, relaxed: true, missing: mw });
+        if (all.length >= limit) break;
+      }
+      if (all.length) { relaxed = true; all.sort((a, b) => b.score - a.score); res = { hits: all.slice(0, limit), more: false, next: '', cand: res.cand }; }
+    }
+  }
+  if (parsed.latin.length) { const hq = unitsToQuery(spec, parsed, new Map(), new Set()); if (hq) suggest.unshift({ q: hq, why: 'transliteration' }); if (hq) translit.splice(0, translit.length, hq); }
+  return { text: res.hits, more: res.more, next: res.next || '', ...(suggest.length ? { suggest } : {}), meta: { v: m.v, ms: Date.now() - t0, cand: ctx.cand + 0, secs: (ctx.secsAll || 0) + ctx.secs, words: spec.units.reduce((a, u) => a + u.slots.length, 0), sort, ...(translit.length ? { translit: translit.join(' ') } : {}), ...(exp.length ? { expanded: exp } : {}), fuzzyUsed, ...(relaxed ? { relaxed: true } : {}) } };
+}
+function unitsToQuery(spec, parsed, best, lowSet) {
+  const w = s => { const b = lowSet.has(s) && best.get(s); return disp(b ? b[0].t : (s.w || [...s.alts.keys()][0] || '')); };
+  const parts = spec.units.map(u => u.ph && u.slots.length > 1 ? '"' + u.slots.map(w).join(' ') + '"' : u.slots.map(w).join(' ')).filter(Boolean);
+  for (const x of parsed.excl) parts.push('-' + x); if (parsed.near) parts.push('near:' + parsed.near);
+  return parts.join(' ');
 }
 
-async function runLayer(env, m, L, lookup, qw, phrase, pref, ranges, whoSet, from, want, secBudget) {
-  const comm = L === 'comm'; const fam = (comm ? 'c' : 'b') + (pref ? 'x' : ''); const mult = comm ? m.cm : 1;
-  const split = m.split[fam] || [];
-  const shards = await Promise.all(lookup.map(w => shard(env, m, fam, keyOf(w, split))));
-  const curs = lookup.map((w, i) => openTerm(shards[i], w));
-  if (curs.some(c => !c)) return { hits: [], more: false, fetched: 0, cand: 0 };
-  curs.sort((a, b) => a.count - b.count);
-  const rs = ranges ? ranges.map(([lo, hi]) => [lo * mult, hi * mult]) : [[0, Infinity]];
-  const hits = []; const docs = new Map(); let fetched = 0, cand = 0, last = from, moreFlag = false;
-  const bits = comm ? Math.log2(m.cm) : 0, whoOk = whoSet.length && comm ? new Set(whoSet) : null;
-  const get = async (book, sec) => { const key = book + '\0' + sec; if (!docs.has(key)) { docs.set(key, sectionDoc(env, book, sec)); fetched++; } return docs.get(key); };
-  let ri = 0, v = Math.max(from > 0 ? from + 1 : 0, rs[0][0]);
-  const verify = async list => {
-    const infos = list.map(val => { const gid = comm ? Math.floor(val / mult) : val; const loc = locate(m, gid); return { val, loc, cid: comm ? val % mult : 0 }; });
-    [...new Set(infos.map(i => i.loc.book + '\0' + i.loc.sec))].forEach(k => { const [bk, sc] = k.split('\0'); get(bk, sc); }); const res = [];
-    for (const i of infos) {
-      const doc = await get(i.loc.book, i.loc.sec); if (!doc) continue;
-      if (!comm) { const txt = doc.text.segments[i.loc.idx - 1]; const mt = txt && findMatch(txt, qw, phrase, pref); if (mt) res.push({ val: i.val, work: i.loc.book, sec: i.loc.sec, idx: i.loc.idx, kind: 'base', he: snippet(mt) }); }
-      else {
-        const w = m.whoById[i.cid]; if (!w) continue;
-        for (const cm of doc.commentary || []) { if (cm.who !== w.name) continue; for (const t of cm.seg[String(i.loc.idx)] || []) { const mt = findMatch(t, qw, phrase, pref); if (mt) { res.push({ val: i.val, work: i.loc.book, sec: i.loc.sec, idx: i.loc.idx, kind: 'comm', who: w.name, he: snippet(mt) }); break; } } }
-      }
+// open cursors for every slot of every unit for layer L; returns null if some slot has no postings
+async function openLayer(ctx, spec, L) {
+  const { env, m, pref } = ctx, comm = L === 'comm'; const fam = (comm ? 'c' : 'b'), famX = fam + 'x', N = comm ? (m.ncomm || m.segments * 3) : m.segments;
+  const curs = []; let dead = false;
+  for (const u of spec.units) {
+    let idf = 0;
+    for (const s of u.slots) {
+      if (s.wild) { idf += 0.2; continue; } if (s.noIdx) { idf += 0.4; continue; }
+      const c = s.alts.size ? await openSlot(env, m, fam, famX, s, pref) : null;
+      s['c' + L] = c ? c.count : 0; if (!c) { dead = true; idf += idfOf(N, 0); continue; }
+      idf += idfOf(N, c.count); curs.push(c);
     }
-    return res;
-  };
-  // leapfrog intersection over the lists (rarest first), in value order, restricted to ranges
-  const lead = curs[0]; let queue = [];
-  scan: while (ri < rs.length) {
-    const [lo, hi] = rs[ri]; v = Math.max(v, lo);
-    for (;;) {
-      let x = seek(lead, v); if (x >= hi) { ri++; break; }
-      let ok = true;
-      for (let k = 1; k < curs.length; k++) { const y = seek(curs[k], x); if (y !== x) { v = y === Infinity ? Infinity : y; ok = false; break; } }
-      if (v === Infinity) { ri = rs.length; break; }
-      if (!ok) continue;
-      v = x + 1;
-      if (whoOk && !whoOk.has(x % mult)) continue;
-      queue.push(x); cand++;
-      if (queue.length >= Math.max(want * 2, 8)) {
-        const res = await verify(queue); queue = [];
-        for (const r of res) { if (hits.length < want) hits.push(r); }
-        if (hits.length >= want) { last = hits[hits.length - 1].val; moreFlag = true; break scan; }
-        last = v - 1;
-        if (fetched >= secBudget || cand >= MAX_CAND) { moreFlag = true; break scan; }
+    (u.idf = u.idf || {})[L] = idf;
+  }
+  return dead || !curs.length ? null : curs;
+}
+function scanSeq(curs, rs, from, cap, mult, whoOk) {    // sequential scan in gid order; -> {vals, done}
+  const vals = []; let ri = 0;
+  for (; ri < rs.length; ri++) {
+    const [lo, hi] = rs[ri]; if (from + 1 >= hi) continue;
+    const before = vals.length; const done = scanRange(curs, Math.max(lo, from + 1), hi, cap - vals.length, mult, whoOk, vals);
+    if (!done) return { vals, done: false };
+  }
+  return { vals, done: true };
+}
+async function runSpec(ctx, spec) {
+  ctx.secsAll = (ctx.secsAll || 0) + (ctx.secs || 0); ctx.secs = 0;      // each pass has its own section-fetch budget
+  const { env, m, limit, layers, whoSet, sort } = ctx; const t = layers.slice(); const total = m.segments;
+  for (const u of spec.units) for (const s of u.slots) { s.df = 0; }
+  // slot df for fuzzy decisions = postings across considered layers
+  const lc = {}; for (const L of t) lc[L] = await openLayer(ctx, spec, L);
+  for (const u of spec.units) for (const s of u.slots) s.df = (t.includes('base') ? (s.cbase || 0) : 0) + (t.includes('comm') ? (s.ccomm || 0) : 0);
+  // fixed (already Hebrew-hand / translit) slots are not fuzzed again
+  const info = L => ({ mult: L === 'comm' ? m.cm : 1 });
+  const rs0 = L => { const mu = info(L).mult; return (ctx.ranges || [[0, total]]).map(([lo, hi]) => [lo * mu, hi * mu]); };
+  const whoOk = L => (L === 'comm' && whoSet.length) ? new Set(whoSet) : null;
+  const hits = []; let more = false, next = '';
+  if (sort === 'reading') {
+    const a = ctx.after, aKind = a.startsWith('c:') ? 'comm' : 'base', aVal = +a.slice(2) || 0; const order = t.filter(L => !a || (aKind === 'comm' ? L === 'comm' : true));
+    for (const L of order) {
+      const curs = lc[L]; if (!curs) continue; const mu = info(L).mult, pre = L === 'comm' ? 'c:' : 'b:'; let from = a && L === aKind ? aVal : -1;
+      for (;;) {
+        const want = limit - hits.length, cap = Math.max(want * 2, 8);
+        const { vals, done } = scanSeq(curs, rs0(L), from, cap, mu, whoOk(L)); ctx.cand += vals.length;
+        const got = await verify(ctx, spec, vals.map(v => ({ L, val: v }))); let extra = false;
+        for (const h of got) { if (hits.length < limit) hits.push(h); else { extra = true; break; } }
+        if (extra || (hits.length >= limit && !done)) { more = true; next = pre + hits[hits.length - 1].val; break; }
+        if (vals.length) from = vals[vals.length - 1];
+        if (done) break;
+        if (ctx.secs >= MAX_SECS) { more = true; next = pre + from; break; }
       }
+      if (more) break;
     }
+    hits.forEach(h => { delete h.val; });
+    return { hits, more, next, cand: ctx.cand };
   }
-  if (!moreFlag && queue.length) {
-    const res = await verify(queue);
-    for (const r of res) { if (hits.length < want) hits.push(r); else { moreFlag = true; break; } }
-    if (moreFlag) last = hits[hits.length - 1].val;
+  // relevance: gather a candidate pool per layer, order it by a cheap prior (length norm, #commentators), verify in batches against the text, rank by BM25+proximity+boosts
+  const pool = [];
+  for (const L of t) {
+    const curs = lc[L]; if (!curs) continue; const mu = info(L).mult, rs = rs0(L), cnt = Math.min(...curs.map(c => c.count));
+    let vals = [];
+    if (cnt <= SCAN_FULL) vals = scanSeq(curs, rs, -1, SCAN_FULL, mu, whoOk(L)).vals;
+    else {                                                     // very common words: sample SLICES evenly spaced windows over the corpus
+      const len = rs.reduce((a, r) => a + r[1] - r[0], 0), step = len / SLICES;
+      for (let k = 0; k < SLICES; k++) { let off = Math.floor(k * step), ri = 0; while (ri < rs.length - 1 && off >= rs[ri][1] - rs[ri][0]) { off -= rs[ri][1] - rs[ri][0]; ri++; } const lo = rs[ri][0] + off; scanRange(curs, lo, Math.min(rs[ri][1], lo + Math.max(step, 1)), SLICE_CAP, mu, whoOk(L), vals); }
+    }
+    ctx.cand += vals.length;
+    for (const v of vals) { const gid = L === 'comm' ? Math.floor(v / mu) : v, pr = ctx.prior ? ctx.prior[gid] : 0; const lq = pr & 15, pop = pr >> 4; pool.push({ L, val: v, pre: (L === 'base' ? 1.25 : 0.5) * (2.2 / (1.2 * (0.25 + 0.75 * Math.pow(2, lq / 1.6) / (m.avgdl || 20)) + 1)) * (1 + 0.025 * pop) }); }
   }
+  pool.sort((a, b) => b.pre - a.pre || a.val - b.val);
+  let k = ctx.after.startsWith('r:') ? +ctx.after.slice(2) || 0 : 0; const seen = new Set();
+  while (k < pool.length && hits.length < limit && ctx.secs < MAX_SECS) {
+    const batch = pool.slice(k, k + Math.max(limit + 2, 8)); k += batch.length;
+    for (const h of await verify(ctx, spec, batch)) hits.push(h);
+  }
+  hits.sort((a, b) => b.score - a.score);
+  more = k < pool.length; next = more ? 'r:' + k : '';
   hits.forEach(h => { delete h.val; });
-  return { hits, more: moreFlag, next: last, fetched, cand };
+  return { hits: hits.slice(0, Math.max(limit, 1)), more, next, cand: ctx.cand };
+}
+// verify candidates against the real section text; returns hits (with score, fuzzy, matched)
+async function verify(ctx, spec, items) {
+  const { env, m } = ctx; const docs = new Map(); let n = 0;
+  const infos = items.map(it => { const gid = it.L === 'comm' ? Math.floor(it.val / m.cm) : it.val; return { ...it, loc: locate(m, gid), gid, cid: it.L === 'comm' ? it.val % m.cm : 0 }; });
+  for (const i of infos) { const key = i.loc.book + '\0' + i.loc.sec; if (!docs.has(key)) { docs.set(key, sectionDoc(env, i.loc.book, i.loc.sec).catch(() => null)); n++; } }
+  ctx.secs += n; const res = [];
+  for (const i of infos) {
+    const doc = await docs.get(i.loc.book + '\0' + i.loc.sec); if (!doc) continue;
+    const pop = ctx.prior ? ctx.prior[i.gid] >> 4 : 0, X = { avgdl: m.avgdl || 20, pop };
+    const mk = (mt, extra) => { const h = { val: i.val, work: i.loc.book, sec: i.loc.sec, idx: i.loc.idx, kind: i.L === 'comm' ? 'comm' : 'base', ...extra, he: snippet(mt), score: Math.round(mt.score * 100) / 100, _fz: mt.fuzzy }; if (mt.fuzzy) { h.fuzzy = true; h.matched = mt.matched.map(disp); } return h; };
+    if (i.L === 'base') { const txt = doc.text.segments[i.loc.idx - 1]; const mt = txt && analyze(txt, spec, 'base', X); if (mt) res.push(mk(mt, {})); }
+    else {
+      const w = m.whoById[i.cid]; if (!w) continue; let bestMt = null;
+      for (const cm of doc.commentary || []) { if (cm.who !== w.name) continue; for (const t of cm.seg[String(i.loc.idx)] || []) { const mt = analyze(t, spec, 'comm', X); if (mt && (!bestMt || mt.score > bestMt.score)) bestMt = mt; } }
+      if (bestMt) res.push(mk(bestMt, { who: w.name }));
+    }
+  }
+  return res;
 }

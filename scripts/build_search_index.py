@@ -42,6 +42,22 @@ def keys_of(w):
         else: break
     return out
 
+SK_FOLD = {'ח': 'כ', 'ק': 'כ', 'ט': 'ת', 'ס': 'ש', 'ע': 'א'}   # confusable letters (MUST match worker/search.js skel())
+SK_DROP = set('ויאה')
+def skel(w):
+    """consonant skeleton: fold confusable letters, drop non-initial matres lectionis (ו י א ה), collapse doubled letters -> letter-code string chr(96+code)"""
+    o = []
+    for i, c in enumerate(w):
+        c = SK_FOLD.get(c, c)
+        if i and c in SK_DROP: continue
+        if o and o[-1] == c: continue
+        o.append(c)
+    return ''.join(chr(96 + CODE[c]) for c in o)
+def skel_keys(sk):
+    ks = [sk[:2]]
+    if len(sk) >= 3: ks += [sk[1:3], sk[0] + sk[2]]
+    return set(ks)
+
 def natkey(s): return [(0, int(p)) if p.isdigit() else (1, p) for p in re.findall(r'\d+|\D+', s)]
 
 def vint(n, out):
@@ -141,7 +157,8 @@ def cmd_merge(a):
         p['_off'] = off; off += n
     ver = a.version or time.strftime('%Y%m%d%H%M%S', time.gmtime())
     outdir = os.path.join(a.out, 'search', 'v' + ver)
-    stats = {}
+    stats = {}; dfs = {}
+    import numpy as np
     for fam in ('b', 'c'):
         ex = collections.defaultdict(lambda: array.array('Q')); xp = collections.defaultdict(lambda: array.array('Q'))
         for p in parts:
@@ -153,12 +170,24 @@ def cmd_merge(a):
                 else: vals = array.array('Q', ((((o + (v >> 10)) << bits) | wmap[v & 1023]) for v in vals))
                 ex[t].extend(vals)
                 for k in keys_of(t)[1:]: xp[k].extend(vals)
+        dfs[fam] = {t: len(v) for t, v in ex.items()}
+        if fam == 'b':                                        # prior.bin: per base segment 1 byte = log2(distinct terms) (4 bits) | #commentators (4 bits) -> BM25 length norm + popularity without reading text
+            cnt = np.zeros(off, dtype=np.uint16)
+            for t, v in ex.items(): cnt[np.frombuffer(v, dtype=np.uint64).astype(np.int64)] += 1
+            lenq = np.minimum(15, (1.6 * np.log2(cnt + 1.0)).astype(np.int64)).astype(np.uint8); n_dl = float(cnt.sum()) / max(1, off)
+        else:
+            top = sorted(ex, key=lambda t: -len(ex[t]))[:40]
+            pairs = np.unique(np.concatenate([np.frombuffer(ex[t], dtype=np.uint64) for t in top]).astype(np.int64))
+            pop = np.bincount(pairs >> bits, minlength=off).astype(np.int64)[:off]; n_pairs = int(len(pairs))
         # expanded index also contains the exact words themselves
         for t, v in ex.items(): xp[t].extend(v)
         for name, idx in ((fam, ex), (fam + 'x', xp)):
             stats[name] = write_family(outdir, name, idx)
         del ex, xp
-    manifest = {'schema': 1, 'v': 'v' + ver, 'built': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'cm': cm, 'segments': off,
+    prior = (lenq | (np.minimum(15, pop) << 4).astype(np.uint8)).astype(np.uint8)
+    open(os.path.join(outdir, 'prior.bin'), 'wb').write(prior.tobytes())
+    stats['dict'] = write_dict(outdir, dfs)
+    manifest = {'schema': 2, 'v': 'v' + ver, 'avgdl': round(n_dl, 2), 'ncomm': n_pairs, 'built': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'cm': cm, 'segments': off,
                 'who': sorted(whos.values(), key=lambda w: w['id']), 'books': books, 'split': {k: v['split'] for k, v in stats.items()}}
     json.dump(manifest, open(os.path.join(a.out, 'search', 'manifest.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     tot = sum(v['bytes'] for v in stats.values())
@@ -185,6 +214,30 @@ def write_family(outdir, fam, idx, limit=300_000):
     flush(); os.remove(tmp)
     json.dump(loc, open(os.path.join(outdir, fam + '.loc.json'), 'w'), separators=(',', ':'))
     return {'files': len(groups), 'bytes': total, 'terms': nterms, 'max': mx, 'split': sorted(split), 'packs': pack}
+
+def write_dict(outdir, dfs, mindf=2):
+    """fuzzy dictionary: every term with df>=mindf is listed under up to 3 keys of its consonant skeleton (first two letters, letters 2-3, letters 1+3) so that one edit in the
+    first letters is still reachable. Shard text: one line per skeleton `skel|term,dfb,dfc;term,dfb,dfc...` (letter codes chr(96+code)); packed like the posting shards."""
+    db, dc = dfs['b'], dfs['c']; groups = collections.defaultdict(lambda: collections.defaultdict(list)); n = 0
+    for t in set(db) | set(dc):
+        b, c = db.get(t, 0), dc.get(t, 0)
+        if b + c < mindf: continue
+        sk = skel(t)
+        if len(sk) < 2: continue
+        enc = ''.join(chr(96 + CODE[x]) for x in t); n += 1
+        for k in skel_keys(sk): groups[k][sk].append(f'{enc},{b},{c}')
+    os.makedirs(os.path.join(outdir, 'd'), exist_ok=True)
+    loc = {}; pack = 0; cur = bytearray(); total = 0; mx = 0
+    def flush():
+        nonlocal pack, cur
+        if cur: open(os.path.join(outdir, 'd', f'p{pack}.bin'), 'wb').write(cur); pack += 1; cur = bytearray()
+    for k in sorted(groups):
+        data = ''.join(f'{sk}|{";".join(sorted(ts))}\n' for sk, ts in sorted(groups[k].items())).encode()
+        if cur and len(cur) + len(data) > PACK: flush()
+        loc[k] = [pack, len(cur), len(data)]; cur += data; total += len(data); mx = max(mx, len(data))
+    flush()
+    json.dump(loc, open(os.path.join(outdir, 'd.loc.json'), 'w'), separators=(',', ':'))
+    return {'files': len(groups), 'bytes': total, 'terms': n, 'max': mx, 'split': [], 'packs': pack}
 
 # ---------------------------------------------------------------- plan / r2
 def r2_api():
