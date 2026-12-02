@@ -1,8 +1,9 @@
 // Evaluation harness: node tests/search_eval.mjs <worker/search.js> <index dir containing search/> <queries.json> [out.json] [extra query string, e.g. sort=reading]
 // Section texts come from a caching R2 proxy on 127.0.0.1:8765 (see docs/reports/search-v2.md) or a local dir in R2_DIR.
-import fs from 'node:fs'; import path from 'node:path';
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import path from 'node:path';
 const [mod, idx, qfile, outfile, extra] = process.argv.slice(2);
-const { searchText, words } = await import(path.resolve(mod));
+const LIVE = process.env.LIVE;   // e.g. LIVE=https://torah-world.yosefrosner39.workers.dev -> query the deployed worker instead of the module
+const { searchText: st, words } = await import(path.resolve(mod)); const searchText = LIVE ? async (_env, url) => { for (let i = 0; i < 3; i++) { try { return JSON.parse(execFileSync('curl', ['-s', '-m', '30', LIVE + url.pathname + url.search], { maxBuffer: 1e8 }).toString()); } catch (e) { console.error("LIVE ERR", String(e).slice(0, 200)); } } return { text: [] }; } : st;
 const W = words || (s => s.replace(/<[^>]*>/g, '').replace(/[֑-ׇ]/g, '').replace(/[ךםןףץ]/g, c => ({ 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }[c])).replace(/[^א-ת]+/g, ' ').trim().split(' '));
 const env = { R2: { async get(k, opt) {
   let b;
