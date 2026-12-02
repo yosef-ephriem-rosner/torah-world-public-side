@@ -411,7 +411,7 @@ export async function searchText(env, url) {
       const hk = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || ''), seen = new Set(res.hits.map(hk));
       const extra = r2.hits.filter(h => !seen.has(hk(h)) && h.fuzzy);
       let merged;
-      const demote = spec.units.length > 1 && [...lowSet].some(s => s.df <= 2);
+      const demote = spec.units.length > 1 && lowSet.size > 0;
       if (demote) {                                                          // multiword query with a rare word that has a far more frequent 1-edit neighbour: probably a typo -> exact hits demoted, fuzzy hits un-penalised, ranked together by score
         merged = res.hits.map(h => ({ ...h, score: Math.round(h.score * 50) / 100 })).concat(extra.map(h => ({ ...h, score: Math.round(h.score / 0.55 * 100) / 100 }))).sort((a, b) => b.score - a.score);
       } else merged = res.hits.concat(extra.sort((a, b) => b.score - a.score));   // exact first, then fuzzy
