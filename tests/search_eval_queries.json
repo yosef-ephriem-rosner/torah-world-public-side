@@ -1,0 +1,1789 @@
+[
+{
+"type": "exact-phrase",
+"q": "לקרות קריאת שמע",
+"expect": [
+"mishnah-berakhot/2/8"
+],
+"must": [
+"לקרות",
+"קריאת",
+"שמע"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"ביסורינ שנאמר וה חפצ\"",
+"expect": [
+"bavli-berakhot/5a/11"
+],
+"must": [
+"ביסורינ",
+"שנאמר",
+"וה",
+"חפצ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "אמות ואמ הוציא",
+"expect": [
+"halakhah-mishneh-torah-sabbath/15/1"
+],
+"must": [
+"אמות",
+"ואמ",
+"הוציא"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"ויהי בדרכ במלונ\"",
+"expect": [
+"tanakh-exodus/4/24"
+],
+"must": [
+"ויהי",
+"בדרכ",
+"במלונ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "תשלומי ארבעה וחמשה גנב",
+"expect": [
+"mishnah-bava-kamma/7/5"
+],
+"must": [
+"תשלומי",
+"ארבעה",
+"וחמשה",
+"גנב"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"בקול יהוה אלהיכ\"",
+"expect": [
+"tanakh-deuteronomy/28/45"
+],
+"must": [
+"בקול",
+"יהוה",
+"אלהיכ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "יהודה אומר אמ",
+"expect": [
+"mishnah-berakhot/6/4"
+],
+"must": [
+"יהודה",
+"אומר",
+"אמ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"ימחצ וידו תרפינה\"",
+"expect": [
+"tanakh-job/5/18"
+],
+"must": [
+"ימחצ",
+"וידו",
+"תרפינה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "ואל מי מקדשימ תפנה",
+"expect": [
+"tanakh-job/5/1"
+],
+"must": [
+"ואל",
+"מי",
+"מקדשימ",
+"תפנה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"בבהמה אכול תאכל\"",
+"expect": [
+"midrash-bereshit-rabbah/16/6"
+],
+"must": [
+"בבהמה",
+"אכול",
+"תאכל"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "עצמו ונראה ככורע",
+"expect": [
+"halakhah-mishneh-torah-prayer-and-the-priestly-blessing/5/12"
+],
+"must": [
+"עצמו",
+"ונראה",
+"ככורע"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"התאנפ בי על\"",
+"expect": [
+"tanakh-deuteronomy/4/21"
+],
+"must": [
+"התאנפ",
+"בי",
+"על"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "תראה צוחק ואל תראה",
+"expect": [
+"tosefta-berakhot/2/21"
+],
+"must": [
+"תראה",
+"צוחק",
+"ואל",
+"תראה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"האילנ יורדינ למטה\"",
+"expect": [
+"tosefta-berakhot/2/8"
+],
+"must": [
+"האילנ",
+"יורדינ",
+"למטה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "לעשות זכרימ כנקבות נאמר",
+"expect": [
+"bavli-sanhedrin/75a/17"
+],
+"must": [
+"לעשות",
+"זכרימ",
+"כנקבות",
+"נאמר"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"בעו מינכ דתננ\"",
+"expect": [
+"bavli-kiddushin/25a/4"
+],
+"must": [
+"בעו",
+"מינכ",
+"דתננ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "זה חלק אדמ",
+"expect": [
+"tanakh-job/27/13"
+],
+"must": [
+"זה",
+"חלק",
+"אדמ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"עלי גלדי ועללתי\"",
+"expect": [
+"tanakh-job/16/15"
+],
+"must": [
+"עלי",
+"גלדי",
+"ועללתי"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "ובחרשת עצ לעשות",
+"expect": [
+"tanakh-exodus/35/33"
+],
+"must": [
+"ובחרשת",
+"עצ",
+"לעשות"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"מברכ אלא אחת היה\"",
+"expect": [
+"tosefta-berakhot/6/15"
+],
+"must": [
+"מברכ",
+"אלא",
+"אחת",
+"היה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "רבי יוסה בעי הוה",
+"expect": [
+"yerushalmi-berakhot/2.1/11"
+],
+"must": [
+"רבי",
+"יוסה",
+"בעי",
+"הוה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"ויתפלל והוא צריכ לנקביו\"",
+"expect": [
+"tosefta-berakhot/2/18"
+],
+"must": [
+"ויתפלל",
+"והוא",
+"צריכ",
+"לנקביו"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "להלכ לפניו כדי שיזרקנה",
+"expect": [
+"halakhah-mishneh-torah-prayer-and-the-priestly-blessing/4/9"
+],
+"must": [
+"להלכ",
+"לפניו",
+"כדי",
+"שיזרקנה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"באכה ספרה הר הקדמ\"",
+"expect": [
+"tanakh-genesis/10/30"
+],
+"must": [
+"באכה",
+"ספרה",
+"הר",
+"הקדמ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "ברגלימ מגלות אמ דרכ",
+"expect": [
+"halakhah-mishneh-torah-prayer-and-the-priestly-blessing/5/5"
+],
+"must": [
+"ברגלימ",
+"מגלות",
+"אמ",
+"דרכ"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"ואת הארודי ואת\"",
+"expect": [
+"tanakh-genesis/10/18"
+],
+"must": [
+"ואת",
+"הארודי",
+"ואת"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "משבית הסיטרא אחרא לגמרי",
+"expect": [
+"kabbalah-derech-etz-chayim-ramchal/1/26"
+],
+"must": [
+"משבית",
+"הסיטרא",
+"אחרא",
+"לגמרי"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"זרע ברוכי יהוה\"",
+"expect": [
+"tanakh-isaiah/65/23"
+],
+"must": [
+"זרע",
+"ברוכי",
+"יהוה"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "ויצא עליו שמ אסופי",
+"expect": [
+"bavli-kiddushin/73b/7"
+],
+"must": [
+"ויצא",
+"עליו",
+"שמ",
+"אסופי"
+],
+"contig": true
+},
+{
+"type": "exact-phrase",
+"q": "\"אביו אפ על גב\"",
+"expect": [
+"bavli-sanhedrin/71a/5"
+],
+"must": [
+"אביו",
+"אפ",
+"על",
+"גב"
+],
+"contig": true
+},
+{
+"type": "rare-word",
+"q": "ובאפילה",
+"expect": [
+"kabbalah-derech-etz-chayim-ramchal/1/13"
+],
+"must": [
+"ובאפילה"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "השכחימ",
+"expect": [
+"tanakh-isaiah/65/11"
+],
+"must": [
+"השכחימ"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "מעבדתכמ",
+"expect": [
+"tanakh-exodus/5/11"
+],
+"must": [
+"מעבדתכמ"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "מערובי",
+"expect": [
+"chasidut-avodat-yisrael/21.1/3"
+],
+"must": [
+"מערובי"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "ומדתי",
+"expect": [
+"tanakh-isaiah/65/7"
+],
+"must": [
+"ומדתי"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "גריזמתה",
+"expect": [
+"yerushalmi-berakhot/6.5/5"
+],
+"must": [
+"גריזמתה"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "כמנשיא",
+"expect": [
+"bavli-shabbat/144b/4"
+],
+"must": [
+"כמנשיא"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "ויסתמומ",
+"expect": [
+"tanakh-genesis/26/18"
+],
+"must": [
+"ויסתמומ"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "יפרצני",
+"expect": [
+"tanakh-job/16/14"
+],
+"must": [
+"יפרצני"
+],
+"contig": false
+},
+{
+"type": "rare-word",
+"q": "השוית",
+"expect": [
+"halakhah-mishneh-torah-prayer-and-the-priestly-blessing/5/9"
+],
+"must": [
+"השוית"
+],
+"contig": false
+},
+{
+"type": "misspelled-sub",
+"q": "שכינש",
+"expect": [
+"bavli-sanhedrin/17a/1"
+],
+"must": [
+"שכינה"
+],
+"contig": false
+},
+{
+"type": "misspelled-swap",
+"q": "תמיב",
+"expect": [
+"bavli-shabbat/144b/13"
+],
+"must": [
+"מתיב"
+],
+"contig": false
+},
+{
+"type": "misspelled-del",
+"q": "אהימ בציונ",
+"expect": [
+"bavli-berakhot/64a/11"
+],
+"must": [
+"אלהימ",
+"בציונ"
+],
+"contig": true
+},
+{
+"type": "misspelled-first",
+"q": "יכלכלה",
+"expect": [
+"halakhah-mishneh-torah-sabbath/25/16"
+],
+"must": [
+"הכלכלה"
+],
+"contig": false
+},
+{
+"type": "misspelled-ins",
+"q": "שככה לו ברייות",
+"expect": [
+"tosefta-berakhot/6/4"
+],
+"must": [
+"שככה",
+"לו",
+"בריות"
+],
+"contig": true
+},
+{
+"type": "misspelled-sub",
+"q": "סמפונות יהשה",
+"expect": [
+"bavli-bava-metzia/20a/6"
+],
+"must": [
+"סמפונות",
+"יעשה"
+],
+"contig": false
+},
+{
+"type": "misspelled-swap",
+"q": "נשאמר",
+"expect": [
+"bavli-kiddushin/41a/1"
+],
+"must": [
+"שנאמר"
+],
+"contig": false
+},
+{
+"type": "misspelled-del",
+"q": "וגיע",
+"expect": [
+"mishnah-berakhot/2/1"
+],
+"must": [
+"והגיע"
+],
+"contig": false
+},
+{
+"type": "misspelled-first",
+"q": "רתכמ בעמימ ונשארתמ",
+"expect": [
+"tanakh-deuteronomy/4/27"
+],
+"must": [
+"אתכמ",
+"בעמימ",
+"ונשארתמ"
+],
+"contig": true
+},
+{
+"type": "misspelled-ins",
+"q": "יאאמרו",
+"expect": [
+"tanakh-exodus/4/1"
+],
+"must": [
+"יאמרו"
+],
+"contig": false
+},
+{
+"type": "misspelled-sub",
+"q": "ויגט אברהמ",
+"expect": [
+"tanakh-genesis/21/34"
+],
+"must": [
+"ויגר",
+"אברהמ"
+],
+"contig": true
+},
+{
+"type": "misspelled-swap",
+"q": "אבשוה אל",
+"expect": [
+"tanakh-psalms/25/2"
+],
+"must": [
+"אבושה",
+"אל"
+],
+"contig": false
+},
+{
+"type": "misspelled-del",
+"q": "אסוי",
+"expect": [
+"bavli-kiddushin/73b/3"
+],
+"must": [
+"אסופי"
+],
+"contig": false
+},
+{
+"type": "misspelled-first",
+"q": "עבדלות",
+"expect": [
+"chasidut-avodat-yisrael/89.1/7"
+],
+"must": [
+"הבדלות"
+],
+"contig": false
+},
+{
+"type": "misspelled-ins",
+"q": "קרא אשיננו",
+"expect": [
+"bavli-sanhedrin/71a/13"
+],
+"must": [
+"קרא",
+"איננו"
+],
+"contig": true
+},
+{
+"type": "misspelled-sub",
+"q": "ודתכת",
+"expect": [
+"halakhah-mishneh-torah-foundations-of-the-torah/4/6"
+],
+"must": [
+"ומתכת"
+],
+"contig": false
+},
+{
+"type": "misspelled-swap",
+"q": "הקומט את",
+"expect": [
+"halakhah-mishneh-torah-sabbath/11/7"
+],
+"must": [
+"הקוטמ",
+"את"
+],
+"contig": true
+},
+{
+"type": "misspelled-del",
+"q": "מניימ",
+"expect": [
+"tanakh-proverbs/3/15"
+],
+"must": [
+"מפניימ"
+],
+"contig": false
+},
+{
+"type": "misspelled-first",
+"q": "שוראו",
+"expect": [
+"tanakh-isaiah/8/12"
+],
+"must": [
+"מוראו"
+],
+"contig": false
+},
+{
+"type": "misspelled-ins",
+"q": "והאורודת ההמ",
+"expect": [
+"kabbalah-derech-etz-chayim-ramchal/1/7"
+],
+"must": [
+"והאורות",
+"ההמ"
+],
+"contig": false
+},
+{
+"type": "misspelled-sub",
+"q": "בינייהו דאתש",
+"expect": [
+"bavli-shabbat/144b/11"
+],
+"must": [
+"בינייהו",
+"דאתי"
+],
+"contig": true
+},
+{
+"type": "misspelled-swap",
+"q": "היימת",
+"expect": [
+"tanakh-deuteronomy/28/62"
+],
+"must": [
+"הייתמ"
+],
+"contig": false
+},
+{
+"type": "misspelled-del",
+"q": "בצדתי החזקתי ולא",
+"expect": [
+"tanakh-job/27/6"
+],
+"must": [
+"בצדקתי",
+"החזקתי",
+"ולא"
+],
+"contig": true
+},
+{
+"type": "misspelled-first",
+"q": "קנשברו ונוקשו",
+"expect": [
+"tanakh-isaiah/8/15"
+],
+"must": [
+"ונשברו",
+"ונוקשו"
+],
+"contig": false
+},
+{
+"type": "misspelled-ins",
+"q": "שהיהפכ",
+"expect": [
+"midrash-bereshit-rabbah/20/2"
+],
+"must": [
+"שהיפכ"
+],
+"contig": false
+},
+{
+"type": "misspelled-sub",
+"q": "אתפיכ",
+"expect": [
+"tanakh-deuteronomy/28/18"
+],
+"must": [
+"אלפיכ"
+],
+"contig": false
+},
+{
+"type": "misspelled-swap",
+"q": "בשתב מפני",
+"expect": [
+"halakhah-mishneh-torah-sabbath/11/3"
+],
+"must": [
+"בשבת",
+"מפני"
+],
+"contig": true
+},
+{
+"type": "misspelled-del",
+"q": "ולהרת",
+"expect": [
+"tanakh-exodus/35/34"
+],
+"must": [
+"ולהורת"
+],
+"contig": false
+},
+{
+"type": "misspelled-first",
+"q": "עהאדמ",
+"expect": [
+"halakhah-mishneh-torah-repentance/6/2"
+],
+"must": [
+"שהאדמ"
+],
+"contig": false
+},
+{
+"type": "misspelled-ins",
+"q": "כליהו",
+"expect": [
+"mishnah-bava-kamma/10/3"
+],
+"must": [
+"כליו"
+],
+"contig": false
+},
+{
+"type": "misspelled-sub",
+"q": "לעוכי",
+"expect": [
+"tanakh-psalms/25/11"
+],
+"must": [
+"לעוני"
+],
+"contig": false
+},
+{
+"type": "misspelled-swap",
+"q": "והוכתב בכל",
+"expect": [
+"halakhah-mishneh-torah-sabbath/11/10"
+],
+"must": [
+"והכותב",
+"בכל"
+],
+"contig": false
+},
+{
+"type": "misspelled-del",
+"q": "טוב וביומ הכפורמ",
+"expect": [
+"tosefta-berakhot/3/12"
+],
+"must": [
+"טוב",
+"וביומ",
+"הכפורימ"
+],
+"contig": true
+},
+{
+"type": "misspelled-first",
+"q": "זכלימ",
+"expect": [
+"halakhah-mishneh-torah-sabbath/15/2"
+],
+"must": [
+"בכלימ"
+],
+"contig": false
+},
+{
+"type": "misspelled-ins",
+"q": "ההמ לא תרגיסע",
+"expect": [
+"tanakh-deuteronomy/28/65"
+],
+"must": [
+"ההמ",
+"לא",
+"תרגיע"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "לנצריי בריתו",
+"expect": [
+"tanakh-psalms/25/10"
+],
+"must": [
+"לנצרי",
+"בריתו"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "הומקבל למצוה",
+"expect": [
+"kabbalah-derech-etz-chayim-ramchal/2/8"
+],
+"must": [
+"המקבל",
+"למצוה"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "תשכיב לא",
+"expect": [
+"tanakh-proverbs/3/24"
+],
+"must": [
+"תשכב",
+"לא"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "יונוה ורבי",
+"expect": [
+"yerushalmi-berakhot/6.5/4"
+],
+"must": [
+"יונה",
+"ורבי"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "מרישא דיענינא",
+"expect": [
+"bavli-berakhot/5a/4"
+],
+"must": [
+"מרישא",
+"דענינא"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "תראה לוהבינ",
+"expect": [
+"kabbalah-derech-etz-chayim-ramchal/2/37"
+],
+"must": [
+"תראה",
+"להבינ"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "יחזקיאל לח",
+"expect": [
+"halakhah-mishneh-torah-prayer-and-the-priestly-blessing/13/16"
+],
+"must": [
+"יחזקאל",
+"לח"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "רעיי יצחק",
+"expect": [
+"tanakh-genesis/26/20"
+],
+"must": [
+"רעי",
+"יצחק"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "איינו יודע",
+"expect": [
+"bavli-kiddushin/41a/12"
+],
+"must": [
+"אינו",
+"יודע"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "אוו שלוה",
+"expect": [
+"mishnah-bava-kamma/10/6"
+],
+"must": [
+"או",
+"שלוה"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "היבינ דרכו",
+"expect": [
+"tanakh-proverbs/14/8"
+],
+"must": [
+"הבינ",
+"דרכו"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "ותרומת מעישר",
+"expect": [
+"bavli-bava-metzia/55b/3"
+],
+"must": [
+"ותרומת",
+"מעשר"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "יריא יהוה",
+"expect": [
+"tanakh-proverbs/14/2"
+],
+"must": [
+"ירא",
+"יהוה"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "על חיכמ",
+"expect": [
+"halakhah-mishneh-torah-foundations-of-the-torah/7/1"
+],
+"must": [
+"על",
+"חכמ"
+],
+"contig": true
+},
+{
+"type": "ktiv-variant",
+"q": "אליהמ זאות",
+"expect": [
+"tanakh-isaiah/28/12"
+],
+"must": [
+"אליהמ",
+"זאת"
+],
+"contig": true
+},
+{
+"type": "multiword-and",
+"q": "הצדיק ובפרט כתיב",
+"expect": [
+"chasidut-avodat-yisrael/77.1/1"
+],
+"must": [
+"הצדיק",
+"ובפרט",
+"כתיב"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "שאינ מעכבות אומרת",
+"expect": [
+"yerushalmi-berakhot/2.1/2"
+],
+"must": [
+"שאינ",
+"מעכבות",
+"אומרת"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "טבוח חמרכ מלפניכ",
+"expect": [
+"tanakh-deuteronomy/28/31"
+],
+"must": [
+"טבוח",
+"חמרכ",
+"מלפניכ"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "באחינו כיתות שונות",
+"expect": [
+"kabbalah-derech-etz-chayim-ramchal/2/30"
+],
+"must": [
+"באחינו",
+"כיתות",
+"שונות"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "אופר חוילה",
+"expect": [
+"tanakh-genesis/10/29"
+],
+"must": [
+"אופר",
+"חוילה"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "ויהי ויאמר",
+"expect": [
+"tanakh-genesis/21/22"
+],
+"must": [
+"ויהי",
+"ויאמר"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "חייכ לילה",
+"expect": [
+"tanakh-deuteronomy/28/66"
+],
+"must": [
+"חייכ",
+"לילה"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "מכאנ דכתיב",
+"expect": [
+"bavli-berakhot/64a/6"
+],
+"must": [
+"מכאנ",
+"דכתיב"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "ערער דמאי פחות",
+"expect": [
+"bavli-kiddushin/73b/13"
+],
+"must": [
+"ערער",
+"דמאי",
+"פחות"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "והאדמ רבות לרוח",
+"expect": [
+"halakhah-mishneh-torah-foundations-of-the-torah/4/3"
+],
+"must": [
+"והאדמ",
+"רבות",
+"לרוח"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "העמימ אלהימ",
+"expect": [
+"tanakh-deuteronomy/6/14"
+],
+"must": [
+"העמימ",
+"אלהימ"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "ואינ קריאת",
+"expect": [
+"bavli-berakhot/16a/18"
+],
+"must": [
+"ואינ",
+"קריאת"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "בתחומ וראיתי",
+"expect": [
+"bavli-sanhedrin/71a/20"
+],
+"must": [
+"בתחומ",
+"וראיתי"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "בעיני יהוה",
+"expect": [
+"tanakh-exodus/5/21"
+],
+"must": [
+"בעיני",
+"יהוה"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "כלמטה כלמטה כלמעלה",
+"expect": [
+"bavli-sanhedrin/75a/18"
+],
+"must": [
+"כלמטה",
+"כלמטה",
+"כלמעלה"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "תאנימ וחכמימ",
+"expect": [
+"mishnah-berakhot/6/8"
+],
+"must": [
+"תאנימ",
+"וחכמימ"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "בשכרנ בעושינ ואידי",
+"expect": [
+"bavli-berakhot/16a/17"
+],
+"must": [
+"בשכרנ",
+"בעושינ",
+"ואידי"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "והזמנימ ובית מתפלל",
+"expect": [
+"tosefta-berakhot/3/13"
+],
+"must": [
+"והזמנימ",
+"ובית",
+"מתפלל"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "שתכלה שיתפלל כלומ",
+"expect": [
+"halakhah-mishneh-torah-prayer-and-the-priestly-blessing/4/11"
+],
+"must": [
+"שתכלה",
+"שיתפלל",
+"כלומ"
+],
+"contig": false
+},
+{
+"type": "multiword-and",
+"q": "מעלה בסוד",
+"expect": [
+"kabbalah-derech-etz-chayim-ramchal/1/34"
+],
+"must": [
+"מעלה",
+"בסוד"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "לא פלאי אפ כי",
+"expect": [
+"musar-iggeret-haramban/1/4"
+],
+"must": [
+"לא",
+"אפ",
+"כי"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"החרש לזרע בור וישדד\"",
+"expect": [
+"tanakh-isaiah/28/24"
+],
+"must": [
+"החרש",
+"לזרע",
+"וישדד"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"לירד המדרש את פניו\"",
+"expect": [
+"mishnah-berakhot/4/5"
+],
+"must": [
+"לירד",
+"את",
+"פניו"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "אל אל שלי אלהימ",
+"expect": [
+"tanakh-job/5/8"
+],
+"must": [
+"אל",
+"אל",
+"אלהימ"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"יאמר אעשה אברור ששה\"",
+"expect": [
+"bavli-sanhedrin/17a/5"
+],
+"must": [
+"אעשה",
+"אברור",
+"ששה"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"מבני עבד אדמ וגמ\"",
+"expect": [
+"bavli-berakhot/64a/1"
+],
+"must": [
+"מבני",
+"עבד",
+"אדמ"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "נקל ותרתינ שנינ מלכ",
+"expect": [
+"bavli-berakhot/64a/4"
+],
+"must": [
+"ותרתינ",
+"שנינ",
+"מלכ"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"על הדבר בבתי כניסיות\"",
+"expect": [
+"yerushalmi-berakhot/2.1/17"
+],
+"must": [
+"על",
+"בבתי",
+"כניסיות"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"גדלת ונאמנות אשר רעימ\"",
+"expect": [
+"tanakh-deuteronomy/28/59"
+],
+"must": [
+"גדלת",
+"ונאמנות",
+"רעימ"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "עמנו רעה כאשר גנב",
+"expect": [
+"tanakh-genesis/26/29"
+],
+"must": [
+"עמנו",
+"רעה",
+"כאשר"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"בזרעכ כל דעתו הארצ\"",
+"expect": [
+"tanakh-genesis/26/4"
+],
+"must": [
+"בזרעכ",
+"כל",
+"הארצ"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"הפת שהפת טפלה רב\"",
+"expect": [
+"mishnah-berakhot/6/7"
+],
+"must": [
+"הפת",
+"שהפת",
+"טפלה"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "עונינ והנה אחר כותי",
+"expect": [
+"tosefta-berakhot/3/26"
+],
+"must": [
+"עונינ",
+"אחר",
+"כותי"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"היו בני בסעדתנ בלבד\"",
+"expect": [
+"halakhah-mishneh-torah-prayer-and-the-priestly-blessing/5/8"
+],
+"must": [
+"היו",
+"בסעדתנ",
+"בלבד"
+],
+"contig": false
+},
+{
+"type": "wrong-word",
+"q": "\"בסנהדרי המבעה בעלי קומה\"",
+"expect": [
+"bavli-sanhedrin/17a/21"
+],
+"must": [
+"בסנהדרי",
+"בעלי",
+"קומה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "bereshis bara elokim",
+"expect": [],
+"must": [
+"בראשית",
+"ברא",
+"אלהים"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "shema yisroel",
+"expect": [],
+"must": [
+"שמע",
+"ישראל"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "mashiv haruach",
+"expect": [],
+"must": [
+"משיב",
+"הרוח"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "vayikra el moshe",
+"expect": [],
+"must": [
+"ויקרא",
+"אל",
+"משה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "baruch atah hashem",
+"expect": [],
+"must": [
+"ברוך",
+"אתה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "veahavta lereacha kamocha",
+"expect": [],
+"must": [
+"ואהבת",
+"לרעך",
+"כמוך"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "hakadosh baruch hu",
+"expect": [],
+"must": [
+"הקדוש",
+"ברוך",
+"הוא"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "olam haba",
+"expect": [],
+"must": [
+"עולם",
+"הבא"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "teshuva",
+"expect": [],
+"must": [
+"תשובה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "shabbos",
+"expect": [],
+"must": [
+"שבת"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "tefilla",
+"expect": [],
+"must": [
+"תפלה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "tzedakah",
+"expect": [],
+"must": [
+"צדקה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "mitzvos",
+"expect": [],
+"must": [
+"מצות"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "moshiach",
+"expect": [],
+"must": [
+"משיח"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "emunah",
+"expect": [],
+"must": [
+"אמונה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "bitachon",
+"expect": [],
+"must": [
+"בטחון"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "hashgacha",
+"expect": [],
+"must": [
+"השגחה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "kiddush hashem",
+"expect": [],
+"must": [
+"קדוש",
+"השם"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "bava kama",
+"expect": [],
+"must": [
+"בבא",
+"קמא"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "pesach seder",
+"expect": [],
+"must": [
+"פסח"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "yom kippur",
+"expect": [],
+"must": [
+"יום",
+"כפור"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "rosh hashana",
+"expect": [],
+"must": [
+"ראש",
+"השנה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "chesed",
+"expect": [],
+"must": [
+"חסד"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "simcha",
+"expect": [],
+"must": [
+"שמחה"
+],
+"contig": false
+},
+{
+"type": "translit",
+"q": "lashon hara",
+"expect": [],
+"must": [
+"לשון",
+"הרע"
+],
+"contig": false
+}
+]
