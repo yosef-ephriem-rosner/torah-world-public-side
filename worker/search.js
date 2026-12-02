@@ -296,7 +296,7 @@ function analyze(text, spec, L, X) {
   if (units.length > 1) { const prox = Math.min(1, ideal / span); mult *= 1 + 0.9 * prox * prox; if (best.ordered) mult *= 1.1; if (span === ideal && best.ordered) mult *= 1.5; }   // adjacent in query order = implicit phrase
   else if (units[0].ph) mult *= 1.4;
   const fpos = best.lo; mult *= 1 + 0.25 * Math.max(0, 1 - fpos / 10);          // hit in the first words
-  if (L === 'base') mult *= 1.25;                                                  // base text over commentary
+  if (L === 'base') mult *= 1.25 * (X.canon || 1);                                 // base text over commentary; canonical categories a bit above e.g. liturgy variants
   if (X.pop) mult *= 1 + 0.025 * X.pop;                                            // number of commentators on this segment
   if (anyFz) mult *= 0.55 / (1 + 0.3 * fzRank);
   return { plain, marks, first: out[best.lo].a, score: sc * mult, fuzzy: anyFz, matched: [...matched] };
@@ -350,6 +350,7 @@ function scanRange(curs, lo, hi, cap, mult, whoOk, out) {  // leap-frog intersec
 const idfOf = (N, n) => Math.log(1 + (N - n + 0.5) / (n + 0.5));
 
 // ================= main =================
+const CANON = { tanakh: 1.25, mishnah: 1.2, bavli: 1.15, yerushalmi: 1.05, midrash: 1.05, halakhah: 1.03, liturgy: 0.85 };
 const MAX_SECS = 24, SCAN_FULL = 6000, SLICES = 16, SLICE_CAP = 200;
 export async function searchText(env, url) {
   const t0 = Date.now(), P = url.searchParams;
@@ -384,23 +385,31 @@ export async function searchText(env, url) {
   let res = await runSpec(ctx, spec);
   let exact = res.hits.length, fuzzyUsed = false, suggest = [];
   // 2. misspelling tolerance: words with <=2 hits get dictionary expansions; exact results always rank first
-  if (fuzzyOn && res.hits.length < limit && !ctx.after) {
+  if (fuzzyOn && !ctx.after) {
     const cand = []; for (const u of spec.units) for (const s of u.slots) if (!s.noIdx && !s.wild) cand.push(s);
-    const anyLow = cand.some(s => s.df <= 2), lows = cand.filter(s => s.df <= 2 || (!anyLow && s.df <= 300));   // typo-like words get the full expansion; if none is rare, common-ish words only get spelling variants
+    const full = res.hits.length < limit;                                   // page not full: also add spelling variants of common words
+    const probe = cand.filter(s => s.df <= (full ? 300 : 50));              // rare words may be typos even when the page is full
     const best = new Map(), lowSet = new Set();
-    await Promise.all(lows.map(async s => {
-      const base = s.alts.size ? [...s.alts.keys()][0] : ''; if (!base) return; const low = s.df <= 2; if (low) lowSet.add(s);
-      const cs = await fuzzyTerms(env, m, base, layers, spec.units.length > 1 ? 4 : 6, !low);   // rare/unknown word: full edit-distance expansion; common word: only spelling (ktiv) variants of the same skeleton
-      if (cs.length) best.set(s, cs);
+    await Promise.all(probe.map(async s => {
+      const base = s.alts.size ? [...s.alts.keys()][0] : ''; if (!base) return;
+      const all = await fuzzyTerms(env, m, base, layers, 10, false); if (!all.length) return;
+      // typo-like: <=2 hits, or the best 1-edit neighbour is >=40x more frequent than the word itself (and the word is rare)
+      const c0 = all[0], typo = s.df <= 2 || (s.df <= 50 && c0.d <= 1 && c0.df >= 40 * Math.max(1, s.df));
+      const cs = (typo ? all : all.filter(c => c.sameSk && c.d <= 1)).slice(0, spec.units.length > 1 ? 4 : 6); if (!cs.length) return;
+      if (typo) lowSet.add(s); best.set(s, cs);
     }));
-    if (best.size) {
+    if (best.size && (full || lowSet.size)) {
       for (const [s, cs] of best) { cs.forEach((c, ci) => s.alts.set(c.t, 1 + ci)); exp.push({ from: disp([...s.alts.keys()][0]), to: cs.map(c => disp(c.t)), kind: lowSet.has(s) ? 'typo' : 'variant' }); }
       const r2 = await runSpec(ctx, spec); fuzzyUsed = true;
       const hk = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || ''), seen = new Set(res.hits.map(hk));
-      const extra = r2.hits.filter(h => !seen.has(hk(h)));
-      res = { hits: res.hits.concat(extra.filter(h => h.fuzzy).sort((a, b) => b.score - a.score)).slice(0, limit), more: r2.more, next: r2.next, cand: r2.cand };
+      const extra = r2.hits.filter(h => !seen.has(hk(h)) && h.fuzzy);
+      let merged;
+      if (lowSet.size) {                                                     // the query probably has a typo: a rare exact match is likely noise -> rank by score with exact hits demoted, fuzzy hits un-penalised
+        merged = res.hits.map(h => ({ ...h, score: Math.round(h.score * 30) / 100 })).concat(extra.map(h => ({ ...h, score: Math.round(h.score / 0.55 * 100) / 100 }))).sort((a, b) => b.score - a.score);
+      } else merged = res.hits.concat(extra.sort((a, b) => b.score - a.score));   // exact first, then fuzzy
+      res = { hits: merged.slice(0, limit), more: r2.more, next: r2.next, cand: r2.cand };
       const sq = unitsToQuery(spec, parsed, best, lowSet);
-      if (sq && exact < 3 && lowSet.size) suggest.push({ q: sq, why: 'spelling: ' + [...best].filter(([s]) => lowSet.has(s)).map(([s, cs]) => disp([...s.alts.keys()][0]) + ' → ' + disp(cs[0].t)).join(', ') });
+      if (sq && lowSet.size && (exact < 3 || lowSet.size)) suggest.push({ q: sq, why: 'spelling: ' + [...best].filter(([s]) => lowSet.has(s)).map(([s, cs]) => disp([...s.alts.keys()][0]) + ' → ' + disp(cs[0].t)).join(', ') });
     }
   }
   // 3. phrase from memory with one wrong word: drop/wildcard one word
@@ -506,6 +515,7 @@ async function runSpec(ctx, spec) {
     for (const h of await verify(ctx, spec, batch)) hits.push(h);
   }
   hits.sort((a, b) => b.score - a.score);
+  { const seenT = new Map(); for (const h of hits) { const key = h.he.replace(/<[^>]*>/g, '').slice(0, 60); const c = seenT.get(key) || 0; seenT.set(key, c + 1); if (c) h.score = Math.round(h.score * Math.pow(0.6, c) * 100) / 100; } hits.sort((a, b) => b.score - a.score); }   // identical texts (parallel siddurim) count less
   more = k < pool.length; next = more ? 'r:' + k : '';
   hits.forEach(h => { delete h.val; });
   return { hits: hits.slice(0, Math.max(limit, 1)), more, next, cand: ctx.cand };
@@ -518,7 +528,7 @@ async function verify(ctx, spec, items) {
   ctx.secs += n; const res = [];
   for (const i of infos) {
     const doc = await docs.get(i.loc.book + '\0' + i.loc.sec); if (!doc) continue;
-    const pop = ctx.prior ? ctx.prior[i.gid] >> 4 : 0, X = { avgdl: m.avgdl || 20, pop };
+    const pop = ctx.prior ? ctx.prior[i.gid] >> 4 : 0, X = { avgdl: m.avgdl || 20, pop, canon: CANON[i.loc.book.split('-')[0]] };
     const mk = (mt, extra) => { const h = { val: i.val, work: i.loc.book, sec: i.loc.sec, idx: i.loc.idx, kind: i.L === 'comm' ? 'comm' : 'base', ...extra, he: snippet(mt), score: Math.round(mt.score * 100) / 100, _fz: mt.fuzzy }; if (mt.fuzzy) { h.fuzzy = true; h.matched = mt.matched.map(disp); } return h; };
     if (i.L === 'base') { const txt = doc.text.segments[i.loc.idx - 1]; const mt = txt && analyze(txt, spec, 'base', X); if (mt) res.push(mk(mt, {})); }
     else {
