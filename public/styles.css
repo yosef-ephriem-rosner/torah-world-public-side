@@ -294,3 +294,4 @@ details.sub[open]>summary::before{transform:rotate(90deg)}
 html[dir=rtl] details.sub>summary::before{content:"\25C2"}html[dir=rtl] details.sub[open]>summary::before{transform:rotate(-90deg)}
 details.sub.d1>summary,details.sub.d2>summary{font-weight:500;font-size:14.5px}
 .grplabel{margin:8px 0 4px;font-size:13px}
+:root[data-scheme=royal] header#top #sform input{color:var(--ink);background:var(--card);border-color:#c9a24a88}:root[data-scheme=royal] header#top #sform input::placeholder{color:var(--mut)}
