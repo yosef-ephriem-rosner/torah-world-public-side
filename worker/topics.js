@@ -14,7 +14,7 @@ function latNorm(w) {
   return w;
 }
 const skelLat = w => { const k = w[0] + w.slice(1).replace(/[aeiouy]/g, ''); return k; };
-const STOP_EN = new Set('the of a an and in on for to about is are was were with what why how when where who which that this these those it its be by from at as or not do does did can could should would into than then also'.split(' '));
+const STOP_EN = new Set('the of a an and in on for to about is are was were with what why how when where who which that this these those it its be by from at as or not do does did can could should would into than then also your my our his her their i me we you they someone people person one have has get make if ok okay'.split(' '));
 const SOFT_EN = new Set('law laws rule rules halacha halachot halakha halachic mitzvah mitzvot mitzvos concept concepts topic topics jewish judaism torah laws'.split(' '));
 const STOP_HE = new Set('של על את לא כי אם הוא היא זה זו או גם בו בה הם אלו אלה דין דיני הלכות הלכה מה מי איך למה כל אשר'.split(' '));
 function lev(a, b, max) {            // bounded Levenshtein: returns > max when farther
@@ -32,7 +32,7 @@ function toks(s, he) {
   return s.toLowerCase().replace(/[^a-z0-9' ’]/g, ' ').split(/\s+/).filter(Boolean);
 }
 // ---- search structure (built once per isolate from index.json)
-function prepare(idx) {
+export function prepare(idx) {
   const P = []; const df = new Map();
   for (const t of idx.topics) {
     const mk = (txt, lang, w) => {
@@ -41,6 +41,7 @@ function prepare(idx) {
       P.push({ id: t.id, w, he, raw: txt, tk: norm, sk: he ? norm.map(skelHe) : norm.map(skelLat) });
     };
     mk(t.he, 'he', 1); mk(t.en, 'en', 1);
+    if (t.d) { const tk = toks(t.d, false).filter(w => !STOP_EN.has(w) && w.length > 2).map(latNorm); if (tk.length) P.push({ id: t.id, he: false, w: 0.72, raw: t.d, tk, sk: tk.map(skelLat), desc: true }); }
     for (const a of (t.al && t.al.he) || []) mk(a, 'he', 0.97);
     for (const a of (t.al && t.al.en) || []) mk(a, 'en', 0.97);
   }
@@ -84,7 +85,7 @@ function scorePhrase(S, q, p) {
   if (!tot || !got) return 0;
   const cover = got / tot;
   const extra = p.tk.length - used.size;           // phrase words the query did not mention
-  const prec = used.size / p.tk.length;
+  const prec = p.desc ? 1 : used.size / p.tk.length;
   let s = cover * (0.55 + 0.45 * prec);
   if (cover >= 0.95 && extra === 0) s = Math.max(s, 0.95);
   return Math.min(0.99, s) * p.w;
@@ -98,6 +99,37 @@ export function searchTopics(S, q, max = 8) {
     if (sc >= 0.5) { const o = best.get(p.id); if (!o || sc > o.score) best.set(p.id, { id: p.id, score: sc, via: p.raw }); }
   }
   return [...best.values()].sort((a, b) => b.score - a.score || (S.byId.get(b.id).n || 0) - (S.byId.get(a.id).n || 0)).slice(0, max);
+}
+// ---- semantic layer: topic vectors (topics/emb.json, built by scripts/topics/embed_topics.py) vs. the query embedded with Workers AI (@cf/baai/bge-m3).
+// Only used when the word match is not already strong, so most requests never call the model. Any failure -> word match only.
+let embCache = null;
+async function getEmb(env) {
+  const j = await r2json(env, 'topics/emb.json', 3600000); if (!j) return null;
+  if (embCache && embCache.src === j) return embCache;
+  const bin = atob(j.v), n = bin.length, a = new Int8Array(n); for (let i = 0; i < n; i++) a[i] = bin.charCodeAt(i);   // two's complement bytes
+  const d = j.dim, norms = new Float32Array(j.ids.length);
+  for (let k = 0; k < norms.length; k++) { let t = 0; for (let x = k * d; x < (k + 1) * d; x++) t += a[x] * a[x]; norms[k] = Math.sqrt(t) || 1; }
+  embCache = { src: j, a, d, norms }; return embCache;
+}
+async function semantic(env, q) {
+  if (!env.AI) return null;
+  try {
+    const E = await getEmb(env); if (!E) return null;
+    const r = await env.AI.run('@cf/baai/bge-m3', { text: [q] }); const v = r && r.data && r.data[0]; if (!v || v.length !== E.d) return null;
+    let nv = 0; for (let i = 0; i < E.d; i++) nv += v[i] * v[i]; nv = Math.sqrt(nv) || 1;
+    const best = new Map();
+    for (let k = 0; k < E.norms.length; k++) { let dot = 0; const o = k * E.d; for (let i = 0; i < E.d; i++) dot += E.a[o + i] * v[i]; const c = dot / (E.norms[k] * nv); const id = E.src.ids[k]; if (c > (best.get(id) || -1)) best.set(id, c); }
+    return best;
+  } catch (e) { return null; }
+}
+const semScore = c => Math.max(0, Math.min(1, (c - 0.3) / 0.3)) * 0.9;
+export async function findTopics(env, S, q, max = 8) {
+  const lex = searchTopics(S, q, 12); const top = lex.length ? lex[0].score : 0;
+  if (top >= 0.85) return lex.slice(0, max).map(x => ({ ...x, how: 'words' }));
+  const sem = await semantic(env, q); if (!sem) return lex.slice(0, max).map(x => ({ ...x, how: 'words' }));
+  const m = new Map(lex.map(x => [x.id, { ...x, how: 'words' }]));
+  for (const [id, c] of sem) { const sc = semScore(c); if (sc < 0.45) continue; const o = m.get(id); if (!o) m.set(id, { id, score: sc, via: '', how: 'meaning', cos: +c.toFixed(3) }); else if (sc > o.score) { o.score = Math.min(0.99, sc + 0.05); o.how = 'words+meaning'; o.cos = +c.toFixed(3); } else { o.score = Math.min(0.99, o.score + 0.05); o.how = 'words+meaning'; } }
+  return [...m.values()].sort((a, b) => b.score - a.score).slice(0, max);
 }
 // ---- R2 access (cached per isolate)
 const cache = new Map();
@@ -144,8 +176,8 @@ export async function topicsApi({ req, env, url, u, json, err, limited }) {
   if (path === '/api/topics') {
     const q = safe(url.searchParams.get('q')).trim(); const per = Math.min(12, Math.max(1, +url.searchParams.get('per') || 6)), withp = Math.min(3, Math.max(0, url.searchParams.get('passages') == null ? 2 : +url.searchParams.get('passages')));
     if (!X || q.length < 2) return json({ q, topics: [], passages: {}, available: !!X }, 200, H);
-    const hits = searchTopics(X.S, q, 8).filter(h => h.score >= 0.6 || hits0(q));
-    const topics = hits.map(h => ({ ...brief(X.S.byId.get(h.id)), score: +h.score.toFixed(3), via: h.via, children: X.idx.topics.filter(t => t.p === h.id).slice(0, 12).map(t => ({ id: t.id, he: t.he, en: t.en })) }));
+    const hits = (await findTopics(env, X.S, q, 8)).filter(h => h.score >= 0.5);
+    const topics = hits.map(h => ({ ...brief(X.S.byId.get(h.id)), score: +h.score.toFixed(3), via: h.via, how: h.how, children: X.idx.topics.filter(t => t.p === h.id).slice(0, 12).map(t => ({ id: t.id, he: t.he, en: t.en })) }));
     const passages = {};
     for (const t of topics.slice(0, withp)) {
       if (!t.n) continue; const sh = await r2json(env, `topics/by-topic/${t.id}.json`); if (sh) passages[t.id] = group(sh.tags, X.idx.works, per);
@@ -163,4 +195,3 @@ export async function topicsApi({ req, env, url, u, json, err, limited }) {
   }
   return null;
 }
-const hits0 = () => false;

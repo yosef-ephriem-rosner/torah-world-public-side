@@ -22,6 +22,7 @@ def extract_heading(he):
 def topic_phrases(t):
     """Hebrew phrases of a topic usable for heading matching: [(tokens, weight)] (names + aliases)"""
     out = []
+    if t.get('nh'): return out          # topic opted out of heading matching (too generic)
     for p in [t['he']] + t.get('al', {}).get('he', []):
         tk = [w for w in C.tokens(p) if w not in STOP]
         if not tk: continue
@@ -87,27 +88,32 @@ def anchor_tags(topics, cat):
                     tags.append(tag)
     return tags, bad
 
-def heading_tags(topics, cat, works, workers=8, cache_file=None):
-    phr = {t['id']: topic_phrases(t) for t in topics}
-    tags, seen = [], 0
+def heading_tags(topics, cat, works, workers=8, cache_file=None, max_df=12):
+    """Pass 1 loads the heading of every siman (cached). Pass 2 matches topic phrases; a single-word phrase is ignored when that word occurs in more than max_df headings (too generic, e.g. 'ישראל', 'כלים')."""
     jobs = [(w, s) for w in works if w in cat.books for s in cat.books[w]['secs']]
     hc = json.load(open(cache_file)) if cache_file and os.path.exists(cache_file) else {}
-    def one(job):
+    def load(job):
         w, s = job; k = f'{w}|{s}'
         if k not in hc:
             try: d = C.http_json(f'/api/section?work={w}&sec={s}')
-            except Exception: return []
+            except Exception: return
             segs = d.get('segments') or []
             hc[k] = extract_heading(segs[0]['he']) if segs else ''
-        h = hc[k]
-        if not h: return []
-        out = []
+    C.pmap(load, jobs, workers)
+    if cache_file: os.makedirs(os.path.dirname(cache_file) or '.', exist_ok=True); json.dump(hc, open(cache_file, 'w'), ensure_ascii=False)
+    df = collections.Counter()
+    for h in hc.values():
+        for w in set(C.tokens(h)):
+            df[w] += 1
+            if len(w) > 3 and w[0] in C.PREF: df[w[1:]] += 1
+    phr = {t['id']: [(tk, wg) for tk, wg in topic_phrases(t) if len(tk) > 1 or df[tk[0]] <= max_df] for t in topics}
+    tags = []
+    for w, s in jobs:
+        h = hc.get(f'{w}|{s}')
+        if not h: continue
         for tid, ph in phr.items():
             m = match_heading(h, ph)
-            if m: out.append({'t': tid, 'w': w, 's': s, 'c': m, 'p': 'heading', 'r': h[:90]})
-        return out
-    for res in C.pmap(one, jobs, workers): tags += res
-    if cache_file: os.makedirs(os.path.dirname(cache_file) or '.', exist_ok=True); json.dump(hc, open(cache_file, 'w'), ensure_ascii=False)
+            if m: tags.append({'t': tid, 'w': w, 's': s, 'c': m, 'p': 'heading', 'r': h[:90]})
     return tags, len(jobs)
 
 def link_tags(anchor, cat, rs, workers=8, max_span=6, per_src=6, per_topic=60):
