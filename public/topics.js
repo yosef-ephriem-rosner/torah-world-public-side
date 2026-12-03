@@ -51,7 +51,7 @@
       const ps = (r.passages[x.id] || {}); const list = [];
       for (const c of CORP) for (const p of (ps[c] || []).slice(0, 2)) list.push({ c, p });
       return `<div class="card tp-card"><h3 style="font-size:20px;margin:0"><a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a> <span class="mut" style="font-size:14px">${E(alt(x) || '')}</span></h3>
-        <p class="tp-sub">${E(x.d || '')} · <b>${x.n}</b> ${E(t('passages'))}</p>
+        <p class="tp-sub"><span lang="en" dir="ltr">${E(x.d || '')}</span> · <b>${x.n}</b> ${E(t('passages'))}</p>
         ${list.length ? `<ul class="tp-list">${list.slice(0, 6).map(({ c, p }) => `<li><span class="mut" style="font-size:12px">${E(t(c))}</span> <a class="tp-ref" href="${href(p)}">${E(wlabel(p))}</a>${badge(p)}</li>`).join('')}</ul>` : ''}
         <a class="btn" href="#/topics/${E(x.id)}">${E(t('Open topic'))}</a></div>`;
     }).join('');
@@ -91,7 +91,7 @@
     const books = typeof WORKS !== 'undefined' ? Object.entries(WORKS).map(([k, w]) => `<option value="${E(k)}">${E(w.he || k)}${w.en ? ' · ' + E(w.en) : ''}</option>`).join('') : '';
     app.innerHTML = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">${E(t('Home'))}</a> › <a href="#/topics">${E(t('Topics'))}</a>${r.parent && r.parent.he ? ` › <a href="#/topics/${E(r.parent.id)}">${E(name(r.parent))}</a>` : ''}</nav>
       <h1 class="he" style="font-size:30px;margin:6px 0">${E(name(x))} <span class="mut" style="font-size:18px">${E(alt(x) || '')}</span></h1>
-      <p>${E(x.d || '')}</p>
+      <p lang="en" dir="ltr" style="text-align:start">${E(x.d || '')}</p>
       ${al.length ? `<p class="mut" style="font-size:13px">${E(t('Also called'))}: ${al.map(E).join(' · ')}</p>` : ''}
       ${r.children && r.children.length ? `<h2 style="font-size:16px">${E(t('Sub-topics'))}</h2><div class="chips">${r.children.map(c => `<a class="chip" href="#/topics/${E(c.id)}">${E(name(c))}</a>`).join('')}</div>` : ''}
       <h2 style="font-size:20px;margin-top:18px">${E(t('Where to learn about this'))} <span class="tp-n">${r.total}</span></h2>

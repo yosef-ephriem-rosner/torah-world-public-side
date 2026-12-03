@@ -11,6 +11,7 @@ function latNorm(w) {
   w = w.toLowerCase().replace(/['’`]/g, '');
   w = w.replace(/tz|ts/g, 'z').replace(/kh|ch/g, 'h').replace(/ph/g, 'f').replace(/w/g, 'v').replace(/ou/g, 'u').replace(/(.)\1+/g, '$1').replace(/q/g, 'k').replace(/y$/, 'i');
   if (w.length > 4) w = w.replace(/(ing|ed|es|s)$/, '');
+  if (w.length > 3) w = w.replace(/h$/, '');
   return w;
 }
 const skelLat = w => { const k = w[0] + w.slice(1).replace(/[aeiouy]/g, ''); return k; };
@@ -66,7 +67,7 @@ function tokMatch(S, q, qi, p, pi) {   // 1 exact, .92 skeleton/prefix, .8 one e
     if (a.length >= 4 && lev(a, b, 1) <= 1) return 0.8;
     return 0;
   }
-  if (q.sk[qi] === p.sk[pi] && a.length >= 3) return 0.92;
+  if (q.sk[qi] === p.sk[pi] && a.length >= 3 && a[a.length - 1] === b[b.length - 1]) return 0.92;
   if (a.length >= 5 && lev(a, b, a.length >= 9 ? 2 : 1) <= (a.length >= 9 ? 2 : 1)) return 0.8;
   return 0;
 }
