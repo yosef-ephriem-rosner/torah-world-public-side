@@ -393,7 +393,7 @@ export async function searchText(env, url) {
   if (fuzzyOn && !ctx.after) {
     const cand = []; for (const u of spec.units) for (const s of u.slots) if (!s.noIdx && !s.wild) cand.push(s);
     const full = res.hits.length < limit;                                   // page not full: also add spelling variants of common words
-    const probe = cand.filter(s => s.df <= (full ? (spec.units.length <= 3 ? 20000 : 300) : 50));              // rare words may be typos even when the page is full
+    const probe = cand.filter(s => s.df <= (full ? 300 : (spec.units.length <= 2 ? 30000 : 50)));              // rare words may be typos even when the page is full
     const best = new Map(), lowSet = new Set();
     await Promise.all(probe.map(async s => {
       const base = s.alts.size ? [...s.alts.keys()][0] : ''; if (!base) return;
@@ -405,7 +405,7 @@ export async function searchText(env, url) {
       cs = top; if (!cs.length) return;
       if (typo) lowSet.add(s); best.set(s, cs);
     }));
-    if (best.size && (full || lowSet.size)) {
+    if (best.size && (full || lowSet.size || spec.units.length <= 2)) {
       for (const [s, cs] of best) { cs.forEach((c, ci) => s.alts.set(c.t, 1 + ci)); exp.push({ from: disp([...s.alts.keys()][0]), to: cs.map(c => disp(c.t)), kind: lowSet.has(s) ? 'typo' : 'variant' }); }
       const r2 = await runSpec(ctx, spec); fuzzyUsed = true;
       const hk = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || ''), seen = new Set(res.hits.map(hk));
