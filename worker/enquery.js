@@ -43,7 +43,7 @@ export function looksEnglish(q, handKeys) {
 }
 export async function expandEnglish(env, q) {
   const ql = q.toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim(), out = [];
-  for (const [ks, he] of D) if (ks.split('|').some(k => ql.includes(k) && (k.length > 3 || ql === k))) for (const h of he) if (!out.includes(h)) out.push(h);
+  for (const [ks, he] of D) if (ks.split('|').some(k => (' ' + ql + ' ').includes(' ' + k + ' ') && (k.length > 3 || ql === k))) for (const h of he) if (!out.includes(h)) out.push(h);
   if (out.length) return { he: out.slice(0, 4), via: 'dictionary' };
   if (!env.ANTHROPIC_API_KEY && !env.AI) return { he: [], via: 'none' };
   try {
