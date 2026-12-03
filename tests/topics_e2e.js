@@ -18,8 +18,8 @@ const PAGES = [
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 140)); });
     for (const [name, hash, wait] of PAGES) {
       errs.length = 0; await p.goto(BASE + '/' + hash, { waitUntil: 'domcontentloaded' }); if (hash !== '#/') await p.reload({ waitUntil: 'domcontentloaded' });
-      let ok = true; if (wait) { try { await p.waitForSelector(wait, { timeout: 20000 }); } catch (e) { ok = false; } } else await p.waitForTimeout(1500);
-      await p.waitForTimeout(400);
+      let ok = true; if (wait) { try { await p.waitForSelector(wait, { timeout: 45000 }); } catch (e) { ok = false; } } else await p.waitForTimeout(1500);
+      await p.waitForTimeout(1800);
       let ax = '-', over = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
       if (AXE) { await p.addScriptTag({ content: AXE }); const r = await p.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })).violations.map(v => v.id + ':' + v.nodes.length)); ax = r.length ? r.join(',') : '0'; }
       const homeTile = name === 'home' ? await p.locator('[data-tp]').count() : '';

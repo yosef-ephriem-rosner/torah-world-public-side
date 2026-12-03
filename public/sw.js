@@ -1,6 +1,6 @@
 // Minimal service worker: lets the site install as an app and keeps the shell + fonts available offline. Texts/API are always fetched live.
 const V = 'tw-shell-1';
-self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(['/', '/styles.css', '/app.js', '/links.js', '/logo-mark.svg', '/shiurim.js', '/fonts.css', '/daf-renderer.js', '/layouts.js'])).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(['/', '/styles.css', '/app.js', '/links.js', '/logo-mark.svg', '/shiurim.js', '/topics.js', '/fonts.css', '/daf-renderer.js', '/layouts.js'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);

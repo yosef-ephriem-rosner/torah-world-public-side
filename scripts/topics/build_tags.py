@@ -28,7 +28,7 @@ def topic_phrases(t):
         tk = [w for w in C.tokens(p) if w not in STOP]
         if not tk: continue
         if len(tk) == 1 and (len(tk[0]) < 4 or tk[0] in GENERIC_ONE): continue
-        out.append((tuple(tk), 0.8 if len(tk) > 1 else 0.65))
+        out.append((tuple(tk), 0.7))      # measured precision of heading matches ~72% (hand-checked sample of 95), so 0.7
     return out
 
 def tok_match(pt, ht, ktiv):
@@ -117,6 +117,10 @@ def heading_tags(topics, cat, works, workers=8, cache_file=None, max_df=12):
             if m: tags.append({'t': tid, 'w': w, 's': s, 'c': m, 'p': 'heading', 'r': h[:90]})
     return tags, len(jobs)
 
+def ok_link(L):
+    """quotations and ein-mishpat/halakhah links are precise; generic 'parallel'/'commentary'/'midrash' Sefaria links are too loose for topic propagation (hand check: ~60% vs ~85%); our own string-match and AI parallels are kept"""
+    return L.get('type') in ('quotation', 'halakhah') or (L.get('type') == 'parallel' and L.get('source') in ('string-match', 'model'))
+
 def ok_target(cat, w):
     return (C.corpus_of(cat.books[w]) in KEEP_CORPORA and not w.startswith('yerushalmi-')) or w.startswith(('halakhah-rif-', 'halakhah-rosh-', 'halakhah-sefer-hachinukh', 'halakhah-sefer-hamitzvot'))
 
@@ -143,6 +147,7 @@ def link_tags(anchor, cat, rs, workers=8, max_span=3, per_src=4, per_topic=40):
     def one(job):
         a, s, lo, hi = job; d = get(a['w'], s); out = []
         for L in d['links']:
+            if not ok_link(L): continue
             idx = (L.get('from') or {}).get('idx', 0)
             if lo is not None and idx and idx < lo: continue
             if hi is not None and idx and idx > hi: continue
@@ -150,6 +155,7 @@ def link_tags(anchor, cat, rs, workers=8, max_span=3, per_src=4, per_topic=40):
             tgt = {'work': to['work'], 'sec': str(to['sec']), 'idx': to.get('idx') or 0} if to.get('work') else (rs.ref(to['sefaria']) if to.get('sefaria') else None)
             if tgt and tgt['work'] in cat.books and ok_target(cat, tgt['work']): out.append((tgt, L.get('confidence') or 0.6, L.get('source'), idx, a))
         for L in d['incoming']:
+            if not ok_link(L): continue
             fr = L.get('from') or {}; to = L.get('to') or {}
             if not fr.get('work'): continue
             idx = to.get('idx', 0)
@@ -166,7 +172,7 @@ def link_tags(anchor, cat, rs, workers=8, max_span=3, per_src=4, per_topic=40):
     for (tid, w, s, sidx), L in res.items():
         L.sort(key=lambda x: (PR[C.corpus_of(cat.books[x[0]['work']])], -x[1]))
         for tgt, lc, src, a in L[:per_src]:
-            c = round(min(0.7, a['c'] * 0.75 * (0.9 if src == 'model' else 1.0) * min(1, lc + 0.05)), 2)
+            c = round(min(0.55, a['c'] * 0.6 * (0.9 if src == 'model' else 1.0) * min(1, lc + 0.05)), 2)   # hand-checked precision of link-derived tags ~62% (n=80), so <= 0.55
             tags.append({'t': tid, 'w': tgt['work'], 's': tgt['sec'], 'c': c, 'p': 'link', 'r': f"{cat.books[w]['title']} {s}" + (f':{sidx}' if sidx else '')}
                         | ({'i': tgt['idx'], 'j': tgt['idx']} if tgt['idx'] else {}))
     best = collections.defaultdict(list)
@@ -199,7 +205,7 @@ def write_shards(store, topics, cat, tags, scope_topics=None, scope_works=None, 
     else: touched_topics = set(new_by_topic); touched_works = set(scope_works)
     # by-work
     for w in sorted(touched_works):
-        old = [] if full else (store.get(f'topics/by-work/{w}.json') or {}).get('tags', [])
+        old = [] if full else [dict(x, w=w) for x in (store.get(f'topics/by-work/{w}.json') or {}).get('tags', [])]
         if add_only: pass
         elif scope_topics: old = [x for x in old if x['t'] not in scope_topics]
         elif scope_works and w in scope_works: old = []

@@ -20,7 +20,7 @@ def pmap(fn, items, workers=8):
 # ---------- taxonomy
 def load_topics(dirpath=None):
     out, seen = [], set()
-    for f in sorted(glob.glob(os.path.join(dirpath or os.path.join(ROOT, 'data', 'topics'), '*.json'))):
+    for f in sorted(glob.glob(os.path.join(dirpath or os.environ.get('TOPICS_DIR') or os.path.join(ROOT, 'data', 'topics'), '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
         for t in d['topics']:
             if t['id'] in seen: raise SystemExit('duplicate topic id ' + t['id'])
