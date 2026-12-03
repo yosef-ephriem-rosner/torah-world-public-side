@@ -1,4 +1,4 @@
-import sys,json,os,re;sys.path.insert(0,'.')
+import sys,json,os,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,'.')
 from api import g
 from concurrent.futures import ThreadPoolExecutor
 c=json.load(open('catalog.json'))['books']
