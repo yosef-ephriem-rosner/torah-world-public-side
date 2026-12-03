@@ -57,10 +57,11 @@ function trDom(root) {
 let trQ = 0;
 new MutationObserver(() => { if (lang !== 'he' || trQ) return; trQ = requestAnimationFrame(() => { trQ = 0; trDom(); }); }).observe(document.documentElement, { childList: true, subtree: true });
 function setFooter() {
-  const f = document.querySelector('footer'); if (!f) return;
+  const f = document.getElementById('ftlic'); if (!f) return;
   if (f.__enHtml === undefined) f.__enHtml = f.innerHTML;
-  f.innerHTML = lang === 'he' && window.HE ? HE.FOOTLINKS + HE.FOOT : f.__enHtml;
+  f.innerHTML = lang === 'he' && window.HE ? HE.FOOT : f.__enHtml;
 }
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-fb-btn]')) feedbackModal(); });
 function applyLang() { document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); $$('[data-ph]').forEach(e => e.placeholder = t(e.dataset.ph)); setFooter(); trDom(); }
 $('#lang').onclick = () => { lang = lang === 'en' ? 'he' : 'en'; localStorage.lang = lang; applyLang(); renderWho(); route(); };
 // ---------- works

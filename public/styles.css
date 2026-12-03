@@ -376,3 +376,29 @@ footer a{color:#f6e08f}
 .shcard{display:block;text-decoration:none;color:inherit}.shcard:hover{border-color:var(--acc2,#c99a2e)}.snip{font-size:13px;margin-top:4px;color:var(--ink)}
 
 .brand{display:inline-flex;align-items:center;gap:8px}.brand .logo{width:30px;height:30px;filter:drop-shadow(0 1px 2px rgba(20,33,63,.35))}
+/* ===== header + footer redesign (navy/gold, all schemes) ===== */
+header#top,:root[data-scheme] header#top{background:linear-gradient(180deg,#14213f,#1b2d57)!important;color:#f3ead0!important;border-bottom:2px solid #c99a2e!important;box-shadow:0 6px 22px -10px rgba(10,18,40,.6)!important;gap:10px 14px}
+header#top .brand{color:#f6e08f!important;font:700 22px/1 "Frank Ruhl Libre",serif;text-decoration:none}
+header#top .brand small{color:#c9cfe0!important;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-inline-start:6px}
+header#top nav>a,header#top .menu>.mbtn{color:#f3ead0!important;padding:7px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}
+header#top nav>a:hover,header#top .menu>.mbtn:hover,header#top nav>a:focus-visible{background:rgba(255,255,255,.12)!important}
+header#top .ghost,header#top button.icon{background:rgba(255,255,255,.08)!important;color:#f3ead0!important;border:1px solid rgba(232,199,101,.4)!important;border-radius:999px}
+header#top .ghost:hover{background:rgba(255,255,255,.16)!important}
+header#top #sform input{background:#fff!important;color:#14213f!important;border:1px solid #e3d3a4!important;border-radius:999px 0 0 999px}
+header#top #sform button{background:#c99a2e!important;color:#14213f!important;border:0!important;border-radius:0 999px 999px 0}
+:root[dir=rtl] header#top #sform input{border-radius:0 999px 999px 0}:root[dir=rtl] header#top #sform button{border-radius:999px 0 0 999px}
+header#top #who,header#top #who *{color:#f3ead0}
+header#top #who button:not(.ghost){background:#e8c765!important;color:#14213f!important;border:0!important;border-radius:999px;font-weight:700}
+/* language segmented toggle */
+#lang.langseg{display:inline-flex;align-items:stretch;padding:2px;gap:0;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.03em;width:auto;height:auto}
+#lang.langseg span{padding:5px 11px;border-radius:999px;opacity:.65;transition:background .15s,color .15s,opacity .15s}
+:root[lang=en] #lang .lg-en,:root[lang=he] #lang .lg-he{background:#e8c765;color:#14213f;opacity:1}
+/* footer */
+footer#foot{background:linear-gradient(180deg,#14213f,#0e1731)!important;color:#c9cfe0!important;border-top:3px solid #c99a2e;border-radius:26px 26px 0 0;padding:28px 22px 20px;margin-top:36px}
+footer#foot .ftgrid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto}
+footer#foot h4{margin:0 0 8px;font:700 12px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e8c765}
+footer#foot .ftgrid a{display:block;color:#e9e2cc;text-decoration:none;padding:3px 0;font-size:14px}footer#foot .ftgrid a:hover{color:#f6e08f;text-decoration:underline}
+footer#foot .ftbrand .brand{display:inline-flex;margin-bottom:6px}footer#foot .ftbrand p{margin:4px 0 10px;font-size:13.5px;color:#c9cfe0;max-width:300px}
+footer#foot .ftbtn{background:#e8c765;color:#14213f;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
+footer#foot .ftlic{max-width:1000px;margin:20px auto 0;padding-top:14px;border-top:1px solid rgba(232,199,101,.25);font-size:12px;line-height:1.6;color:#a9b1c6}footer#foot .ftlic a{color:#f6e08f}
+@media(max-width:700px){footer#foot .ftgrid{grid-template-columns:1fr 1fr}footer#foot .ftbrand{grid-column:1/-1}header#top .navx{display:none}header#top .brand{font-size:19px}}

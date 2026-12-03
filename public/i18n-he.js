@@ -97,5 +97,6 @@
   };
   const FOOT = 'טקסטים ונתוני קישורים מ-<a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria.org</a> — הטקסט העברי תחת CC-BY-SA / CC-BY-NC / נחלת הכלל כפי שמסומן בכל מקור. לא מסחרי. הערות משתמשים אינן הכרעות הלכתיות; תוויות ה״רמה״ מוצהרות בעצמן.';
   const FOOTLINKS = '<a href="#/about">אודות ורישיונות</a> · <a href="#/terms">תנאי שימוש</a> · <a href="#/privacy">פרטיות</a> · <a href="#/bookmarks">סימניות</a> · <a href="#/mefarshim">מפרשים</a> · <a href="#/shiurim">שיעורים</a> · <a href="#/links">קישורים</a> · <a href="#" data-fb>דיווח על באג / הצעה לתכונה</a><br>';
+  Object.assign(E, { 'Shiurim': 'שיעורים', 'Links': 'קישורים', 'Learn': 'לימוד', 'Library': 'ספרייה', 'Search': 'חיפוש', 'Mefarshim': 'מפרשים', 'Bookmarks': 'סימניות', 'Community': 'קהילה', 'About': 'אודות', 'About & licenses': 'אודות ורישיונות', 'Terms': 'תנאי שימוש', 'Privacy': 'פרטיות', 'Source code': 'קוד המקור', 'Report a bug / suggest a feature': 'דיווח על באג / הצעה לתכונה', 'Free Torah learning: Tanach, Mishnah, Gemara and sefarim with their mefarshim.': 'לימוד תורה חינם: תנ״ך, משנה, גמרא וספרים עם מפרשיהם.' });
   window.HE = { E, P, ABOUT, TEXTS, FOOT, FOOTLINKS };
 })();
