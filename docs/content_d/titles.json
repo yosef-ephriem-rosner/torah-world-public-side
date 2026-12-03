@@ -1,0 +1,1433 @@
+{
+"Abarbanel on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Alshekh on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Bartenura on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Bedek HaBayit on Torat HaBayit HaArokh": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Beit HaLevi on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ben Yehoyada on Eduyot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Beur HaGra on Shulchan Arukh, Choshen Mishpat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Beur HaRe'em on Midrash Lekach Tov": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Binyan Yehoshua on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Birkat Asher on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Chafetz Chaim on Sifra": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Halakhah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Chatam Sofer on Shulchan Arukh, Choshen Mishpat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Chatam Sofer on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Chibbah Yeteirah on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Chiddushei Hilkhot Niddah on Shulchan Arukh, Yoreh De'ah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Chokhmat Shlomo on Shulchan Arukh, Even HaEzer": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Divrei David on Rashi": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Etz Yosef on Bereishit Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Etz Yosef on Eichah Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Gra's Nuschah on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Gra's Nuschah on Tractate Semachot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Gur Aryeh on Bamidbar": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Gur Aryeh on Bereishit": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Gur Aryeh on Devarim": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Gur Aryeh on Shemot": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Gur Aryeh on Vayikra": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Haamek Sheilah on Sheiltot d'Rav Achai Gaon": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Hadar Zekenim on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Haggahot Chadashot on Sefer Mitzvot Katan": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Haggahot Imrei Barukh on Shulchan Arukh, Choshen Mishpat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Haggahot R' Yeshaya Berlin on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Haggahot R' Yeshaya Berlin on Tractate Semachot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Haggahot Rabbeinu Peretz on Sefer Mitzvot Katan": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Haggahot Ya'avetz on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Haggahot Ya'avetz on Tractate Semachot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Haggahot of Radal on Sefer HaParnas": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Ish Kilvavo; on Samuel": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Kereti on Shulchan Arukh, Yoreh De'ah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Kisse Rahamim on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Lechem Dim'ah on Eikhah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Lev Hakhamim on Tractate Semachot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Admission into the Sanctuary": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Appraisals and Devoted Property": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Blessings": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Circumcision": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Daily Offerings and Additional Offerings": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Damages to Property": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Defilement by Leprosy": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Defilement by a Corpse": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Defilement of Foods": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Diverse Species": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Divorce": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Eruvin": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Fasts": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Festival Offering": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on First Fruits and other Gifts to Priests Outside the Sanctuary": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Firstlings": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Forbidden Foods": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Forbidden Intercourse": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Foreign Worship and Customs of the Nations": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Foundations of the Torah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Fringes": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Gifts to the Poor": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Heave Offerings": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Human Dispositions": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Immersion Pools": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Leavened and Unleavened Bread": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Levirate Marriage and Release": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Marriage": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Murderer and the Preservation of Life": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Nazariteship": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Oaths": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Offerings for Those with Incomplete Atonement": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Offerings for Unintentional Transgressions": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on One Who Injures a Person or Property": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Other Sources of Defilement": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Ownerless Property and Gifts": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Paschal Offering": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Prayer and the Priestly Blessing": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Reading the Shema": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Red Heifer": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Repentance": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Rest on a Holiday": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Rest on the Tenth of Tishrei": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Ritual Slaughter": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Robbery and Lost Property": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Sabbath": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Sabbatical Year and the Jubilee": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Sacrifices Rendered Unfit": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Sacrificial Procedure": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Sales": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Scroll of Esther and Hanukkah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Second Tithes and Fourth Year's Fruit": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Service on the Day of Atonement": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Sheqel Dues": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Shofar, Sukkah and Lulav": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Substitution": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Tefillin, Mezuzah and the Torah Scroll": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on The Chosen Temple": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Theft": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Things Forbidden on the Altar": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Those Who Defile Bed or Seat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Tithes": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Torah Study": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Trespass": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Vessels": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Vessels of the Sanctuary and Those who Serve Therein": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Virgin Maiden": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Vows": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maaseh Rokeach on Woman Suspected of Infidelity": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Machatzit HaShekel on Orach Chayim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Magen Avot on Avot": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Maharzu Hakatzar on Bereshit Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Malbim on I Samuel": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Mateh Yehonatan on Shulchan Arukh, Yoreh De'ah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Matnot Kehunah on Eichah Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Megalleh Amukkot on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Midrash Lekach Tov on Ecclesiastes": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Midrash Lekach Tov on Esther": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Midrash Lekach Tov on Lamentations": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Midrash Lekach Tov on Ruth": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Midrash Lekach Tov on Song of Songs": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Midrash Shmuel on Avot": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Midrash Tannaim on Deuteronomy": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Halakhah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Minchat Shai on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Minei Targuma on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Mishnat DeRabbi Eliezer on Eichah Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Mitzpeh Etan on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Nachal Kedumim on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Nachalat Ya'akov on Tractate Semachot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Netiv Chayim on Shulchan Arukh, Orach Chayim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Netivot HaMishpat, Beurim on Shulchan Arukh, Choshen Mishpat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Notes and Corrections on Midrash Lekach Tov on Esther": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Notes by Rabbi Yehoshua Hartman on Derekh Chayim": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Peri Megadim on Orach Chayim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peri Megadim on Yoreh De'ah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Perush Maharzu on Eichah Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Pitchei Teshuva on Shulchan Arukh, Choshen Mishpat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Ra'avad on Sifra": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Halakhah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Ralbag Beur HaMilot on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ralbag on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ramban on Exodus": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Rashi on Avot": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Reggio on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Rishon Letzion on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Riva on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Rosh on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Sheilat Shalom on Sheiltot d'Rav Achai Gaon": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sifrei Aggadah on Esther": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Siftei Kohen on Shulchan Arukh, Choshen Mishpat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Siftei Kohen on Shulchan Arukh, Yoreh De'ah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Siftei Kohen on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Toledot Yitzchak on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Torah Temimah on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tumat Yesharim on Avot D'Rabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tzror HaMor on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Yad Avraham on Shulchan Arukh, Yoreh Deah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Yefeh Anaf on Eichah Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Yeriot Shlomo on Torah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+}
+}

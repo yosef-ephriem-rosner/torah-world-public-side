@@ -121,6 +121,16 @@ def segments_of(part):
         out.append([x for x in flat(seg)] if isinstance(seg, list) else ([seg] if isinstance(seg, str) else []))
     return out
 
+def _nz(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'\bthe\b', '', s.lower()))
+
+def _comm_prefix(t, book):
+    """'<X> on <book>' -> X; tolerant to case/apostrophe/'The' differences (content D: Mishnah Taanit vs Ta'anit)"""
+    if t.endswith(' on ' + book): return t[:-len(' on ' + book)]
+    parts = t.split(' on ')
+    for i in range(1, len(parts)):
+        if _nz(' on '.join(parts[i:])) == _nz(book): return ' on '.join(parts[:i])
+    return None
+
 def pick_version(entries, base_pref, log, label):
     """download candidate versions of one title, return best allowed (dict) or None"""
     best = None
@@ -164,13 +174,13 @@ def main():
     if sc['secs'] is None: sc['secs'] = sections_for(sc['kind'], base['text'])
     # commentaries: "<X> on <book>" (or "on Mishnah <name>") whose categories include the right category
     suffixes = (' on ' + sc['book'],) if sc['kind'] != 'mishnah' else (' on ' + sc['book'],)
-    comm_titles = sorted(t for t in bytitle if t.endswith(suffixes) and sc['cat'] in bytitle[t][0]['categories'] and (sc['kind'] != 'talmud' or 'Bavli' in bytitle[t][0]['categories']))
+    comm_titles = sorted(t for t in bytitle if _comm_prefix(t, sc['book']) is not None and sc['cat'] in bytitle[t][0]['categories'] and (sc['kind'] != 'talmud' or 'Bavli' in bytitle[t][0]['categories']))
     only = {x for x in a.only_commentary.split(',') if x}
     if only: comm_titles = [t for t in comm_titles if t in only]
     comms = []
     for t in comm_titles:
         v = pick_version(bytitle[t], [], log, t)
-        if v: v['short'] = t[:-len(' on ' + sc['book'])]; v['full'] = t; comms.append(v)
+        if v: v['short'] = _comm_prefix(t, sc['book']); v['full'] = t; comms.append(v)
     os.makedirs(os.path.join(a.out, 'sections', sc['work']), exist_ok=True); os.makedirs(os.path.join(a.out, 'manifest'), exist_ok=True)
     nsec = 0; stats = collections.Counter()
     for sec in sc['secs']:

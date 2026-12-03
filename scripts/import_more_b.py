@@ -42,6 +42,20 @@ FAMILIES = {
 try:
     import content_c_families; content_c_families.register(FAMILIES)
 except ImportError: pass
+try:  # content session D: docs/content_d/titles.json -> families cc-d-<cat>-<group>
+    import content_d_families; content_d_families.register(FAMILIES)
+except ImportError: pass
+
+def _nz(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'\bthe\b', '', s.lower()))
+
+def _who(t, title):
+    """content D: prefix X of '<X> on <title>' (None if t is not a commentary on title). Tolerates case / apostrophes / 'The' differences
+    (e.g. 'Mishneh Torah, The Sanhedrin ... within their Jurisdiction' vs '... Their ...', 'Mishnah Taanit' vs "Mishnah Ta'anit")."""
+    if t.endswith(' on ' + title): return t[:-len(' on ' + title)]
+    parts = t.split(' on ')
+    for i in range(1, len(parts)):
+        if _nz(' on '.join(parts[i:])) == _nz(title): return ' on '.join(parts[:i])
+    return None
 
 def hebrew_books():
     return [b for b in fetch(BOOKS_URL)['books'] if b['language'] == 'Hebrew' and b['versionTitle'] != 'merged' and (b['categories'][0] in ('Midrash', 'Halakhah', 'Tanakh', 'Mishnah', 'Talmud'))]
@@ -171,7 +185,7 @@ def main_title(a):
         json.dump({'id': f['cat'] + '-' + slug(title), 'book': title, 'skipped': log, 'note': 'no allowed license, not imported'}, open(os.path.join(a.out, 'manifest', 'skipped-' + slug(title) + '.json'), 'w'), ensure_ascii=False, indent=1)
         print('skipped (license):', title); return
     # commentaries
-    ctitles = sorted(t for t in by if t.endswith(' on ' + title))
+    ctitles = sorted(t for t in by if _who(t, title))
     comm = {}
     for t in ctitles:
         vs = load_versions(by[t], log)
@@ -193,7 +207,7 @@ def main_title(a):
     # commentaries: per title, versions in rank order; a later version only fills sections not yet covered; mismatching ones are skipped
     sec_comm = collections.defaultdict(list); used = []
     for t, vs in comm.items():
-        who = t[:-len(' on ' + title)]; covered = set(); n_placed = n_un = 0; vers = []
+        who = _who(t, title); covered = set(); n_placed = n_un = 0; vers = []
         for v in sorted(vs, key=lambda v: (v['rank'], -v['size'])):
             res, placed, unpl = place(secs, v)
             if placed + unpl == 0: continue
@@ -300,12 +314,12 @@ def rebuild_catalog(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--list', choices=sorted(FAMILIES) + ['all-halakhah', 'all-midrash', 'all', 'cc-all'])
+    ap.add_argument('--list', choices=sorted(FAMILIES) + ['all-halakhah', 'all-midrash', 'all', 'cc-all', 'cc-d-all'])
     ap.add_argument('--family', choices=sorted(FAMILIES)); ap.add_argument('--title'); ap.add_argument('--out', default='out'); ap.add_argument('--build-catalog'); ap.add_argument('--rebuild-catalog', action='store_true')
     a = ap.parse_args()
     if a.list:
         books = hebrew_books()
-        fams = [a.list] if a.list in FAMILIES else [k for k, v in FAMILIES.items() if (a.list == 'all' and not k.startswith('cc-')) or (a.list == 'cc-all' and k.startswith('cc-')) or a.list == 'all-' + v['cat']]
+        fams = [a.list] if a.list in FAMILIES else [k for k, v in FAMILIES.items() if (a.list == 'all' and not k.startswith('cc-')) or (a.list == 'cc-all' and k.startswith('cc-') and not k.startswith('cc-d-')) or (a.list == 'cc-d-all' and k.startswith('cc-d-')) or a.list == 'all-' + v['cat']]
         # output entries "family|title" would complicate matrices; titles are unique across families
         print(json.dumps([t for fam in fams for t in family_titles(fam, books)], ensure_ascii=False)); return
     if a.rebuild_catalog: rebuild_catalog(a.out); return
