@@ -461,6 +461,7 @@ function route() {
   if (p[0] === 'shiurim') return window.shiurimPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiur') return window.shiurPage(+p[1]);
   if (p[0] === 'links') return window.linksPage(p[1]);
+  if (p[0] === 'topics') return window.topicsPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'mefarshim') return mefarshimPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shelf') return shelfPage(p[1], decodeURIComponent(p[2] || ''), decodeURIComponent(p[3] || ''));
   if (p[0] === 'search') return searchPage(new URLSearchParams(qs).get('q') || '');

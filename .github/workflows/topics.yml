@@ -1,0 +1,82 @@
+name: Topics
+# Builds topic -> passage tags and publishes the shards to R2 (topics/index.json, topics/by-topic/<id>.json, topics/by-work/<work>.json).
+# Incremental scopes: only topics, only works (new books), or everything. Reads the public site API; uploads need the Cloudflare secrets.
+# AI tier (optional, needs repo secret ANTHROPIC_API_KEY): run with ai=true; token budget is enforced by scripts/topics/ai_tag.py.
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'all | topics | works'
+        required: true
+        default: 'all'
+        type: choice
+        options: ['all', 'topics', 'works']
+      ids:
+        description: 'comma separated topic ids (scope=topics) or work ids (scope=works)'
+        required: false
+        default: ''
+      heading:
+        description: 'Match Shulchan Arukh / Kitzur headings (reads ~1,900 sections)'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+      links:
+        description: 'Follow cross-reference links from narrow anchors'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+      ai:
+        description: 'Also run the AI tier on these works (needs ANTHROPIC_API_KEY); empty = skip'
+        required: false
+        default: ''
+      dry:
+        description: 'Dry run (build, do not upload)'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+permissions:
+  contents: read
+concurrency:
+  group: r2-topics-upload
+  cancel-in-progress: false
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci
+      - name: Validate taxonomy
+        run: python3 scripts/topics/validate.py
+      - name: Build tags
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['id'])")
+          fi
+          ARGS="--cache .topics-cache/headings.json"
+          [ "${{ inputs.scope }}" = "topics" ] && ARGS="$ARGS --topics ${{ inputs.ids }}"
+          [ "${{ inputs.scope }}" = "works" ] && ARGS="$ARGS --works ${{ inputs.ids }}"
+          [ "${{ inputs.heading }}" = "false" ] && ARGS="$ARGS --no-heading"
+          [ "${{ inputs.links }}" = "false" ] && ARGS="$ARGS --no-links"
+          if [ "${{ inputs.dry }}" = "true" ]; then ARGS="$ARGS --out topics-out"; else ARGS="$ARGS --r2"; fi
+          python3 scripts/topics/build_tags.py $ARGS
+          if [ -n "${{ inputs.ai }}" ]; then
+            python3 scripts/topics/ai_tag.py --works "${{ inputs.ai }}" --out ai.jsonl
+            if [ -s ai.jsonl ]; then
+              if [ "${{ inputs.dry }}" = "true" ]; then python3 scripts/topics/build_tags.py --merge-ai ai.jsonl --out topics-out; else python3 scripts/topics/build_tags.py --merge-ai ai.jsonl --r2; fi
+            fi
+          fi
+      - name: Summary
+        run: |
+          python3 scripts/topics/validate.py --report >> "$GITHUB_STEP_SUMMARY" || true
