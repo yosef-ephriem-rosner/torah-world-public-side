@@ -393,7 +393,7 @@ export async function searchText(env, url) {
   if (fuzzyOn && !ctx.after) {
     const cand = []; for (const u of spec.units) for (const s of u.slots) if (!s.noIdx && !s.wild) cand.push(s);
     const full = res.hits.length < limit;                                   // page not full: also add spelling variants of common words
-    const probe = cand.filter(s => s.df <= (full ? 300 : 50));              // rare words may be typos even when the page is full
+    const probe = cand.filter(s => s.df <= (full ? (spec.units.length <= 3 ? 20000 : 300) : 50));              // rare words may be typos even when the page is full
     const best = new Map(), lowSet = new Set();
     await Promise.all(probe.map(async s => {
       const base = s.alts.size ? [...s.alts.keys()][0] : ''; if (!base) return;
@@ -414,6 +414,8 @@ export async function searchText(env, url) {
       const demote = spec.units.length > 1 && lowSet.size > 0;
       if (demote) {                                                          // multiword query with a rare word that has a far more frequent 1-edit neighbour: probably a typo -> exact hits demoted, fuzzy hits un-penalised, ranked together by score
         merged = res.hits.map(h => ({ ...h, score: Math.round(h.score * 50) / 100 })).concat(extra.map(h => ({ ...h, score: Math.round(h.score / 0.55 * 100) / 100 }))).sort((a, b) => b.score - a.score);
+      } else if (!lowSet.size && extra.length) {                              // only spelling variants (ktiv male/chaser): same word, so rank together by score
+        merged = res.hits.concat(extra.map(h => ({ ...h, score: Math.round(h.score / 0.55 * 100) / 100 }))).sort((a, b) => b.score - a.score);
       } else merged = res.hits.concat(extra.sort((a, b) => b.score - a.score));   // exact first, then fuzzy
       res = { hits: merged.slice(0, limit), more: r2.more, next: r2.next, cand: r2.cand };
       const sq = unitsToQuery(spec, parsed, best, lowSet);

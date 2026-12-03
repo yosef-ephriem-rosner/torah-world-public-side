@@ -468,7 +468,22 @@ function route() {
   return home();
 }
 window.addEventListener('hashchange', route);
-$('#sform').onsubmit = e => { e.preventDefault(); const q = $('#sq').value.trim(); if (q) location.hash = '#/search?q=' + encodeURIComponent(q); };
+// ---------- reference lookup: "Berakhot 2a", "Genesis 1:1", "בראשית א:א" jump straight to the text
+function ungem(t) { if (!/^ת{0,2}[קרש]?[כלמנסעפצ]?([טי][זו]|[א-ט])?$/.test(t) || !t) return 0; const V = { א: 1, ב: 2, ג: 3, ד: 4, ה: 5, ו: 6, ז: 7, ח: 8, ט: 9, י: 10, כ: 20, ל: 30, מ: 40, נ: 50, ס: 60, ע: 70, פ: 80, צ: 90, ק: 100, ר: 200, ש: 300, ת: 400 }; let n = 0; for (const c of t) n += V[c] || 0; return n; }
+function refLookup(q) {
+  q = q.trim().replace(/[׳'"״]/g, '').replace(/[֑-ׇ]/g, '').replace(/\s+/g, ' ');
+  const m = q.match(/^(.+?)\s+(\d{1,3}[ab]?|[א-ת]{1,4})(?:\s*[:.,]\s*|\s+)?(\d{1,3}|[א-ת]{1,3})?$/i); if (!m) return null;
+  const nrm = x => String(x).toLowerCase().replace(/^(tractate|masechet|masekhet|gemara|mishnah|mishna|גמרא|משנה|מסכת)\s+/, '').replace(/[^a-z\u05d0-\u05ea0-9]/g, '');
+  const name = nrm(m[1]); if (!name) return null;
+  let sec = m[2].toLowerCase(), idx = m[3] || '';
+  if (/^[א-ת]+$/.test(sec)) { const n = ungem(sec); if (!n) return null; sec = String(n); }
+  if (/^[א-ת]+$/.test(idx)) { const n = ungem(idx); if (!n) return null; idx = String(n); }
+  const dafish = /^\d+[ab]$/.test(sec), RANK = { Tanakh: 0, Mishnah: 1, Talmud: 2, Halakhah: 3 };
+  const c = Object.entries(WORKS).filter(([id, W]) => [W.en, W.he].some(x => nrm(x) === name) && W.secs.map(String).includes(sec) && (dafish ? W.type === 'daf' : W.type !== 'daf'))
+    .sort((a, b) => (RANK[a[1].cat] ?? 9) - (RANK[b[1].cat] ?? 9) || (a[1].order ?? 0) - (b[1].order ?? 0));
+  if (!c.length) return null; return { id: c[0][0], sec, idx };
+}
+$('#sform').onsubmit = e => { e.preventDefault(); const q = $('#sq').value.trim(); if (!q) return; const rf = refLookup(q); location.hash = rf ? `#/read/${rf.id}/${rf.sec}${rf.idx ? '/' + rf.idx : ''}` : '#/search?q=' + encodeURIComponent(q); };
 function home() {
   document.title = 'Torah World · עולם התורה';
   const bc = booksByCat(), recent = pref.get('recent', []).filter(r => WORKS[r.work]).slice(0, 6), total = Object.keys(WORKS).length;
@@ -895,8 +910,9 @@ async function searchPage(q) {
   try {
     const r = await run('');
     const sug = (r.suggest || []).map(x => `<a href="#/search?q=${encodeURIComponent(x.q)}" class="chip sugchip" title="${esc(x.why || '')}">${esc(x.q)}</a>`).join(' ');
+    const exl = r.meta && r.meta.expanded ? `<p class="mut">${lang === 'he' ? 'חיפוש לפי הרעיון — מציג תוצאות עבור' : 'Searching by idea — showing results for'}: ${r.meta.expanded.he.map(h => `<a class="chip he" href="#/search?q=${encodeURIComponent(h)}">${esc(h)}</a>`).join(' ')}${r.meta.expanded.via === 'ai' ? ` <span class="pill">AI</span>` : ''}</p>` : '';
     const trl = r.meta && r.meta.translit ? `<p class="mut">Showing results for <b class="he">${esc(r.meta.translit)}</b></p>` : '';
-    app.innerHTML = `<h1 style="font-size:28px">Search: ${esc(q)}</h1>${sug ? `<p class="suggest">Did you mean: ${sug}</p>` : ''}${trl}
+    app.innerHTML = `<h1 style="font-size:28px">Search: ${esc(q)}</h1>${sug ? `<p class="suggest">Did you mean: ${sug}</p>` : ''}${exl}${trl}
       <div class="card" style="font-size:13px"><div class="row"><label>In</label><select id="so-l"><option value="all">text + commentary</option><option value="base">text only</option><option value="comm">commentary only</option></select>
       <select id="so-c"><option value="">all categories</option><option value="tanakh">Tanakh</option><option value="mishnah">Mishnah</option><option value="bavli">Talmud Bavli</option><option value="yerushalmi">Yerushalmi</option><option value="tosefta">Tosefta</option><option value="midrash">Midrash</option><option value="halakhah">Halakhah</option><option value="kabbalah">Kabbalah</option><option value="chasidut">Chasidut</option><option value="musar">Musar</option><option value="liturgy">Liturgy</option></select>
       <select id="so-b"><option value="">all books</option>${bookOpts}</select><input id="so-w" placeholder="commentator (e.g. Rashi)" style="max-width:170px" value="${esc(o.who)}"></div>

@@ -1,5 +1,6 @@
 import ASSETS from './assets.js';
 import { searchText } from './search.js';
+import { looksEnglish, expandEnglish } from './enquery.js';
 const bin = {};
 // Torah World API — Cloudflare Worker + D1
 const PRO = ['avreich', 'rav', 'talmid_chacham', 'rosh_yeshiva'];
@@ -190,7 +191,22 @@ R('GET', '/api/search', async ({ url, env, u }) => {
   const q = s(url.searchParams.get('q'), 60).replace(/[֑-ׇ]/g, '').trim();
   if (q.length < 2) return json({ text: [], notes: [] });
   const like = '%' + q.replace(/[%_]/g, '') + '%';
-  let idx = null; if (!url.searchParams.get('legacy')) { try { idx = await searchText(env, url); } catch (e) { idx = null; } }  // static R2 index (worker/search.js); null -> old D1 LIKE search below
+  let idx = null, expanded = null;
+  if (!url.searchParams.get('legacy')) {
+    try {
+      if (!url.searchParams.get('after') && url.searchParams.get('en') !== '0' && looksEnglish(q, () => false)) {   // English idea query -> Hebrew phrases, results merged
+        const ex = await expandEnglish(env, q);
+        if (ex.he.length) {
+          const lists = [];
+          for (const h of ex.he.slice(0, 3)) { const u2 = new URL(url); u2.searchParams.set('q', h); u2.searchParams.delete('after'); try { const r = await searchText(env, u2); if (r && r.text && r.text.length) lists.push(r.text); } catch (e) { } }
+          const seen = new Set(), merged = []; const key = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || '');
+          for (let i = 0; merged.length < 20 && lists.some(l => i < l.length); i++) for (const l of lists) if (i < l.length && !seen.has(key(l[i]))) { seen.add(key(l[i])); merged.push(l[i]); }
+          if (merged.length) { idx = { text: merged, more: false, next: '', meta: { expanded: { from: q, he: ex.he, via: ex.via } } }; expanded = true; }
+        }
+      }
+      if (!idx) idx = await searchText(env, url);
+    } catch (e) { idx = null; }
+  }  // static R2 index (worker/search.js); null -> old D1 LIKE search below
   const text = idx ? { results: idx.text } : await env.DB.prepare('SELECT work,sec,idx,he FROM segments WHERE plain LIKE ? LIMIT 40').bind(like).all();
   if (idx && url.searchParams.get('after')) return json({ text: idx.text, notes: [], more: idx.more, next: idx.next, meta: idx.meta, ...(idx.suggest ? { suggest: idx.suggest } : {}) });
   const g = await groupIds(env, u), v = visSql(u, g);

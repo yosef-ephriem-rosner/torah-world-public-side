@@ -143,7 +143,12 @@ def cmd_merge(a):
     for f in files:                                           # pass 1: metadata only (keeps memory low with ~800 books)
         d = load(f); parts.append({k: d.get(k) for k in ('book', 'title', 'secs', 'who')}); parts[-1]['_file'] = f; del d
     CAT_ORDER = ['tanakh', 'mishnah', 'bavli', 'yerushalmi', 'tosefta', 'midrash', 'halakhah', 'responsa', 'kabbalah', 'chasidut', 'musar', 'jewishthought', 'liturgy', 'secondtemple']   # results come in this order (base texts first)
-    parts.sort(key=lambda p: (CAT_ORDER.index(p['book'].split('-')[0]) if p['book'].split('-')[0] in CAT_ORDER else 99, p['book']))   # categories stay contiguous gid ranges
+    try:                                                      # canonical reading order inside a category (Genesis..Malachi, Berakhot..), from the live catalog
+        import urllib.request
+        _cat = json.load(urllib.request.urlopen(urllib.request.Request('https://torah-world.yosefrosner39.workers.dev/api/catalog', headers={'User-Agent': 'Mozilla/5.0 tw-index'}), timeout=30))['books']
+        ORD = {b['id']: b.get('order', 9999) for b in _cat}
+    except Exception: ORD = {}
+    parts.sort(key=lambda p: (CAT_ORDER.index(p['book'].split('-')[0]) if p['book'].split('-')[0] in CAT_ORDER else 99, ORD.get(p['book'], 9999), p['book']))   # categories stay contiguous gid ranges
     whos = {}                                                 # global commentator ids start at 1
     for p in parts:
         for w in p['who']: whos.setdefault(w['who'], {'id': len(whos) + 1, 'name': w['who'], 'he': w.get('he')})
