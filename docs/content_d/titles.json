@@ -17,15 +17,6 @@
 "Chapter"
 ]
 },
-"Bartenura on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
 "Bartenura on Torah": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
@@ -98,15 +89,6 @@
 "Chapter"
 ]
 },
-"Boaz on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
 "Chafetz Chaim on Sifra": {
 "cat": "midrash",
 "cat_en": "Midrash",
@@ -170,15 +152,6 @@
 "Chapter"
 ]
 },
-"Esther Rabbah": {
-"cat": "midrash",
-"cat_en": "Midrash",
-"group": "Midrash Aggadah",
-"sw": [
-"פרשה",
-"Section"
-]
-},
 "Etz Yosef on Bereishit Rabbah": {
 "cat": "midrash",
 "cat_en": "Midrash",
@@ -189,15 +162,6 @@
 ]
 },
 "Etz Yosef on Eichah Rabbah": {
-"cat": "midrash",
-"cat_en": "Midrash",
-"group": "Midrash Aggadah",
-"sw": [
-"פרשה",
-"Section"
-]
-},
-"Etz Yosef on Esther Rabbah": {
 "cat": "midrash",
 "cat_en": "Midrash",
 "group": "Midrash Aggadah",
@@ -314,24 +278,6 @@
 "Siman"
 ]
 },
-"Hon Ashir on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
-"Ikar Tosafot Yom Tov on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
 "Ish Kilvavo; on Samuel": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
@@ -362,15 +308,6 @@
 "Lechem Dim'ah on Eikhah": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
-"Lechem Shamayim on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
 "group": "Mefarshim",
 "sw": [
 "פרק",
@@ -1070,27 +1007,9 @@
 "Section"
 ]
 },
-"Matnot Kehunah on Esther Rabbah": {
-"cat": "midrash",
-"cat_en": "Midrash",
-"group": "Midrash Aggadah",
-"sw": [
-"פרשה",
-"Section"
-]
-},
 "Megalleh Amukkot on Torah": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
-"Melekhet Shelomoh on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
 "group": "Mefarshim",
 "sw": [
 "פרק",
@@ -1160,15 +1079,6 @@
 "Section"
 ]
 },
-"Midrash Yelamdenu, Selections from Yalkut Talmud Torah": {
-"cat": "midrash",
-"cat_en": "Midrash",
-"group": "Midrash Aggadah",
-"sw": [
-"פרשה",
-"Section"
-]
-},
 "Minchat Shai on Torah": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
@@ -1187,15 +1097,6 @@
 "Chapter"
 ]
 },
-"Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
 "Mishnat DeRabbi Eliezer on Eichah Rabbah": {
 "cat": "midrash",
 "cat_en": "Midrash",
@@ -1203,24 +1104,6 @@
 "sw": [
 "פרשה",
 "Section"
-]
-},
-"Mishnat DeRabbi Eliezer on Esther Rabbah": {
-"cat": "midrash",
-"cat_en": "Midrash",
-"group": "Midrash Aggadah",
-"sw": [
-"פרשה",
-"Section"
-]
-},
-"Mishnat Eretz Yisrael on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
 ]
 },
 "Mitzpeh Etan on Avot D'Rabbi Natan": {
@@ -1313,15 +1196,6 @@
 "Section"
 ]
 },
-"Perush Maharzu on Esther Rabbah": {
-"cat": "midrash",
-"cat_en": "Midrash",
-"group": "Midrash Aggadah",
-"sw": [
-"פרשה",
-"Section"
-]
-},
 "Pitchei Teshuva on Shulchan Arukh, Choshen Mishpat": {
 "cat": "halakhah",
 "cat_en": "Halakhah",
@@ -1358,27 +1232,9 @@
 "Chapter"
 ]
 },
-"Rambam on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
 "Ramban on Exodus": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
-"Rashash on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
 "group": "Mefarshim",
 "sw": [
 "פרק",
@@ -1511,24 +1367,6 @@
 "Chapter"
 ]
 },
-"Tosafot Rabbi Akiva Eiger on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
-"Tosafot Yom Tov on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
 "Tumat Yesharim on Avot D'Rabbi Natan": {
 "cat": "bavli",
 "cat_en": "Talmud",
@@ -1541,15 +1379,6 @@
 "Tzror HaMor on Torah": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
-"Yachin on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
 "group": "Mefarshim",
 "sw": [
 "פרק",
@@ -1574,27 +1403,9 @@
 "Section"
 ]
 },
-"Yefeh Anaf on Esther Rabbah": {
-"cat": "midrash",
-"cat_en": "Midrash",
-"group": "Midrash Aggadah",
-"sw": [
-"פרשה",
-"Section"
-]
-},
 "Yeriot Shlomo on Torah": {
 "cat": "tanakh",
 "cat_en": "Tanakh",
-"group": "Mefarshim",
-"sw": [
-"פרק",
-"Chapter"
-]
-},
-"Yesh Seder LaMishnah on Mishnah Chagigah": {
-"cat": "mishnah",
-"cat_en": "Mishnah",
 "group": "Mefarshim",
 "sw": [
 "פרק",
