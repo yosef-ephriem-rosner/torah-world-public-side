@@ -49,7 +49,7 @@ export async function expandEnglish(env, q) {
   try {
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS qexp(q TEXT PRIMARY KEY, he TEXT, created INTEGER)').run();
     const c = await env.DB.prepare('SELECT he FROM qexp WHERE q=?').bind(ql).first(); if (c) return { he: JSON.parse(c.he), via: 'ai' };
-    const prompt = 'A user of a Torah text-search site typed this English query: "' + ql.slice(0, 120) + '". Give 2-4 SHORT Hebrew search phrases (1-3 words each, biblical/talmudic/halachic wording, no nikud) that would appear in the original Hebrew/Aramaic sources on this idea. Output ONLY a JSON array of Hebrew strings.';
+    const prompt = 'A user of a Torah text-search site typed this English query: "' + ql.slice(0, 120) + '". Give 2-4 SHORT Hebrew search phrases (1-3 words each, biblical/talmudic/halachic wording, no nikud) that would appear in the original Hebrew/Aramaic sources on this idea. Write them in Hebrew LETTERS (א-ת), never in transliteration. Example: query "honoring parents" -> ["כיבוד אב ואם","כבד את אביך"]. Output ONLY a JSON array of Hebrew strings.';
     let txt = '', via = 'ai';
     if (env.ANTHROPIC_API_KEY) {
       const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
@@ -60,7 +60,7 @@ export async function expandEnglish(env, q) {
       const rr = o && (o.response ?? o.result); txt = typeof rr === 'string' ? rr : JSON.stringify(rr || ''); via = 'ai-cf';
     }
     let he = [];
-    try { const m = txt.match(/\[[\s\S]*\]/); if (m) he = JSON.parse(m[0]).filter(x => typeof x === 'string' && /[א-ת]/.test(x)); } catch (e) { }
+    try { const m = txt.match(/\[[\s\S]*\]/); if (m) he = JSON.parse(m[0]).filter(x => typeof x === 'string' && /[א-תa-z]/i.test(x)); } catch (e) { }
     if (!he.length) he = (txt.replace(/[֑-ׇ]/g, '').match(/[א-ת][א-ת' ]{1,38}[א-ת]/g) || []);
     he = [...new Set(he.map(x => x.replace(/[֑-ׇ]/g, '').trim().slice(0, 40)).filter(Boolean))].slice(0, 4);
     if (he.length) await env.DB.prepare('INSERT OR REPLACE INTO qexp(q,he,created) VALUES(?,?,?)').bind(ql, JSON.stringify(he), Date.now()).run();
