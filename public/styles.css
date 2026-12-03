@@ -373,3 +373,4 @@ footer{margin-top:28px;padding:18px 16px;border-radius:22px 22px 0 0;background:
 footer a{color:#f6e08f}
 :root[data-theme=dark] .feat{border-color:#4a4330}
 .hero .art-royal{display:block!important}.hero .art-classic,.hero .art-family{display:none!important}
+.shcard{display:block;text-decoration:none;color:inherit}.shcard:hover{border-color:var(--acc2,#c99a2e)}.snip{font-size:13px;margin-top:4px;color:var(--ink)}

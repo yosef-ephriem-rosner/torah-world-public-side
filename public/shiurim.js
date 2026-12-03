@@ -1,0 +1,53 @@
+/* Shiurim section: shiurim added by users who attest they have the right to share them (own / permission / open license).
+   Audio is only linked (never copied). Transcripts are pasted by the author or made with AI (Whisper) on request, and are searchable. */
+(function () {
+  const H = () => document.documentElement.lang === 'he';
+  const T = (en, he) => H() ? he : en;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LICL = { own: ['My own shiur', 'השיעור שלי'], permission: ['I have the speaker/publisher\'s permission', 'יש לי רשות מהמרצה/המו״ל'], 'cc-by': ['CC-BY', 'CC-BY'], 'cc-by-sa': ['CC-BY-SA', 'CC-BY-SA'], 'cc-by-nc': ['CC-BY-NC', 'CC-BY-NC'], 'public-domain': ['Public domain', 'נחלת הכלל'] };
+  const lic = k => (LICL[k] || [k, k])[H() ? 1 : 0];
+  const card = x => `<a class="card shcard" href="#/shiur/${x.id}"><b>${esc(x.title)}</b>${x.speaker ? ` <span class="mut">· ${esc(x.speaker)}</span>` : ''}<div class="mut" style="font-size:12px">${esc(lic(x.license))}${x.has_tr ? ' · ' + T('transcript', 'תמלול') : ''}${x.audio_url ? ' · 🎧' : ''}</div>${x.snip ? `<div class="snip">…${esc(x.snip)}…</div>` : ''}</a>`;
+  window.shiurimPage = async function (q) {
+    const app = document.getElementById('app'); q = q || '';
+    app.innerHTML = `<div class="card"><h2 style="margin:0 0 4px">${T('Shiurim', 'שיעורים')}</h2>
+      <p class="mut" style="margin:0 0 10px">${T('Shiurim shared by people who have the right to share them. We link to the audio and never copy it. Transcripts are searchable. Looking for big sites like YUTorah, OU or AllDaf? See', 'שיעורים ששותפו על ידי מי שיש לו רשות לשתף אותם. אנחנו מקשרים לשמע ולא מעתיקים אותו. התמלולים ניתנים לחיפוש. מחפשים אתרים גדולים כמו יוטורה, OU או אול דף? ראו')} <a href="#/links/shiurim">${T('Torah sites & links', 'קישורים לאתרי תורה')}</a>.</p>
+      <div class="row"><input id="shq" placeholder="${T('Search shiurim and transcripts…', 'חיפוש בשיעורים ובתמלולים…')}" value="${esc(q)}" aria-label="${T('Search shiurim', 'חיפוש שיעורים')}"><button id="shs">${T('Search', 'חיפוש')}</button><button class="ghost" id="shadd">+ ${T('Add a shiur', 'הוספת שיעור')}</button></div></div><div id="shl">…</div>`;
+    const run = async () => { const v = document.getElementById('shq').value.trim(); try { const r = await (await fetch('/api/shiurim' + (v ? '?q=' + encodeURIComponent(v) : ''))).json(); document.getElementById('shl').innerHTML = (r.items || []).map(card).join('') || `<p class="mut">${T('No shiurim yet. Be the first to add one!', 'עוד אין שיעורים. היו הראשונים להוסיף!')}</p>`; } catch (e) { document.getElementById('shl').textContent = e.message; } };
+    document.getElementById('shs').onclick = run; document.getElementById('shq').onkeydown = e => { if (e.key === 'Enter') run(); };
+    document.getElementById('shadd').onclick = () => window.shiurAddModal(); run();
+  };
+  window.shiurAddModal = async function () {
+    if (!(await window.needLogin())) return;
+    const d = window.modal(`<h3>${T('Add a shiur', 'הוספת שיעור')}</h3>
+      <input id="sh-t" placeholder="${T('Title', 'כותרת')}" maxlength="200" style="width:100%" aria-label="${T('Title', 'כותרת')}">
+      <input id="sh-s" placeholder="${T('Speaker', 'מרצה')}" maxlength="120" style="width:100%;margin-top:6px" aria-label="${T('Speaker', 'מרצה')}">
+      <input id="sh-o" placeholder="${T('Topic (e.g. Berakhot 2a, Parshat Noach)', 'נושא (למשל ברכות ב, פרשת נח)')}" maxlength="120" style="width:100%;margin-top:6px" aria-label="${T('Topic', 'נושא')}">
+      <input id="sh-a" placeholder="${T('Link to the audio file (https://… .mp3)', 'קישור לקובץ השמע (https://… .mp3)')}" style="width:100%;margin-top:6px;direction:ltr" aria-label="${T('Audio link', 'קישור לשמע')}">
+      <textarea id="sh-x" rows="4" placeholder="${T('Transcript (optional - you can also make an AI transcript later)', 'תמלול (לא חובה - אפשר גם ליצור תמלול בבינה מלאכותית אחר כך)')}" style="width:100%;margin-top:6px" aria-label="${T('Transcript', 'תמלול')}"></textarea>
+      <label style="display:block;margin-top:6px">${T('License / right to share', 'רישיון / זכות לשתף')} <select id="sh-l">${Object.keys(LICL).map(k => `<option value="${k}">${esc(lic(k))}</option>`).join('')}</select></label>
+      <label style="display:block;margin-top:6px"><input type="checkbox" id="sh-r"> ${T('I confirm I have the right to share this shiur (it is mine, I have permission, or it is openly licensed). I understand it may be removed if reported.', 'אני מאשר/ת שיש לי זכות לשתף את השיעור (הוא שלי, יש לי רשות, או שהוא ברישיון פתוח). אני מבין/ה שהוא עלול להימחק אם ידווחו עליו.')}</label>
+      <div class="row" style="margin-top:10px"><button class="ghost" id="sh-c">${T('Cancel', 'ביטול')}</button><button id="sh-g">${T('Add', 'הוספה')}</button></div>`);
+    d.querySelector('#sh-c').onclick = window.closeModal;
+    d.querySelector('#sh-g').onclick = async () => { const g = d.querySelector('#sh-g'); g.disabled = true; const v = i => d.querySelector(i).value;
+      try { const r = await window.api('/shiurim', { body: { title: v('#sh-t'), speaker: v('#sh-s'), topic: v('#sh-o'), audio_url: v('#sh-a'), transcript: v('#sh-x'), license: v('#sh-l'), rights: d.querySelector('#sh-r').checked } }); window.closeModal(); location.hash = '#/shiur/' + r.id; }
+      catch (e) { window.toast(e.message); g.disabled = false; } };
+  };
+  window.shiurPage = async function (id) {
+    const app = document.getElementById('app'); app.innerHTML = '…';
+    try {
+      const r = await window.api('/shiurim/' + id), mine = window.ME && window.ME.name === r.by;
+      app.innerHTML = `<div class="card"><p><a href="#/shiurim">← ${T('All shiurim', 'כל השיעורים')}</a></p><h2 style="margin:0">${esc(r.title)}</h2>
+        <p class="mut">${esc(r.speaker || '')}${r.topic ? ' · ' + esc(r.topic) : ''} · ${esc(lic(r.license))} · ${T('added by', 'נוסף על ידי')} ${esc(r.by)}</p>
+        ${r.audio_url ? `<audio controls preload="none" src="${esc(r.audio_url)}" style="width:100%"></audio>` : ''}
+        <div class="row" style="margin-top:8px">${mine && r.audio_url && !r.transcript ? `<button id="shtr">${T('Make an AI transcript (beta)', 'יצירת תמלול בבינה מלאכותית (בטא)')}</button>` : ''}<button class="ghost" id="shrep">${T('Report', 'דיווח')}</button></div>
+        <h3>${T('Transcript', 'תמלול')}</h3>${r.transcript ? `${r.tr_by && /AI/.test(r.tr_by) ? `<p class="mut">${T('AI-generated, may contain errors.', 'נוצר בבינה מלאכותית, ייתכנו טעויות.')}</p>` : ''}<div class="he" style="white-space:pre-wrap;line-height:1.8">${esc(r.transcript)}</div>` : `<p class="mut">${T('No transcript yet.', 'אין עדיין תמלול.')}</p>`}</div>`;
+      const t = document.getElementById('shtr');
+      if (t) t.onclick = async () => { t.disabled = true; t.textContent = T('Transcribing… this can take a minute', 'מתמלל… זה עלול לקחת דקה'); try { await window.api('/shiurim/' + id + '/transcribe', { body: {} }); window.shiurPage(id); } catch (e) { window.toast(e.message); t.disabled = false; t.textContent = T('Make an AI transcript (beta)', 'יצירת תמלול בבינה מלאכותית (בטא)'); } };
+      document.getElementById('shrep').onclick = async () => { if (!(await window.needLogin())) return; try { await window.api('/shiurim/' + id + '/report', { body: {} }); window.toast(T('Thanks - reported', 'תודה - דווח')); } catch (e) { window.toast(e.message); } };
+    } catch (e) { app.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  };
+  window.shiurimInSearch = async function (q, app) {
+    try { const r = await (await fetch('/api/shiurim?q=' + encodeURIComponent(q))).json(); if (!(r.items || []).length) return;
+      app.insertAdjacentHTML('beforeend', `<h2 style="font-size:20px">${T('Shiurim', 'שיעורים')} (${r.items.length})</h2>` + r.items.map(card).join('')); } catch (e) { }
+  };
+})();

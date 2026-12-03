@@ -331,6 +331,51 @@ R('POST', '/api/feedback', async ({ req, env, u }) => {
   }
   return json({ ok: true, emailed });
 });
+// ---- shiurim (user-submitted, rights attested; transcripts pasted or AI-made)
+const LIC = ['own', 'permission', 'cc-by', 'cc-by-sa', 'cc-by-nc', 'public-domain'];
+async function shTbl(env) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS shiurim(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, title TEXT NOT NULL, speaker TEXT, topic TEXT, audio_url TEXT, source_url TEXT, license TEXT NOT NULL, transcript TEXT, tr_by TEXT, status TEXT DEFAULT \'ok\', reports INTEGER DEFAULT 0, created INTEGER NOT NULL)').run(); }
+const okUrl = x => { try { const t = new URL(x); return t.protocol === 'https:' ? t.href.slice(0, 500) : ''; } catch { return ''; } };
+R('GET', '/api/shiurim', async ({ url, env }) => {
+  await shTbl(env); const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
+  let r;
+  if (q) { const like = '%' + q.replace(/[%_]/g, ' ') + '%'; r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,substr(transcript,max(1,instr(transcript,?2)-80),240) AS snip, (transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' AND (title LIKE ?1 OR speaker LIKE ?1 OR topic LIKE ?1 OR transcript LIKE ?1) ORDER BY id DESC LIMIT 40").bind(like, q).all(); }
+  else r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,'' AS snip,(transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' ORDER BY id DESC LIMIT 60").all();
+  return json({ items: r.results || [] });
+});
+R('GET', '/api/shiurim/:id', async ({ env, params }) => {
+  await shTbl(env); const r = await env.DB.prepare("SELECT s.*,u.name AS by FROM shiurim s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.status='ok'").bind(+params.id).first();
+  if (!r) return err('Not found', 404); delete r.user_id; return json(r);
+});
+R('POST', '/api/shiurim', async ({ req, env, u }) => {
+  if (!u) return err('Log in to add a shiur', 401); await shTbl(env);
+  const b = await req.json().catch(() => ({}));
+  const title = s(b.title, 200).trim(), license = LIC.includes(b.license) ? b.license : '';
+  if (title.length < 3) return err('Please add a title'); if (!license || b.rights !== true) return err('Please confirm you have the right to share this shiur and choose a license');
+  const audio = b.audio_url ? okUrl(b.audio_url) : '', src = b.source_url ? okUrl(b.source_url) : '';
+  if (b.audio_url && !audio) return err('Audio link must be a valid https:// link'); if (!audio && !String(b.transcript || '').trim()) return err('Add an audio link or a transcript');
+  const r = await env.DB.prepare('INSERT INTO shiurim(user_id,title,speaker,topic,audio_url,source_url,license,transcript,tr_by,created) VALUES(?,?,?,?,?,?,?,?,?,?)')
+    .bind(u.id, title, s(b.speaker, 120), s(b.topic, 120), audio, src, license, String(b.transcript || '').slice(0, 200000) || null, b.transcript ? 'author' : null, now()).run();
+  return json({ id: r.meta.last_row_id });
+});
+R('POST', '/api/shiurim/:id/report', async ({ env, params, u }) => {
+  if (!u) return err('Log in to report', 401); await shTbl(env);
+  await env.DB.prepare("UPDATE shiurim SET reports=reports+1, status=CASE WHEN reports+1>=3 THEN 'hidden' ELSE status END WHERE id=?").bind(+params.id).run(); return json({ ok: true });
+});
+R('POST', '/api/shiurim/:id/transcribe', async ({ env, params, u }) => {
+  if (!u) return err('Log in first', 401); await shTbl(env);
+  const r = await env.DB.prepare("SELECT * FROM shiurim WHERE id=? AND status='ok'").bind(+params.id).first();
+  if (!r) return err('Not found', 404); if (r.user_id !== u.id) return err('Only the person who added this shiur can transcribe it', 403);
+  if (!r.audio_url) return err('No audio link on this shiur'); if (!env.AI) return err('AI transcription is not enabled on this site yet', 503);
+  const head = await fetch(r.audio_url, { method: 'HEAD' }).catch(() => null); const len = head && +head.headers.get('content-length') || 0;
+  if (len > 24e6) return err('Audio file is too large for automatic transcription (max ~24 MB). Paste a transcript instead.');
+  const a = await fetch(r.audio_url); if (!a.ok) return err('Could not download the audio');
+  const buf = new Uint8Array(await a.arrayBuffer()); if (buf.length > 24e6) return err('Audio file is too large (max ~24 MB)');
+  let bin2 = ''; for (let i = 0; i < buf.length; i += 32768) bin2 += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+  let out; try { out = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(bin2), language: 'he' }); } catch (e) { return err('Transcription failed: ' + String(e.message || e).slice(0, 120), 502); }
+  const text = String(out.text || '').trim(); if (!text) return err('No speech was recognized');
+  await env.DB.prepare("UPDATE shiurim SET transcript=?, tr_by='AI (Whisper) - may contain errors' WHERE id=?").bind(text.slice(0, 200000), r.id).run();
+  return json({ ok: true, chars: text.length });
+});
 // ---- chavrusa
 R('POST', '/api/notes/:id/report', async ({ req, env, u, params }) => {
   if (!u) return err('Log in to report', 401);
