@@ -3,9 +3,9 @@
 # Usage: scripts/ai/run_all.sh [work dir]   (set DRY=1 for a dry run of the publish step)
 set -euo pipefail
 D=${1:-ai-work}; A=$(cd "$(dirname "$0")" && pwd); mkdir -p "$D"; cd "$D"
+curl -s -A "Mozilla/5.0 tw-ai" https://torah-world.yosefrosner39.workers.dev/api/catalog > catalog.json
 python3 "$A/fetch_corpus.py" >/dev/null           # Tanakh, Mishnah, Bavli, Mishneh Torah, Shulchan Arukh, Tur
 python3 "$A/fetch_corpus.py" Tosefta >/dev/null
-curl -s -A "Mozilla/5.0 tw-ai" https://torah-world.yosefrosner39.workers.dev/api/catalog > catalog.json
 py="python3 -I"
 $py $A/pasuk.py corpus pasuk_all.jsonl --src-prefix bavli-,mishnah-,halakhah- --only tanakh-,bavli-,mishnah-,halakhah-
 $py $A/halakha.py corpus halakha_all.jsonl --src bavli- --tgt halakhah-mishneh-torah,halakhah-shulchan-arukh,halakhah-tur --only bavli-,halakhah-
