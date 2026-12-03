@@ -38,8 +38,13 @@ FAMILIES = {
                     sel=lambda t, c: t in ('Yalkut Shimoni on Torah', 'Yalkut Shimoni on Nach', 'Avot DeRabbi Natan', 'Avot DeRabbi Natan, Recension B') or (_is(c, 'Midrash', 'Aggadah') and 'Commentary' not in c and 'Midrash Rabbah' not in c and ' on ' not in t and not t.startswith('Learning'))),
 }
 
+# content session C: extra works (docs/content_c/titles.json) as families cc-<cat>-<group>
+try:
+    import content_c_families; content_c_families.register(FAMILIES)
+except ImportError: pass
+
 def hebrew_books():
-    return [b for b in fetch(BOOKS_URL)['books'] if b['language'] == 'Hebrew' and b['versionTitle'] != 'merged' and (b['categories'][0] in ('Midrash', 'Halakhah') or b['categories'][:3] == ['Talmud', 'Bavli', 'Rishonim on Talmud'])]
+    return [b for b in fetch(BOOKS_URL)['books'] if b['language'] == 'Hebrew' and b['versionTitle'] != 'merged' and (b['categories'][0] in ('Midrash', 'Halakhah', 'Tanakh', 'Mishnah', 'Talmud'))]
 
 def toc_order():
     out = {}
@@ -107,7 +112,7 @@ def build_sections(text, hemap):
             if single: sid = str(idx or 1); label = None
             else:
                 sid = str(len(out) + 1)
-                label = title + (f' {idx}' if idx and len(secs) > 1 else '')
+                label = (title + (f' {idx}' if idx and len(secs) > 1 else '')).strip() or None
             out.append(dict(id=sid, label=label, path=path, idx=idx, segs=segs))
     return out
 
@@ -116,7 +121,10 @@ def load_versions(entries, log, min_text=True):
     """download all versions of one title; return allowed ones (list of dict) ; log skipped"""
     out = []
     for e in entries:
-        d = fetch(e['json_url']); lic, rank = norm_license(d.get('license'))
+        try: d = fetch(e['json_url'], tries=2)
+        except RuntimeError as ex:
+            log.append({'title': e['title'], 'version': e['versionTitle'], 'reason': 'listed in books.json but not downloadable (404)'}); continue
+        lic, rank = norm_license(d.get('license'))
         if lic is None:
             log.append({'title': e['title'], 'version': e['versionTitle'], 'reason': f"license not allowed: {d.get('license')!r}"}); continue
         txt = d.get('text')
@@ -272,6 +280,18 @@ def rebuild_catalog(out):
                 if m.get('catalog_entry'): cats[cat].append(m['catalog_entry'])
             cursor = (d.get('result_info') or {}).get('cursor')
             if not (d.get('result_info') or {}).get('is_truncated'): break
+    # content session C: extra works filed under tanakh-/mishnah-/bavli- ids go into catalog/extra.json (core books stay in catalog.json)
+    for cat in ('tanakh', 'mishnah', 'bavli'):
+        cursor = None
+        while True:
+            u = f'{base}?prefix=manifest/{cat}-&per_page=1000' + (f'&cursor={cursor}' if cursor else '')
+            d = _api((urllib.request.Request(u, headers=h)))
+            for o in d['result']:
+                try: m = _api((urllib.request.Request(base + '/' + urllib.parse.quote(o['key'], safe='/'), headers=h)))
+                except Exception as e: print('skip', o['key'], e); continue
+                if m.get('catalog_entry') and str(m.get('family', '')).startswith('cc-'): cats['extra'].append(m['catalog_entry'])
+            cursor = (d.get('result_info') or {}).get('cursor')
+            if not (d.get('result_info') or {}).get('is_truncated'): break
     os.makedirs(os.path.join(out, 'catalog'), exist_ok=True)
     for cat, books in cats.items():
         books.sort(key=lambda b: (b.get('group', ''), b.get('order', 0)))
@@ -280,12 +300,12 @@ def rebuild_catalog(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--list', choices=sorted(FAMILIES) + ['all-halakhah', 'all-midrash', 'all'])
+    ap.add_argument('--list', choices=sorted(FAMILIES) + ['all-halakhah', 'all-midrash', 'all', 'cc-all'])
     ap.add_argument('--family', choices=sorted(FAMILIES)); ap.add_argument('--title'); ap.add_argument('--out', default='out'); ap.add_argument('--build-catalog'); ap.add_argument('--rebuild-catalog', action='store_true')
     a = ap.parse_args()
     if a.list:
         books = hebrew_books()
-        fams = [a.list] if a.list in FAMILIES else [k for k, v in FAMILIES.items() if a.list == 'all' or a.list == 'all-' + v['cat']]
+        fams = [a.list] if a.list in FAMILIES else [k for k, v in FAMILIES.items() if (a.list == 'all' and not k.startswith('cc-')) or (a.list == 'cc-all' and k.startswith('cc-')) or a.list == 'all-' + v['cat']]
         # output entries "family|title" would complicate matrices; titles are unique across families
         print(json.dumps([t for fam in fams for t in family_titles(fam, books)], ensure_ascii=False)); return
     if a.rebuild_catalog: rebuild_catalog(a.out); return

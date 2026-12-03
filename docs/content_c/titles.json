@@ -1,0 +1,1892 @@
+{
+"Abudarham": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Aderet Eliyahu": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Aderet Eliyahu (Rabbi Yosef Chaim)": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ahavat Chesed": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Ahavat Yehonatan": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ahevukha Ad Mavet": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Arukh HaShulchan": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Arukh HaShulchan HeAtid": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Avi Ezer": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Avodat HaKodesh": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Avot DeRabbi Natan": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Avot DeRabbi Natan, Recension B": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ba'alei Brit Avram": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ba'alei HaNefesh": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Bach": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Tur Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Bamidbar Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Rabbah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Bedikat HaSakin": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Beit Shmuel": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Beit Yosef": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Tur Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Bekhor Shor": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ben Ish Hai": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Binat Adam": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Biur Halacha": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Brit Moshe": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Care of the Critically Ill": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Modern Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Chafetz Chaim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Chanukat HaTorah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Chayyei Adam": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Chelkat Mechokek": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Chidushei Halachot on Yevamot; Alternate Version": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Chizkuni": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Chokhmat Adam": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Covenant and Conversation; Hebrew Edition": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Darkhei HaTalmud": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Guides",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Darkhei Moshe": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Tur Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Derekh Chayyim": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Devarim Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Rabbah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Dina DeGarmei": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Drisha": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Tur Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Ein Ayah": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Commentaries",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Em LaMikra": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Esther Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Rabbah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Geder Olam": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Gevurat Anashim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Ginzei Mitzrayim, Hilkhot Sefer Torah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"HaHalakhah; Kochah VeTafkidah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Modern Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"HaKtav VeHaKabalah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"HaMaor HaGadol on Sotah": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hagahot HaBach on Rif Menachot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hagahot HaBach on Rif Taanit": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Halakhot Gedolot": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Hasagot HaRa'avad Bava Batra": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hasagot HaRa'avad Bava Kamma": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hasagot HaRa'avad Gittin": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hasagot HaRa'avad Ketubot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hasagot HaRa'avad Makkot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hasagot HaRa'avad Shevuot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Hilkhot Talmud Torah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"I Believe; A Weekly Reading of the Jewish Bible": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Introductions to the Babylonian Talmud": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Guides",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Introdution to HaMaor": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Introdution to Milchemet Hashem": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Issur V'Heter L'Rabbeinu Yerucham": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Issur VeHeter HaArokh": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Issur VeHeter LeRashi": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Judaism's Life Changing Ideas; A Weekly Reading of the Jewish Bible": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Kaf Achat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Karati Bekhol Lev": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Keset HaSofer": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Kesher Gudal": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Kitzur Sefer Haredim of Rabbi Elazar Azcari": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Kitzur Shulchan Arukh": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Kol Bo": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Kuntres Zikah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Learning to Read Midrash": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Lechem Shamayim, Introduction to Mishnah Commentary": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Leket Yosher": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Lessons in Leadership; Hebrew Edition": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Lev Sameach": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Levush HaOrah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Likkutei HaPardes": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Lishkat HaSofer": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Maaseh Rav": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Machzor Vitry": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Magen Avraham": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Maskil LeDavid": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Mateh Efrayim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Mechokekei Yehudah; Karnei Ohr": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Mechokekei Yehudah; Yahel Ohr": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Meshekh Chokhmah": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Mevo HaTalmud (Chajes)": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Guides",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Minchat Chinukh": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Mishnah Berurah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Mishnat Eretz Yisrael, Preface": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Mizrachi": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Moreh BeEtzba": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Motar Kinnim": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Nachal Sorek": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Nachalat Ya'akov": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Netinah LaGer": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Nishmat Adam": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Ohev Ger": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ohr Chadash": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ohr Zarua": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Penei David": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Peninei Halakhah, Berakhot": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Days of Awe": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Emunah Umitzvoteha": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Family": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Family Purity": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Festivals": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Giyur": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Kashrut": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Likkutim I": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Likkutim II": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Pesach": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Prayer": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Shabbat": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Shemitah and Yovel": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Simchat Habayit U'Virkhato": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Sukkot": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, The Nation and the Land": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Women's Prayer": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Peninei Halakhah, Zemanim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Peninei Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Piskei Challah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Piskei Tosafot on Mishnah Kinnim": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Piskei Tosafot on Mishnah Middot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Piskei Tosafot on Tamid": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Prisha": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Tur Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Rabbeinu Bahya": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ralbag Esther": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Ralbag Ruth": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Rambam Introduction to Seder Kodashim": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Rambam Introduction to Seder Tahorot": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Rambam Introduction to the Mishnah": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Rosh David": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Sansan LeYair": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Seder HaYom": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Seder Troyes": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer Chasidim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer HaItim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer HaMachkim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer HaMakhria": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer HaMitzvot": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer HaOrah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer HaParnas": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer HaTerumah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer Hamitzvot of Rasag": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer Mitzvot Gadol": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer Mitzvot Katan": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer Puah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Modern Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sefer Yereim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Sifrei Mitzvot",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sha'ar HaMayim HaAroch": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sha'ar HaMayim HaKatzar": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sha'arei Ephraim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Shabbat HaAretz": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"She Is Life; Halakha and Women at Life's Crossroads": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Modern Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sheiltot d'Rav Achai Gaon": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Shelom Esther": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Shev Shmateta": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Shibbolei HaLeket": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Shomer Yisrael": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Shulchan Arukh HaRav": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Shulchan Shel Arba": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Siddur Rashi": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Sifrei Zuta; Midrashah shel Lod": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Aggadah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Siftei Chakhamim": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Simlah Chadashah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Steinsaltz Introductions to Mishneh Torah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Mishneh Torah Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Tafsir Rasag": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Targum Jerusalem": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tashbetz Katan": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Tenai BeNissuin Uveget": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Modern Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Tevat Gome": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"The Sabbath Epistle": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Toafot Re'em": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Torat HaBayit HaAroch": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Torat HaBayit HaKatzar": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Rishonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Torat HaHiggayon BaHalakhah": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Modern Halakhah",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Tosafot Rid on Avodah Zarah First Recension": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tosafot Rid on Avodah Zarah Second Recension": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tosafot Rid on Avodah Zarah Third Recension": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tosafot Rid on Eruvin Second Recension": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tosafot Rid on Megillah First Recension": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tosafot Rid on Megillah Second Recension": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Rishonim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tosafot Yom Tov Introduction to the Mishnah": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Avadim": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Derekh Eretz Rabbah": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Derekh Eretz Zuta": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Gerim": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Kallah": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Kallah Rabbati": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Kutim": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Mezuzah": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Sefer Torah": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Semachot": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Soferim": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Tefillin": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tractate Tzitzit": {
+"cat": "bavli",
+"cat_en": "Talmud",
+"group": "Minor Tractates",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tur": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Tur Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Tur HaArokh": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tzaverei Shalal": {
+"cat": "tanakh",
+"cat_en": "Tanakh",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Tziporen Shamir": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Urim VeTumim, Tumim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Urim VeTumim, Urim": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Shulchan Arukh Commentaries",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Vayikra Rabbah": {
+"cat": "midrash",
+"cat_en": "Midrash",
+"group": "Midrash Rabbah",
+"sw": [
+"פרשה",
+"Section"
+]
+},
+"Yesh Seder LaMishnah Introduction": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Yosef BeSeder": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah Acharonim",
+"sw": [
+"סימן",
+"Siman"
+]
+},
+"Zeroa Yamin": {
+"cat": "mishnah",
+"cat_en": "Mishnah",
+"group": "Mefarshim",
+"sw": [
+"פרק",
+"Chapter"
+]
+},
+"Zohar HaRakia": {
+"cat": "halakhah",
+"cat_en": "Halakhah",
+"group": "Halakhah (other)",
+"sw": [
+"סימן",
+"Siman"
+]
+}
+}
