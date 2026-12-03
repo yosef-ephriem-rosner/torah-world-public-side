@@ -52,7 +52,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--works', required=True); ap.add_argument('--per-work', type=int, default=40); ap.add_argument('--batch', type=int, default=12)
     ap.add_argument('--max-tokens', type=int, default=800000); ap.add_argument('--min-conf', type=float, default=0.7); ap.add_argument('--out', default='ai.jsonl'); ap.add_argument('--plan', action='store_true'); ap.add_argument('--catalog')
-    a = ap.parse_args(); topics = C.load_topics(); cat = C.Catalog(C.load_catalog(a.catalog)); ids = {t['id'] for t in topics}
+    a = ap.parse_args(); topics = C.load_topics(); cat = C.Catalog(C.load_catalog(a.catalog))
+    _par = {t.get('p') for t in topics if t.get('p')}; topics = [t for t in topics if t['id'] not in _par]     # leaf topics only: umbrella topics caused most wrong tags in the hand check
+    a.min_conf = max(a.min_conf, float(os.environ.get('TOPIC_AI_MIN_CONF', '0.9'))); ids = {t['id'] for t in topics}
     ps = passages(cat, a.works.split(','), a.per_work); mt = menu(topics)
     est = (len(mt) // 3 + 250) * (len(ps) // a.batch + 1) + sum(len(p['text']) // 2 for p in ps) + len(ps) * 40
     print(f'{len(ps)} passages, ~{est} tokens estimated, model {MODEL}')
