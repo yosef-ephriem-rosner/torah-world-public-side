@@ -410,3 +410,5 @@ header#top .right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 @media(max-width:700px){header#top{flex-wrap:wrap}header#top nav{order:3;flex:1 1 100%}header#top #sform{max-width:none}}
 footer#foot .brand{color:#f6e08f;font:700 24px/1 "Frank Ruhl Libre",serif;text-decoration:none;align-items:center;gap:8px}
 #lang.langseg span:not(.on){color:#f3ead0}
+#lang.langseg span{opacity:1;color:#e6ebf8}
+@media(max-width:700px){header#top .brand{order:1;flex:1 1 auto;font-size:17px}header#top .brand .logo{width:24px;height:24px}header#top .right{order:2;gap:5px}header#top .right button.icon{width:34px;height:34px;padding:0}#lang.langseg span{padding:4px 8px}header#top #who button{padding:6px 10px;font-size:13px}}
