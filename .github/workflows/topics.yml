@@ -77,6 +77,10 @@ jobs:
               if [ "${{ inputs.dry }}" = "true" ]; then python3 scripts/topics/build_tags.py --merge-ai ai.jsonl --out topics-out; else python3 scripts/topics/build_tags.py --merge-ai ai.jsonl --r2; fi
             fi
           fi
+      - name: Keep AI tags for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ai-tags, path: ai.jsonl, if-no-files-found: ignore }
       - name: Summary
         run: |
           python3 scripts/topics/validate.py --report >> "$GITHUB_STEP_SUMMARY" || true
