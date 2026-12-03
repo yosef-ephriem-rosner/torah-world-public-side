@@ -372,3 +372,4 @@ a.chip,button.libtile,.feat,.start{transition:transform var(--t) var(--ease),box
 footer{margin-top:28px;padding:18px 16px;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#14213f,#1b2a4a);color:#c9cfe0;border-top:3px solid #c99a2e}
 footer a{color:#f6e08f}
 :root[data-theme=dark] .feat{border-color:#4a4330}
+.hero .art-royal{display:block!important}.hero .art-classic,.hero .art-family{display:none!important}
