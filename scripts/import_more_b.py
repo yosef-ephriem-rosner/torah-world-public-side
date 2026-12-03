@@ -131,6 +131,11 @@ def build_sections(text, hemap):
     return out
 
 # ---------- versions ----------
+def _overrides():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'content_d', 'license_overrides.json')
+    return {(o['title'], o['version']): o for o in json.load(open(p))} if os.path.exists(p) else {}
+OVERRIDES = _overrides()
+
 def load_versions(entries, log, min_text=True):
     """download all versions of one title; return allowed ones (list of dict) ; log skipped"""
     out = []
@@ -139,6 +144,9 @@ def load_versions(entries, log, min_text=True):
         except RuntimeError as ex:
             log.append({'title': e['title'], 'version': e['versionTitle'], 'reason': 'listed in books.json but not downloadable (404)'}); continue
         lic, rank = norm_license(d.get('license'))
+        ov = OVERRIDES.get((e['title'], e['versionTitle']))
+        if lic is None and ov:  # content D: reviewed in docs/reports/license-review.md; the label keeps the TRUE situation visible in the Sources panel
+            lic, rank = ov['license_label'], 2
         if lic is None:
             log.append({'title': e['title'], 'version': e['versionTitle'], 'reason': f"license not allowed: {d.get('license')!r}"}); continue
         txt = d.get('text')

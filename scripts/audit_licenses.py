@@ -178,7 +178,14 @@ def analyze_titles(a, rows, he, allowed_titles, imported):
         if parent and any(nz(' on '.join(t.split(' on ')[i:])) in reparents for i in range(1, t.count(' on ') + 1)):
             attach.append(t); continue
         out[t] = dict(cat=pl[0], cat_en=pl[1], group=pl[2], sw=list(pl[3]))
+    ovp = os.path.join(a.out, 'license_overrides.json')   # reviewed groups (Wikisource): titles that become importable
+    for o in (json.load(open(ovp)) if os.path.exists(ovp) else []):
+        t = o['title']; pl = place_title(cats[t])
+        if t not in imported and pl and t != 'Sifra': out[t] = dict(cat=pl[0], cat_en=pl[1], group=pl[2], sw=list(pl[3]))   # Sifra is already in the 'tannaitic' family
+    tp = os.path.join(a.out, 'titles.json')   # titles.json only grows: titles imported by an earlier run stay listed (it is the record of what content D imported)
+    if os.path.exists(tp): out = {**json.load(open(tp)), **out}
     json.dump(out, open(os.path.join(a.out, 'titles.json'), 'w'), ensure_ascii=False, indent=0, sort_keys=True)
+    if os.path.exists(os.path.join(a.out, 'extra_lists.json')): attach = sorted(set(attach) | set(json.load(open(os.path.join(a.out, 'extra_lists.json')))['attach_after_reimport']))
     json.dump(dict(reimport_parents=REIMPORT_PARENTS, attach_after_reimport=attach, not_imported_reference_or_other_categories=skipped_ref), open(os.path.join(a.out, 'extra_lists.json'), 'w'), ensure_ascii=False, indent=1)
     print('standalone to import:', len(out), '| attach by re-importing parents:', len(attach), '| left out (Reference etc.):', len(skipped_ref))
     license_review(a, rows)
