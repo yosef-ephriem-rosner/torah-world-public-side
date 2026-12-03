@@ -45,15 +45,23 @@ export async function expandEnglish(env, q) {
   const ql = q.toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim(), out = [];
   for (const [ks, he] of D) if (ks.split('|').some(k => ql.includes(k) && (k.length > 3 || ql === k))) for (const h of he) if (!out.includes(h)) out.push(h);
   if (out.length) return { he: out.slice(0, 4), via: 'dictionary' };
-  if (!env.ANTHROPIC_API_KEY) return { he: [], via: 'none' };
+  if (!env.ANTHROPIC_API_KEY && !env.AI) return { he: [], via: 'none' };
   try {
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS qexp(q TEXT PRIMARY KEY, he TEXT, created INTEGER)').run();
     const c = await env.DB.prepare('SELECT he FROM qexp WHERE q=?').bind(ql).first(); if (c) return { he: JSON.parse(c.he), via: 'ai' };
-    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: env.TAG_MODEL || 'claude-haiku-5-5', max_tokens: 150, messages: [{ role: 'user', content: 'A user of a Torah text-search site typed this English query: "' + ql.slice(0, 120) + '". Give 2-4 SHORT Hebrew search phrases (1-3 words each, biblical/talmudic/halachic wording, no nikud) that would appear in the original Hebrew/Aramaic sources on this idea. Output ONLY a JSON array of strings.' }] }) });
-    const j = await r.json(), txt = (j.content && j.content[0] && j.content[0].text) || '', m = txt.match(/\[[\s\S]*\]/);
+    const prompt = 'A user of a Torah text-search site typed this English query: "' + ql.slice(0, 120) + '". Give 2-4 SHORT Hebrew search phrases (1-3 words each, biblical/talmudic/halachic wording, no nikud) that would appear in the original Hebrew/Aramaic sources on this idea. Output ONLY a JSON array of Hebrew strings.';
+    let txt = '', via = 'ai';
+    if (env.ANTHROPIC_API_KEY) {
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model: env.TAG_MODEL || 'claude-haiku-5-5', max_tokens: 150, messages: [{ role: 'user', content: prompt }] }) });
+      const j2 = await r.json(); txt = (j2.content && j2.content[0] && j2.content[0].text) || '';
+    } else {
+      const o = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', { messages: [{ role: 'user', content: prompt }], max_tokens: 150 });
+      txt = String((o && (o.response || o.result)) || ''); via = 'ai-cf';
+    }
+    const m = txt.match(/\[[\s\S]*\]/);
     const he = m ? JSON.parse(m[0]).filter(x => typeof x === 'string' && /[א-ת]/.test(x)).map(x => x.replace(/[֑-ׇ]/g, '').slice(0, 40)).slice(0, 4) : [];
     if (he.length) await env.DB.prepare('INSERT OR REPLACE INTO qexp(q,he,created) VALUES(?,?,?)').bind(ql, JSON.stringify(he), Date.now()).run();
-    return { he, via: 'ai' };
+    return { he, via };
   } catch (e) { return { he: [], via: 'none' }; }
 }
