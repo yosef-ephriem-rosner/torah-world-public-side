@@ -64,6 +64,6 @@ export async function expandEnglish(env, q) {
     if (!he.length) he = (txt.replace(/[֑-ׇ]/g, '').match(/[א-ת][א-ת' ]{1,38}[א-ת]/g) || []);
     he = [...new Set(he.map(x => x.replace(/[֑-ׇ]/g, '').trim().slice(0, 40)).filter(Boolean))].slice(0, 4);
     if (he.length) await env.DB.prepare('INSERT OR REPLACE INTO qexp(q,he,created) VALUES(?,?,?)').bind(ql, JSON.stringify(he), Date.now()).run();
-    return { he, via };
+    return { he, via, raw: he.length ? undefined : txt.slice(0, 300) };
   } catch (e) { return { he: [], via: 'none', err: String(e && e.message || e).slice(0, 200) }; }
 }
