@@ -331,6 +331,28 @@ R('POST', '/api/feedback', async ({ req, env, u }) => {
   }
   return json({ ok: true, emailed });
 });
+// ---- admin read of feedback (token is claimed on first use; only its hash is stored)
+async function adminOk(req, env) {
+  const t = req.headers.get('x-admin-token') || ''; if (t.length < 16) return false;
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(x => x.toString(16).padStart(2, '0')).join('');
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS admin(k TEXT PRIMARY KEY, v TEXT)').run();
+  await env.DB.prepare("INSERT OR IGNORE INTO admin(k,v) VALUES('tokhash',?)").bind(h).run();
+  const r = await env.DB.prepare("SELECT v FROM admin WHERE k='tokhash'").first();
+  return !!r && r.v === h;
+}
+async function fbCols(env) { try { await env.DB.prepare('ALTER TABLE feedback ADD COLUMN reviewed INTEGER DEFAULT 0').run(); } catch (e) { } }
+R('GET', '/api/admin/feedback', async ({ req, env }) => {
+  if (!await adminOk(req, env)) return err('Forbidden', 403);
+  await fbCols(env);
+  const r = await env.DB.prepare('SELECT id,kind,message,contact,page,created FROM feedback WHERE COALESCE(reviewed,0)=0 ORDER BY id LIMIT 100').all();
+  return json({ items: r.results || [] });
+});
+R('POST', '/api/admin/feedback/ack', async ({ req, env }) => {
+  if (!await adminOk(req, env)) return err('Forbidden', 403);
+  await fbCols(env); const b = await req.json().catch(() => ({}));
+  for (const id of (b.ids || []).slice(0, 100)) await env.DB.prepare('UPDATE feedback SET reviewed=1 WHERE id=?').bind(+id).run();
+  return json({ ok: true });
+});
 // ---- chavrusa
 R('POST', '/api/notes/:id/report', async ({ req, env, u, params }) => {
   if (!u) return err('Log in to report', 401);
