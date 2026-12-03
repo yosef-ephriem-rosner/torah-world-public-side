@@ -420,3 +420,4 @@ footer#foot .brand{color:#f6e08f;font:700 24px/1 "Frank Ruhl Libre",serif;text-d
 :root[lang=en] #lang .lg-en,:root[lang=he] #lang .lg-he{box-shadow:0 1px 3px rgba(0,0,0,.35)}
 #lang .lg-he .lg-l{font-family:"Frank Ruhl Libre",serif;font-size:15px}
 @media(max-width:700px){#lang .lg-l{display:none}#lang .lg-s{display:inline}#lang .lgico{display:none}#lang.langseg{padding:3px}}
+@media(max-width:480px){header#top{padding-inline:8px}header#top .brand{font-size:15px;gap:5px}header#top .brand .logo{width:22px;height:22px}header#top .right{gap:4px}header#top .right button.icon{width:32px;height:32px}#lang.langseg span{padding:4px 7px;font-size:12px}header#top #who button{padding:5px 8px;font-size:12px}}
