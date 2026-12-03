@@ -48,6 +48,7 @@ def passages(cat, works, per_work, seed=7):
             for x in rnd.sample(segs, min(len(segs), 3)): out.append({'w': w, 's': s, 'i': x['idx'], 'text': C.heb(x['he'])[:700]})
     return out[:per_work * len(works)]
 def main():
+    global MODEL
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--works', required=True); ap.add_argument('--per-work', type=int, default=40); ap.add_argument('--batch', type=int, default=12)
     ap.add_argument('--max-tokens', type=int, default=800000); ap.add_argument('--min-conf', type=float, default=0.7); ap.add_argument('--out', default='ai.jsonl'); ap.add_argument('--plan', action='store_true'); ap.add_argument('--catalog')
@@ -56,7 +57,6 @@ def main():
     est = (len(mt) // 3 + 250) * (len(ps) // a.batch + 1) + sum(len(p['text']) // 2 for p in ps) + len(ps) * 40
     print(f'{len(ps)} passages, ~{est} tokens estimated, model {MODEL}')
     key = os.environ.get('ANTHROPIC_API_KEY'); cf = not key and os.environ.get('CLOUDFLARE_API_TOKEN') and os.environ.get('CLOUDFLARE_ACCOUNT_ID')
-    global MODEL
     if cf: MODEL = CF_MODEL
     if a.plan or not (key or cf):
         print('plan only' if a.plan else 'ANTHROPIC_API_KEY not set: nothing sent'); return

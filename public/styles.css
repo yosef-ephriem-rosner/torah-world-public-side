@@ -412,3 +412,11 @@ footer#foot .brand{color:#f6e08f;font:700 24px/1 "Frank Ruhl Libre",serif;text-d
 #lang.langseg span:not(.on){color:#f3ead0}
 #lang.langseg span{opacity:1;color:#e6ebf8}
 @media(max-width:700px){header#top .brand{order:1;flex:1 1 auto;font-size:17px}header#top .brand .logo{width:24px;height:24px}header#top .right{order:2;gap:5px}header#top .right button.icon{width:34px;height:34px;padding:0}#lang.langseg span{padding:4px 8px}header#top #who button{padding:6px 10px;font-size:13px}}
+
+/* clearer language toggle: globe + full names (short codes on narrow screens) */
+#lang.langseg{gap:2px;align-items:center;padding:3px 3px 3px 9px;border-width:1.5px!important}:root[dir=rtl] #lang.langseg{padding:3px 9px 3px 3px}
+#lang .lgico{flex:0 0 16px;margin-inline-end:4px;opacity:.9}
+#lang.langseg span{font-size:13px;font-weight:700;padding:5px 12px}#lang .lg-s{display:none;font-weight:700}#lang .lg-l{font-weight:700}
+:root[lang=en] #lang .lg-en,:root[lang=he] #lang .lg-he{box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#lang .lg-he .lg-l{font-family:"Frank Ruhl Libre",serif;font-size:15px}
+@media(max-width:700px){#lang .lg-l{display:none}#lang .lg-s{display:inline}#lang .lgico{display:none}#lang.langseg{padding:3px}}
