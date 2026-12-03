@@ -1,0 +1,7 @@
+name: Feature request / הצעה לתכונה
+description: An idea or a missing book/commentary
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: {label: What would you like? / מה הייתם רוצים?}
+    validations: {required: true}

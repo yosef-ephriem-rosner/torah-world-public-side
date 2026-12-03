@@ -1,0 +1,7 @@
+name: Bug report / דיווח על באג
+description: Something is broken or wrong (text, layout, search, links)
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What happened? / מה קרה?, description: Page URL, what you expected, device/browser}
+    validations: {required: true}
