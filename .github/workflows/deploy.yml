@@ -32,6 +32,15 @@ jobs:
             export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['id'])")
           fi
           npx wrangler deploy
+      - name: Sync feedback-email secrets (if set in repo secrets)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          FEEDBACK_TO: ${{ secrets.FEEDBACK_TO }}
+        run: |
+          [ -n "$RESEND_API_KEY" ] && echo "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY || true
+          [ -n "$FEEDBACK_TO" ] && echo "$FEEDBACK_TO" | npx wrangler secret put FEEDBACK_TO || true
       - name: Smoke test the live site
         run: |
           sleep 15

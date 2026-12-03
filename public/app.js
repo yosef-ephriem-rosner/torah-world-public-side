@@ -584,6 +584,20 @@ function tzOn() {
   const c = tzCfg(); if (c.inner.length + c.outer.length === 0) return false;
   const on = new Set([...c.inner, ...c.outer]); return S.data.comments.some(x => on.has(x.who));
 }
+function feedbackModal(kind) {
+  const he = lang === 'he', L = he ? { t: 'דיווח על באג / הצעה לתכונה', bug: 'באג', feat: 'הצעה לתכונה', msg: 'ספרו לנו מה קרה או מה הייתם רוצים', con: 'איך לחזור אליכם? (אימייל, לא חובה)', send: 'שליחה', cancel: 'ביטול', ok: 'תודה! קיבלנו.' }
+    : { t: 'Report a bug / suggest a feature', bug: 'Bug', feat: 'Feature idea', msg: 'Tell us what happened or what you would like', con: 'How can we reach you? (email, optional)', send: 'Send', cancel: 'Cancel', ok: 'Thank you - received!' };
+  const d = modal(`<h3>${L.t}</h3><div class="row"><label><input type="radio" name="fbk" value="bug" ${kind === 'feature' ? '' : 'checked'}> ${L.bug}</label> <label><input type="radio" name="fbk" value="feature" ${kind === 'feature' ? 'checked' : ''}> ${L.feat}</label></div>
+    <textarea id="fbm" rows="6" maxlength="4000" placeholder="${L.msg}" aria-label="${L.msg}" style="width:100%"></textarea>
+    <input id="fbc" type="text" maxlength="200" placeholder="${L.con}" aria-label="${L.con}" style="width:100%;margin-top:8px">
+    <input id="fbw" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div class="row" style="margin-top:10px"><button class="ghost" id="fbx">${L.cancel}</button><button id="fbs">${L.send}</button></div>`);
+  $('#fbx', d).onclick = closeModal;
+  $('#fbs', d).onclick = async () => { const b = $('#fbs', d); b.disabled = true;
+    try { await api('/feedback', { body: { kind: $('input[name=fbk]:checked', d).value, message: $('#fbm', d).value, contact: $('#fbc', d).value, website: $('#fbw', d).value, page: location.href } }); closeModal(); toast(L.ok); }
+    catch (er) { toast(er.message); b.disabled = false; } };
+}
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-fb]'); if (a) { e.preventDefault(); feedbackModal(); } });
 function mefarshimModal() {
   const cfg = tzCfg(), av = tzAvail(), val = w => cfg.inner.includes(w) ? 'i' : cfg.outer.includes(w) ? 'o' : '';
   const d = modal(`<h3>מפרשים · Mefarshim on the page</h3><p class="mut" style="font-size:13px">Choose which mefarshim appear around the text. Inner = next to the text, outer = the outside column. Changes show immediately.</p>

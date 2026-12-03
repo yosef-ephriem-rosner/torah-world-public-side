@@ -309,6 +309,28 @@ R('POST', '/api/groups/join', async ({ req, env, u }) => {
   if (!g) return err('No such group code', 404); await env.DB.prepare('INSERT OR IGNORE INTO memberships(group_id,user_id) VALUES(?,?)').bind(g.id, u.id).run(); return json({ group: g });
 });
 
+// ---- feedback (bug / feature) -> D1 + email (needs secrets RESEND_API_KEY and FEEDBACK_TO)
+R('POST', '/api/feedback', async ({ req, env, u }) => {
+  const b = await req.json().catch(() => ({}));
+  if (b.website) return json({ ok: true }); // honeypot
+  const kind = b.kind === 'feature' ? 'feature' : 'bug', msg = String(b.message || '').trim().slice(0, 4000);
+  if (msg.length < 5) return err('Please write a few words about it.', 400);
+  const contact = String(b.contact || '').slice(0, 200), page = String(b.page || '').slice(0, 300), ua = (req.headers.get('user-agent') || '').slice(0, 200);
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS feedback(id INTEGER PRIMARY KEY, kind TEXT, message TEXT, contact TEXT, page TEXT, ua TEXT, user_id INTEGER, created INTEGER NOT NULL, emailed INTEGER DEFAULT 0)').run();
+  const r = await env.DB.prepare('INSERT INTO feedback(kind,message,contact,page,ua,user_id,created) VALUES(?,?,?,?,?,?,?)').bind(kind, msg, contact, page, ua, u ? u.id : null, Date.now()).run();
+  let emailed = false;
+  if (env.RESEND_API_KEY && env.FEEDBACK_TO) {
+    try {
+      const esc = x => String(x).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      const er = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ from: 'Torah World <onboarding@resend.dev>', to: [env.FEEDBACK_TO], subject: (kind === 'bug' ? '[Bug] ' : '[Feature] ') + msg.slice(0, 60),
+          html: `<p><b>${kind}</b> #${r.meta.last_row_id}</p><pre style="white-space:pre-wrap;font:inherit">${esc(msg)}</pre><p>Contact: ${esc(contact) || '-'}<br>Page: ${esc(page) || '-'}<br>${esc(ua)}</p>` }) });
+      emailed = er.ok;
+      if (emailed) await env.DB.prepare('UPDATE feedback SET emailed=1 WHERE id=?').bind(r.meta.last_row_id).run();
+    } catch (e) { }
+  }
+  return json({ ok: true, emailed });
+});
 // ---- chavrusa
 R('POST', '/api/notes/:id/report', async ({ req, env, u, params }) => {
   if (!u) return err('Log in to report', 401);
