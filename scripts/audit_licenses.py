@@ -132,6 +132,8 @@ def cmd_analyze(a):
         cat = json.loads(get(SITE + '/api/catalog'))['books']
         imported = {b['title'] for b in cat}
         imported |= set(json.load(open(os.path.join(ROOT, 'docs', 'content_c', 'titles.json'))))
+    try: imported |= {b['title'] for b in json.loads(get(SITE + '/api/catalog'))['books']}   # live catalog too (manifests of core books are not all keyed by 'book')
+    except Exception as e: print('catalog fetch failed', e)
     json.dump(dict(imported=sorted(imported), attached=sorted(attached)), open(os.path.join(a.cache, 'imported.json'), 'w'), ensure_ascii=False)
     if a.out: analyze_titles(a, rows, he, allowed_titles, imported)
 
