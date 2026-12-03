@@ -229,17 +229,84 @@ def license_review(a, rows):
         if why: flagged.append(dict(title=r['title'], language=r['lang'], version=vt, license=r['license_raw'], source=src, why=why))
     cnt = collections.Counter((r['lang'], str(r['license_raw'])) for r in rows)
     data = dict(generated=datetime_now(), allowed=sorted(set(ALLOWED.values())), counts={f'{l}|{k}': v for (l, k), v in sorted(cnt.items())}, groups=out_groups, allowed_but_inconsistent=flagged)
-    json.dump(data, open(os.path.join(a.out, 'license-review.raw.json'), 'w'), ensure_ascii=False)
+    json.dump(data, open(os.path.join(a.cache, 'license-review.raw.json'), 'w'), ensure_ascii=False)
     print('groups', len(out_groups), 'flagged allowed-but-inconsistent', len(flagged))
 
 def datetime_now():
     import datetime
     return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
 
+def vclass(v):
+    v = (v or '').upper()
+    return 'SAFE' if v.startswith('SAFE') else 'ASK' if v.startswith('ASK') else 'NOT ALLOWED'
+
+def cmd_report(a):
+    """merge docs/content_d/license-review.raw.json + license_verdicts.json -> license-review.json and docs/reports/license-review.md"""
+    d = os.path.join(ROOT, 'docs', 'content_d')
+    raw = json.load(open(os.path.join(a.cache, 'license-review.raw.json'))); V = json.load(open(os.path.join(d, 'license_verdicts.json')))
+    ovk = {(o['title'], o['version']) for o in json.load(open(os.path.join(d, 'license_overrides.json')))}
+    extra = []
+    for g in raw['groups']:   # versions cleared by the review become their own SAFE group
+        if g['language'] == 'Hebrew' and g['group'] == 'Wikisource':
+            hit = [r for r in g['all'] if (r[0], r[1]) in ovk]
+            if hit:
+                g['all'] = [r for r in g['all'] if (r[0], r[1]) not in ovk]; g['versions'] = len(g['all']); g['titles'] = len({r[0] for r in g['all']})
+                g['examples'] = [e for e in g['examples'] if (e['title'], e['version']) not in ovk] or g['examples'][:1]
+                extra.append(dict(language='Hebrew', group='Wikisource (reviewed: pre-1900 works, imported)', versions=len(hit), titles=len(hit), license_values={'unknown': len(hit)},
+                                  examples=[dict(title=r[0], version=r[1], source=r[3]) for r in hit], all=hit))
+    raw['groups'] += extra
+    tail = V['default_long_tail']; groups = []; tot = collections.Counter(); tit = collections.defaultdict(set)
+    for g in raw['groups']:
+        v = V['groups'].get(f"{g['language']}|{g['group']}")
+        if g['group'].startswith('Wikisource (reviewed'):
+            v = dict(verdict='SAFE', sources=V['groups']['Hebrew|Wikisource']['sources'], why='Cleared: Hebrew Wikisource text is CC BY-SA 4.0 and these are pre-1900 editions of long-dead authors (Sifra Venice 1545, Malbim Ayelet HaShachar, Targum Sheni on Esther Berlin 1898, Shulchan Arukh Introduction Venice 1565). Imported with attribution; label stored per version.')
+        if v is None and g['group'] == 'Sefaria (own/community)': v = V['groups'].get('Hebrew|Sefaria (own/community)')
+        e = dict(g); e['researched'] = bool(v)
+        e['verdict'] = (v or tail)['verdict']; e['why'] = (v or tail)['why']
+        if v: e['sources'] = v['sources']; e['request'] = v.get('request')
+        e['class'] = vclass(e['verdict']); groups.append(e)
+        tot[(g['language'], e['class'])] += g['versions']; tit[(g['language'], e['class'])] |= {x[0] for x in g['all']}
+    out = dict(raw, policy=V['policy'], allowed_notes=V['allowed_notes'], groups=groups,
+               verdict_counts={f'{l}|{c}': dict(versions=n, titles=len(tit[(l, c)])) for (l, c), n in sorted(tot.items())},
+               overrides=json.load(open(os.path.join(d, 'license_overrides.json'))))
+    json.dump(out, open(os.path.join(d, 'license-review.json'), 'w'), ensure_ascii=False, indent=0)
+    L = ['# License review (content D)', '', f"Generated {raw['generated']} by `scripts/audit_licenses.py` from Sefaria's official export (`books.json` + range-read of every version file, 11,764 versions). Machine-readable: `docs/content_d/license-review.json` (every skipped version is listed there). Not legal advice: it is research on what each publisher published; where a site blocked automated fetches (HTTP 403) that is stated and nothing is guessed.", '',
+         '## Rule used', '', V['policy']['reading'], '']
+    for sct in V['policy']['sources']:
+        L.append(f"- {sct['url']} - checked {sct['checked']} - {sct['status']}")
+        for q in sct['quotes']: L.append(f'  - "{q}"')
+    L += ['', '## Counts', '', '| Language | License value | Versions |', '|---|---|---|']
+    for k, v in raw['counts'].items(): L.append('| ' + ' | '.join(k.split('|')) + f' | {v} |')
+    L += ['', '## Verdicts (skipped / unclear versions, by group)', '', '| Language | Verdict | Versions | Titles |', '|---|---|---|---|']
+    for k, v in out['verdict_counts'].items(): L.append('| ' + ' | '.join(k.split('|')) + f" | {v['versions']} | {v['titles']} |")
+    L += ['', 'SAFE = importable now (done for 4 titles), ASK = permission/clarification needed (request text drafted), NOT ALLOWED = no basis to use. Titles are counted once per verdict class (a title can have several versions).', '', '## Researched groups', '']
+    for g in groups:
+        if not g['researched']: continue
+        L += [f"### {g['language']} - {g['group']}  -  {g['versions']} versions, {g['titles']} titles  -  **{g['verdict']}**", '',
+              f"License values: {g['license_values']}", '', g['why'], '', 'Examples: ' + '; '.join(f"{e['title']} [{e['version'][:40]}]" for e in g['examples'][:4]), '', 'What the source says:']
+        for sct in g['sources']:
+            L.append(f"- {sct['url']} - checked {sct['checked']} - {sct['status']}")
+            for q in sct['quotes']: L.append(f'  - "{q}"')
+        if g.get('request'): L += ['', 'Draft permission request:', '', '> ' + g['request'].replace('\n', '\n> '), '']
+        L.append('')
+    L += ['## Long tail (not individually researched): default verdict NOT ALLOWED', '', tail['why'], '', '| Language | Group / source | Versions | Titles | License values | Example |', '|---|---|---|---|---|---|']
+    for g in groups:
+        if g['researched']: continue
+        ex = g['examples'][0]; L.append(f"| {g['language']} | {g['group']} | {g['versions']} | {g['titles']} | {g['license_values']} | {ex['title']} [{ex['version'][:30]}] |")
+    L += ['', '## Allowed versions that look inconsistent', '', f"{len(raw['allowed_but_inconsistent'])} versions are 'allowed' by their license field but flagged (full list in the JSON):", '']
+    cc = collections.Counter(w.split(' year ')[0] for f in raw['allowed_but_inconsistent'] for w in f['why'])
+    for k, v in cc.most_common(): L.append(f'- {k}: {v}')
+    L.append('')
+    for k, v in V['allowed_notes'].items(): L.append(f'- **{k}**: {v}')
+    L += ['', '## Decisions taken', '', '- Imported newly because research proved the basis: 4 Hebrew Wikisource works (see overrides in `docs/content_d/license_overrides.json`).', '- Everything else unclear stays skipped; nothing from ASK groups was imported.', '- The per-book Sources & licenses panel shows the license string stored per version; overridden versions show the full label (Wikisource CC-BY-SA 4.0 + Sefaria field unknown).', '']
+    open(os.path.join(ROOT, 'docs', 'reports', 'license-review.md'), 'w').write('\n'.join(L))
+    print(out['verdict_counts'])
+
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['fetch', 'analyze']); ap.add_argument('--cache', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['fetch', 'analyze', 'report']); ap.add_argument('--cache')
     ap.add_argument('--threads', type=int, default=24); ap.add_argument('--out')
     a = ap.parse_args()
     if a.cmd == 'fetch': cmd_fetch(a)
+    elif a.cmd == 'report': cmd_report(a)
     else:
         cmd_analyze(a)

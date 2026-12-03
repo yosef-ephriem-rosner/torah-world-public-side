@@ -1,0 +1,103 @@
+{
+"policy": {
+ "title": "Sefaria's own rules (applies to every group)",
+ "sources": [
+  {"url": "https://developers.sefaria.org/docs/usage-of-our-name-and-logo", "checked": "2026-12-03", "status": "HTTP 200 (page dated 2026-11-30)", "quotes": [
+    "Texts with no noted license have not yet had their copyright status verified by Sefaria.",
+    "In some cases, the license on a text is designated as unknown. In those cases, developers should assume the same legal requirements as CC-BY-NC unless clarified otherwise.",
+    "Texts in the public domain can be reused without restriction.",
+    "Texts with a Creative Commons license may carry requirements to give attribution, share derived work, or limit usage in commercial contexts.",
+    "Each version of a text has its own license."]},
+  {"url": "https://developers.sefaria.org/docs/general-faq", "checked": "2026-12-03", "status": "HTTP 200 (page dated 2026-07-28)", "quotes": [
+    "A few can be used only for noncommercial purposes (CC-BY-NC).",
+    "whereas the community translations are in the commons (with a CC0 license), the printed editions may carry a more restrictive license."]},
+  {"url": "https://github.com/Sefaria/Sefaria-Export/blob/master/LICENSE.md", "checked": "2026-12-03", "status": "HTTP 200", "quotes": [
+    "Each text is licensed separately, so there is no overall license for this repository.",
+    "You can find the license for each text in their JSON versions under the `license` field.",
+    "This is generally either \"Public Domain\", \"CC0\", \"CC-BY\", \"CC-BY-SA\" or \"CC-BY-NC\"."]},
+  {"url": "https://help.sefaria.org/hc/en-us/articles/18490043237148", "checked": "2026-12-03", "status": "HTTP 403 (blocked for automated fetch); only a search-engine summary was available", "quotes": []}],
+ "reading": "Sefaria does NOT grant anything for 'unknown'/empty versions: it says the status is unverified and only advises developers to assume at least CC-BY-NC duties. That is a caution, not a license, so this site keeps every unknown/None/CC-BY-NC-ND version skipped unless the original publisher's own terms prove it open. CC-BY-NC-ND is not in Sefaria's list at all (the ND clause forbids the adaptation we do: re-segmenting and aligning text), so it is NOT allowed."},
+"groups": {
+ "Hebrew|National Library of Israel (NLI scans)": {
+  "verdict": "ASK",
+  "sources": [
+   {"url": "https://www.nli.org.il/en/discover/about/terms-of-use", "checked": "2026-12-03", "status": "HTTP 403 - NLI blocks automated fetches, terms not read", "quotes": []},
+   {"url": "https://www.nli.org.il/en/discover/manuscripts/hebrew-manuscripts/terms-of-use", "checked": "2026-12-03", "status": "HTTP 403 (blocked); a search-engine snippet says each collection sets its own terms and one NLI page says 'you may use this item freely for any purpose ... provided that proper credit is given' for items the library itself owns", "quotes": []}],
+  "why": "~520 Hebrew versions (scans/OCR of printed editions: Abarbanel Tel Aviv 1960, Senlake 2019 editions, ...) have license 'unknown'. NLI rights are decided per item (not one library-wide license) and the NLI terms page could not be read, so neither public-domain status of each edition nor NLI's claim over scans/OCR is proven. Many of these editions are 20th-century typesettings.",
+  "request": "Subject: Permission to reuse digitized texts from the NLI collection (non-commercial)\n\nWe run a free, non-commercial Torah-learning website. We would like to display the OCR text of the following NLI items next to their public-domain base texts, with full credit to the National Library of Israel and a link to each item: <list of NNL_ALEPH ids>. Please tell us (1) whether these items are free of copyright, (2) whether NLI claims any rights over its scans/OCR, and (3) the credit line you want."},
+ "Hebrew|Sefaria (own/community)": {
+  "verdict": "ASK",
+  "sources": [{"url": "https://developers.sefaria.org/docs/usage-of-our-name-and-logo", "checked": "2026-12-03", "status": "HTTP 200", "quotes": ["Texts with no noted license have not yet had their copyright status verified by Sefaria."]}],
+  "why": "Versions uploaded to Sefaria itself (user/community uploads, drafts such as 'Abarbanel Chapter 3 - Orim Ged') with no license. Sefaria says it has not verified them; the contributor's rights are unknown.",
+  "request": "Subject: License status of Hebrew versions marked 'unknown'\n\nWe use the official Sefaria export for a free non-commercial learning site and import only versions with a clear license. For the versions in the attached list (title + versionTitle) the license field is 'unknown' or empty. Can you tell us the license or the contributor's permission for any of them, so we may include them with attribution?"},
+ "Hebrew|fjms.genizah.org": {
+  "verdict": "ASK",
+  "sources": [{"url": "https://fjms.genizah.org/", "checked": "2026-12-03", "status": "HTTP 200 (portal registration Terms of Use, not a text license)", "quotes": [
+    "I confirm that I shall not use any image, data or information displayed in the site for commercial use of any kind",
+    "I will not download, store, copy, print, reproduce or publish any of these images",
+    "No commercial or other use of this material is allowed"]}],
+  "why": "50 Hebrew versions ('Friedberg Edition' commentaries on Mishneh Torah) are 'unknown'. The portal terms limit images/data to registered research use and forbid commercial use and copying; related data is copyrighted to 'their respective authors'. NOTE the contradiction: ~1,420 other versions from the same source are labelled Public Domain in the export and are already on the site (e.g. the Friedberg Edition base of Maaseh Rokeach books). Those were allowed by Sefaria's license field, but the portal terms above do not themselves release the transcriptions - they are listed under 'allowed but inconsistent' and a confirmation is requested.",
+  "request": "Subject: Use of Friedberg Edition Mishneh Torah texts\n\nWe run a free, non-commercial learning site and show Hebrew text of Maimonides' Mishneh Torah and its commentaries taken from the Sefaria export, whose source line points to fjms.genizah.org. Please confirm in writing (1) that the transcribed text of the Friedberg Edition may be reused non-commercially with credit to FJMS, and (2) which of the commentaries are in the public domain. We will credit 'Friedberg Jewish Manuscript Society' on each page."},
+ "Hebrew|Mechon Mamre": {
+  "verdict": "ASK",
+  "sources": [
+   {"url": "https://www.mechon-mamre.org/copyright/cpyright.htm", "checked": "2026-12-03", "status": "HTTP 403 - site blocks automated fetches, terms not read", "quotes": []},
+   {"url": "https://lists.ibiblio.org/sympa/arc/b-hebrew/2006-07/msg00359.html", "checked": "2026-12-03", "status": "search-engine summary of a 2006 mailing-list post (secondary, old)", "quotes": ["(summary) the site says all its material is copyrighted and other uses need written permission from the site"]}],
+  "why": "42 versions (Yerushalmi from Mechon-Mamre, Ba'al HaTurim, ...) are 'unknown'. The current copyright page cannot be read from this environment; the only evidence is a 2006 secondary quote that all material is copyrighted and needs written permission. The 67 versions labelled Public Domain from this source are already used (Tanakh/Mishneh Torah base texts); they stay, flagged for confirmation.",
+  "request": "Subject: Permission to reuse Mechon Mamre texts (non-commercial)\n\nWe run a free non-commercial Torah-learning site. May we display the Hebrew texts of the Jerusalem Talmud, Mishneh Torah and Ba'al HaTurim from mechon-mamre.org (already present in Sefaria's export) with a credit and link to Mechon Mamre on every page? Please tell us the current license."},
+ "Hebrew|Wikisource": {
+  "verdict": "ASK (the 4 pre-1900 works that were cleared are a separate SAFE group)",
+  "sources": [
+   {"url": "https://he.wikisource.org/wiki/ויקיטקסט:זכויות_יוצרים", "checked": "2026-12-03", "status": "HTTP 200 (page last edited 2 April 2025)", "quotes": [
+     "הטקסט מוגש בכפוף לרישיון Creative Commons ייחוס-שיתוף זהה 4.0; ייתכן שישנם תנאים נוספים.",
+     "כל תרומה שלך לוויקיטקסט מפורסמת תחת רישיון ייחוס ושיתף זהה 4.0 של Creative Commons"]},
+   {"url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use", "checked": "2026-12-03", "status": "HTTP 200 (truncated)", "quotes": ["Share and Reuse our articles and other media under free and open licenses."]}],
+  "why": "Hebrew Wikisource text is CC BY-SA 4.0 (attribution + share-alike) and the community policy accepts works whose copyright expired (70 years after the author's death). Importable now (labelled 'CC-BY-SA 4.0 (Wikisource text licence; Sefaria's own license field says: unknown)' in the Sources panel): Sifra (Venice 1545), Malbim Ayelet HaShachar, Targum Sheni on Esther (Berlin 1898), Shulchan Arukh Introduction (Venice 1565) - pre-1900 editions, authors long dead. Not imported: works of 20th-century authors or transcriptions with unclear status (Orot HaTeshuvah/Orot footnotes - R. Kook; Kahana apocrypha 1937; Buber footnotes; Machzor Edot HaMizrach; Shemonah Kevatzim; Nefesh David on Zohar) and items already present via another version.",
+  "request": "Subject: Rights of Hebrew Wikisource transcriptions\n\nWe reuse Hebrew Wikisource text under CC BY-SA 4.0 with attribution. For <title> please confirm that the underlying work is in the public domain (author, year of death)."},
+ "Hebrew|Torat Emet": {
+  "verdict": "ASK",
+  "sources": [
+   {"url": "http://www.toratemetfreeware.com/", "checked": "2026-12-03", "status": "HTTP 200 but the page body could not be decoded; no license text readable", "quotes": []},
+   {"url": "https://www.toratemet.co.il", "checked": "2026-12-03", "status": "HTTP 200, no terms/about/copyright page found", "quotes": []}],
+  "why": "25 versions from the Torat Emet freeware collection are 'unknown' while 374 other versions of the same project carry CC-BY-NC and 142 Public Domain in the export (already used). The project's own license statement could not be read; 'freeware' appears only in the domain name. A search-engine summary of a third-party page says the project texts are 'mainly under CC and GFDL licenses' (low-quality secondary source). Not proven for these 25.",
+  "request": "Subject: License of Torat Emet texts\n\nWe run a free non-commercial learning site and use Torat Emet texts (via Sefaria). Please send us the license under which the texts (Mishneh Torah with Maggid Mishneh/Lechem Mishneh/Hasagot HaRa'avad, Zohar Menukad, Shemirat HaLashon, Rashi on Avot, ...) may be redistributed, and the credit line you want."},
+ "Hebrew|mobile.tora.ws": {
+  "verdict": "ASK",
+  "sources": [{"url": "https://mobile.tora.ws/", "checked": "2026-12-03", "status": "HTTP 200, only UI labels of 'On Your Way' (ובלכתך בדרך), no owner or license shown", "quotes": []}],
+  "why": "8 'unknown' versions; ~300 other 'On Your Way' versions are labelled Public Domain in the export (already used, e.g. Mishnah Berurah, Or HaChaim on Genesis). The app shows no license statement, so the PD label rests only on Sefaria's field - flagged 'allowed but inconsistent'.",
+  "request": "Subject: License of the 'On Your Way' (ובלכתך בדרך) Hebrew texts\n\nWe run a free non-commercial learning site. Please confirm the license/ownership of the texts distributed in the 'On Your Way' app (mobile.tora.ws) and whether they may be reused with credit."},
+ "Hebrew|Koren / William Davidson (Steinsaltz)": {
+  "verdict": "NOT ALLOWED (unknown) / allowed ones: CC-BY-NC as published",
+  "sources": [
+   {"url": "https://www.sefaria.org/william-davidson-talmud", "checked": "2026-12-03", "status": "search-engine summary: 'released with a CC BY-NC license by Koren Publishers'; Koren says explanatory notes, vowelized text in Koren font and the Daf Vilna Menukad 'remain proprietary to Koren Publishers Jerusalem'", "quotes": []},
+   {"url": "https://korenpub.com/", "checked": "2026-12-03", "status": "HTTP 200, footer '© 2026 Koren Publishers. All Rights Reserved.', Terms page not read", "quotes": []}],
+  "why": "7 Hebrew versions marked William Davidson/Koren are 'unknown' (e.g. Jerusalem Talmud 'William Davidson Edition'): the CC-BY-NC release covers the Davidson digital edition of the Bavli only, so other Koren material is all-rights-reserved. The 116 CC-BY-NC Koren versions already on the site are the Davidson Bavli and are kept (non-commercial + attribution).",
+  "request": "Subject: Koren material on Sefaria\n\nPlease confirm which Koren/Steinsaltz Hebrew texts besides the Talmud Bavli William Davidson edition are licensed CC BY-NC."},
+ "Hebrew|Chabad / Kehot": {
+  "verdict": "NOT ALLOWED",
+  "sources": [{"url": "https://store.kehotonline.com/Terms.asp", "checked": "2026-12-03", "status": "HTTP 200", "quotes": [
+    "Permission is granted to electronically copy and print hard copy portions of this site for the sole purpose of placing an",
+    "Any other use, including but not limited to the reproduction, distribution, display or transmission",
+    "You may not ... use any data mining, robots, or similar data gathering or extraction methods"]}],
+  "why": "Kehot's terms reserve reproduction and distribution (the order quote above is cut at the point the tool truncated it). No license for the vocalized editions was found. Kept skipped; the 9 CC-BY-NC Kehot versions in the export stay allowed only because of the explicit CC-BY-NC field and are flagged.",
+  "request": "Subject: Permission to display Kehot texts\n\nWe run a free non-commercial learning site. May we show the Hebrew text of <title> (Kehot Vocalized Edition) with full credit and a link to Kehot?"},
+ "Hebrew|benyehuda.org": {
+  "verdict": "ASK",
+  "sources": [{"url": "https://benyehuda.org/page/about", "checked": "2026-12-03", "status": "HTTP 200 (Hebrew)", "quotes": [
+    "מותר לעשות בהן כל שימוש, לרבות שימוש מסחרי (for works marked 'נחלת הכלל')",
+    "שבעים שנה מסוף שנת מות המחבר (Israeli copyright term)",
+    "אי אפשר להוריד את המאגר במלואו או להפיץ אותו הלאה (whole repository, not public-domain dump)"]}],
+  "why": "5 versions (Cassuto on Genesis/Exodus etc., Jerusalem 1951-53). Ben-Yehuda lets works marked public domain be used for any purpose, and Cassuto died in 1951 (70 years ended 2021), but the listing/marking of these specific works at Ben-Yehuda was not verified and the 1950s editions' status in other jurisdictions is not proven. Keep skipped until the Ben-Yehuda page for each work shows 'נחלת הכלל' (the public_domain_dump repository is the allowed bulk source).",
+  "request": "Subject: Cassuto commentary on Genesis/Exodus\n\nPlease confirm that the Ben-Yehuda texts of U. Cassuto's commentaries are marked public domain (נחלת הכלל) so we may reuse them with credit to the Ben-Yehuda Project."},
+ "Hebrew|HebrewBooks": {"verdict": "NOT ALLOWED", "sources": [{"url": "https://hebrewbooks.org", "checked": "2026-12-03", "status": "HTTP 403 (blocked), terms not read", "quotes": []}], "why": "8 unknown versions OCR'd from HebrewBooks scans. Terms unreadable; scans of newer books can be in copyright. Not imported.", "request": "Subject: Reuse of HebrewBooks OCR text\n\nMay the OCR text of the listed public-domain titles be displayed on a free non-commercial learning site with credit?"},
+ "Hebrew|Open Siddur": {"verdict": "ASK", "sources": [{"url": "https://opensiddur.org", "checked": "2026-12-03", "status": "HTTP 403 (blocked)", "quotes": []}], "why": "4 unknown versions (Megillat Antiochus, Kabbalat Shabbat...) vs 39 Public Domain/CC0 ones from the same project already used. Per-item licenses are on each page; not readable from here.", "request": "Subject: license of <title> on the Open Siddur Project\n\nPlease confirm the license of the listed item."},
+ "Hebrew|Daat": {"verdict": "NOT ALLOWED", "sources": [{"url": "https://www.daat.ac.il/", "checked": "2026-12-03", "status": "unusable response (status 247, empty body)", "quotes": []}], "why": "3 unknown versions; terms unreadable. The 38 'Public Domain' versions with a Daat source are flagged.", "request": "Subject: permission to reuse Daat texts\n\nMay the texts listed be shown on a free non-commercial learning site with credit?"},
+ "Hebrew|hebrew.grimoar.cz": {"verdict": "ASK", "sources": [{"url": "https://hebrew.grimoar.cz/", "checked": "2026-12-03", "status": "HTTP 503 twice, not read", "quotes": []}], "why": "9 unknown versions (Gan Naul, Avodat HaKodesh...) of old kabbalistic manuscripts/prints; terms not readable.", "request": "Subject: license of texts on hebrew.grimoar.cz\n\nPlease confirm that the transcribed texts may be reused non-commercially with credit."}
+},
+"default_long_tail": {"verdict": "NOT ALLOWED", "why": "No license statement was found or researched individually: Sefaria marks the license 'unknown'/empty/CC-BY-NC-ND and says the status is unverified. A single-source or person-level group (e.g. an individual translator, a small website) needs the owner's own permission - draft a request per owner from the 'all' list before ever importing."},
+"allowed_notes": {
+ "www.nli.org.il / Public Domain (2,560+)": "Allowed by Sefaria's label; NLI terms could not be read (403). PD claim for 20th-century editions (year in the source line >= 1960: 'claims Public Domain' list) rests on the author's death date, not on the edition. Kept, flagged.",
+ "fjms.genizah.org / Public Domain (1,423)": "Allowed by Sefaria's label but the portal's own terms are research-only. Kept pending the FJMS answer (see group).",
+ "Gur Aryeh on Torah (5 titles)": "Only allowed version is Machon Yerushalayim 1989-1995 critical edition labelled Public Domain; editorial copyright not clarified, so these 5 titles were deliberately NOT imported (HOLD in scripts/audit_licenses.py)."
+}
+}
