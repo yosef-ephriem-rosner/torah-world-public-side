@@ -13,6 +13,20 @@ SYSTEM = ("You tag passages of Jewish texts (Hebrew/Aramaic) with topics. You ge
           "For each passage return the ids of the topics that the passage is substantially ABOUT (at most 3), each with a confidence between 0 and 1. "
           "Use ONLY ids from the menu. If no topic fits, return an empty list. Do not tag a passage because a word merely appears in it. "
           'Answer with JSON only: {"1":[["topic-id",0.9]],"2":[]}')
+CF_MODEL = os.environ.get('TOPIC_CF_MODEL', '@cf/meta/llama-3.3-70b-instruct-fp8-fast')
+def call_cf(system, user, max_out=900):
+    """Cloudflare Workers AI REST backend (no Anthropic key needed): CLOUDFLARE_API_TOKEN (Workers AI permission) + CLOUDFLARE_ACCOUNT_ID."""
+    acc = os.environ['CLOUDFLARE_ACCOUNT_ID']
+    req = urllib.request.Request(f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}', data=json.dumps({'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}], 'max_tokens': max_out}).encode(),
+        headers={'authorization': 'Bearer ' + os.environ['CLOUDFLARE_API_TOKEN'], 'content-type': 'application/json'})
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r: j = json.load(r)
+            res = j.get('result') or {}; u = res.get('usage') or {}
+            return {'usage': {'input_tokens': u.get('prompt_tokens', 0), 'output_tokens': u.get('completion_tokens', 0)}, 'content': [{'text': res.get('response') if isinstance(res.get('response'), str) else json.dumps(res.get('response'))}]}
+        except Exception as e:
+            time.sleep(2 ** (i + 1)); err = e
+    raise err
 def call(key, system, user, max_out=900):
     req = urllib.request.Request('https://api.anthropic.com/v1/messages', data=json.dumps({'model': MODEL, 'max_tokens': max_out, 'system': system, 'messages': [{'role': 'user', 'content': user}]}).encode(),
         headers={'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'})
@@ -41,8 +55,10 @@ def main():
     ps = passages(cat, a.works.split(','), a.per_work); mt = menu(topics)
     est = (len(mt) // 3 + 250) * (len(ps) // a.batch + 1) + sum(len(p['text']) // 2 for p in ps) + len(ps) * 40
     print(f'{len(ps)} passages, ~{est} tokens estimated, model {MODEL}')
-    key = os.environ.get('ANTHROPIC_API_KEY')
-    if a.plan or not key:
+    key = os.environ.get('ANTHROPIC_API_KEY'); cf = not key and os.environ.get('CLOUDFLARE_API_TOKEN') and os.environ.get('CLOUDFLARE_ACCOUNT_ID')
+    global MODEL
+    if cf: MODEL = CF_MODEL
+    if a.plan or not (key or cf):
         print('plan only' if a.plan else 'ANTHROPIC_API_KEY not set: nothing sent'); return
     used = 0; n = 0
     with open(a.out, 'w', encoding='utf-8') as f:
@@ -50,7 +66,7 @@ def main():
             if used >= a.max_tokens: print('token budget reached'); break
             b = ps[k:k + a.batch]
             user = 'TOPIC MENU\n' + mt + '\n\nPASSAGES\n' + '\n'.join(f"{j + 1}. {p['text']}" for j, p in enumerate(b))
-            r = call(key, SYSTEM, user); used += r['usage']['input_tokens'] + r['usage']['output_tokens']
+            r = call_cf(SYSTEM, user) if cf else call(key, SYSTEM, user); used += r['usage']['input_tokens'] + r['usage']['output_tokens']
             try: res = json.loads(re.search(r'\{.*\}', r['content'][0]['text'], re.S).group())
             except Exception: continue
             for j, p in enumerate(b):
