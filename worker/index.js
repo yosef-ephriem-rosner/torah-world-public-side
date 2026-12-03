@@ -197,6 +197,7 @@ R('GET', '/api/search', async ({ url, env, u }) => {
     try {
       if (!url.searchParams.get('after') && url.searchParams.get('en') !== '0' && looksEnglish(q, () => false)) {   // English idea query -> Hebrew phrases, results merged
         const ex = await expandEnglish(env, q);
+        if (url.searchParams.get('dbg') === 'en') return json(ex);
         if (ex.he.length) {
           const lists = [];
           for (const h of ex.he.slice(0, 3)) { const u2 = new URL(url); u2.searchParams.set('q', h); u2.searchParams.delete('after'); try { const r = await searchText(env, u2); if (r && r.text && r.text.length) lists.push(r.text); } catch (e) { } }
