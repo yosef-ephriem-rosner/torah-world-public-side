@@ -403,6 +403,7 @@ export async function searchText(env, url) {
       let cs = (typo ? all : all.filter(c => c.sameSk && c.d <= 1)); const top = cs.slice(0, spec.units.length > 1 ? 4 : 6);
       if (typo) for (const c of cs.slice(top.length)) if (c.sameSk && c.d <= 1 && top.length < 8 && top.filter(x => x.sameSk).length < 3) top.push(c);   // always keep a few same-skeleton spellings (ktiv/missing letter) even if rarer
       cs = top; if (!cs.length) return;
+      if (!typo && !full && base.length < 4) return;                       // page already full: short words only get variants when they look like typos (avoids שמע -> שם noise)
       if (typo) lowSet.add(s); best.set(s, cs);
     }));
     if (best.size && (full || lowSet.size || spec.units.length <= 2)) {
