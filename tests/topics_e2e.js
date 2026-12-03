@@ -17,6 +17,7 @@ const PAGES = [
     await ctx.addInitScript(l => { try { localStorage.lang = l; } catch (e) { } }, lang);
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 140)); });
     for (const [name, hash, wait] of PAGES) {
+      if (arg('only', '') && !new RegExp(arg('only', '')).test(name)) continue;
       errs.length = 0; await p.goto(BASE + '/' + hash, { waitUntil: 'domcontentloaded' }); if (hash !== '#/') await p.reload({ waitUntil: 'domcontentloaded' });
       let ok = true; if (wait) { try { await p.waitForSelector(wait, { timeout: 45000 }); } catch (e) { ok = false; } } else await p.waitForTimeout(1500);
       await p.waitForTimeout(1800);

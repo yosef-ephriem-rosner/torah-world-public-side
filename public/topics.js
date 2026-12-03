@@ -28,7 +28,7 @@
   .tp-n{color:var(--mut);font-size:12px;margin-inline-start:6px}.tp-form label{display:block;margin:8px 0 2px;font-size:13px}.tp-form input,.tp-form select,.tp-form textarea{width:100%;max-width:420px}.tp-form textarea{min-height:60px}`;
   document.head.append(css);
   const cacheQ = new Map();
-  const qfetch = (q, extra = '') => { const k = q + '|' + extra; if (!cacheQ.has(k)) cacheQ.set(k, A('/topics?q=' + encodeURIComponent(q) + extra).catch(() => null)); return cacheQ.get(k); };
+  const qfetch = (q, extra = '') => { const k = q + '|' + extra; if (!cacheQ.has(k)) cacheQ.set(k, A('/topics?q=' + encodeURIComponent(q) + extra).then(r => { if (!r) cacheQ.delete(k); return r; }, () => { cacheQ.delete(k); return null; })); return cacheQ.get(k); };
   const wlabel = (x) => {
     const lbl = typeof secLabel === 'function' && typeof WORKS !== 'undefined' && WORKS[x.w] ? secLabel(x.w, x.s) : ((he() ? x.he : x.en) || x.w) + ' ' + x.s;
     let s = lbl;
