@@ -402,3 +402,11 @@ footer#foot .ftbrand .brand{display:inline-flex;margin-bottom:6px}footer#foot .f
 footer#foot .ftbtn{background:#e8c765;color:#14213f;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
 footer#foot .ftlic{max-width:1000px;margin:20px auto 0;padding-top:14px;border-top:1px solid rgba(232,199,101,.25);font-size:12px;line-height:1.6;color:#a9b1c6}footer#foot .ftlic a{color:#f6e08f}
 @media(max-width:700px){footer#foot .ftgrid{grid-template-columns:1fr 1fr}footer#foot .ftbrand{grid-column:1/-1}header#top .navx{display:none}header#top .brand{font-size:19px}}
+header#top{flex-wrap:nowrap}header#top nav{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0}
+header#top #sform{display:flex;flex:1 1 140px;max-width:280px;min-width:110px;margin-inline-start:8px}header#top #sform input{flex:1;min-width:0;width:auto}
+header#top .right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+@media(max-width:1180px){header#top .brand small{display:none}header#top #cmdbtn kbd{display:none}}
+@media(max-width:900px){header#top .navx{display:none}}
+@media(max-width:700px){header#top{flex-wrap:wrap}header#top nav{order:3;flex:1 1 100%}header#top #sform{max-width:none}}
+footer#foot .brand{color:#f6e08f;font:700 24px/1 "Frank Ruhl Libre",serif;text-decoration:none;align-items:center;gap:8px}
+#lang.langseg span:not(.on){color:#f3ead0}
