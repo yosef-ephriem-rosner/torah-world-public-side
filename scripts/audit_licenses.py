@@ -142,6 +142,10 @@ IMPORT_CATS = ('Midrash', 'Halakhah', 'Tanakh', 'Mishnah', 'Talmud')   # categor
 REIMPORT_PARENTS = ["Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction", "Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein",
                     "Mishneh Torah, Forbidden Intercourse", "Mishneh Torah, Inheritances", "Mishneh Torah, Levirate Marriage and Release", "Mishnah Ta'anit"]
 
+# allowed by Sefaria's license field but held back from import: the only allowed version is a 1989-95 critical edition (Machon Yerushalayim)
+# whose editorial copyright is not clarified (see docs/reports/license-review.md, group 'allowed but inconsistent')
+HOLD = ['Gur Aryeh on Bamidbar', 'Gur Aryeh on Bereishit', 'Gur Aryeh on Devarim', 'Gur Aryeh on Shemot', 'Gur Aryeh on Vayikra']
+
 def nz(s): return re.sub(r'[^a-z0-9]', '', re.sub(r'\bthe\b', '', s.lower()))
 
 def place_title(cats):
@@ -167,6 +171,7 @@ def analyze_titles(a, rows, he, allowed_titles, imported):
     out = {}; skipped_ref = []; attach = []
     reparents = {nz(t) for t in REIMPORT_PARENTS}
     for t in rem:
+        if t in HOLD: continue
         pl = place_title(cats[t])
         if pl is None: skipped_ref.append(t); continue
         parent = t.split(' on ', 1)[1] if ' on ' in t else None
