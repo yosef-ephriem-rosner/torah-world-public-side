@@ -22,9 +22,9 @@
   const alt = x => he() ? x.en : x.he;
   const css = document.createElement('style');
   css.textContent = `.tp-cards{margin:10px 0 18px}.tp-card{border-inline-start:4px solid var(--acc)}.tp-card h2{font-size:20px;margin:0 0 4px}.tp-sub{font-size:14px;color:var(--mut);margin:0 0 6px}
-  .tp-badge{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:0 7px;font-size:11px;color:var(--mut);margin-inline-start:6px;white-space:nowrap}.tp-badge.ai{border-style:dashed}.tp-badge.user{border-style:dotted}
+  .tp-badge{display:inline-block;border:1px solid var(--mut);border-radius:10px;padding:0 7px;font-size:12px;color:var(--ink);margin-inline-start:6px;white-space:nowrap}.tp-badge.ai{border-style:dashed}.tp-badge.user{border-style:dotted}
   .tp-list{list-style:none;margin:6px 0;padding:0}.tp-list li{padding:6px 0;border-bottom:1px solid var(--line)}.tp-list li:last-child{border:0}.tp-ref{font-family:"Frank Ruhl Libre","Times New Roman",serif;font-size:17px}
-  .tp-corp h3{font-size:15px;margin:14px 0 2px}.tp-tree details{margin:2px 0 2px 0}.tp-tree summary{cursor:pointer;padding:6px 4px;min-height:32px}.tp-tree ul{list-style:none;margin:0;padding-inline-start:18px}.tp-tree li{padding:3px 0}
+  .tp-corp h3{font-size:15px;margin:14px 0 2px}.tp-tree ul{list-style:none;margin:0;padding-inline-start:18px}.tp-tree>ul{padding:0}.tp-tree li{padding:3px 0}.tp-tg{min-width:32px;margin-inline-end:4px}
   .tp-n{color:var(--mut);font-size:12px;margin-inline-start:6px}.tp-form label{display:block;margin:8px 0 2px;font-size:13px}.tp-form input,.tp-form select,.tp-form textarea{width:100%;max-width:420px}.tp-form textarea{min-height:60px}`;
   document.head.append(css);
   const cacheQ = new Map();
@@ -65,11 +65,13 @@
     const r = await A('/topics/tree').catch(() => null);
     if (!r || !r.topics || !r.topics.length) { app.innerHTML = `<h1 style="font-size:30px">${E(t('Topics'))}</h1><p class="mut">${E(t('Topics are not available right now.'))}</p>`; return; }
     const kids = {}; r.topics.forEach(x => (kids[x.p || ''] = kids[x.p || ''] || []).push(x));
-    const node = x => (kids[x.id] ? `<details><summary><a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a><span class="tp-n">${E(alt(x) || '')} · ${x.n}</span></summary><ul>${kids[x.id].map(node).join('')}</ul></details>` : `<li><a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a><span class="tp-n">${E(alt(x) || '')} · ${x.n}</span></li>`);
+    const lab = x => `<a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a><span class="tp-n">${E(alt(x) || '')} · ${x.n}</span>`;
+    const node = x => (kids[x.id] ? `<li class="tp-par"><button type="button" class="ghost sm tp-tg" aria-expanded="false" aria-label="${E(name(x))} — ${E(t('Sub-topics'))}">▸</button> ${lab(x)}<ul hidden>${kids[x.id].map(node).join('')}</ul></li>` : `<li>${lab(x)}</li>`);
     app.innerHTML = `<h1 style="font-size:30px">${E(t('Browse by topic'))}</h1>
       <p class="mut">${E(t('Seed locations are assigned by the editors; headings are matched automatically; links follow cross-references; AI suggestions are labeled and checked on a sample.'))}</p>
       <form id="tp-f" role="search" class="row"><label for="tp-q" class="mut">${E(t('Search by idea or topic'))}</label><input id="tp-q" type="search" autocomplete="off" placeholder="${E(he() ? 'כיבוד הורים, free will, lost objects…' : 'honoring parents, כיבוד אב ואם, free will…')}"><button class="sm">⌕</button></form>
-      <div id="tp-res"></div><div class="card tp-tree" id="tp-tree">${(kids[''] || []).map(node).join('')}</div>`;
+      <div id="tp-res"></div><div class="card tp-tree" id="tp-tree"><ul>${(kids[''] || []).map(node).join('')}</ul></div>`;
+    app.querySelectorAll('.tp-tg').forEach(b => b.onclick = () => { const ul = b.parentElement.querySelector('ul'); const open = ul.hidden; ul.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '▾' : '▸'; });
     const f = document.getElementById('tp-f'), res = document.getElementById('tp-res');
     f.onsubmit = async e => {
       e.preventDefault(); const q = document.getElementById('tp-q').value.trim(); if (q.length < 2) { res.innerHTML = ''; return; }
@@ -118,6 +120,6 @@
     const feats = app.querySelector('.feats');
     if (feats && !feats.querySelector('[data-tp]')) { const a = document.createElement('a'); a.className = 'feat'; a.href = '#/topics'; a.dataset.tp = '1'; a.innerHTML = `<span class="ic">❖</span><span><b>${E(t('Topics'))}</b><span class="d">${E(he() ? 'חיפוש לפי רעיון: כיבוד הורים, בחירה חופשית…' : 'Find passages by idea: honoring parents, free will…')}</span></span>`; feats.prepend(a); }
   }
-  new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 60); }).observe(document.getElementById('app') || document.body, { childList: true, subtree: false });
+  new MutationObserver(() => { clearTimeout(scan.t); scan.t = setTimeout(scan, 120); }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
   addEventListener('hashchange', () => setTimeout(scan, 400));
 })();

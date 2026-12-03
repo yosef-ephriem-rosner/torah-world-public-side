@@ -8,6 +8,7 @@ import os, re, sys, json, time, argparse, datetime, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C, store as S
 
+KEEP_CORPORA = {'Tanakh', 'Mishnah', 'Talmud', 'Halacha'}   # link targets kept (commentary-only and Other books are reachable from the passage itself)
 PROV_RANK = {'anchor': 4, 'heading': 3, 'link': 2, 'ai': 1, 'lex': 1}
 STOP = set('דין דיני הלכות הלכה סימן סעיף ובו סעיפים כל אשר מה מי את על אל לא כי אם הוא היא זה זו או גם בו בה הם אלו אלה דברים דבר ענין עניין איזה אחד שני כמה צריך יש אין'.split())
 GENERIC_ONE = set('תפילה תורה אמן מצוה מצות מלך דם קרבן'.split())  # single words too generic for heading matches on their own
@@ -116,11 +117,15 @@ def heading_tags(topics, cat, works, workers=8, cache_file=None, max_df=12):
             if m: tags.append({'t': tid, 'w': w, 's': s, 'c': m, 'p': 'heading', 'r': h[:90]})
     return tags, len(jobs)
 
-def link_tags(anchor, cat, rs, workers=8, max_span=6, per_src=6, per_topic=60):
+def ok_target(cat, w):
+    return (C.corpus_of(cat.books[w]) in KEEP_CORPORA and not w.startswith('yerushalmi-')) or w.startswith(('halakhah-rif-', 'halakhah-rosh-', 'halakhah-sefer-hachinukh', 'halakhah-sefer-hamitzvot'))
+
+def link_tags(anchor, cat, rs, workers=8, max_span=3, per_src=4, per_topic=40):
     """follow links (outgoing + incoming) from narrow anchor passages"""
     jobs = []
     for a in anchor:
         if a['p'] != 'anchor' or a['w'] not in cat.books: continue
+        if a.get('i') is None and not (a['w'].startswith('halakhah-') and 'tur' not in a['w'])  : continue   # an amud/chapter-wide anchor would drag in every link of the page: only verse/mishnah-precise anchors (and short Halakhah ranges) are followed
         secs = cat.books[a['w']]['secs']
         rng = sec_range(secs, a) if a['s'] in secs else []
         if not rng or len(rng) > max_span: continue
@@ -143,14 +148,14 @@ def link_tags(anchor, cat, rs, workers=8, max_span=6, per_src=6, per_topic=60):
             if hi is not None and idx and idx > hi: continue
             to = L.get('to') or {}
             tgt = {'work': to['work'], 'sec': str(to['sec']), 'idx': to.get('idx') or 0} if to.get('work') else (rs.ref(to['sefaria']) if to.get('sefaria') else None)
-            if tgt and tgt['work'] in cat.books: out.append((tgt, L.get('confidence') or 0.6, L.get('source'), idx, a))
+            if tgt and tgt['work'] in cat.books and ok_target(cat, tgt['work']): out.append((tgt, L.get('confidence') or 0.6, L.get('source'), idx, a))
         for L in d['incoming']:
             fr = L.get('from') or {}; to = L.get('to') or {}
             if not fr.get('work'): continue
             idx = to.get('idx', 0)
             if lo is not None and idx and idx < lo: continue
             if hi is not None and idx and idx > hi: continue
-            if fr['work'] in cat.books: out.append(({'work': fr['work'], 'sec': str(fr['sec']), 'idx': fr.get('idx') or 0}, L.get('confidence') or 0.6, L.get('source'), idx, a))
+            if fr['work'] in cat.books and ok_target(cat, fr['work']): out.append(({'work': fr['work'], 'sec': str(fr['sec']), 'idx': fr.get('idx') or 0}, L.get('confidence') or 0.6, L.get('source'), idx, a))
         return out
     res = collections.defaultdict(list)
     for out in C.pmap(one, jobs, workers):
