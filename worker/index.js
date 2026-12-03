@@ -201,7 +201,7 @@ R('GET', '/api/search', async ({ url, env, u }) => {
           for (const h of ex.he.slice(0, 3)) { const u2 = new URL(url); u2.searchParams.set('q', h); u2.searchParams.delete('after'); try { const r = await searchText(env, u2); if (r && r.text && r.text.length) lists.push(r.text); } catch (e) { } }
           const seen = new Set(), merged = []; const key = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || '');
           for (let i = 0; merged.length < 20 && lists.some(l => i < l.length); i++) for (const l of lists) if (i < l.length && !seen.has(key(l[i]))) { seen.add(key(l[i])); merged.push(l[i]); }
-          if (merged.length) { idx = { text: merged, more: false, next: '', meta: { expanded: { from: q, he: ex.he, via: ex.via } } }; expanded = true; }
+          if (merged.length) { idx = { text: merged, more: false, next: '', meta: { idea: { from: q, he: ex.he, via: ex.via } } }; expanded = true; }
         }
       }
       if (!idx) idx = await searchText(env, url);

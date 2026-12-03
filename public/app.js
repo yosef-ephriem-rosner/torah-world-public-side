@@ -910,7 +910,7 @@ async function searchPage(q) {
   try {
     const r = await run('');
     const sug = (r.suggest || []).map(x => `<a href="#/search?q=${encodeURIComponent(x.q)}" class="chip sugchip" title="${esc(x.why || '')}">${esc(x.q)}</a>`).join(' ');
-    const exl = r.meta && r.meta.expanded ? `<p class="mut">${lang === 'he' ? 'חיפוש לפי הרעיון — מציג תוצאות עבור' : 'Searching by idea — showing results for'}: ${r.meta.expanded.he.map(h => `<a class="chip he" href="#/search?q=${encodeURIComponent(h)}">${esc(h)}</a>`).join(' ')}${r.meta.expanded.via === 'ai' ? ` <span class="pill">AI</span>` : ''}</p>` : '';
+    const exl = r.meta && r.meta.idea ? `<p class="mut">${lang === 'he' ? 'חיפוש לפי הרעיון — מציג תוצאות עבור' : 'Searching by idea — showing results for'}: ${r.meta.idea.he.map(h => `<a class="chip he" href="#/search?q=${encodeURIComponent(h)}">${esc(h)}</a>`).join(' ')}${r.meta.idea.via === 'ai' ? ` <span class="pill">AI</span>` : ''}</p>` : '';
     const trl = r.meta && r.meta.translit ? `<p class="mut">Showing results for <b class="he">${esc(r.meta.translit)}</b></p>` : '';
     app.innerHTML = `<h1 style="font-size:28px">Search: ${esc(q)}</h1>${sug ? `<p class="suggest">Did you mean: ${sug}</p>` : ''}${exl}${trl}
       <div class="card" style="font-size:13px"><div class="row"><label>In</label><select id="so-l"><option value="all">text + commentary</option><option value="base">text only</option><option value="comm">commentary only</option></select>
