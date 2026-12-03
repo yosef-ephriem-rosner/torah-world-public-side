@@ -57,10 +57,12 @@ export async function expandEnglish(env, q) {
       const j2 = await r.json(); txt = (j2.content && j2.content[0] && j2.content[0].text) || '';
     } else {
       const o = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', { messages: [{ role: 'user', content: prompt }], max_tokens: 150 });
-      txt = String((o && (o.response || o.result)) || ''); via = 'ai-cf';
+      const rr = o && (o.response ?? o.result); txt = typeof rr === 'string' ? rr : JSON.stringify(rr || ''); via = 'ai-cf';
     }
-    const m = txt.match(/\[[\s\S]*\]/);
-    const he = m ? JSON.parse(m[0]).filter(x => typeof x === 'string' && /[א-ת]/.test(x)).map(x => x.replace(/[֑-ׇ]/g, '').slice(0, 40)).slice(0, 4) : [];
+    let he = [];
+    try { const m = txt.match(/\[[\s\S]*\]/); if (m) he = JSON.parse(m[0]).filter(x => typeof x === 'string' && /[א-ת]/.test(x)); } catch (e) { }
+    if (!he.length) he = (txt.replace(/[֑-ׇ]/g, '').match(/[א-ת][א-ת' ]{1,38}[א-ת]/g) || []);
+    he = [...new Set(he.map(x => x.replace(/[֑-ׇ]/g, '').trim().slice(0, 40)).filter(Boolean))].slice(0, 4);
     if (he.length) await env.DB.prepare('INSERT OR REPLACE INTO qexp(q,he,created) VALUES(?,?,?)').bind(ql, JSON.stringify(he), Date.now()).run();
     return { he, via };
   } catch (e) { return { he: [], via: 'none', err: String(e && e.message || e).slice(0, 200) }; }
