@@ -1,6 +1,6 @@
 [
- {"id":"radbaz","cat":"responsa","cat_en":"Responsa","group":"Acharonim responsa","title":"Responsa of the Radbaz","he":"שו\"ת רדב\"ז","prefix":["שו\"ת רדב\"ז/"],"sw":["סימן","Siman"]},
- {"id":"rashba-responsa","cat":"responsa","cat_en":"Responsa","group":"Rishonim responsa","title":"Responsa of the Rashba","he":"תשובות הרשב\"א","prefix":["תשובות הרשב\"א/"],"sw":["סימן","Siman"]},
+ {"id":"radbaz","cat":"responsa","cat_en":"Responsa","group":"Acharonim responsa","title":"Responsa of the Radbaz (Wikisource edition)","he":"שו\"ת רדב\"ז","prefix":["שו\"ת רדב\"ז/"],"sw":["סימן","Siman"]},
+ {"id":"rashba-responsa","cat":"responsa","cat_en":"Responsa","group":"Rishonim responsa","title":"Responsa of the Rashba (Wikisource edition)","he":"תשובות הרשב\"א","prefix":["תשובות הרשב\"א/"],"sw":["סימן","Siman"]},
  {"id":"ein-ayah","cat":"musar","cat_en":"Jewish Thought","group":"Rav Kook","title":"Ein Ayah","he":"עין איה","prefix":["עין איה על "],"sw":["פרק","Chapter"]},
  {"id":"sefer-chasidim","cat":"musar","cat_en":"Musar","group":"Rishonim musar","title":"Sefer Chasidim","he":"ספר חסידים","prefix":["ספר חסידים/"],"sw":["סימן","Siman"]},
  {"id":"perush-kadmon-sefer-chasidim","cat":"musar","cat_en":"Musar","group":"Rishonim musar","title":"Early Commentary on Sefer Chasidim","he":"פירוש קדמון על ספר חסידים","prefix":["פירוש קדמון על ספר חסידים/"],"sw":["סימן","Siman"]},
