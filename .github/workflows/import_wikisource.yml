@@ -1,0 +1,37 @@
+name: Import Hebrew Wikisource works (CC-BY-SA)
+on:
+  workflow_dispatch:
+    inputs:
+      works:
+        description: 'JSON list of work ids from scripts/wikisource/works.json (empty = all)'
+        default: ''
+permissions: { contents: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { works: '${{ steps.l.outputs.works }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          W='${{ inputs.works }}'
+          if [ -z "$W" ]; then W=$(python3 -c "import json;print(json.dumps([x['id'] for x in json.load(open('scripts/wikisource/works.json'))]))"); fi
+          echo "works=$W" >> "$GITHUB_OUTPUT"
+  import:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: { work: '${{ fromJson(needs.plan.outputs.works) }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 scripts/wikisource/import_ws.py --work "${{ matrix.work }}" --out out
+      - name: Upload to R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/upload_pack.py out --threads 2

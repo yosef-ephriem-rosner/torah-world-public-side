@@ -566,7 +566,7 @@ async function readPage(work, sec, sel) {
   if (my !== navId) return;
   if (data.sources) {
     const s = data.sources, lic = x => `${esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
-    $('#text').parentElement.insertAdjacentHTML('beforeend', `<details class="card src" style="font-size:12px"><summary>Sources &amp; licenses</summary><div><b>Text:</b> ${esc(s.text.version)} — ${lic(s.text)}</div>${s.commentary.slice().sort((a, b) => whoSort(a.who, b.who)).map(c => `<div><b>${esc(c.who)}:</b> ${esc(c.version)} — ${lic(c)}</div>`).join('')}<div class="mut" style="margin-top:6px">Texts come from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a> and keep their own licenses. Non-commercial use; attribution required.</div></details>`);
+    $('#text').parentElement.insertAdjacentHTML('beforeend', `<details class="card src" style="font-size:12px"><summary>Sources &amp; licenses</summary><div><b>Text:</b> ${esc(s.text.version)} — ${lic(s.text)}</div>${s.commentary.slice().sort((a, b) => whoSort(a.who, b.who)).map(c => `<div><b>${esc(c.who)}:</b> ${esc(c.version)} — ${lic(c)}</div>`).join('')}${(s.others || []).length ? `<div style="margin-top:6px"><b>${lang === 'he' ? 'מהדורות נוספות להשוואה' : 'Other versions to compare'}:</b> ${s.others.map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' · ')}</div>` : ''}<div class="mut" style="margin-top:6px">Texts come from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a> and keep their own licenses. Non-commercial use; attribution required.</div></details>`);
   }
   await loadSectionNotes();
   if (my !== navId) return;
