@@ -32,6 +32,7 @@
       try { const r = await window.api('/shiurim', { body: { title: v('#sh-t'), speaker: v('#sh-s'), topic: v('#sh-o'), audio_url: v('#sh-a'), transcript: v('#sh-x'), license: v('#sh-l'), rights: d.querySelector('#sh-r').checked } }); window.closeModal(); location.hash = '#/shiur/' + r.id; }
       catch (e) { window.toast(e.message); g.disabled = false; } };
   };
+  const fmt = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ':' : '') + String(m).padStart(h ? 2 : 1, '0') + ':' + String(s % 60).padStart(2, '0'); };
   window.shiurPage = async function (id) {
     const app = document.getElementById('app'); app.innerHTML = '…';
     try {
@@ -40,7 +41,13 @@
         <p class="mut">${esc(r.speaker || '')}${r.topic ? ' · ' + esc(r.topic) : ''} · ${esc(lic(r.license))} · ${T('added by', 'נוסף על ידי')} ${esc(r.by)}</p>
         ${r.audio_url ? `<audio controls preload="none" src="${esc(r.audio_url)}" style="width:100%"></audio>` : ''}
         <div class="row" style="margin-top:8px">${mine && r.audio_url && !r.transcript ? `<button id="shtr">${T('Make an AI transcript (beta)', 'יצירת תמלול בבינה מלאכותית (בטא)')}</button>` : ''}<button class="ghost" id="shrep">${T('Report', 'דיווח')}</button></div>
-        <h3>${T('Transcript', 'תמלול')}</h3>${r.transcript ? `${r.tr_by && /AI/.test(r.tr_by) ? `<p class="mut">${T('AI-generated, may contain errors.', 'נוצר בבינה מלאכותית, ייתכנו טעויות.')}</p>` : ''}<div class="he" style="white-space:pre-wrap;line-height:1.8">${esc(r.transcript)}</div>` : `<p class="mut">${T('No transcript yet.', 'אין עדיין תמלול.')}</p>`}</div>`;
+        ${r.tags ? `<p class="mut">${T('Topics', 'נושאים')}: ${r.tags.split(',').map(x => `<a href="#/shiurim/${encodeURIComponent(x)}">${esc(x)}</a>`).join(' · ')}</p>` : ''}
+        ${r.segs ? `<div class="row"><input id="shf" placeholder="${T('Find where in the shiur…', 'חיפוש מיקום בשיעור…')}" style="flex:1"><button id="shfb">${T('Find', 'חיפוש')}</button></div><div id="shfr"></div>` : ''}
+        <h3>${T('Transcript', 'תמלול')}</h3>${r.segs ? `<div class="he" id="shseg" style="line-height:1.9">${JSON.parse(r.segs).map(x => `<div><a href="#" data-t="${x[0]}" class="mut" style="font-size:12px">${fmt(x[0])}</a> ${esc(x[1])}</div>`).join('')}</div>` : r.transcript ? `${r.tr_by && /AI/.test(r.tr_by) ? `<p class="mut">${T('AI-generated, may contain errors.', 'נוצר בבינה מלאכותית, ייתכנו טעויות.')}</p>` : ''}<div class="he" style="white-space:pre-wrap;line-height:1.8">${esc(r.transcript)}</div>` : `<p class="mut">${T('No transcript yet.', 'אין עדיין תמלול.')}</p>`}</div>`;
+      const seek = s => { const a = app.querySelector('audio'); if (a) { a.currentTime = s; a.play().catch(() => { }); } };
+      app.querySelectorAll('[data-t]').forEach(l => l.onclick = e => { e.preventDefault(); seek(+l.dataset.t); });
+      const fb = document.getElementById('shfb');
+      if (fb) { const go = async () => { const q = document.getElementById('shf').value.trim(); const h = (await window.api('/shiurim/' + id + '/find?q=' + encodeURIComponent(q))).hits; document.getElementById('shfr').innerHTML = h.map(x => `<div><a href="#" data-t="${x.t}">▶ ${fmt(x.t)}</a> ${esc(x.text)}</div>`).join('') || `<p class="mut">${T('Not found', 'לא נמצא')}</p>`; document.querySelectorAll('#shfr [data-t]').forEach(l => l.onclick = e => { e.preventDefault(); seek(+l.dataset.t); }); }; fb.onclick = go; document.getElementById('shf').onkeydown = e => { if (e.key === 'Enter') go(); }; }
       const t = document.getElementById('shtr');
       if (t) t.onclick = async () => { t.disabled = true; t.textContent = T('Transcribing… this can take a minute', 'מתמלל… זה עלול לקחת דקה'); try { await window.api('/shiurim/' + id + '/transcribe', { body: {} }); window.shiurPage(id); } catch (e) { window.toast(e.message); t.disabled = false; t.textContent = T('Make an AI transcript (beta)', 'יצירת תמלול בבינה מלאכותית (בטא)'); } };
       document.getElementById('shrep').onclick = async () => { if (!(await window.needLogin())) return; try { await window.api('/shiurim/' + id + '/report', { body: {} }); window.toast(T('Thanks - reported', 'תודה - דווח')); } catch (e) { window.toast(e.message); } };

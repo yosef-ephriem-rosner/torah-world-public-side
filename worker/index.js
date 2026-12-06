@@ -354,13 +354,13 @@ R('POST', '/api/feedback', async ({ req, env, u }) => {
 const RIGHTS_TEXT = 'v1: I confirm I have the right to share this shiur (it is mine, I have permission, or it is openly licensed). I understand it may be removed if reported.';
 const LIC = ['own', 'permission', 'cc-by', 'cc-by-sa', 'cc-by-nc', 'public-domain'];
 async function shTbl(env) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS shiurim(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, title TEXT NOT NULL, speaker TEXT, topic TEXT, audio_url TEXT, source_url TEXT, license TEXT NOT NULL, transcript TEXT, tr_by TEXT, status TEXT DEFAULT \'ok\', reports INTEGER DEFAULT 0, created INTEGER NOT NULL)').run();
-  for (const c of ['rights_text TEXT', 'ip_hash TEXT', 'ua TEXT']) { try { await env.DB.prepare('ALTER TABLE shiurim ADD COLUMN ' + c).run(); } catch (e) { } }
+  for (const c of ['rights_text TEXT', 'ip_hash TEXT', 'ua TEXT', 'segs TEXT', 'tags TEXT']) { try { await env.DB.prepare('ALTER TABLE shiurim ADD COLUMN ' + c).run(); } catch (e) { } }
 }
 const okUrl = x => { try { const t = new URL(x); return t.protocol === 'https:' ? t.href.slice(0, 500) : ''; } catch { return ''; } };
 R('GET', '/api/shiurim', async ({ url, env }) => {
   await shTbl(env); const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
   let r;
-  if (q) { const like = '%' + q.replace(/[%_]/g, ' ') + '%'; r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,substr(transcript,max(1,instr(transcript,?2)-80),240) AS snip, (transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' AND (title LIKE ?1 OR speaker LIKE ?1 OR topic LIKE ?1 OR transcript LIKE ?1) ORDER BY id DESC LIMIT 40").bind(like, q).all(); }
+  if (q) { const like = '%' + q.replace(/[%_]/g, ' ') + '%'; r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,substr(transcript,max(1,instr(transcript,?2)-80),240) AS snip, (transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' AND (title LIKE ?1 OR speaker LIKE ?1 OR topic LIKE ?1 OR tags LIKE ?1 OR transcript LIKE ?1) ORDER BY id DESC LIMIT 40").bind(like, q).all(); }
   else r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,'' AS snip,(transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' ORDER BY id DESC LIMIT 60").all();
   return json({ items: r.results || [] });
 });
@@ -396,8 +396,22 @@ R('POST', '/api/shiurim/:id/transcribe', async ({ env, params, u }) => {
   let bin2 = ''; for (let i = 0; i < buf.length; i += 32768) bin2 += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
   let out; try { out = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(bin2), language: 'he' }); } catch (e) { return err('Transcription failed: ' + String(e.message || e).slice(0, 120), 502); }
   const text = String(out.text || '').trim(); if (!text) return err('No speech was recognized');
-  await env.DB.prepare("UPDATE shiurim SET transcript=?, tr_by='AI (Whisper) - may contain errors' WHERE id=?").bind(text.slice(0, 200000), r.id).run();
+  let segs = (out.segments || []).map(x => [Math.round((+x.start || 0) * 10) / 10, String(x.text || '').trim()]).filter(x => x[1]);
+  if (!segs.length && out.vtt) segs = [...String(out.vtt).matchAll(/(\d+):(\d+):?(\d*)\.?\d*\s*-->[^\n]*\n([^\n]+)/g)].map(m => [m[3] === '' ? (+m[1]) * 60 + (+m[2]) : (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]), m[4].trim()]);
+  await env.DB.prepare("UPDATE shiurim SET transcript=?, tr_by='AI (Whisper) - may contain errors', segs=?, tags=? WHERE id=?").bind(text.slice(0, 200000), segs.length ? JSON.stringify(segs).slice(0, 900000) : null, autoTags(text).join(','), r.id).run();
   return json({ ok: true, chars: text.length });
+});
+R('GET', '/api/shiurim/:id/find', async ({ url, env, params }) => {   // locate where a word/phrase is said: [{t: seconds, text}]
+  await shTbl(env); const q = (url.searchParams.get('q') || '').trim().slice(0, 60); if (q.length < 2) return json({ hits: [] });
+  const r = await env.DB.prepare("SELECT segs FROM shiurim WHERE id=? AND status='ok'").bind(+params.id).first(); if (!r) return err('Not found', 404);
+  const segs = r.segs ? JSON.parse(r.segs) : [], nq = q.toLowerCase().replace(/[\u0591-\u05c7]/g, '');
+  return json({ hits: segs.filter(x => x[1].toLowerCase().replace(/[\u0591-\u05c7]/g, '').includes(nq)).slice(0, 50).map(x => ({ t: x[0], text: x[1] })) });
+});
+R('POST', '/api/shiurim/:id/segments', async ({ req, env, params }) => {   // for long audio transcribed offline by the agent: Authorization: Bearer HW_AGENT_TOKEN; body {segs:[[sec,text],...], by, tags}
+  const tk = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, ''); if (!env.HW_AGENT_TOKEN || tk !== env.HW_AGENT_TOKEN) return err('agent token required', 401);
+  await shTbl(env); const b = await req.json().catch(() => ({})); const segs = (Array.isArray(b.segs) ? b.segs : []).map(x => [Math.round((+x[0] || 0) * 10) / 10, s(x[1], 600)]).filter(x => x[1]);
+  if (!segs.length) return err('no segments'); const text = segs.map(x => x[1]).join(' ');
+  await env.DB.prepare('UPDATE shiurim SET transcript=?, segs=?, tags=?, tr_by=? WHERE id=?').bind(text.slice(0, 400000), JSON.stringify(segs).slice(0, 1900000), s(b.tags, 300) || autoTags(text).join(','), s(b.by, 100) || 'AI - may contain errors', +params.id).run(); return json({ ok: true, n: segs.length });
 });
 // ---- chavrusa
 R('POST', '/api/notes/:id/report', async ({ req, env, u, params }) => {

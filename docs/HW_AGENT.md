@@ -14,3 +14,6 @@ Status becomes `done` (no unclear), `review` (unclear remain; user can send hint
 
 ## Privacy
 Images are only readable by the owner and the agent token; user can delete anytime (`/api/hw/:id/delete`). Do not copy images or text elsewhere.
+
+## Long shiurim (audio > 24 MB)
+In-site AI transcription (Whisper, with timestamps + auto topic tags) handles files up to ~24 MB. For longer audio the agent downloads the audio, splits it with ffmpeg into ~10-minute chunks, transcribes (Whisper/faster-whisper or Claude), and posts `POST /api/shiurim/<id>/segments` with `Authorization: Bearer $HW_AGENT_TOKEN` and `{"segs":[[seconds,"text"],...],"tags":"a,b","by":"AI (...)"}`. The shiur page then shows clickable timestamps and a "find where in the shiur" search.
