@@ -1,0 +1,14 @@
+name: Discover Hebrew Wikisource texts
+on:
+  workflow_dispatch:
+    inputs:
+      depth: { description: 'Category depth', default: '3' }
+permissions: { contents: read }
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/wikisource/discover.py --depth ${{ inputs.depth }}
+      - uses: actions/upload-artifact@v4
+        with: { name: wikisource-discovered, path: docs/wikisource/discovered.json }
