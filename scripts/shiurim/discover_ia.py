@@ -18,4 +18,5 @@ for k in KW:
             seen.add(i); out.append({'id': i, 'title': d.get('title'), 'creator': d.get('creator'), 'license': d.get('licenseurl'), 'lang': d.get('language'), 'url': 'https://archive.org/details/' + i})
         time.sleep(1)
 out.sort(key=lambda x: str(x['creator']))
+import os; os.makedirs('docs/shiurim', exist_ok=True)
 json.dump(out, open('docs/shiurim/ia_candidates.json', 'w'), ensure_ascii=False, indent=1); print(len(out), 'candidates')
