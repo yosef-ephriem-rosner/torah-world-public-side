@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torah World - how the system works</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f3ea;--card:#fff;--ink:#14213f;--mut:#5b6478;--line:#d9cfae;--gold:#c99a2e;--navy:#14213f;--blue:#2f6fd6;--green:#2f7d57;--red:#b3402f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1526;--card:#172038;--ink:#eef0f7;--mut:#a7b0c6;--line:#34405f;--gold:#e8c765;--navy:#0b1226;--blue:#6aa3ff;--green:#59c38c;--red:#ff8a75}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(180deg,#14213f,#1f3466);color:#f3ead0;padding:34px 20px 30px;text-align:center;border-bottom:3px solid var(--gold)}
+header h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px);color:#f6e08f;letter-spacing:.3px}header p{margin:0 auto;max-width:640px;color:#d6dbea}
+main{max-width:1020px;margin:0 auto;padding:22px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;margin:18px 0;box-shadow:0 4px 14px rgba(20,33,63,.08)}
+h2{margin:0 0 6px;font-size:21px}h3{margin:14px 0 4px;font-size:16px}p{margin:6px 0}.mut{color:var(--mut)}
+figure{margin:12px 0 4px}figure svg{width:100%;height:auto;display:block}figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:currentColor}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.cell{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--card) 90%,var(--gold) 10%)}
+.cell b{display:block;margin-bottom:2px}.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin-inline-end:4px}
+.ok{color:var(--green)}.warn{color:var(--red)}
+ol,ul{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td,th{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;border-top:0}
+</style>
+</head>
+<body>
+<header>
+<h1>Torah World: how the system works</h1>
+<p>A free site for learning Tanach, Mishnah, Gemara and 1,176 sefarim with mefarshim. This page shows the parts, how a page reaches your screen, and how new books get in.</p>
+</header>
+<main>
+
+<section>
+<h2>1. The big picture</h2>
+<p class="mut">Everything runs on Cloudflare (one "Worker" program plus two storage boxes). GitHub holds the code and runs the robots that load books and build indexes.</p>
+<figure>
+<svg viewBox="0 0 980 540" role="img" aria-label="Architecture: the visitor's browser talks to one Cloudflare Worker, which reads texts and indexes from R2 storage, user data from the D1 database, and uses Cloudflare AI. GitHub robots import books into R2 and deploy the Worker.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+</defs>
+<g stroke="currentColor" stroke-width="1.6" fill="none">
+<!-- browser -->
+<rect x="20" y="190" width="190" height="130" rx="16" fill="#2f6fd6" fill-opacity=".14"/>
+<!-- worker -->
+<rect x="320" y="110" width="330" height="290" rx="18" fill="#c99a2e" fill-opacity=".16" stroke="#c99a2e" stroke-width="2.4"/>
+<!-- R2 -->
+<rect x="770" y="30" width="190" height="215" rx="16" fill="#2f7d57" fill-opacity=".15"/>
+<!-- D1 -->
+<rect x="770" y="270" width="190" height="130" rx="16" fill="#b3402f" fill-opacity=".13"/>
+<!-- AI -->
+<rect x="770" y="425" width="190" height="85" rx="16" fill="#7b5ad6" fill-opacity=".15"/>
+<!-- github -->
+<rect x="320" y="440" width="330" height="80" rx="16" fill="#14213f" fill-opacity=".16"/>
+<!-- sefaria -->
+<rect x="20" y="440" width="210" height="80" rx="16"/>
+<!-- inner worker boxes -->
+<rect x="340" y="170" width="290" height="40" rx="10" fill="currentColor" fill-opacity=".07" stroke-width="1"/>
+<rect x="340" y="218" width="290" height="40" rx="10" fill="currentColor" fill-opacity=".07" stroke-width="1"/>
+<rect x="340" y="266" width="290" height="40" rx="10" fill="currentColor" fill-opacity=".07" stroke-width="1"/>
+<rect x="340" y="314" width="290" height="62" rx="10" fill="currentColor" fill-opacity=".07" stroke-width="1"/>
+</g>
+<g font-size="13">
+<text x="115" y="214" text-anchor="middle" font-weight="700" font-size="15">Visitor</text>
+<text x="115" y="238" text-anchor="middle">browser or phone</text>
+<text x="115" y="258" text-anchor="middle" class="m">the site you see:</text>
+<text x="115" y="276" text-anchor="middle">pages, menus, reader,</text>
+<text x="115" y="294" text-anchor="middle">saved offline pieces</text>
+
+<text x="485" y="134" text-anchor="middle" font-weight="700" font-size="16">Cloudflare Worker</text>
+<text x="485" y="152" text-anchor="middle" font-size="12">one program = website + brain</text>
+<text x="485" y="195" text-anchor="middle">Website files (HTML, JS, CSS, logo)</text>
+<text x="485" y="243" text-anchor="middle">API: texts, notes, chavrusa, shiurim</text>
+<text x="485" y="291" text-anchor="middle">Search engine + topics + English→Hebrew</text>
+<text x="485" y="336" text-anchor="middle">Safety: rate limits, login, reports,</text>
+<text x="485" y="354" text-anchor="middle">feedback box, hides reported shiurim</text>
+
+<text x="865" y="54" text-anchor="middle" font-weight="700" font-size="15">R2 file storage</text>
+<text x="865" y="74" text-anchor="middle" font-size="12">big, read-only-ish data</text>
+<text x="865" y="102" text-anchor="middle">Texts: every book,</text><text x="865" y="119" text-anchor="middle">chapter by chapter</text>
+<text x="865" y="141" text-anchor="middle">Links between sources</text>
+<text x="865" y="163" text-anchor="middle">Clause splits (short phrases)</text>
+<text x="865" y="185" text-anchor="middle">Search index (~0.5 GB)</text>
+<text x="865" y="207" text-anchor="middle">Topic index, AI links</text>
+<text x="865" y="229" text-anchor="middle">Nightly backups</text>
+
+<text x="865" y="294" text-anchor="middle" font-weight="700" font-size="15">D1 database</text>
+<text x="865" y="314" text-anchor="middle" font-size="12">things people create</text>
+<text x="865" y="338" text-anchor="middle">Users, notes, questions</text><text x="865" y="355" text-anchor="middle">Votes, chavrusa, bookmarks</text>
+<text x="865" y="372" text-anchor="middle">Shiurim, feedback, reports</text>
+
+<text x="865" y="450" text-anchor="middle" font-weight="700" font-size="15">Cloudflare AI</text>
+<text x="865" y="470" text-anchor="middle">meaning search, transcripts,</text><text x="865" y="487" text-anchor="middle">English → Hebrew, topic tags</text>
+
+<text x="485" y="466" text-anchor="middle" font-weight="700" font-size="15">GitHub</text>
+<text x="485" y="486" text-anchor="middle">code + robots (Actions):</text><text x="485" y="503" text-anchor="middle">import, build indexes, deploy, backup</text>
+
+<text x="125" y="466" text-anchor="middle" font-weight="700" font-size="15">Sefaria export</text>
+<text x="125" y="486" text-anchor="middle">official open data,</text><text x="125" y="503" text-anchor="middle">license per text</text>
+</g>
+<g stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#a)">
+<path d="M212 255H318" marker-start="url(#a)"/>
+<path d="M652 190H768" />
+<path d="M652 300H768" marker-start="url(#a)"/>
+<path d="M652 380L768 450"/>
+<path d="M232 480H318"/>
+<path d="M652 490C700 490 710 250 768 200" stroke-dasharray="6 5"/>
+<path d="M485 438V402" stroke-dasharray="6 5"/>
+</g>
+<g font-size="12" fill="currentColor">
+<text x="265" y="244" text-anchor="middle">page + API calls</text>
+<text x="710" y="180" text-anchor="middle">reads</text>
+<text x="710" y="292" text-anchor="middle">reads / writes</text>
+<text x="735" y="418" text-anchor="middle">asks AI</text>
+<text x="275" y="472" text-anchor="middle">books</text>
+<text x="700" y="516" text-anchor="middle" font-style="italic">robots load data</text>
+<text x="500" y="426" text-anchor="start" font-style="italic">deploys</text>
+</g>
+</svg>
+<figcaption>Solid arrows are what happens while someone reads. Dashed arrows are the behind-the-scenes robots: they load new books into R2 and publish a new version of the Worker.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>2. What happens when you open a page</h2>
+<ol>
+<li><b>You open the site.</b> The Worker sends the page files (they are built into the Worker, so there is no separate web server).</li>
+<li><b>The page asks for a chapter</b> (for example Berakhot 2a). The Worker reads that chapter's file from R2 and adds the commentaries and links that belong to it.</li>
+<li><b>The page lays it out</b> as a Vilna-style page, with Rashi and Tosafot (or Mishnah with Bartenura), and you can add or remove mefarshim.</li>
+<li><b>You write a note or question.</b> That goes to the D1 database, tied to the word you selected. Only the notes you are allowed to see come back.</li>
+<li><b>You search.</b> The Worker checks: is it a reference ("Berakhot 2a")? English idea? Hebrew words? Then it reads small pieces of the search index from R2 and ranks the results (details below).</li>
+</ol>
+</section>
+
+<section>
+<h2>3. Where each kind of data lives</h2>
+<div class="grid">
+<div class="cell"><b>R2: the library</b>1,176 books as chapter files; link packs; clause (short phrase) data; search index; topic index; nightly backup of the database.</div>
+<div class="cell"><b>D1: people</b>Accounts (a name + passcode, no email), notes, questions, votes, groups, chavrusa requests, shiurim, feedback reports, abuse reports.</div>
+<div class="cell"><b>The Worker: logic</b>The website itself, the API, search, topics, safety limits. It is deployed as one script.</div>
+<div class="cell"><b>GitHub: source of truth</b>All code, the topic list, and the robots. Anything that changes the site goes through here and redeploys automatically.</div>
+</div>
+</section>
+
+<section>
+<h2>4. How new books and features get in</h2>
+<figure>
+<svg viewBox="0 0 980 250" role="img" aria-label="Content pipeline: Sefaria export, license check importer, R2 chapter files, then five builders (links, clauses, search index, topics, AI links) that all publish to R2 and show up on the live site.">
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-width="1.6" fill="none">
+<rect x="10" y="85" width="150" height="80" rx="14"/>
+<rect x="210" y="85" width="170" height="80" rx="14" fill="#c99a2e" fill-opacity=".18" stroke="#c99a2e" stroke-width="2.2"/>
+<rect x="430" y="85" width="150" height="80" rx="14" fill="#2f7d57" fill-opacity=".16"/>
+<rect x="640" y="10" width="170" height="40" rx="10" fill="currentColor" fill-opacity=".06"/>
+<rect x="640" y="62" width="170" height="40" rx="10" fill="currentColor" fill-opacity=".06"/>
+<rect x="640" y="114" width="170" height="40" rx="10" fill="currentColor" fill-opacity=".06"/>
+<rect x="640" y="166" width="170" height="40" rx="10" fill="currentColor" fill-opacity=".06"/>
+<rect x="640" y="218" width="170" height="28" rx="10" fill="currentColor" fill-opacity=".06"/>
+<rect x="860" y="85" width="110" height="80" rx="14" fill="#2f6fd6" fill-opacity=".18"/>
+</g>
+<g font-size="13" text-anchor="middle">
+<text x="85" y="122" font-weight="700">Sefaria export</text><text x="85" y="141">each text has</text><text x="85" y="157">its own license</text>
+<text x="295" y="115" font-weight="700">Importer</text><text x="295" y="134">keeps only clearly</text><text x="295" y="150">open licenses</text>
+<text x="505" y="115" font-weight="700">R2 chapters</text><text x="505" y="134">+ catalog of</text><text x="505" y="150">all books</text>
+<text x="725" y="35">Links between sources</text><text x="725" y="87">Clauses (short phrases)</text><text x="725" y="139">Search index</text><text x="725" y="191">Topics (idea search)</text><text x="725" y="237">AI links</text>
+<text x="915" y="118" font-weight="700">Live site</text><text x="915" y="137">updates</text><text x="915" y="153">itself</text>
+</g>
+<g stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#b)">
+<path d="M162 125H208"/><path d="M382 125H428"/>
+<path d="M582 125C610 125 610 30 638 30"/><path d="M582 125C610 125 610 82 638 82"/><path d="M582 125H638"/><path d="M582 125C610 125 610 186 638 186"/><path d="M582 125C610 125 610 232 638 232"/>
+<path d="M812 30C840 30 840 110 858 118"/><path d="M812 82C835 82 840 115 858 122"/><path d="M812 134H858"/><path d="M812 186C835 186 840 140 858 130"/><path d="M812 232C840 232 840 150 858 140"/>
+</g>
+</svg>
+<figcaption>Each builder is a GitHub "robot" you start by hand or on a schedule. They only write small pieces back into R2, so adding one book never rebuilds everything. Whatever is skipped for license reasons is listed in the license review.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>5. How search finds things</h2>
+<figure>
+<svg viewBox="0 0 980 190" role="img" aria-label="Search flow: a query is classified as reference, English idea, or Hebrew words; each path ends in the results page with topic cards on top.">
+<defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g stroke="currentColor" stroke-width="1.6" fill="none">
+<rect x="10" y="65" width="120" height="60" rx="14"/>
+<rect x="190" y="10" width="230" height="46" rx="12" fill="#c99a2e" fill-opacity=".15"/>
+<rect x="190" y="72" width="230" height="46" rx="12" fill="#c99a2e" fill-opacity=".15"/>
+<rect x="190" y="134" width="230" height="46" rx="12" fill="#c99a2e" fill-opacity=".15"/>
+<rect x="480" y="10" width="200" height="46" rx="12" fill="currentColor" fill-opacity=".06"/>
+<rect x="480" y="72" width="200" height="46" rx="12" fill="currentColor" fill-opacity=".06"/>
+<rect x="480" y="134" width="200" height="46" rx="12" fill="currentColor" fill-opacity=".06"/>
+<rect x="745" y="55" width="225" height="80" rx="14" fill="#2f6fd6" fill-opacity=".18"/>
+</g>
+<g font-size="13" text-anchor="middle">
+<text x="70" y="100" font-weight="700">You type</text>
+<text x="305" y="30">"Berakhot 2a"</text><text x="305" y="46" font-size="12">a reference</text>
+<text x="305" y="92">"honoring parents"</text><text x="305" y="108" font-size="12">English idea</text>
+<text x="305" y="154">שמע ישראל, typos, spelling</text><text x="305" y="170" font-size="12">Hebrew words</text>
+<text x="580" y="38">jump straight to the page</text>
+<text x="580" y="90">AI/dictionary → Hebrew phrases</text><text x="580" y="106" font-size="12">then word search</text>
+<text x="580" y="152">word index (R2) + spelling</text><text x="580" y="168" font-size="12">variants, ranked</text>
+<text x="857" y="86" font-weight="700">Results</text><text x="857" y="106">topic cards on top,</text><text x="857" y="124">then passages</text>
+</g>
+<g stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#c)">
+<path d="M132 95C160 95 160 33 188 33"/><path d="M132 95H188"/><path d="M132 95C160 95 160 157 188 157"/>
+<path d="M422 33H478"/><path d="M422 95H478"/><path d="M422 157H478"/>
+<path d="M682 33C715 33 715 80 743 88"/><path d="M682 95H743"/><path d="M682 157C715 157 715 110 743 104"/>
+</g>
+</svg>
+<figcaption>The word search reads only the small slices of the 0.5 GB index it needs, which is why it can run on one Worker.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>6. Helper agents (the team behind it)</h2>
+<table>
+<tr><th>Helper</th><th>Did</th><th>Status</th></tr>
+<tr><td>Content A / B / C / D</td><td>Imported Talmud Yerushalmi, Midrash, Halakhah, Rishonim, Acharonim, responsa, Chasidut: 808 → 1,176 books</td><td class="ok">done, merged</td></tr>
+<tr><td>Links</td><td>Cross-references between Tanakh, Talmud, Rambam, Shulchan Arukh</td><td class="ok">done</td></tr>
+<tr><td>Clauses</td><td>Splits verses into short phrases and assigns the right mefarshim</td><td class="ok">done for all books</td></tr>
+<tr><td>Search</td><td>Word index, typo tolerance, transliteration</td><td class="ok">done; reading-order fix pending a rebuild</td></tr>
+<tr><td>AI links / QA</td><td>Suggested connections, bug sweeps</td><td class="ok">done, rebuilt after the new books</td></tr>
+<tr><td>Topics</td><td>343 topics, ~6,300 tagged passages, meaning search</td><td class="ok">live; AI tags limited to a hand-checked sample</td></tr>
+</table>
+</section>
+
+<section>
+<h2>7. What to know and what is yours to decide</h2>
+<div class="grid">
+<div class="cell"><b class="warn">Free-plan limit</b>Search is heavy for Cloudflare's free tier; the $5/month plan is the safe fix if the site gets busy.</div>
+<div class="cell"><b class="warn">License questions</b>About 700 Hebrew texts have an "unknown" license and stay out until you or I get permission. Permission-request drafts are saved in your Gmail (not sent).</div>
+<div class="cell"><b class="warn">Feedback emails</b>Reports are saved in the database, but email to you needs a Resend key and an address set as secrets (not set yet).</div>
+<div class="cell"><b>Domain name</b>The site lives on a free <i>workers.dev</i> address. A real domain would look better on the flyer.</div>
+<div class="cell"><b>Shiurim</b>The section works, but it is empty: we only link to outside sites unless a speaker gives permission.</div>
+<div class="cell"><b class="ok">Safe to change</b>A stable copy of an earlier version is kept in the repo branches <i>stable-v1</i> and <i>backup-2026-12-01</i>.</div>
+</div>
+</section>
+
+</main>
+</body>
+</html>
