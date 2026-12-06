@@ -1,0 +1,56 @@
+{
+ "cc-by-4.0": {
+  "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+  "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+  "bytes": 18657,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "cc-by-sa-4.0": {
+  "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+  "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+  "bytes": 20138,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "cc-by-nc-4.0": {
+  "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+  "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0",
+  "bytes": 19347,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "cc-by-nc-sa-4.0": {
+  "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt",
+  "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd",
+  "bytes": 20850,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "cc-by-nc-nd-4.0": {
+  "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.txt",
+  "sha256": "38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea",
+  "bytes": 19127,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "cc0-1.0": {
+  "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+  "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+  "bytes": 7048,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "sefaria-developers-usage": {
+  "url": "https://developers.sefaria.org/docs/usage-of-our-name-and-logo",
+  "sha256": "f765ffc6fb1c1f34e89aed1f95b0c094bde4d52d32ffbc70bb29ee587bf59c56",
+  "bytes": 199143,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "sefaria-developers-faq": {
+  "url": "https://developers.sefaria.org/docs/general-faq",
+  "sha256": "48b78eee4ef4015e012ee04a6c73a352c2f37aa45076266d7145c7af76e55731",
+  "bytes": 230021,
+  "retrieved": "2026-12-06T16:35:18Z"
+ },
+ "sefaria-export-license": {
+  "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/LICENSE.md",
+  "sha256": "26cf2963e86b2de3038986257bf7ea07e2f198bcf739941d2ee6c556b4e7e46b",
+  "bytes": 260,
+  "retrieved": "2026-12-06T16:35:18Z"
+ }
+}

@@ -350,8 +350,11 @@ R('POST', '/api/feedback', async ({ req, env, u }) => {
   return json({ ok: true, emailed });
 });
 // ---- shiurim (user-submitted, rights attested; transcripts pasted or AI-made)
+const RIGHTS_TEXT = 'v1: I confirm I have the right to share this shiur (it is mine, I have permission, or it is openly licensed). I understand it may be removed if reported.';
 const LIC = ['own', 'permission', 'cc-by', 'cc-by-sa', 'cc-by-nc', 'public-domain'];
-async function shTbl(env) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS shiurim(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, title TEXT NOT NULL, speaker TEXT, topic TEXT, audio_url TEXT, source_url TEXT, license TEXT NOT NULL, transcript TEXT, tr_by TEXT, status TEXT DEFAULT \'ok\', reports INTEGER DEFAULT 0, created INTEGER NOT NULL)').run(); }
+async function shTbl(env) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS shiurim(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, title TEXT NOT NULL, speaker TEXT, topic TEXT, audio_url TEXT, source_url TEXT, license TEXT NOT NULL, transcript TEXT, tr_by TEXT, status TEXT DEFAULT \'ok\', reports INTEGER DEFAULT 0, created INTEGER NOT NULL)').run();
+  for (const c of ['rights_text TEXT', 'ip_hash TEXT', 'ua TEXT']) { try { await env.DB.prepare('ALTER TABLE shiurim ADD COLUMN ' + c).run(); } catch (e) { } }
+}
 const okUrl = x => { try { const t = new URL(x); return t.protocol === 'https:' ? t.href.slice(0, 500) : ''; } catch { return ''; } };
 R('GET', '/api/shiurim', async ({ url, env }) => {
   await shTbl(env); const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
@@ -371,8 +374,9 @@ R('POST', '/api/shiurim', async ({ req, env, u }) => {
   if (title.length < 3) return err('Please add a title'); if (!license || b.rights !== true) return err('Please confirm you have the right to share this shiur and choose a license');
   const audio = b.audio_url ? okUrl(b.audio_url) : '', src = b.source_url ? okUrl(b.source_url) : '';
   if (b.audio_url && !audio) return err('Audio link must be a valid https:// link'); if (!audio && !String(b.transcript || '').trim()) return err('Add an audio link or a transcript');
-  const r = await env.DB.prepare('INSERT INTO shiurim(user_id,title,speaker,topic,audio_url,source_url,license,transcript,tr_by,created) VALUES(?,?,?,?,?,?,?,?,?,?)')
-    .bind(u.id, title, s(b.speaker, 120), s(b.topic, 120), audio, src, license, String(b.transcript || '').slice(0, 200000) || null, b.transcript ? 'author' : null, now()).run();
+  const ipRaw = req.headers.get('cf-connecting-ip') || '', ipHash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('tw-shiur|' + ipRaw)))].slice(0, 10).map(x => x.toString(16).padStart(2, '0')).join('');   // audit trail: who confirmed, when, from which (hashed) address, what exact wording
+  const r = await env.DB.prepare('INSERT INTO shiurim(user_id,title,speaker,topic,audio_url,source_url,license,transcript,tr_by,created,rights_text,ip_hash,ua) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(u.id, title, s(b.speaker, 120), s(b.topic, 120), audio, src, license, String(b.transcript || '').slice(0, 200000) || null, b.transcript ? 'author' : null, now(), RIGHTS_TEXT + ' [license chosen: ' + license + ']', ipHash, (req.headers.get('user-agent') || '').slice(0, 200)).run();
   return json({ id: r.meta.last_row_id });
 });
 R('POST', '/api/shiurim/:id/report', async ({ env, params, u }) => {
