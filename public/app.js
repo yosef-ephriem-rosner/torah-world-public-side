@@ -458,6 +458,7 @@ function route() {
   if (p[0] === 'chavrusa') return chavrusaPage();
   if (p[0] === 'about') return aboutPage(); if (p[0] === 'terms') return textPage('terms'); if (p[0] === 'privacy') return textPage('privacy');
   if (p[0] === 'bookmarks') return bookmarksPage();
+  if (p[0] === 'handwriting') return window.handwritingPage(+p[1] || 0);
   if (p[0] === 'shiurim') return window.shiurimPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiur') return window.shiurPage(+p[1]);
   if (p[0] === 'links') return window.linksPage(p[1]);

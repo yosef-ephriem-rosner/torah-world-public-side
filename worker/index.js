@@ -2,6 +2,7 @@ import ASSETS from './assets.js';
 import { searchText } from './search.js';
 import { looksEnglish, expandEnglish } from './enquery.js';
 import { topicsApi } from './topics.js';
+import { hwApi } from './hw.js';
 const bin = {};
 // Torah World API — Cloudflare Worker + D1
 const PRO = ['avreich', 'rav', 'talmid_chacham', 'rosh_yeshiva'];
@@ -463,6 +464,7 @@ export default {
     try {
       const u = await me(req, env);
       if (url.pathname.startsWith('/api/topics')) { const tr = await topicsApi({ req, env, url, u, json, err, limited }); if (tr) return tr; }
+      if (url.pathname.startsWith('/api/hw')) { if (req.method === 'POST' && !url.pathname.startsWith('/api/hw/agent') && req.headers.get('origin') && new URL(req.headers.get('origin')).host !== url.host) return err('bad origin', 403); const hr = await hwApi({ req, env, url, u, json, err }); if (hr) return hr; }
       for (const [m, re, f] of routes) {
         if (m !== req.method) continue;
         const mt = re.exec(url.pathname);
