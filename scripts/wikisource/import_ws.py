@@ -40,7 +40,13 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--work', required=True); ap.add_argument('--out', default='out'); ap.add_argument('--limit', type=int, default=0)
     a = ap.parse_args(); w = next(x for x in json.load(open(os.path.join(os.path.dirname(__file__), 'works.json'))) if x['id'] == a.work)
     titles = []
-    for pre in w['prefix']:
+    if w.get('category'):
+        cont = {}
+        while True:
+            r = get(action='query', list='categorymembers', cmtitle='קטגוריה:' + w['category'], cmlimit=500, cmnamespace=0, cmtype='page', **cont); titles += [x['title'] for x in r['query']['categorymembers']]
+            if 'continue' not in r: break
+            cont = r['continue']
+    for pre in ([] if w.get('category') else w['prefix']):
         cont = {}
         while True:
             r = get(action='query', list='allpages', apprefix=pre, aplimit=500, apnamespace=0, **cont); titles += [x['title'] for x in r['query']['allpages']]
@@ -60,7 +66,7 @@ def main():
             segs = clean(rv)
             if sum(len(s) for s in segs) < 25: continue
             sid = '%04d' % (len(secs) + 1); secs.append(sid); lab = t
-            for pre in w['prefix']:
+            for pre in w['prefix'] + [w['he'] + ' ']:
                 if t.startswith(pre): lab = t[len(pre):]; break
             labels[sid] = lab.strip(' /') or t
             doc = {'schema': 1, 'work': work, 'sec': sid, 'book': w['title'], 'kind': 'mishnah', 'others': oth,

@@ -299,5 +299,613 @@
    "תורה",
    "Torah"
   ]
+ },
+ {
+  "id": "ibn-ezra-tehillim",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Psalms (Wikisource edition)",
+  "he": "אבן עזרא על תהלים",
+  "category": "אבן עזרא על תהלים",
+  "prefix": [
+   "אבן עזרא על תהלים"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-kohelet",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Ecclesiastes (Wikisource edition)",
+  "he": "אבן עזרא על קהלת",
+  "category": "אבן עזרא על קהלת",
+  "prefix": [
+   "אבן עזרא על קהלת"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-eicha",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Lamentations (Wikisource edition)",
+  "he": "אבן עזרא על איכה",
+  "category": "אבן עזרא על איכה",
+  "prefix": [
+   "אבן עזרא על איכה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-shir",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Song of Songs (Wikisource edition)",
+  "he": "אבן עזרא על שיר השירים",
+  "category": "אבן עזרא על שיר השירים",
+  "prefix": [
+   "אבן עזרא על שיר השירים"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-shemot",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Exodus (Wikisource edition)",
+  "he": "אבן עזרא על שמות",
+  "category": "אבן עזרא על שמות",
+  "prefix": [
+   "אבן עזרא על שמות"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-mishlei",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Proverbs (Wikisource edition)",
+  "he": "אבן עזרא על משלי",
+  "category": "אבן עזרא על משלי",
+  "prefix": [
+   "אבן עזרא על משלי"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-yonah",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Jonah (Wikisource edition)",
+  "he": "אבן עזרא על יונה",
+  "category": "אבן עזרא על יונה",
+  "prefix": [
+   "אבן עזרא על יונה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rashbam-bereshit",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rashbam (Wikisource)",
+  "title": "Rashbam on Genesis (Wikisource edition)",
+  "he": "רשב\"ם על בראשית",
+  "category": "רשב\"ם על בראשית",
+  "prefix": [
+   "רשב\"ם על בראשית"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "abarbanel-bereshit",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Genesis (Wikisource edition)",
+  "he": "אברבנאל על בראשית",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על בראשית"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "biurim-al-rashi",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rashi supercommentary",
+  "title": "Commentaries on Rashi (Wikisource edition)",
+  "he": "ביאורים על רש\"י",
+  "category": "ביאורים על רש\"י",
+  "prefix": [
+   "ביאורים על רש\"י"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "kitzur-likutei-moharan",
+  "cat": "musar",
+  "cat_en": "Chasidut",
+  "group": "Breslov",
+  "title": "Abridged Likutey Moharan (Wikisource edition)",
+  "he": "קיצור ליקוטי מוהר\"ן",
+  "category": "קיצור ליקוטי מוהר\"ן",
+  "prefix": [
+   "קיצור ליקוטי מוהר\"ן"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "likutei-etzot",
+  "cat": "musar",
+  "cat_en": "Chasidut",
+  "group": "Breslov",
+  "title": "Likutey Etzot (Wikisource edition)",
+  "he": "לקוטי עצות",
+  "category": "לקוטי עצות",
+  "prefix": [
+   "לקוטי עצות"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "piyutei-raavad",
+  "cat": "musar",
+  "cat_en": "Musar",
+  "group": "Piyyut",
+  "title": "Piyyutim of Ibn Ezra (Wikisource edition)",
+  "he": "פיוטי ראב\"ע",
+  "category": "פיוטי ראב\"ע",
+  "prefix": [
+   "פיוטי ראב\"ע"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "moreh-nevuchim-ibn-tibbon",
+  "cat": "musar",
+  "cat_en": "Jewish Thought",
+  "group": "Rambam",
+  "title": "Guide for the Perplexed (Ibn Tibbon translation) (Wikisource edition)",
+  "he": "תרגום אבן תיבון למורה נבוכים",
+  "category": "תרגום אבן תיבון למורה נבוכים",
+  "prefix": [
+   "תרגום אבן תיבון למורה נבוכים"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "levush-malchut",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Acharonim halakhah",
+  "title": "Levush Malchut (Wikisource edition)",
+  "he": "לבוש מלכות",
+  "category": "לבוש מלכות",
+  "prefix": [
+   "לבוש מלכות"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "kol-bo",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rishonim halakhah",
+  "title": "Kol Bo (Wikisource edition)",
+  "he": "כל בו",
+  "category": "כל בו",
+  "prefix": [
+   "כל בו"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "issur-veheter-rabbeinu-yerucham",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rishonim halakhah",
+  "title": "Issur VeHeter of Rabbeinu Yerucham (Wikisource edition)",
+  "he": "איסור והיתר לרבינו ירוחם",
+  "category": "איסור והיתר לרבינו ירוחם",
+  "prefix": [
+   "איסור והיתר לרבינו ירוחם"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ran-on-rif",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rishonim halakhah",
+  "title": "Ran on the Rif (Wikisource edition)",
+  "he": "ר\"ן על הרי\"ף",
+  "category": "ר\"ן על הרי\"ף",
+  "prefix": [
+   "ר\"ן על הרי\"ף"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "pilpula-charifta",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rishonim halakhah",
+  "title": "Pilpula Charifta (Wikisource edition)",
+  "he": "פלפולא חריפתא",
+  "category": "פלפולא חריפתא",
+  "prefix": [
+   "פלפולא חריפתא"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "avi-ezer",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Acharonim halakhah",
+  "title": "Avi Ezer (Wikisource edition)",
+  "he": "אבי עזר",
+  "category": "אבי עזר",
+  "prefix": [
+   "אבי עזר"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "binyan-tzion",
+  "cat": "responsa",
+  "cat_en": "Responsa",
+  "group": "Acharonim responsa",
+  "title": "Binyan Tzion (Wikisource edition)",
+  "he": "בנין ציון",
+  "category": "בנין ציון",
+  "prefix": [
+   "בנין ציון"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "eicha-rabbah",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Rabbah",
+  "title": "Lamentations Rabbah (Wikisource edition)",
+  "he": "איכה רבה",
+  "category": "איכה רבה",
+  "prefix": [
+   "איכה רבה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "esther-rabbah",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Rabbah",
+  "title": "Esther Rabbah (Wikisource edition)",
+  "he": "אסתר רבה",
+  "category": "אסתר רבה",
+  "prefix": [
+   "אסתר רבה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "shir-hashirim-rabbah",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Rabbah",
+  "title": "Song of Songs Rabbah (Wikisource edition)",
+  "he": "שיר השירים רבה",
+  "category": "שיר השירים רבה",
+  "prefix": [
+   "שיר השירים רבה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rut-rabbah",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Rabbah",
+  "title": "Ruth Rabbah (Wikisource edition)",
+  "he": "רות רבה",
+  "category": "רות רבה",
+  "prefix": [
+   "רות רבה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "tanna-debei-eliyahu",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Aggadah",
+  "title": "Tanna Debei Eliyahu (Wikisource edition)",
+  "he": "תנא דבי אליהו",
+  "category": "תנא דבי אליהו",
+  "prefix": [
+   "תנא דבי אליהו"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "pesikta-rabbati",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Aggadah",
+  "title": "Pesikta Rabbati (Wikisource edition)",
+  "he": "פסיקתא רבתי",
+  "category": "פסיקתא רבתי",
+  "prefix": [
+   "פסיקתא רבתי"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "perushim-midrashei-aggadah",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash commentary",
+  "title": "Commentaries on Midrashei Aggadah (Wikisource edition)",
+  "he": "פירושים על מדרשי אגדה",
+  "category": "פירושים על מדרשי אגדה",
+  "prefix": [
+   "פירושים על מדרשי אגדה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "perushim-midrashei-halakha",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash commentary",
+  "title": "Commentaries on Midrashei Halakhah (Wikisource edition)",
+  "he": "פירושים על מדרשי הלכה",
+  "category": "פירושים על מדרשי הלכה",
+  "prefix": [
+   "פירושים על מדרשי הלכה"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-0",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on בבא בתרא (Wikisource edition)",
+  "he": "רי\"ף בבא בתרא",
+  "category": "רי\"ף בבא בתרא",
+  "prefix": [
+   "רי\"ף בבא בתרא"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-1",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on שבת (Wikisource edition)",
+  "he": "רי\"ף שבת",
+  "category": "רי\"ף שבת",
+  "prefix": [
+   "רי\"ף שבת"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-2",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on בבא מציעא (Wikisource edition)",
+  "he": "רי\"ף בבא מציעא",
+  "category": "רי\"ף בבא מציעא",
+  "prefix": [
+   "רי\"ף בבא מציעא"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-3",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on ברכות (Wikisource edition)",
+  "he": "רי\"ף ברכות",
+  "category": "רי\"ף ברכות",
+  "prefix": [
+   "רי\"ף ברכות"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-4",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on בבא קמא (Wikisource edition)",
+  "he": "רי\"ף בבא קמא",
+  "category": "רי\"ף בבא קמא",
+  "prefix": [
+   "רי\"ף בבא קמא"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-5",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on עירובין (Wikisource edition)",
+  "he": "רי\"ף עירובין",
+  "category": "רי\"ף עירובין",
+  "prefix": [
+   "רי\"ף עירובין"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-6",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on פסחים (Wikisource edition)",
+  "he": "רי\"ף פסחים",
+  "category": "רי\"ף פסחים",
+  "prefix": [
+   "רי\"ף פסחים"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-7",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on קידושין (Wikisource edition)",
+  "he": "רי\"ף קידושין",
+  "category": "רי\"ף קידושין",
+  "prefix": [
+   "רי\"ף קידושין"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rif-8",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rif (Wikisource)",
+  "title": "Rif on נדרים (Wikisource edition)",
+  "he": "רי\"ף נדרים",
+  "category": "רי\"ף נדרים",
+  "prefix": [
+   "רי\"ף נדרים"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
  }
 ]
