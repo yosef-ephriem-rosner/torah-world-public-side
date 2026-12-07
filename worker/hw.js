@@ -8,6 +8,7 @@ const MAXF = 8e6, MAXN = 12, TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 
 const s = (v, n) => String(v ?? '').slice(0, n);
 async function tbl(env) {
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS hw_jobs(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, title TEXT, lang TEXT, hint TEXT, pages INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'queued', round INTEGER NOT NULL DEFAULT 0, text TEXT, unclear TEXT, agent_note TEXT, created INTEGER NOT NULL, updated INTEGER NOT NULL, claimed INTEGER, done INTEGER, exts TEXT)").run();
+  try { await env.DB.prepare('ALTER TABLE hw_jobs ADD COLUMN train_ok INTEGER DEFAULT 0').run(); } catch (e) { }
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS hw_status ON hw_jobs(status,created)').run();
 }
 const pub = r => ({ id: r.id, title: r.title, lang: r.lang, hint: r.hint, pages: r.pages, status: r.status, round: r.round, created: r.created, updated: r.updated, done: r.done });
@@ -31,7 +32,7 @@ export async function hwApi({ req, env, url, u, json, err }) {
     if (m === 'GET' && idOrPending === 'pending' && !act) {
       // jobs waiting, plus jobs claimed >40 min ago (agent died)
       const r = await env.DB.prepare("SELECT * FROM hw_jobs WHERE status='queued' OR (status='working' AND claimed<?) ORDER BY created LIMIT 10").bind(now - 2400).all();
-      return json({ jobs: (r.results || []).map(x => ({ ...pub(x), exts: x.exts, prior_text: x.text, prior_unclear: x.unclear ? JSON.parse(x.unclear) : null })) });
+      return json({ jobs: (r.results || []).map(x => ({ ...pub(x), exts: x.exts, train_ok: x.train_ok || 0, prior_text: x.text, prior_unclear: x.unclear ? JSON.parse(x.unclear) : null })) });
     }
     if (!id) return err('not found', 404);
     const j = await env.DB.prepare('SELECT * FROM hw_jobs WHERE id=?').bind(id).first(); if (!j) return err('not found', 404);
@@ -58,7 +59,7 @@ export async function hwApi({ req, env, url, u, json, err }) {
     for (const f of files) { if (!TYPES[f.type]) return err('Photos must be JPG, PNG, WebP or HEIC'); if (f.size > MAXF) return err('Each photo must be under 8 MB'); }
     if (String(fd.get('rights')) !== 'yes') return err('Please confirm the pages are yours or you may have them transcribed');
     const exts = files.map(f => TYPES[f.type]);
-    const r = await env.DB.prepare('INSERT INTO hw_jobs(user_id,title,lang,hint,pages,status,created,updated,exts) VALUES(?,?,?,?,?,?,?,?,?)').bind(u.id, s(fd.get('title'), 120) || 'Handwritten pages', s(fd.get('lang'), 20) || 'he', s(fd.get('hint'), 600), files.length, 'queued', now, now, exts.join(',')).run();
+    const r = await env.DB.prepare('INSERT INTO hw_jobs(user_id,title,lang,hint,pages,status,created,updated,exts,train_ok) VALUES(?,?,?,?,?,?,?,?,?,?)').bind(u.id, s(fd.get('title'), 120) || 'Handwritten pages', s(fd.get('lang'), 20) || 'he', s(fd.get('hint'), 600), files.length, 'queued', now, now, exts.join(','), String(fd.get('train')) === 'yes' ? 1 : 0).run();
     const jid = r.meta.last_row_id;
     for (let i = 0; i < files.length; i++) await env.R2.put(`hw/${jid}/${i}.${exts[i]}`, await files[i].arrayBuffer(), { httpMetadata: { contentType: files[i].type } });
     return json({ id: jid });

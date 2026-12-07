@@ -14,11 +14,12 @@
       <input id="hw-h" placeholder="${T('Hints (optional): topic, abbreviations, names, style…', 'רמזים (לא חובה): נושא, ראשי תיבות, שמות, סגנון…')}" style="width:100%;margin-top:6px" maxlength="600">
       <input id="hw-f" type="file" accept="image/*" multiple style="margin-top:8px">
       <label style="display:block;margin-top:6px"><input type="checkbox" id="hw-r"> ${T('These pages are mine, or I may have them transcribed.', 'הדפים שלי, או שמותר לי לתמלל אותם.')}</label>
+      <label style="display:block;margin-top:6px"><input type="checkbox" id="hw-tr"> ${T('Optional: let my pages and the final text be used to train our Hebrew handwriting reader (default: no, stays private).', 'לא חובה: מאשר/ת להשתמש בדפים ובטקסט הסופי לאימון קורא כתב היד שלנו (ברירת מחדל: לא, נשאר פרטי).')}</label>
       <div class="row" style="margin-top:8px"><button id="hw-g">${T('Upload', 'העלאה')}</button></div></div><div id="hw-l2"></div>`;
     document.getElementById('hw-g').onclick = async () => {
       if (!(await window.needLogin())) return; const f = document.getElementById('hw-f').files; if (!f.length) return window.toast(T('Choose photos first', 'בחרו תמונות קודם'));
       const fd = new FormData(); fd.append('title', document.getElementById('hw-t').value); fd.append('lang', document.getElementById('hw-l').value); fd.append('hint', document.getElementById('hw-h').value);
-      fd.append('rights', document.getElementById('hw-r').checked ? 'yes' : 'no'); for (const x of f) fd.append('files', x);
+      fd.append('rights', document.getElementById('hw-r').checked ? 'yes' : 'no'); fd.append('train', document.getElementById('hw-tr').checked ? 'yes' : 'no'); for (const x of f) fd.append('files', x);
       const b = document.getElementById('hw-g'); b.disabled = true; b.textContent = '…';
       try { const r = await fetch('/api/hw', { method: 'POST', body: fd }); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'failed'); location.hash = '#/handwriting/' + j.id; }
       catch (e) { window.toast(e.message); b.disabled = false; b.textContent = T('Upload', 'העלאה'); }
