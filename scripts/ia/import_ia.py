@@ -10,6 +10,8 @@ meta = json.load(urllib.request.urlopen(urllib.request.Request(f'https://archive
 files = [f['name'] for f in meta.get('files', [])]; txt = next((f for f in files if f.endswith('_djvu.txt')), None) or sys.exit('no OCR text file')
 raw = urllib.request.urlopen(urllib.request.Request(f'https://archive.org/download/{a.id}/{urllib.parse.quote(txt)}' if False else f'https://archive.org/download/{a.id}/' + txt.replace(' ', '%20'), headers=UA), timeout=300).read().decode('utf-8', 'replace')
 pages = [p for p in raw.split('\f')]
+if len(pages) < 5:      # no page breaks in this OCR file: cut into pseudo-pages of ~45 lines
+    L = [l for l in raw.split('\n')]; pages = ['\n'.join(L[i:i + 45]) for i in range(0, len(L), 45)]; a.pages = 3
 H = re.compile(r'^[א-ת\'"״׳,.:;()\-–]{1,15}$')
 def quality(t):
     toks = t.split(); 
