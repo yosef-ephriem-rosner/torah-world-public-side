@@ -1,0 +1,31 @@
+name: archive.org books (discover / import)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'discover | import', default: discover }
+      id: { description: 'import: archive.org identifier', default: '' }
+      slug: { description: 'import: english slug', default: '' }
+      title: { description: 'import: English title', default: '' }
+      he: { description: 'import: Hebrew title', default: '' }
+      cat: { description: 'import: category id (responsa|halakhah|midrash|musar|tanakh)', default: responsa }
+      cat_en: { description: 'import: category label', default: Responsa }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - if: inputs.mode == 'discover'
+        run: python3 scripts/ia/discover_books.py
+      - if: inputs.mode == 'discover'
+        uses: actions/upload-artifact@v4
+        with: { name: ia-books, path: docs/ia/book_candidates.json }
+      - if: inputs.mode == 'import'
+        run: python3 scripts/ia/import_ia.py --id "${{ inputs.id }}" --slug "${{ inputs.slug }}" --title "${{ inputs.title }}" --he "${{ inputs.he }}" --cat "${{ inputs.cat }}" --cat-en "${{ inputs.cat_en }}" --out out
+      - if: inputs.mode == 'import'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/upload_pack.py out --threads 2
