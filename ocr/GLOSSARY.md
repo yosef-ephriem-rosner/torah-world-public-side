@@ -25,3 +25,9 @@ one line each: `book | reading as printed | note`. Keep it short. Do not discuss
 - n15-n27: notes list "חסרון להמנות": page (צד) | line (שורה) | note; German glosses "mhd. ... = ..." in Latin letters.
 - Scan order is reversed in the back matter (n18 = printed p. 111, n20 = p. 109).
 - n100 | פלוגתא, איינשטיט, ותיקן, ענוי, דהשאילה, והשניים | printed so (checked)
+- n23-n27 | ״ vs י | bold font: gershayim = one small square blob; yod = taller slanted tick; geresh = thin stroke. So סי׳ (yod+thin), not ס״; count marks before choosing
+- n23-n27 | ג/נ | identical in this bold font; decide by context only (נ״ב, ג״כ, גשערב, וגיזם) and flag
+- n23-n27 | ט/ם, ס/פ | ט has a V-notch on top, ם is flat-topped; פ has its hole pushed right (thick left side), ס hole centred
+- n23 | מריעוט, ויגן מח:, כראתנרין:, ריגוס, הרגונו, ה״ר פעוטל, תוס׳ טוך | printed so (looked odd, checked)
+- n25 | בעל״ט, צווירי״ל, נרגולי | printed so
+- n27 | תחכם המנוח | printed ת (not החכם)
