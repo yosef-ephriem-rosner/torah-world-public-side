@@ -907,5 +907,117 @@
    "פרק",
    "Chapter"
   ]
+ },
+ {
+  "id": "abarbanel-vayikra",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Vayikra",
+  "he": "אברבנאל על ויקרא",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על ויקרא"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "abarbanel-bamidbar",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Bamidbar",
+  "he": "אברבנאל על במדבר",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על במדבר"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "abarbanel-devarim",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Devarim",
+  "he": "אברבנאל על דברים",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על דברים"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "abarbanel-yehoshua",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Yehoshua",
+  "he": "אברבנאל על יהושע",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על יהושע"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "abarbanel-yeshayahu",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Yeshayahu",
+  "he": "אברבנאל על ישעיהו",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על ישעיהו"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "abarbanel-melachim-a",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Melachim A",
+  "he": "אברבנאל על מלכים א",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על מלכים א"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "abarbanel-shmuel-b",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Abarbanel (Wikisource)",
+  "title": "Abarbanel on Shmuel B",
+  "he": "אברבנאל על שמואל ב",
+  "category": "אברבנאל על בראשית",
+  "prefix": [
+   "אברבנאל על שמואל ב"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
  }
 ]
