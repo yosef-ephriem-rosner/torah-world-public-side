@@ -15,3 +15,13 @@ Run every script with `python3 -I scripts/ocr_agent/<x>.py ...` from inside `<bo
 7. `assemble.py . <slug> <archive_id> <repo_root> 0001,0002,...` - writes data/ocr_fixes/<slug>/<sec>.json and rebuilds data/ocr_train/<slug>.jsonl from all pages.
 
 data/ocr_work/<slug>/ keeps pages/, meta, spec, map so the work can continue in another session.
+
+## Added by the second session
+- `zl.py <bookdir> <k> <line_from> <line_to> <out.jpg> [x0 x1]` - crops djvu lines (by their xml coordinates) from img/n<k>.jpg.
+  Use it to see WHERE djvu line `a` is printed when the djvu text is useless (e.g. Leket Yosher: Google scan, Latin-script garbage OCR).
+- assemble.py now accepts several `|SPLIT|` lines on one page (index pages cut into 2-3 sections); it then needs map.json.
+- Two-column pages: djvu line order is not always the reading order (sometimes left column first). Transcribe in reading
+  order (right column, then left) and put `|SPLIT|` before the printed line on which djvu line `a` sits (check with zl.py).
+  Each section then stays contiguous in reading order; the total text is unchanged.
+- Leket Yosher index pages: the bold digits 3/8 and 5/6 look alike at scan resolution. Where an entry's page numbers are
+  ascending, the order decides; a lone ambiguous number is typed as it looks. Those pages are rated 0.84-0.86.
