@@ -1,0 +1,28 @@
+# OCR work - state file (the leader session keeps this current; continuation sessions start here)
+
+Leader session: the session that wrote this file last (see git log). Other OCR sessions report to it.
+Rules: docs/OCR_AGENT.md. Glossary: ocr/GLOSSARY.md. Tools: scripts/ocr_agent/README.md.
+
+## Workflow (adopted 2026-12-07)
+1. One page per unit of work. Input: page image + ocr/GLOSSARY.md + last ~2 printed lines of the previous page. Nothing else.
+2. Two independent readers per page (tested best pair: Opus low + Opus medium; Sonnet medium/high scored worse).
+3. scripts/ocr_agent/dualread.py merge -> the checker (Opus high) resolves only the ⟦A‖B⟧ disputes on tight crops.
+4. dualread.py log -> data/ocr_train/<slug>.disputes.jsonl; assemble.py -> data/ocr_fixes + data/ocr_train/<slug>.jsonl.
+5. Hard words found -> append to ocr/GLOSSARY.md (this is how sessions share them).
+6. Commit + push to main every ~5 sections (git pull --rebase first). When a book is complete, dispatch the ia_books workflow.
+7. Start a fresh continuation session at about 100k tokens; hand over ONLY through this file (progress + open questions).
+8. Keep context lean: load only the files above; add tools only when needed. Max 2-4 parallel readers (6 hit the 5-hour usage limit).
+9. Planned: run readers through the Anthropic API from a script (prompt caching on glossary/instructions, Batch API at 50% off,
+   no chat usage limit). Needs the user's decision and an ANTHROPIC_API_KEY (via request_credential) - OPEN QUESTION.
+
+## Progress
+| Book | slug | Status |
+|---|---|---|
+| 1 | teshuvot-geonim-kadmonim | done, published |
+| 4 | leket-yosher | sections 1-5 pushed; readers A/B running on scan pages n13-n27 (sections 6-20) in the leader's scratch dir |
+| 2 | rashba-meyuchasot-laramban | not started (154 sections) |
+| 3 | kovetz-teshuvot-harambam | not started (197 unsure of 218) |
+
+## Open questions
+- API/batch path (item 9): user decision + key.
+- Leket Yosher is the 1904 edition (not pre-1900); public domain in the US.
