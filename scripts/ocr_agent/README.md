@@ -1,0 +1,17 @@
+# OCR re-read helper tools (see docs/OCR_AGENT.md)
+
+Work dir per book: `<bookdir>` holding `djvu.txt`, `djvu.xml` (from archive.org `<id>_djvu.txt/.xml`), `pages/n<k>.txt`, `pages_meta.json`.
+Run every script with `python3 -I scripts/ocr_agent/<x>.py ...` from inside `<bookdir>` (paths are relative).
+
+1. `map.py djvu.txt djvu.xml map.json` - maps import_ia.py sections to scan pages. Needed when the djvu.txt has no \f page breaks
+   (import_ia then cuts 45-line pseudo-pages, 3 per section). Output: from/to = (page, line-in-page).
+2. `spec.py .` -> spec.json: per section, a list of [page, all|pre|post].
+3. `prep.py . <archive_id> <k> 2 [--ocr]` - downloads page/n<k>_w2400.jpg into img/, makes 2 horizontal crops (img/n<k>_0.jpg, _1.jpg), and with --ocr prints the djvu lines with their indexes.
+4. `zoom.py img/n<k>.jpg out.jpg y0 y1 [x0 x1]` - zoomed crop (fractions) for pass-2 checks of doubtful words.
+5. Transcribe each page to `pages/n<k>.txt` (one printed line per line). On a page shared by two sections put a line `|SPLIT|`
+   exactly where the section boundary falls (the djvu line index `a` from map.json `from` of the later section: the split goes before printed line a).
+   CHECK the split with the difflib check (see the commit history: compare dl[a] to the line after |SPLIT|). I made off-by-one errors here; they were fixed later.
+6. `pages_meta.json` = {"<k>": {"quality":0.93,"passes":2,"print":"square|mixed|latin|blank"}}.
+7. `assemble.py . <slug> <archive_id> <repo_root> 0001,0002,...` - writes data/ocr_fixes/<slug>/<sec>.json and rebuilds data/ocr_train/<slug>.jsonl from all pages.
+
+data/ocr_work/<slug>/ keeps pages/, meta, spec, map so the work can continue in another session.
