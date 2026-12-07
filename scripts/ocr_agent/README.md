@@ -25,3 +25,5 @@ data/ocr_work/<slug>/ keeps pages/, meta, spec, map so the work can continue in 
   Each section then stays contiguous in reading order; the total text is unchanged.
 - Leket Yosher index pages: the bold digits 3/8 and 5/6 look alike at scan resolution. Where an entry's page numbers are
   ascending, the order decides; a lone ambiguous number is typed as it looks. Those pages are rated 0.84-0.86.
+- `lines.py <img> [outprefix i,j]` - finds printed lines by ink projection; lists them, or crops the listed ones (for checking disputed words).
+- `dualread.py merge|log` - two-reader workflow (see ocr/STATE.md and docs/OCR_AGENT.md).
