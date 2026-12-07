@@ -1,10 +1,303 @@
 [
- {"id":"radbaz","cat":"responsa","cat_en":"Responsa","group":"Acharonim responsa","title":"Responsa of the Radbaz (Wikisource edition)","he":"שו\"ת רדב\"ז","prefix":["שו\"ת רדב\"ז/"],"sw":["סימן","Siman"]},
- {"id":"rashba-responsa","cat":"responsa","cat_en":"Responsa","group":"Rishonim responsa","title":"Responsa of the Rashba (Wikisource edition)","he":"תשובות הרשב\"א","prefix":["תשובות הרשב\"א/"],"sw":["סימן","Siman"]},
- {"id":"ein-ayah","cat":"musar","cat_en":"Jewish Thought","group":"Rav Kook","title":"Ein Ayah","he":"עין איה","prefix":["עין איה על "],"sw":["פרק","Chapter"]},
- {"id":"sefer-chasidim","cat":"musar","cat_en":"Musar","group":"Rishonim musar","title":"Sefer Chasidim","he":"ספר חסידים","prefix":["ספר חסידים/"],"sw":["סימן","Siman"]},
- {"id":"perush-kadmon-sefer-chasidim","cat":"musar","cat_en":"Musar","group":"Rishonim musar","title":"Early Commentary on Sefer Chasidim","he":"פירוש קדמון על ספר חסידים","prefix":["פירוש קדמון על ספר חסידים/"],"sw":["סימן","Siman"]},
- {"id":"sefer-yereim","cat":"halakhah","cat_en":"Halakhah","group":"Rishonim halakhah","title":"Sefer Yereim","he":"ספר יראים","prefix":["ספר יראים/"],"sw":["סימן","Siman"]},
- {"id":"aruch-hashulchan","cat":"halakhah","cat_en":"Halakhah","group":"Acharonim halakhah","title":"Aruch HaShulchan","he":"ערוך השולחן","prefix":["ערוך השולחן "],"sw":["סימן","Siman"]},
- {"id":"yaffe-toar","cat":"midrash","cat_en":"Midrash","group":"Midrash commentary","title":"Yaffe Toar on Midrash Rabbah","he":"יפה תואר","prefix":["יפה תואר על "],"sw":["פרשה","Parasha"]}
+ {
+  "id": "radbaz",
+  "cat": "responsa",
+  "cat_en": "Responsa",
+  "group": "Acharonim responsa",
+  "title": "Responsa of the Radbaz (Wikisource edition)",
+  "he": "שו\"ת רדב\"ז",
+  "prefix": [
+   "שו\"ת רדב\"ז/"
+  ],
+  "sw": [
+   "סימן",
+   "Siman"
+  ]
+ },
+ {
+  "id": "rashba-responsa",
+  "cat": "responsa",
+  "cat_en": "Responsa",
+  "group": "Rishonim responsa",
+  "title": "Responsa of the Rashba (Wikisource edition)",
+  "he": "תשובות הרשב\"א",
+  "prefix": [
+   "תשובות הרשב\"א/"
+  ],
+  "sw": [
+   "סימן",
+   "Siman"
+  ]
+ },
+ {
+  "id": "ein-ayah",
+  "cat": "musar",
+  "cat_en": "Jewish Thought",
+  "group": "Rav Kook",
+  "title": "Ein Ayah",
+  "he": "עין איה",
+  "prefix": [
+   "עין איה על "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "sefer-chasidim",
+  "cat": "musar",
+  "cat_en": "Musar",
+  "group": "Rishonim musar",
+  "title": "Sefer Chasidim",
+  "he": "ספר חסידים",
+  "prefix": [
+   "ספר חסידים/"
+  ],
+  "sw": [
+   "סימן",
+   "Siman"
+  ]
+ },
+ {
+  "id": "perush-kadmon-sefer-chasidim",
+  "cat": "musar",
+  "cat_en": "Musar",
+  "group": "Rishonim musar",
+  "title": "Early Commentary on Sefer Chasidim",
+  "he": "פירוש קדמון על ספר חסידים",
+  "prefix": [
+   "פירוש קדמון על ספר חסידים/"
+  ],
+  "sw": [
+   "סימן",
+   "Siman"
+  ]
+ },
+ {
+  "id": "sefer-yereim",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rishonim halakhah",
+  "title": "Sefer Yereim",
+  "he": "ספר יראים",
+  "prefix": [
+   "ספר יראים/"
+  ],
+  "sw": [
+   "סימן",
+   "Siman"
+  ]
+ },
+ {
+  "id": "aruch-hashulchan",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Acharonim halakhah",
+  "title": "Aruch HaShulchan",
+  "he": "ערוך השולחן",
+  "prefix": [
+   "ערוך השולחן "
+  ],
+  "sw": [
+   "סימן",
+   "Siman"
+  ]
+ },
+ {
+  "id": "yaffe-toar",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash commentary",
+  "title": "Yaffe Toar on Midrash Rabbah",
+  "he": "יפה תואר",
+  "prefix": [
+   "יפה תואר על "
+  ],
+  "sw": [
+   "פרשה",
+   "Parasha"
+  ]
+ },
+ {
+  "id": "ibn-ezra-bereshit",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Genesis (Wikisource edition)",
+  "he": "אבן עזרא על בראשית",
+  "prefix": [
+   "אבן עזרא על בראשית "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ramban-bereshit",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ramban (Wikisource)",
+  "title": "Ramban on Genesis (Wikisource edition)",
+  "he": "רמב\"ן על בראשית",
+  "prefix": [
+   "רמב\"ן על בראשית "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ramban-shemot",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ramban (Wikisource)",
+  "title": "Ramban on Exodus (Wikisource edition)",
+  "he": "רמב\"ן על שמות",
+  "prefix": [
+   "רמב\"ן על שמות "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ramban-vayikra",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ramban (Wikisource)",
+  "title": "Ramban on Leviticus (Wikisource edition)",
+  "he": "רמב\"ן על ויקרא",
+  "prefix": [
+   "רמב\"ן על ויקרא "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ramban-bamidbar",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ramban (Wikisource)",
+  "title": "Ramban on Numbers (Wikisource edition)",
+  "he": "רמב\"ן על במדבר",
+  "prefix": [
+   "רמב\"ן על במדבר "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ramban-devarim",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ramban (Wikisource)",
+  "title": "Ramban on Deuteronomy (Wikisource edition)",
+  "he": "רמב\"ן על דברים",
+  "prefix": [
+   "רמב\"ן על דברים "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "sefer-mitzvot-katan",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rishonim halakhah",
+  "title": "Sefer Mitzvot Katan (Semak) (Wikisource edition)",
+  "he": "סמ\"ק",
+  "prefix": [
+   "סמ\"ק/",
+   "סמ\"ק "
+  ],
+  "sw": [
+   "סימן",
+   "Siman"
+  ]
+ },
+ {
+  "id": "rabbeinu-bachya-bereshit",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rabbeinu Bachya (Wikisource)",
+  "title": "Rabbeinu Bachya on Genesis (Wikisource edition)",
+  "he": "רבינו בחיי על בראשית",
+  "prefix": [
+   "רבינו בחיי על בראשית "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "midrash-tanchuma",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Aggadah",
+  "title": "Midrash Tanchuma (Wikisource edition)",
+  "he": "מדרש תנחומא",
+  "prefix": [
+   "מדרש תנחומא"
+  ],
+  "sw": [
+   "פרשה",
+   "Parasha"
+  ]
+ },
+ {
+  "id": "sifrei-bamidbar",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Halakhah",
+  "title": "Sifrei on Numbers (Wikisource edition)",
+  "he": "ספרי על במדבר",
+  "prefix": [
+   "ספרי על במדבר "
+  ],
+  "sw": [
+   "פיסקא",
+   "Piska"
+  ]
+ },
+ {
+  "id": "sifrei-devarim",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Halakhah",
+  "title": "Sifrei on Deuteronomy (Wikisource edition)",
+  "he": "ספרי על דברים",
+  "prefix": [
+   "ספרי על דברים "
+  ],
+  "sw": [
+   "פיסקא",
+   "Piska"
+  ]
+ },
+ {
+  "id": "lekutei-moharan",
+  "cat": "musar",
+  "cat_en": "Chasidut",
+  "group": "Breslov",
+  "title": "Likutey Moharan (Wikisource edition)",
+  "he": "לקוטי מוהר\"ן",
+  "prefix": [
+   "לקוטי מוהר\"ן "
+  ],
+  "sw": [
+   "תורה",
+   "Torah"
+  ]
+ }
 ]
