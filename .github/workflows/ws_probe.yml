@@ -1,0 +1,11 @@
+name: Wikisource rights probe
+on:
+  workflow_dispatch:
+    inputs: { names: { description: 'Work names (space separated, quote multi-word with ")', default: '"חשוקי חמד" "חבל נחלתו"' } }
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/wikisource/license_probe.py ${{ inputs.names }}
