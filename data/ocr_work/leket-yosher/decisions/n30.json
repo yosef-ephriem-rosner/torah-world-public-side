@@ -11,13 +11,18 @@
    "b": "חמצא",
    "choice": "B",
    "text": "חמצא",
-   "sure": false,
+   "sure": true,
    "box": [
     888,
     510,
     1862,
     736
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "חמצא"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -114,15 +119,20 @@
    "line": 35,
    "a": "כשר״ת",
    "b": "כשו״ת",
-   "choice": "B",
-   "text": "כשו״ת",
+   "choice": "A",
+   "text": "כשר״ת",
    "sure": false,
    "box": [
     926,
     3797,
     1900,
     4063
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "כשו״ת"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -131,13 +141,18 @@
    "b": "של״ט",
    "choice": "B",
    "text": "של״ט",
-   "sure": false,
+   "sure": true,
    "box": [
     1849,
     3877,
     2823,
     4146
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "של״ט"
+   },
+   "escalated": true
   },
   {
    "id": 10,
@@ -161,13 +176,18 @@
    "b": "של״ט",
    "choice": "B",
    "text": "של״ט",
-   "sure": false,
+   "sure": true,
    "box": [
     1792,
     3956,
     2766,
     4230
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "של״ט"
+   },
+   "escalated": true
   },
   {
    "id": 12,
@@ -182,7 +202,12 @@
     4036,
     1367,
     4309
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "מטתה בלילת"
+   },
+   "escalated": true
   },
   {
    "id": 13,
@@ -197,7 +222,12 @@
     4119,
     2783,
     4393
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "הביאו בתה״ד"
+   },
+   "escalated": true
   },
   {
    "id": 14,
@@ -221,13 +251,18 @@
    "b": "שנזהרים.",
    "choice": "B",
    "text": "שנזהרים.",
-   "sure": false,
+   "sure": true,
    "box": [
     1200,
     4290,
     2174,
     4552
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "שנזהרים."
+   },
+   "escalated": true
   },
   {
    "id": 16,
@@ -274,5 +309,7 @@
     4552
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.0961,
+ "escalate_tokens": 19630
 }
