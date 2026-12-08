@@ -202,6 +202,19 @@
    "decide_cost": 0.1415,
    "unsure": 15,
    "quality": 0.92
+  },
+  "34": {
+   "state": "final",
+   "cost_usd": 0.3976,
+   "tokens": 60786,
+   "readA_cost": 0.1327,
+   "readB_cost": 0.1949,
+   "disputes": 10,
+   "words": 586,
+   "dispute_rate": 0.017,
+   "decide_cost": 0.07,
+   "unsure": 2,
+   "quality": 0.963
   }
  },
  "archive_id": "seferleetyosher00socgoog",
