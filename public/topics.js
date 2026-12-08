@@ -70,7 +70,7 @@
     const node = x => (kids[x.id] ? `<li class="tp-par"><button type="button" class="ghost sm tp-tg" aria-expanded="false" aria-label="${E(name(x))} — ${E(t('Sub-topics'))}">▸</button> ${lab(x)}<ul hidden>${kids[x.id].map(node).join('')}</ul></li>` : `<li>${lab(x)}</li>`);
     app.innerHTML = `<h1 style="font-size:30px">${E(t('Browse by topic'))}</h1>
       <p class="mut">${E(t('Seed locations are assigned by the editors; headings are matched automatically; links follow cross-references; AI suggestions are labeled and checked on a sample.'))}</p>
-      <form id="tp-f" role="search" class="row"><label for="tp-q" class="mut">${E(t('Search by idea or topic'))}</label><input id="tp-q" type="search" autocomplete="off" placeholder="${E(he() ? 'כיבוד הורים, free will, lost objects…' : 'honoring parents, כיבוד אב ואם, free will…')}"><button class="sm">⌕</button></form>
+      <form id="tp-f" role="search" class="row"><label for="tp-q" class="mut">${E(t('Search by idea or topic'))}</label><input id="tp-q" type="search" autocomplete="off" placeholder="${E(he() ? 'כיבוד הורים, רצון חופשי, השבת אבדה…' : 'honoring parents, כיבוד אב ואם, free will…')}"><button class="sm">⌕</button></form>
       <div id="tp-res"></div><div class="card tp-tree" id="tp-tree"><ul>${(kids[''] || []).map(node).join('')}</ul></div>`;
     app.querySelectorAll('.tp-tg').forEach(b => b.onclick = () => { const ul = b.parentElement.querySelector('ul'); const open = ul.hidden; ul.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '▾' : '▸'; });
     const f = document.getElementById('tp-f'), res = document.getElementById('tp-res');

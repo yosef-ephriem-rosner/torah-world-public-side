@@ -15,7 +15,7 @@ const GEM = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'], TENS = [
 function gem(n) { let s = ''; while (n >= 400) { s += 'ת'; n -= 400; } if (n >= 100) { s += ['', 'ק', 'ר', 'ש'][Math.floor(n / 100)]; n %= 100; } if (n === 15) return s + 'טו'; if (n === 16) return s + 'טז'; return s + TENS[Math.floor(n / 10)] + GEM[n % 10]; }
 // ---------- i18n
 const I = {
-  en: { learn: 'Learn', tanach: 'Tanach', mishna: 'Mishna', gemara: 'Gemara', chavrusa: 'Chavrusa', search: 'Search', login: 'Log in', logout: 'Log out', commentary: 'Commentary', links: 'Links', notes: 'Notes & Q&A', addnote: 'Add note / question', add: 'Post', cancel: 'Cancel', answer: 'Answer', comment: 'Comment', accept: 'Accept', dup: 'Duplicate?', del: 'Delete', verse: 'Verse', seg: 'Segment' },
+  en: { learn: 'Learn', tanach: 'Tanach', mishna: 'Mishnah', gemara: 'Gemara', chavrusa: 'Chavrusa', search: 'Search', login: 'Log in', logout: 'Log out', commentary: 'Commentary', links: 'Links', notes: 'Notes & Q&A', addnote: 'Add note / question', add: 'Post', cancel: 'Cancel', answer: 'Answer', comment: 'Comment', accept: 'Accept', dup: 'Duplicate?', del: 'Delete', verse: 'Verse', seg: 'Segment' },
   he: { learn: 'לימוד', tanach: 'תנ״ך', mishna: 'משנה', gemara: 'גמרא', chavrusa: 'חברותא', search: 'חיפוש', login: 'התחברות', logout: 'התנתקות', commentary: 'מפרשים', links: 'קישורים', notes: 'הערות ושאלות', addnote: 'הוסף הערה / שאלה', add: 'פרסם', cancel: 'ביטול', answer: 'תשובה', comment: 'תגובה', accept: 'קבל', dup: 'כפילות?', del: 'מחק', verse: 'פסוק', seg: 'קטע' }
 };
 let lang = localStorage.lang || 'en';
@@ -187,8 +187,8 @@ function highlightDh(dhEl) {
 document.addEventListener('click', e => { const d = e.target.closest && e.target.closest('b.dh'); if (d) highlightDh(d); else if (window.CSS && CSS.highlights && !e.target.closest('.sg')) CSS.highlights.delete('dhlink'); });
 
 // ---------- catalog: the list of books comes from R2 (catalog.json); the six built-in books are the fallback
-const HEGROUP = { Torah: 'תורה', Prophets: 'נביאים', Writings: 'כתובים', 'Seder Zeraim': 'סדר זרעים', 'Seder Moed': 'סדר מועד', 'Seder Nashim': 'סדר נשים', 'Seder Nezikin': 'סדר נזיקין', 'Seder Kodashim': 'סדר קדשים', 'Seder Tahorot': 'סדר טהרות' };
-const CAT_TITLES = { Tanakh: 'Tanach · תנ״ך', Mishnah: 'Mishna · משנה', Talmud: 'Gemara · גמרא', Yerushalmi: 'Yerushalmi · ירושלמי', Tosefta: 'Tosefta · תוספתא', Midrash: 'Midrash · מדרש', Halakhah: 'Halakhah · הלכה', Kabbalah: 'Kabbalah · קבלה', Chasidut: 'Chasidut · חסידות', Musar: 'Musar · מוסר', Liturgy: 'Liturgy · תפילה' };
+const HEGROUP = { Torah: 'תורה', Prophets: 'נביאים', Writings: 'כתובים', 'Seder Zeraim': 'סדר זרעים', 'Seder Moed': 'סדר מועד', 'Seder Nashim': 'סדר נשים', 'Seder Nezikin': 'סדר נזיקין', 'Seder Kodashim': 'סדר קדשים', 'Seder Tahorot': 'סדר טהרות', 'Mefarshim': 'מפרשים', 'Mishneh Torah Commentaries': 'מפרשי משנה תורה', 'Halakhah Rishonim': 'הלכה – ראשונים', 'Shulchan Arukh Commentaries': 'מפרשי השולחן ערוך', 'Rishonim': 'ראשונים', 'Midrash Aggadah': 'מדרש אגדה', 'Halakhah Acharonim': 'הלכה – אחרונים', 'Peninei Halakhah': 'פניני הלכה', 'Commentaries': 'מפרשים', 'Halakhah (other)': 'הלכה (אחר)', 'Minor Tractates': 'מסכתות קטנות', 'Rif (Wikisource)': 'רי״ף (ויקיטקסט)', 'Abarbanel (Wikisource)': 'אברבנאל (ויקיטקסט)', 'Ibn Ezra (Wikisource)': 'אבן עזרא (ויקיטקסט)', 'Halakhah Commentaries': 'מפרשי ההלכה', 'Rishonim halakhah': 'הלכה – ראשונים', 'Modern Halakhah': 'הלכה בת זמננו', 'Sifrei Mitzvot': 'ספרי מצוות', 'Tur Commentaries': 'מפרשי הטור', 'Midrash Rabbah': 'מדרש רבה', 'Ramban (Wikisource)': 'רמב״ן (ויקיטקסט)', 'Tur': 'טור', 'Midrash Halakhah': 'מדרש הלכה', 'Guides': 'מדריכים', 'Acharonim halakhah': 'הלכה – אחרונים', 'Breslov': 'ברסלב', 'Midrash commentary': 'מפרשי המדרש', 'archive.org scans': 'סריקות מ־archive.org', 'Acharonim responsa': 'שו״ת אחרונים', 'Rishonim musar': 'מוסר ראשונים', 'Rav Kook': 'הרב קוק', 'Rambam': 'רמב״ם', 'Piyyut': 'פיוט', 'Rabbeinu Bachya (Wikisource)': 'רבנו בחיי (ויקיטקסט)', 'Rishonim responsa': 'שו״ת ראשונים', 'Rashbam (Wikisource)': 'רשב״ם (ויקיטקסט)' };
+const CAT_TITLES = { Tanakh: 'Tanach · תנ״ך', Mishnah: 'Mishnah · משנה', Talmud: 'Gemara · גמרא', Yerushalmi: 'Yerushalmi · ירושלמי', Tosefta: 'Tosefta · תוספתא', Midrash: 'Midrash · מדרש', Halakhah: 'Halakhah · הלכה', Kabbalah: 'Kabbalah · קבלה', Chasidut: 'Chasidut · חסידות', Musar: 'Musar · מוסר', Liturgy: 'Liturgy · תפילה' };
 function catList() { const seen = []; for (const w of Object.values(WORKS)) if (!seen.includes(w.cat)) seen.push(w.cat); const base = ['Tanakh', 'Mishnah', 'Talmud']; return [...base.filter(c => seen.includes(c)), ...seen.filter(c => !base.includes(c))].map(c => [c, CAT_TITLES[c] || c]); }
 let HIER = {};
 async function loadCatalog() {
@@ -454,6 +454,10 @@ const app = $('#app');
 function route() {
   const hash = location.hash.replace(/^#\/?/, ''), [path, qs] = hash.split('?'), p = path.split('/');
   window.scrollTo(0, 0);
+  { // default tab title per page (pages that know more, e.g. the reader, overwrite it)
+    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], topics: ['Topics', 'נושאים'] };
+    if (T[p[0]]) document.title = T[p[0]][lang === 'he' ? 1 : 0] + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
+  }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
   if (p[0] === 'chavrusa') return chavrusaPage();
   if (p[0] === 'about') return aboutPage(); if (p[0] === 'terms') return textPage('terms'); if (p[0] === 'privacy') return textPage('privacy');
