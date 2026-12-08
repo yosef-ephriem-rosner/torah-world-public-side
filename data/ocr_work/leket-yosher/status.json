@@ -109,6 +109,11 @@
    "decide_cost": 0.1144,
    "unsure": 6,
    "escalate_cost": 0.0982
+  },
+  "28": {
+   "state": "prepped",
+   "cost_usd": 0.0,
+   "tokens": 0
   }
  },
  "archive_id": "seferleetyosher00socgoog",
