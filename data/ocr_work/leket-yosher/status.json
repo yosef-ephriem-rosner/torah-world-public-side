@@ -1,7 +1,7 @@
 {
  "pages": {
   "13": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.2125,
    "tokens": 39487,
    "disputes": 19,
@@ -9,10 +9,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.1088,
    "unsure": 10,
-   "escalate_cost": 0.1037
+   "escalate_cost": 0.1037,
+   "quality": 0.931
   },
   "14": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.2341,
    "tokens": 43959,
    "disputes": 20,
@@ -20,10 +21,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.1272,
    "unsure": 18,
-   "escalate_cost": 0.1069
+   "escalate_cost": 0.1069,
+   "quality": 0.909
   },
   "15": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.2306,
    "tokens": 41262,
    "disputes": 17,
@@ -31,10 +33,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.1155,
    "unsure": 8,
-   "escalate_cost": 0.1151
+   "escalate_cost": 0.1151,
+   "quality": 0.934
   },
   "16": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.3004,
    "tokens": 47799,
    "disputes": 17,
@@ -42,10 +45,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.1434,
    "unsure": 13,
-   "escalate_cost": 0.157
+   "escalate_cost": 0.157,
+   "quality": 0.895
   },
   "17": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.1762,
    "tokens": 35102,
    "disputes": 11,
@@ -53,10 +57,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.0856,
    "unsure": 7,
-   "escalate_cost": 0.0906
+   "escalate_cost": 0.0906,
+   "quality": 0.919
   },
   "18": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.1328,
    "tokens": 31317,
    "disputes": 9,
@@ -64,10 +69,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.0682,
    "unsure": 4,
-   "escalate_cost": 0.0646
+   "escalate_cost": 0.0646,
+   "quality": 0.935
   },
   "19": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.2311,
    "tokens": 41442,
    "disputes": 17,
@@ -75,10 +81,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.1163,
    "unsure": 10,
-   "escalate_cost": 0.1148
+   "escalate_cost": 0.1148,
+   "quality": 0.902
   },
   "20": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.1867,
    "tokens": 36750,
    "disputes": 11,
@@ -86,10 +93,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.0957,
    "unsure": 6,
-   "escalate_cost": 0.091
+   "escalate_cost": 0.091,
+   "quality": 0.924
   },
   "21": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.1522,
    "tokens": 32904,
    "disputes": 10,
@@ -97,10 +105,11 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.0775,
    "unsure": 3,
-   "escalate_cost": 0.0747
+   "escalate_cost": 0.0747,
+   "quality": 0.95
   },
   "22": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.2126,
    "tokens": 40973,
    "disputes": 17,
@@ -108,7 +117,8 @@
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.1144,
    "unsure": 6,
-   "escalate_cost": 0.0982
+   "escalate_cost": 0.0982,
+   "quality": 0.941
   },
   "28": {
    "state": "decided",

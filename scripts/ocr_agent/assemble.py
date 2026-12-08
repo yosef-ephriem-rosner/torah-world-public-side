@@ -4,7 +4,7 @@ import json, sys, os
 d, slug, aid, repo, secs = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5].split(',')
 spec = json.load(open(f'{d}/spec.json')); meta = json.load(open(f'{d}/pages_meta.json'))
 MAP = json.load(open(f'{d}/map.json')) if os.path.exists(f'{d}/map.json') else None
-MODEL = 'Claude Opus (high effort)'
+MODEL = os.environ.get('OCR_MODEL_LABEL', 'Claude Opus (high effort)')
 def page(k):
     t = open(f'{d}/pages/n{k}.txt', encoding='utf-8').read().split('\n')
     return [l.strip() for l in t if l.strip()]

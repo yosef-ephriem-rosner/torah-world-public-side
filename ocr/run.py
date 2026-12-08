@@ -64,7 +64,7 @@ def git_save(slug, msg):
     if subprocess.run(['git', '-C', REPO, 'diff', '--cached', '--quiet']).returncode == 0: return
     subprocess.run(['git', '-C', REPO, 'commit', '-q', '-m', msg + att], check=True)
     for i in range(4):
-        if subprocess.run(['git', '-C', REPO, 'pull', '-q', '--rebase', 'origin', 'main']).returncode == 0 and \
+        if subprocess.run(['git', '-C', REPO, 'pull', '-q', '--rebase', '--autostash', 'origin', 'main']).returncode == 0 and \
            subprocess.run(['git', '-C', REPO, 'push', '-q', 'origin', 'HEAD:main']).returncode == 0: return
         time.sleep(2 ** (i + 1))
     print('WARNING: push failed; commit is local')
