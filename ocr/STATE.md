@@ -63,7 +63,7 @@ n28-n32 final (pages/) too; not yet assembled (section 0021 = n28-n30 pre, see s
   ("Teshuvot HaRashba attributed to the Ramban (1883)", "תשובות הרשב״א המיוחסות להרמב״ן", responsa/Responsa; djvu.txt has
   no \f breaks, 142 pages); kovetz-teshuvot-harambam = ovetsteshuvothar008800 ("Kovetz Teshuvot HaRambam (1859)",
   "קובץ תשובות הרמב״ם ואיגרותיו", responsa/Responsa; 308 pages). docs/ia/unsure/ is NOT in git; map.py/spec.py not run yet.
-- Site QA session started at the user's request: session_01HZLTohYVXKqsk8wswMAFsX (Sonnet 5.5 low), report in
+- Site QA: low session session_01HZLTohYVXKqsk8wswMAFsX stopped (user); continued by session_01HZLToftbSt9ETwdQkTHKyN (Sonnet 5.5 medium), report in
   docs/reports/site_qa.md; told not to touch OCR files.
 
 ## Progress
