@@ -139,10 +139,11 @@
    "readB_cost": 0.041
   },
   "32": {
-   "state": "readA",
-   "cost_usd": 0.034,
-   "tokens": 11505,
-   "readA_cost": 0.034
+   "state": "readB",
+   "cost_usd": 0.0726,
+   "tokens": 23353,
+   "readA_cost": 0.034,
+   "readB_cost": 0.0386
   }
  },
  "archive_id": "seferleetyosher00socgoog",
