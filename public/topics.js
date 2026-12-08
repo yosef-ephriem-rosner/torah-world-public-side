@@ -65,7 +65,8 @@
     const r = await A('/topics/tree').catch(() => null);
     if (!r || !r.topics || !r.topics.length) { app.innerHTML = `<h1 style="font-size:30px">${E(t('Topics'))}</h1><p class="mut">${E(t('Topics are not available right now.'))}</p>`; return; }
     const kids = {}; r.topics.forEach(x => (kids[x.p || ''] = kids[x.p || ''] || []).push(x));
-    const lab = x => `<a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a><span class="tp-n">${E(alt(x) || '')} · ${x.n}</span>`;
+    const tot = x => (x.n || 0) + (kids[x.id] || []).reduce((s, c) => s + tot(c), 0); // parents show their own + sub-topic passages (was 0 for every top-level topic)
+    const lab = x => `<a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a><span class="tp-n">${E(alt(x) || '')} · ${tot(x)}</span>`;
     const node = x => (kids[x.id] ? `<li class="tp-par"><button type="button" class="ghost sm tp-tg" aria-expanded="false" aria-label="${E(name(x))} — ${E(t('Sub-topics'))}">▸</button> ${lab(x)}<ul hidden>${kids[x.id].map(node).join('')}</ul></li>` : `<li>${lab(x)}</li>`);
     app.innerHTML = `<h1 style="font-size:30px">${E(t('Browse by topic'))}</h1>
       <p class="mut">${E(t('Seed locations are assigned by the editors; headings are matched automatically; links follow cross-references; AI suggestions are labeled and checked on a sample.'))}</p>
