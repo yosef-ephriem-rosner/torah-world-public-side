@@ -111,9 +111,10 @@
    "escalate_cost": 0.0982
   },
   "28": {
-   "state": "prepped",
-   "cost_usd": 0.0,
-   "tokens": 0
+   "state": "readA",
+   "cost_usd": 0.0738,
+   "tokens": 14862,
+   "readA_cost": 0.0738
   },
   "29": {
    "state": "prepped",
