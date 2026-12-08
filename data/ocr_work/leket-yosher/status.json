@@ -142,9 +142,9 @@
    "tokens": 110885,
    "readA_cost": 0.0851,
    "readB_cost": 0.1424,
-   "disputes": 14,
-   "words": 162,
-   "dispute_rate": 0.086,
+   "disputes": 18,
+   "words": 593,
+   "dispute_rate": 0.03,
    "decide_cost": 0.1479,
    "unsure": 14,
    "escalate_cost": 0.1002
