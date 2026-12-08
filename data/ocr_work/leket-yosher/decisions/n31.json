@@ -1,30 +1,233 @@
 {
  "page": 31,
  "model": "opus/medium",
- "cost_usd": 0.0426,
- "tokens": 13411,
+ "cost_usd": 0.1254,
+ "tokens": 23320,
  "decisions": [
   {
    "id": 1,
-   "line": 0,
-   "a": "95 יורה דעה [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?]",
-   "b": "I couldn׳t transcribe this page. Both strips (s01.jpg and s02.jpg) came through scaled down to about 290 px wide, and at that size the letters are too blurred to tell apart. Anything I typed would be guessing, which the rules forbid. The only things I can read reliably are the running header, **יורה דעה**, and the page number **95** at the top left. The page has a single block of main text that runs across both strips, followed by a footnote section in smaller type. To read the text, I׳d need the strips at full resolution. That could mean cutting them into narrower pieces, such as left and right halves or 4–6 lines each, or a roughly 3–4x crop of each region, which is what the glossary recommends for this book. Then I can do the line-by-line transcription.",
+   "line": 5,
+   "a": "והל",
+   "b": "וחל",
    "choice": "A",
-   "text": "95 יורה דעה [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?]",
+   "text": "והל",
+   "sure": true,
+   "box": [
+    2059,
+    1050,
+    3033,
+    1374
+   ]
+  },
+  {
+   "id": 2,
+   "line": 12,
+   "a": "בב״הכנ״ס",
+   "b": "בב״הכנים",
+   "choice": "B",
+   "text": "בב״הכנים",
    "sure": false,
    "box": [
-    140,
-    958,
-    860,
-    1347
-   ],
-   "first": {
-    "choice": "A",
-    "text": "95 יורה דעה [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?] [?]"
-   },
-   "escalated": true
+    1350,
+    1727,
+    2324,
+    2055
+   ]
+  },
+  {
+   "id": 3,
+   "line": 20,
+   "a": "בניגונים",
+   "b": "בניגונם",
+   "choice": "B",
+   "text": "בניגונם",
+   "sure": true,
+   "box": [
+    1893,
+    2507,
+    2867,
+    2827
+   ]
+  },
+  {
+   "id": 4,
+   "line": 22,
+   "a": "ווילא זצ״ל",
+   "b": "ווייללא וצ״ל",
+   "choice": "A",
+   "text": "ווילא זצ״ל",
+   "sure": false,
+   "box": [
+    1897,
+    2702,
+    2872,
+    3023
+   ]
+  },
+  {
+   "id": 5,
+   "line": 23,
+   "a": "בפאָדא",
+   "b": "בפאַדָא",
+   "choice": "B",
+   "text": "בפאַדָא",
+   "sure": false,
+   "box": [
+    685,
+    2800,
+    1659,
+    3124
+   ]
+  },
+  {
+   "id": 6,
+   "line": 30,
+   "a": "מהרי״",
+   "b": "מהרי׳",
+   "choice": "A",
+   "text": "מהרי״",
+   "sure": false,
+   "box": [
+    1818,
+    3478,
+    2792,
+    3816
+   ]
+  },
+  {
+   "id": 7,
+   "line": 34,
+   "a": "תורי׳",
+   "b": "תור׳",
+   "choice": "A",
+   "text": "תורי׳",
+   "sure": true,
+   "box": [
+    2074,
+    3887,
+    3048,
+    4208
+   ]
+  },
+  {
+   "id": 8,
+   "line": 36,
+   "a": "ס׳",
+   "b": "סי׳",
+   "choice": "A",
+   "text": "ס׳",
+   "sure": true,
+   "box": [
+    1269,
+    4080,
+    2244,
+    4534
+   ]
+  },
+  {
+   "id": 9,
+   "line": 37,
+   "a": "פ״ו מה׳",
+   "b": "פי׳ מת׳",
+   "choice": "B",
+   "text": "פי׳ מת׳",
+   "sure": true,
+   "box": [
+    1598,
+    4080,
+    2573,
+    4534
+   ]
+  },
+  {
+   "id": 10,
+   "line": 38,
+   "a": "מה׳",
+   "b": "מת׳",
+   "choice": "B",
+   "text": "מת׳",
+   "sure": true,
+   "box": [
+    2074,
+    4351,
+    3048,
+    4621
+   ]
+  },
+  {
+   "id": 11,
+   "line": 38,
+   "a": "ה״ו,",
+   "b": "ה״ז,",
+   "choice": "other",
+   "text": "ה״ג,",
+   "sure": false,
+   "box": [
+    2074,
+    4351,
+    3048,
+    4621
+   ]
+  },
+  {
+   "id": 12,
+   "line": 38,
+   "a": "ב״ו",
+   "b": "כ״ו",
+   "choice": "B",
+   "text": "כ״ו",
+   "sure": true,
+   "box": [
+    404,
+    4351,
+    1378,
+    4621
+   ]
+  },
+  {
+   "id": 13,
+   "line": 39,
+   "a": "פ״ו",
+   "b": "פ״י",
+   "choice": "B",
+   "text": "פ״י",
+   "sure": true,
+   "box": [
+    2077,
+    4431,
+    3051,
+    4701
+   ]
+  },
+  {
+   "id": 14,
+   "line": 40,
+   "a": "חכ״א",
+   "b": "תכ״א",
+   "choice": "A",
+   "text": "חכ״א",
+   "sure": true,
+   "box": [
+    868,
+    4514,
+    1842,
+    4766
+   ]
+  },
+  {
+   "id": 15,
+   "line": 41,
+   "a": "או״ז",
+   "b": "אר״ז",
+   "choice": "A",
+   "text": "או״ז",
+   "sure": true,
+   "box": [
+    2705,
+    4612,
+    3071,
+    4766
+   ]
   }
- ],
- "escalate_cost_usd": 0.0252,
- "escalate_tokens": 13648
+ ]
 }
