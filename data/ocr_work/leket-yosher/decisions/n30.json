@@ -1,290 +1,278 @@
 {
  "page": 30,
  "model": "opus/medium",
- "cost_usd": 0.1479,
- "tokens": 26049,
+ "cost_usd": 0.142,
+ "tokens": 25292,
  "decisions": [
   {
    "id": 1,
-   "line": 0,
-   "a": "can׳t",
-   "b": "couldn׳t",
-   "choice": "other",
-   "text": "ודלא",
+   "line": 1,
+   "a": "תמצא",
+   "b": "חמצא",
+   "choice": "B",
+   "text": "חמצא",
    "sure": false,
    "box": [
-    395,
-    1047,
-    779,
-    1121
-   ],
-   "first": {
-    "choice": "other",
-    "text": "ודלא"
-   },
-   "escalated": true
+    888,
+    510,
+    1862,
+    736
+   ]
   },
   {
    "id": 2,
-   "line": 0,
-   "a": "The only strip, s01.jpg, shows",
-   "b": "s01.jpg came through as",
-   "choice": "other",
-   "text": "ועי׳ או״ח",
-   "sure": false,
+   "line": 3,
+   "a": "ממהרי״",
+   "b": "ממהרי״ו",
+   "choice": "A",
+   "text": "ממהרי״",
+   "sure": true,
    "box": [
-    395,
-    1047,
-    779,
-    1121
-   ],
-   "first": {
-    "choice": "other",
-    "text": "ועי׳ או״ח"
-   },
-   "escalated": true
+    1675,
+    608,
+    2649,
+    942
+   ]
   },
   {
    "id": 3,
-   "line": 0,
-   "a": "at such low resolution that",
-   "b": "shrunk to about 230×400 px, so I could only read",
-   "choice": "other",
-   "text": "סי׳ תקכ״ז.",
-   "sure": false,
+   "line": 4,
+   "a": "האי״(רצז)",
+   "b": "הא״ז(רצז)",
+   "choice": "B",
+   "text": "הא״ז(רצז)",
+   "sure": true,
    "box": [
-    371,
-    1047,
-    755,
-    1121
-   ],
-   "first": {
-    "choice": "other",
-    "text": "סוף סי׳ תקכ״ז."
-   },
-   "escalated": true
+    1867,
+    716,
+    2841,
+    1040
+   ]
   },
   {
    "id": 4,
-   "line": 0,
-   "a": "body text and footnotes can׳t be read. All I can make out is the header:",
-   "b": "header line:",
-   "choice": "other",
-   "text": "שג) ודלא כשו״ת אדני",
-   "sure": false,
+   "line": 4,
+   "a": "כשמוע׳",
+   "b": "בשמוע׳",
+   "choice": "B",
+   "text": "בשמוע׳",
+   "sure": true,
    "box": [
-    240,
-    1047,
-    624,
-    1121
-   ],
-   "first": {
-    "choice": "other",
-    "text": "שג) ודלא כשר״ת אדני פז"
-   },
-   "escalated": true
+    841,
+    716,
+    1815,
+    1040
+   ]
   },
   {
    "id": 5,
-   "line": 0,
-   "a": "Guessing",
-   "b": "The rest is unreadable at that size:",
-   "choice": "other",
-   "text": "ועי׳",
-   "sure": false,
+   "line": 6,
+   "a": "מהרי״",
+   "b": "מהרי״ו",
+   "choice": "A",
+   "text": "מהרי״",
+   "sure": true,
    "box": [
-    43,
-    1047,
-    427,
-    1121
-   ],
-   "first": {
-    "choice": "other",
-    "text": "ועי׳"
-   },
-   "escalated": true
+    895,
+    916,
+    1869,
+    1240
+   ]
   },
   {
    "id": 6,
-   "line": 0,
-   "a": "rest",
-   "b": "main text block (about 25 lines) and the footnotes (about 12 lines). I didn׳t guess at any of it. Filling the page with [?]",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 15,
+   "a": "מהרי״",
+   "b": "מהרי״ו",
+   "choice": "A",
+   "text": "מהרי״",
+   "sure": true,
    "box": [
-    11,
-    1047,
-    395,
-    1121
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1694,
+    1785,
+    2669,
+    2109
+   ]
   },
   {
    "id": 7,
-   "line": 0,
-   "a": "mean inventing text.",
-   "b": "just hide the real problem, which is that the input is too small.",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 28,
+   "a": "שמח",
+   "b": "שמת",
+   "choice": "A",
+   "text": "שמח",
+   "sure": true,
    "box": [
-    0,
-    1047,
-    384,
-    1121
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1853,
+    3054,
+    2827,
+    3378
+   ]
   },
   {
    "id": 8,
-   "line": 1,
-   "a": "narrower",
-   "b": "",
-   "choice": "other",
-   "text": "שה)",
+   "line": 35,
+   "a": "כשר״ת",
+   "b": "כשו״ת",
+   "choice": "B",
+   "text": "כשו״ת",
    "sure": false,
    "box": [
-    341,
-    1091,
-    725,
-    1167
-   ],
-   "first": {
-    "choice": "other",
-    "text": "שה)"
-   },
-   "escalated": true
+    926,
+    3797,
+    1900,
+    4063
+   ]
   },
   {
    "id": 9,
-   "line": 1,
-   "a": "strips",
-   "b": "strips, s01.jpg, s02.jpg and so on, each",
-   "choice": "other",
-   "text": "בשעת",
+   "line": 36,
+   "a": "שלי״ט",
+   "b": "של״ט",
+   "choice": "B",
+   "text": "של״ט",
    "sure": false,
    "box": [
-    274,
-    1091,
-    658,
-    1167
-   ],
-   "first": {
-    "choice": "other",
-    "text": "בשעת"
-   },
-   "escalated": true
+    1849,
+    3877,
+    2823,
+    4146
+   ]
   },
   {
    "id": 10,
-   "line": 1,
-   "a": "resolution",
-   "b": "scan width",
-   "choice": "other",
-   "text": "הדבר עי׳",
-   "sure": false,
+   "line": 37,
+   "a": "ל״ט",
+   "b": "ל״ו",
+   "choice": "B",
+   "text": "ל״ו",
+   "sure": true,
    "box": [
-    213,
-    1091,
-    597,
-    1167
-   ],
-   "first": {
-    "choice": "other",
-    "text": "עי׳"
-   },
-   "escalated": true
+    1849,
+    3956,
+    2823,
+    4230
+   ]
   },
   {
    "id": 11,
-   "line": 1,
-   "a": "px wide),",
-   "b": "px)",
-   "choice": "other",
-   "text": "מהרי״ו",
+   "line": 37,
+   "a": "שלי״ט",
+   "b": "של״ט",
+   "choice": "B",
+   "text": "של״ט",
    "sure": false,
    "box": [
-    158,
-    1091,
-    542,
-    1167
-   ],
-   "first": {
-    "choice": "other",
-    "text": "מהרי״ו"
-   },
-   "escalated": true
+    1792,
+    3956,
+    2766,
+    4230
+   ]
   },
   {
    "id": 12,
-   "line": 1,
-   "a": "4x",
-   "b": "one line of overlap. The footnote area also needs the roughly 4×",
+   "line": 38,
+   "a": "ממתה בלילות",
+   "b": "מטתה בלילה",
    "choice": "other",
-   "text": "קפ״ג.",
+   "text": "מטתה בלילת",
    "sure": false,
    "box": [
-    90,
-    1091,
-    474,
-    1167
-   ],
-   "first": {
-    "choice": "other",
-    "text": "קפ״ג."
-   },
-   "escalated": true
+    393,
+    4036,
+    1367,
+    4309
+   ]
   },
   {
    "id": 13,
-   "line": 1,
-   "a": "for",
-   "b": "",
-   "choice": "other",
-   "text": "שו)",
+   "line": 39,
+   "a": "תביאו בתח״ד",
+   "b": "הביאו בתה״ד",
+   "choice": "B",
+   "text": "הביאו בתה״ד",
    "sure": false,
    "box": [
-    58,
-    1091,
-    442,
-    1167
-   ],
-   "first": {
-    "choice": "other",
-    "text": "שו)"
-   },
-   "escalated": true
+    1809,
+    4119,
+    2783,
+    4393
+   ]
   },
   {
    "id": 14,
-   "line": 1,
-   "a": "footnotes, and sent again.",
-   "b": "glossary calls for. Once those are in place I׳ll transcribe the page.",
-   "choice": "other",
-   "text": "[?]",
+   "line": 40,
+   "a": "י״ט",
+   "b": "צ״ח",
+   "choice": "A",
+   "text": "י״ט",
+   "sure": true,
+   "box": [
+    886,
+    4203,
+    1860,
+    4472
+   ]
+  },
+  {
+   "id": 15,
+   "line": 41,
+   "a": "שנוהרים.",
+   "b": "שנזהרים.",
+   "choice": "B",
+   "text": "שנזהרים.",
    "sure": false,
    "box": [
-    0,
-    1091,
-    384,
-    1167
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1200,
+    4290,
+    2174,
+    4552
+   ]
+  },
+  {
+   "id": 16,
+   "line": 41,
+   "a": "תקל״ו",
+   "b": "תקל״ז",
+   "choice": "B",
+   "text": "תקל״ז",
+   "sure": true,
+   "box": [
+    355,
+    4290,
+    1329,
+    4552
+   ]
+  },
+  {
+   "id": 17,
+   "line": 42,
+   "a": "שע״ה,",
+   "b": "שע״ה.",
+   "choice": "A",
+   "text": "שע״ה,",
+   "sure": true,
+   "box": [
+    1842,
+    4359,
+    2816,
+    4552
+   ]
+  },
+  {
+   "id": 18,
+   "line": 42,
+   "a": "דשנא",
+   "b": "דשונא",
+   "choice": "B",
+   "text": "דשונא",
+   "sure": true,
+   "box": [
+    1771,
+    4359,
+    2745,
+    4552
+   ]
   }
- ],
- "escalate_cost_usd": 0.1002,
- "escalate_tokens": 25997
+ ]
 }
