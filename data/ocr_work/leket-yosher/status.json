@@ -164,15 +164,16 @@
   },
   "32": {
    "state": "decided",
-   "cost_usd": 0.1534,
-   "tokens": 43236,
+   "cost_usd": 0.1976,
+   "tokens": 63333,
    "readA_cost": 0.034,
    "readB_cost": 0.0386,
    "disputes": 11,
    "words": 157,
    "dispute_rate": 0.07,
    "decide_cost": 0.0808,
-   "unsure": 11
+   "unsure": 11,
+   "escalate_cost": 0.0442
   }
  },
  "archive_id": "seferleetyosher00socgoog",

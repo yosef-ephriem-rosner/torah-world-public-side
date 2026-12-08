@@ -17,7 +17,12 @@
     39,
     892,
     432
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -32,7 +37,12 @@
     39,
     892,
     432
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 3,
@@ -47,7 +57,12 @@
     39,
     892,
     432
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -62,7 +77,12 @@
     39,
     892,
     432
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 5,
@@ -77,7 +97,12 @@
     39,
     892,
     432
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 6,
@@ -92,7 +117,12 @@
     39,
     892,
     432
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -107,7 +137,12 @@
     39,
     892,
     432
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -122,7 +157,12 @@
     1141,
     132,
     1468
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -137,7 +177,12 @@
     1141,
     132,
     1468
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 10,
@@ -152,7 +197,12 @@
     1141,
     132,
     1468
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 11,
@@ -167,7 +217,14 @@
     1141,
     132,
     1468
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   }
- ]
+ ],
+ "escalate_cost_usd": 0.0442,
+ "escalate_tokens": 20097
 }
