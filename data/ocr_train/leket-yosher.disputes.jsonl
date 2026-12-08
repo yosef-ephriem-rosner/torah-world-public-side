@@ -225,3 +225,33 @@
 {"archive_id": "seferleetyosher00socgoog", "page": 32, "a": "ה״ה.", "b": "ה״ח.", "final": "ה״ה.", "choice": "A", "sure": false, "escalated": true}
 {"archive_id": "seferleetyosher00socgoog", "page": 32, "a": "ג״א בכמת", "b": "נ״א בכמה", "final": "ג״א בכמה", "choice": "other", "sure": false, "escalated": true}
 {"archive_id": "seferleetyosher00socgoog", "page": 32, "a": "תיו״ד", "b": "יו״ד", "final": "חיו״ד", "choice": "other", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "", "b": "92", "final": "", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "92", "b": "", "final": "92", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "פדה", "b": "פרה", "final": "פרה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "למה״ר", "b": "למהר״ר", "final": "למה״ר", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "החיו(aרמה)", "b": "החיו(ᵃרמה)", "final": "החיו(ᵃרמה)", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "לתור׳ ולישיב׳", "b": "לתורי׳ ולישיבי׳", "final": "לתור׳ ולישיב׳", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "בלא", "b": "בליא", "final": "בל״א", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "בלא", "b": "בליא", "final": "בל״א", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "בל״ן", "b": "בילץ", "final": "בל״ץ", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "ל״ע", "b": "לי״ע", "final": "ל״ע", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "ג״ה", "b": "נ״ה", "final": "נ״ה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "תמ״ע", "b": "תט״ו", "final": "תט״ו", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "א׳—ד׳.", "b": "א׳—ז׳.", "final": "א׳—ד׳.", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "אר״ז", "b": "או״ז", "final": "או״ז", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "הנמ״י", "b": "הגמ״י", "final": "הנמ״י", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "שע״ה", "b": "שע״ח", "final": "שע״ח", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "aרמה)", "b": "ᵃרמה)", "final": "ᵃרמה)", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "ט״ג", "b": "ט״ו,", "final": "ט״ג", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "אסטנים.", "b": "אסטניס.", "final": "אסטנים.", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 33, "a": "רג)", "b": "רנ)", "final": "רג)", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "מהרי״", "b": "מהר״י", "final": "מהרי״", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "זמירות", "b": "ומירות", "final": "ומירות", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "כל", "b": "בל", "final": "כל", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "וצ״ל,", "b": "זצ״ל,", "final": "וצ״ל,", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "חוור", "b": "חוזר", "final": "חוור", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "ורפא", "b": "ורפיא", "final": "ורפיא", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "כיון", "b": "ביון", "final": "כיון", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "השובה", "b": "חשובה", "final": "השובה", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "היו״ד", "b": "חיו״ד", "final": "היו״ד", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "seferleetyosher00socgoog", "page": 34, "a": "פ״ג", "b": "פי״ג", "final": "פי״ג", "choice": "B", "sure": true, "escalated": false}

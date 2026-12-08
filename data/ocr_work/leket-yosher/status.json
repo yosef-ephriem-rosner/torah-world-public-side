@@ -215,6 +215,11 @@
    "decide_cost": 0.07,
    "unsure": 2,
    "quality": 0.963
+  },
+  "35": {
+   "state": "prepped",
+   "cost_usd": 0.0,
+   "tokens": 0
   }
  },
  "archive_id": "seferleetyosher00socgoog",

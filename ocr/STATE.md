@@ -52,7 +52,19 @@ n28-n32 final (pages/) too; not yet assembled (section 0021 = n28-n30 pre, see s
 - Fixed: snippets.rows_from_ink treated black scan borders as ink (n30: 1 row instead of 49) -> decider snippets and
   splitpos were wrong on such pages; borders are now blanked. splitpos scales djvu coords to the enlarged image.
 - Section 0021 assembled (split n30 before "ח״ב סי׳ כ״ו דבמקום"). Leket Yosher has 366 scan pages (n0-n365), 152 sections.
-- Runner: `python3 ocr/run.py leket-yosher auto 33-365 --push` started.
+- n33, n34 final ($0.46, $0.40; dispute rate n34 1.7%). PAUSED BY THE USER 2026-12-08 after n34 ("pause all ocr work
+  after the parts in progress"). Resume only when the user says so: `python3 ocr/run.py leket-yosher auto 35-365 --push`.
+  Next section to assemble: 0022 (n30 post, n31, n32, n33 pre) - needs splitpos.py --write on n33 first.
+- Runner gap: git_save commits only data/ocr_work/<slug>; data/ocr_train/<slug>.disputes.jsonl must be committed by hand.
+- dualread.py: a moved word is now one non-dispute (was delete+insert = 2 disputes).
+- Higher-resolution Leket Yosher scan: searched once (archive.org, web): none found; NLI + HebrewBooks block scripted
+  access (403), so they are unchecked - the user could look there in a browser.
+- Book 2/3 archive ids (from ia_books run logs): rashba-meyuchasot-laramban = teshuvotharashba00adreuoft
+  ("Teshuvot HaRashba attributed to the Ramban (1883)", "תשובות הרשב״א המיוחסות להרמב״ן", responsa/Responsa; djvu.txt has
+  no \f breaks, 142 pages); kovetz-teshuvot-harambam = ovetsteshuvothar008800 ("Kovetz Teshuvot HaRambam (1859)",
+  "קובץ תשובות הרמב״ם ואיגרותיו", responsa/Responsa; 308 pages). docs/ia/unsure/ is NOT in git; map.py/spec.py not run yet.
+- Site QA session started at the user's request: session_01HZLTohYVXKqsk8wswMAFsX (Sonnet 5.5 low), report in
+  docs/reports/site_qa.md; told not to touch OCR files.
 
 ## Progress
 | Book | slug | Status |
