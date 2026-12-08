@@ -39,15 +39,20 @@
    "line": 3,
    "a": "ביקין.",
    "b": "ביקי״ן.",
-   "choice": "B",
-   "text": "ביקי״ן.",
+   "choice": "A",
+   "text": "ביקין.",
    "sure": false,
    "box": [
     2330,
     543,
     2966,
     992
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ביקי״ן."
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -62,7 +67,12 @@
     733,
     1843,
     1080
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "בפמוט."
+   },
+   "escalated": true
   },
   {
    "id": 5,
@@ -77,7 +87,12 @@
     827,
     2974,
     1186
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "איישטיש דנ״ל"
+   },
+   "escalated": true
   },
   {
    "id": 6,
@@ -116,13 +131,18 @@
    "b": "--",
    "choice": "A",
    "text": "—",
-   "sure": false,
+   "sure": true,
    "box": [
     1104,
     2431,
     2948,
     2826
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "—"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -154,5 +174,7 @@
     4970
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.0747,
+ "escalate_tokens": 15906
 }
