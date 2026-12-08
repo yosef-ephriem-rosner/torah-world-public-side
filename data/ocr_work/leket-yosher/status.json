@@ -164,10 +164,10 @@
   },
   "32": {
    "state": "decided",
-   "cost_usd": 0.2936,
-   "tokens": 80636,
+   "cost_usd": 0.4152,
+   "tokens": 99216,
    "readA_cost": 0.096,
-   "readB_cost": 0.0386,
+   "readB_cost": 0.1216,
    "disputes": 11,
    "words": 157,
    "dispute_rate": 0.07,
