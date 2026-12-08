@@ -455,13 +455,14 @@ function route() {
   const hash = location.hash.replace(/^#\/?/, ''), [path, qs] = hash.split('?'), p = path.split('/');
   window.scrollTo(0, 0);
   { // default tab title per page (pages that know more, e.g. the reader, overwrite it)
-    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], topics: ['Topics', 'נושאים'] };
+    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], requests: ['Request a sefer', 'בקשת ספר'], topics: ['Topics', 'נושאים'] };
     if (T[p[0]]) document.title = T[p[0]][lang === 'he' ? 1 : 0] + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
   }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
   if (p[0] === 'chavrusa') return chavrusaPage();
   if (p[0] === 'about') return aboutPage(); if (p[0] === 'terms') return textPage('terms'); if (p[0] === 'privacy') return textPage('privacy');
   if (p[0] === 'bookmarks') return bookmarksPage();
+  if (p[0] === 'requests') return requestsPage();
   if (p[0] === 'handwriting') return window.handwritingPage(+p[1] || 0);
   if (p[0] === 'shiurim') return window.shiurimPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiur') return window.shiurPage(+p[1]);
@@ -623,6 +624,27 @@ function feedbackModal(kind) {
     catch (er) { toast(er.message); b.disabled = false; } };
 }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-fb]'); if (a) { e.preventDefault(); feedbackModal(); } });
+// ---------- request a sefer: anyone (no login) names a book they want added; the list shows what was asked and how many asked
+async function requestsPage() {
+  const he = lang === 'he', L = he ? { h: 'בקשת ספר', p: 'חסר לכם ספר? כתבו את שמו ונבדוק אם אפשר להוסיפו (רק ספרים שמותר להעתיק, או קישור אליהם). לא צריך להתחבר.', btn: '+ בקשת ספר', none: 'עדיין אין בקשות.', v: 'ביקשו', done: 'נוסף', by: 'מאת' }
+    : { h: 'Request a sefer', p: 'Missing a book? Write its name and we will check whether it can be added (only books we are allowed to copy, or a link to them). No login needed.', btn: '+ Request a sefer', none: 'No requests yet.', v: 'asked', done: 'added', by: 'by' };
+  document.title = L.h + ' — ' + (he ? 'עולם התורה' : 'Torah World');
+  app.innerHTML = `<div class="card"><h1 style="font-size:26px">${L.h}</h1><p class="mut">${L.p}</p><p><button id="srq">${L.btn}</button></p></div><div id="srl" class="mut">…</div>`;
+  $('#srq').onclick = () => sefersModal(requestsPage);
+  let r = []; try { r = (await api('/sefer-requests')).requests || []; } catch { }
+  $('#srl').outerHTML = `<div id="srl">${r.length ? r.map(x => `<div class="card"><b class="he">${esc(x.title)}</b>${x.author ? ` <span class="mut">${L.by} ${esc(x.author)}</span>` : ''} <span class="pill">${x.votes} ${L.v}</span>${x.status !== 'open' ? ` <span class="pill">${L.done}</span>` : ''}${x.link ? ` <a href="${esc(x.link)}" target="_blank" rel="noopener nofollow">↗</a>` : ''}</div>`).join('') : `<p class="mut">${L.none}</p>`}</div>`;
+}
+function sefersModal(after) {
+  const he = lang === 'he', L = he ? { t: 'בקשת ספר', ti: 'שם הספר', au: 'מחבר (לא חובה)', li: 'קישור לספר (לא חובה)', co: 'איך לחזור אליכם? (אימייל, לא חובה)', send: 'שליחה', cancel: 'ביטול', ok: 'תודה! הבקשה נקלטה.' }
+    : { t: 'Request a sefer', ti: 'Name of the sefer', au: 'Author (optional)', li: 'Link to the book (optional)', co: 'How can we reach you? (email, optional)', send: 'Send', cancel: 'Cancel', ok: 'Thank you - request received!' };
+  const d = modal(`<h3>${L.t}</h3><input id="sft" type="text" maxlength="150" placeholder="${L.ti}" aria-label="${L.ti}" style="width:100%"><input id="sfa" type="text" maxlength="100" placeholder="${L.au}" aria-label="${L.au}" style="width:100%;margin-top:8px"><input id="sfl" type="url" maxlength="300" dir="ltr" placeholder="${L.li}" aria-label="${L.li}" style="width:100%;margin-top:8px"><input id="sfc" type="text" maxlength="200" placeholder="${L.co}" aria-label="${L.co}" style="width:100%;margin-top:8px">
+    <input id="sfw" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div class="row" style="margin-top:10px"><button class="ghost" id="sfx">${L.cancel}</button><button id="sfs">${L.send}</button></div>`);
+  $('#sfx', d).onclick = closeModal;
+  $('#sfs', d).onclick = async () => { const b = $('#sfs', d); b.disabled = true;
+    try { await api('/sefer-request', { body: { title: $('#sft', d).value, author: $('#sfa', d).value, link: $('#sfl', d).value, contact: $('#sfc', d).value, website: $('#sfw', d).value } }); closeModal(); toast(L.ok); if (after) after(); }
+    catch (er) { toast(er.message); b.disabled = false; } };
+}
 function mefarshimModal() {
   const cfg = tzCfg(), av = tzAvail(), val = w => cfg.inner.includes(w) ? 'i' : cfg.outer.includes(w) ? 'o' : '';
   const d = modal(`<h3>מפרשים · Mefarshim on the page</h3><p class="mut" style="font-size:13px">Choose which mefarshim appear around the text. Inner = next to the text, outer = the outside column. Changes show immediately.</p>

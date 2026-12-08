@@ -333,6 +333,34 @@ R('POST', '/api/groups/join', async ({ req, env, u }) => {
   if (!g) return err('No such group code', 404); await env.DB.prepare('INSERT OR IGNORE INTO memberships(group_id,user_id) VALUES(?,?)').bind(g.id, u.id).run(); return json({ group: g });
 });
 
+// ---- "Request a sefer": anyone can ask for a book to be added; same title = one row with a vote count. Contact stays private; the public list shows title/author/votes only.
+const SEFER_DDL = 'CREATE TABLE IF NOT EXISTS sefer_requests(id INTEGER PRIMARY KEY, title TEXT NOT NULL, tkey TEXT NOT NULL UNIQUE, author TEXT, link TEXT, contact TEXT, votes INTEGER NOT NULL DEFAULT 1, status TEXT NOT NULL DEFAULT \'open\', created INTEGER NOT NULL, updated INTEGER NOT NULL)';
+R('POST', '/api/sefer-request', async ({ req, env }) => {
+  const b = await req.json().catch(() => ({}));
+  if (b.website) return json({ ok: true }); // honeypot
+  const title = String(b.title || '').replace(/\s+/g, ' ').trim().slice(0, 150);
+  if (title.length < 2) return err('Please write the name of the sefer.', 400);
+  const author = String(b.author || '').replace(/\s+/g, ' ').trim().slice(0, 100), contact = String(b.contact || '').trim().slice(0, 200);
+  let link = String(b.link || '').trim().slice(0, 300); if (link && !/^https?:\/\/[^\s]+$/i.test(link)) link = '';
+  if (/https?:\/\//i.test(title + ' ' + author)) return err('Please write only the name of the sefer (put a web link in the link field).', 400);
+  await env.DB.prepare(SEFER_DDL).run();
+  // light spam protection: honeypot above + 5 requests per IP per day
+  try {
+    const ip = req.headers.get('cf-connecting-ip') || 'x', now = Math.floor(Date.now() / 1000), bucket = 'sr:' + ip + ':' + Math.floor(now / 86400);
+    const r = await env.DB.prepare('INSERT INTO ratelimit(k,n,exp) VALUES(?,1,?) ON CONFLICT(k) DO UPDATE SET n=n+1 RETURNING n').bind(bucket, now + 172800).first();
+    if (r && r.n > 5) return err('Too many requests today - thank you, please try again tomorrow.', 429);
+  } catch (e) { }
+  const tkey = title.toLowerCase().replace(/[\u0591-\u05C7"'`\u05F3\u05F4.,;:!?()\-\s]/g, ''), t = Date.now();
+  await env.DB.prepare('INSERT INTO sefer_requests(title,tkey,author,link,contact,created,updated) VALUES(?,?,?,?,?,?,?) ON CONFLICT(tkey) DO UPDATE SET votes=votes+1, updated=excluded.updated, author=COALESCE(NULLIF(sefer_requests.author,\'\'),excluded.author), link=COALESCE(NULLIF(sefer_requests.link,\'\'),excluded.link), contact=COALESCE(NULLIF(sefer_requests.contact,\'\'),excluded.contact)').bind(title, tkey, author, link, contact, t, t).run();
+  return json({ ok: true });
+});
+R('GET', '/api/sefer-requests', async ({ env }) => {
+  try {
+    await env.DB.prepare(SEFER_DDL).run();
+    const r = await env.DB.prepare('SELECT title,author,link,votes,status,created FROM sefer_requests ORDER BY (status=\'open\') DESC, votes DESC, created DESC LIMIT 200').all();
+    return json({ requests: r.results });
+  } catch (e) { return json({ requests: [] }); }
+});
 // ---- feedback (bug / feature) -> D1 + email (needs secrets RESEND_API_KEY and FEEDBACK_TO)
 R('POST', '/api/feedback', async ({ req, env, u }) => {
   const b = await req.json().catch(() => ({}));
