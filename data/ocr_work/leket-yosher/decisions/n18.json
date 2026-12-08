@@ -77,22 +77,32 @@
     2807,
     1728,
     3179
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "בדם."
+   },
+   "escalated": true
   },
   {
    "id": 6,
    "line": 19,
    "a": "שֹמָן.",
    "b": "שֹמֶן.",
-   "choice": "B",
-   "text": "שֹמֶן.",
+   "choice": "A",
+   "text": "שֹמָן.",
    "sure": false,
    "box": [
     2704,
     2931,
     3322,
     3271
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "שֹמֶן."
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -107,7 +117,12 @@
     3455,
     1728,
     3799
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "סי׳ תת״ם."
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -122,7 +137,12 @@
     4099,
     2021,
     4455
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "קטיגור"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -139,5 +159,7 @@
     4675
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.0646,
+ "escalate_tokens": 15246
 }
