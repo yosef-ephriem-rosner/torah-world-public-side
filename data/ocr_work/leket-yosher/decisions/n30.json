@@ -1,0 +1,218 @@
+{
+ "page": 30,
+ "model": "opus/medium",
+ "cost_usd": 0.1479,
+ "tokens": 26049,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 0,
+   "a": "can׳t",
+   "b": "couldn׳t",
+   "choice": "other",
+   "text": "ודלא",
+   "sure": false,
+   "box": [
+    395,
+    1047,
+    779,
+    1121
+   ]
+  },
+  {
+   "id": 2,
+   "line": 0,
+   "a": "The only strip, s01.jpg, shows",
+   "b": "s01.jpg came through as",
+   "choice": "other",
+   "text": "ועי׳ או״ח",
+   "sure": false,
+   "box": [
+    395,
+    1047,
+    779,
+    1121
+   ]
+  },
+  {
+   "id": 3,
+   "line": 0,
+   "a": "at such low resolution that",
+   "b": "shrunk to about 230×400 px, so I could only read",
+   "choice": "other",
+   "text": "סוף סי׳ תקכ״ז.",
+   "sure": false,
+   "box": [
+    371,
+    1047,
+    755,
+    1121
+   ]
+  },
+  {
+   "id": 4,
+   "line": 0,
+   "a": "body text and footnotes can׳t be read. All I can make out is the header:",
+   "b": "header line:",
+   "choice": "other",
+   "text": "שג) ודלא כשר״ת אדני פז",
+   "sure": false,
+   "box": [
+    240,
+    1047,
+    624,
+    1121
+   ]
+  },
+  {
+   "id": 5,
+   "line": 0,
+   "a": "Guessing",
+   "b": "The rest is unreadable at that size:",
+   "choice": "other",
+   "text": "ועי׳",
+   "sure": false,
+   "box": [
+    43,
+    1047,
+    427,
+    1121
+   ]
+  },
+  {
+   "id": 6,
+   "line": 0,
+   "a": "rest",
+   "b": "main text block (about 25 lines) and the footnotes (about 12 lines). I didn׳t guess at any of it. Filling the page with [?]",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    11,
+    1047,
+    395,
+    1121
+   ]
+  },
+  {
+   "id": 7,
+   "line": 0,
+   "a": "mean inventing text.",
+   "b": "just hide the real problem, which is that the input is too small.",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    0,
+    1047,
+    384,
+    1121
+   ]
+  },
+  {
+   "id": 8,
+   "line": 1,
+   "a": "narrower",
+   "b": "",
+   "choice": "other",
+   "text": "שה)",
+   "sure": false,
+   "box": [
+    341,
+    1091,
+    725,
+    1167
+   ]
+  },
+  {
+   "id": 9,
+   "line": 1,
+   "a": "strips",
+   "b": "strips, s01.jpg, s02.jpg and so on, each",
+   "choice": "other",
+   "text": "בשעת",
+   "sure": false,
+   "box": [
+    274,
+    1091,
+    658,
+    1167
+   ]
+  },
+  {
+   "id": 10,
+   "line": 1,
+   "a": "resolution",
+   "b": "scan width",
+   "choice": "other",
+   "text": "עי׳",
+   "sure": false,
+   "box": [
+    213,
+    1091,
+    597,
+    1167
+   ]
+  },
+  {
+   "id": 11,
+   "line": 1,
+   "a": "px wide),",
+   "b": "px)",
+   "choice": "other",
+   "text": "מהרי״ו",
+   "sure": false,
+   "box": [
+    158,
+    1091,
+    542,
+    1167
+   ]
+  },
+  {
+   "id": 12,
+   "line": 1,
+   "a": "4x",
+   "b": "one line of overlap. The footnote area also needs the roughly 4×",
+   "choice": "other",
+   "text": "קפ״ג.",
+   "sure": false,
+   "box": [
+    90,
+    1091,
+    474,
+    1167
+   ]
+  },
+  {
+   "id": 13,
+   "line": 1,
+   "a": "for",
+   "b": "",
+   "choice": "other",
+   "text": "שו)",
+   "sure": false,
+   "box": [
+    58,
+    1091,
+    442,
+    1167
+   ]
+  },
+  {
+   "id": 14,
+   "line": 1,
+   "a": "footnotes, and sent again.",
+   "b": "glossary calls for. Once those are in place I׳ll transcribe the page.",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    0,
+    1091,
+    384,
+    1167
+   ]
+  }
+ ]
+}
