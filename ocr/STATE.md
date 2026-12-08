@@ -3,7 +3,10 @@
 Leader session: the session that wrote this file last (see git log). Other OCR sessions report to it.
 Rules: docs/OCR_AGENT.md. Glossary: ocr/GLOSSARY.md. Tools: scripts/ocr_agent/README.md.
 
-## Workflow (adopted 2026-12-07)
+## Workflow
+CURRENT DESIGN: ocr/WORKFLOW.md (v2, 2026-12-08) - lean script-driven pipeline; it replaces the list below where they differ.
+
+### v1 (adopted 2026-12-07)
 1. One page per unit of work. Input: page image + ocr/GLOSSARY.md + last ~2 printed lines of the previous page. Nothing else.
 2. Two independent readers per page (tested best pair: Opus low + Opus medium; Sonnet medium/high scored worse).
 3. scripts/ocr_agent/dualread.py merge -> the checker (Opus high) resolves only the ⟦A‖B⟧ disputes on tight crops.
@@ -29,3 +32,6 @@ Rules: docs/OCR_AGENT.md. Glossary: ocr/GLOSSARY.md. Tools: scripts/ocr_agent/RE
 ## Open questions
 - API/batch path (item 9): user decision + key.
 - Leket Yosher is the 1904 edition (not pre-1900); public domain in the US.
+
+## Next (when the user un-pauses)
+Build list in ocr/WORKFLOW.md section 9, in a FRESH session (this leader's context is ~450k tokens: too expensive to continue).
