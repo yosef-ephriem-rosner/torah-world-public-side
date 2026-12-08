@@ -1,6 +1,6 @@
 # OCR work - state file (the leader session keeps this current; continuation sessions start here)
 
-Leader session: the session that wrote this file last (see git log). Other OCR sessions report to it.
+Leader session: session_01HZLToeW8ZdKJDyyaNy41GP ("Torah World: OCR leader v2", started 2026-12-08). Old leader session_01HZLToeocHgoimaKNZQ6dHN is retired.
 Rules: docs/OCR_AGENT.md. Glossary: ocr/GLOSSARY.md. Tools: scripts/ocr_agent/README.md.
 
 ## Workflow
