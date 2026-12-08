@@ -17,7 +17,12 @@
     1047,
     779,
     1121
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "ודלא"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -32,7 +37,12 @@
     1047,
     779,
     1121
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "ועי׳ או״ח"
+   },
+   "escalated": true
   },
   {
    "id": 3,
@@ -40,14 +50,19 @@
    "a": "at such low resolution that",
    "b": "shrunk to about 230×400 px, so I could only read",
    "choice": "other",
-   "text": "סוף סי׳ תקכ״ז.",
+   "text": "סי׳ תקכ״ז.",
    "sure": false,
    "box": [
     371,
     1047,
     755,
     1121
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "סוף סי׳ תקכ״ז."
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -55,14 +70,19 @@
    "a": "body text and footnotes can׳t be read. All I can make out is the header:",
    "b": "header line:",
    "choice": "other",
-   "text": "שג) ודלא כשר״ת אדני פז",
+   "text": "שג) ודלא כשו״ת אדני",
    "sure": false,
    "box": [
     240,
     1047,
     624,
     1121
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "שג) ודלא כשר״ת אדני פז"
+   },
+   "escalated": true
   },
   {
    "id": 5,
@@ -77,7 +97,12 @@
     1047,
     427,
     1121
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "ועי׳"
+   },
+   "escalated": true
   },
   {
    "id": 6,
@@ -92,7 +117,12 @@
     1047,
     395,
     1121
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -107,7 +137,12 @@
     1047,
     384,
     1121
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -122,7 +157,12 @@
     1091,
     725,
     1167
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "שה)"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -137,7 +177,12 @@
     1091,
     658,
     1167
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "בשעת"
+   },
+   "escalated": true
   },
   {
    "id": 10,
@@ -145,14 +190,19 @@
    "a": "resolution",
    "b": "scan width",
    "choice": "other",
-   "text": "עי׳",
+   "text": "הדבר עי׳",
    "sure": false,
    "box": [
     213,
     1091,
     597,
     1167
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "עי׳"
+   },
+   "escalated": true
   },
   {
    "id": 11,
@@ -167,7 +217,12 @@
     1091,
     542,
     1167
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "מהרי״ו"
+   },
+   "escalated": true
   },
   {
    "id": 12,
@@ -182,7 +237,12 @@
     1091,
     474,
     1167
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "קפ״ג."
+   },
+   "escalated": true
   },
   {
    "id": 13,
@@ -197,7 +257,12 @@
     1091,
     442,
     1167
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "שו)"
+   },
+   "escalated": true
   },
   {
    "id": 14,
@@ -212,7 +277,14 @@
     1091,
     384,
     1167
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "[?]"
+   },
+   "escalated": true
   }
- ]
+ ],
+ "escalate_cost_usd": 0.1002,
+ "escalate_tokens": 25997
 }
