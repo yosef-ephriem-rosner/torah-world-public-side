@@ -17,7 +17,12 @@
     1058,
     2281,
     1435
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "כתו"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -47,7 +52,12 @@
     1594,
     2191,
     1975
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "ישול"
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -62,7 +72,12 @@
     2126,
     2540,
     2509
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "וצקי״ל"
+   },
+   "escalated": true
   },
   {
    "id": 5,
@@ -77,7 +92,12 @@
     2234,
     2954,
     2617
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "והמילו"
+   },
+   "escalated": true
   },
   {
    "id": 6,
@@ -92,7 +112,12 @@
     2554,
     2956,
     2939
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "לביה"
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -107,7 +132,12 @@
     2554,
     2956,
     2939
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "לאחד"
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -122,7 +152,12 @@
     2554,
     2750,
     2939
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "ואחד"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -137,7 +172,12 @@
     2554,
     1920,
     2939
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ישילו"
+   },
+   "escalated": true
   },
   {
    "id": 10,
@@ -152,7 +192,12 @@
     2660,
     2801,
     3045
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "במרפורק:"
+   },
+   "escalated": true
   },
   {
    "id": 11,
@@ -167,22 +212,32 @@
     2660,
     2277,
     3045
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "כשהניחה"
+   },
+   "escalated": true
   },
   {
    "id": 12,
    "line": 24,
    "a": "הושט״ט",
    "b": "הושט״ם",
-   "choice": "B",
-   "text": "הושט״ם",
+   "choice": "A",
+   "text": "הושט״ט",
    "sure": false,
    "box": [
     582,
     2878,
     2502,
     3257
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "הושט״ם"
+   },
+   "escalated": true
   },
   {
    "id": 13,
@@ -257,7 +312,12 @@
     4050,
     2948,
     4479
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "גופיהו"
+   },
+   "escalated": true
   },
   {
    "id": 18,
@@ -272,7 +332,12 @@
     4050,
     1920,
     4479
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "אע״ג"
+   },
+   "escalated": true
   },
   {
    "id": 19,
@@ -287,7 +352,12 @@
     4424,
     2900,
     4749
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "וכס׳"
+   },
+   "escalated": true
   },
   {
    "id": 20,
@@ -302,7 +372,12 @@
     4514,
     1950,
     4829
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "רו״ג."
+   },
+   "escalated": true
   },
   {
    "id": 21,
@@ -317,7 +392,12 @@
     4602,
     1920,
     4929
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ס״ג."
+   },
+   "escalated": true
   },
   {
    "id": 22,
@@ -334,5 +414,7 @@
     5005
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.1429,
+ "escalate_tokens": 24240
 }
