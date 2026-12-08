@@ -1,230 +1,233 @@
 {
  "page": 32,
  "model": "opus/medium",
- "cost_usd": 0.0808,
- "tokens": 19883,
+ "cost_usd": 0.1202,
+ "tokens": 23072,
  "decisions": [
   {
    "id": 1,
-   "line": 0,
-   "a": "can׳t",
-   "b": "couldn׳t",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 3,
+   "a": "בי״ד",
+   "b": "ב״ד",
+   "choice": "A",
+   "text": "בי״ד",
+   "sure": true,
    "box": [
-    166,
-    39,
-    892,
-    432
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1631,
+    843,
+    2605,
+    1167
+   ]
   },
   {
    "id": 2,
-   "line": 0,
-   "a": "page from the strip I was given. s01.jpg is the whole page shrunk to a",
-   "b": "page. Both strips opened as",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 5,
+   "a": "בי״ד",
+   "b": "ב״ד",
+   "choice": "A",
+   "text": "בי״ד",
+   "sure": true,
    "box": [
-    166,
-    39,
-    892,
-    432
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1674,
+    1039,
+    2649,
+    1359
+   ]
   },
   {
    "id": 3,
-   "line": 0,
-   "a": "thumbnail, so",
-   "b": "thumbnails, about 300 px wide, and",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 14,
+   "a": "החולין(רסו)",
+   "b": "החולץ(רסו)",
+   "choice": "B",
+   "text": "החולץ(רסו)",
+   "sure": true,
    "box": [
-    166,
-    39,
-    892,
-    432
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    518,
+    1916,
+    1492,
+    2236
+   ]
   },
   {
    "id": 4,
-   "line": 0,
-   "a": "can׳t be made out.",
-   "b": "are too blurred to tell apart.",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 15,
+   "a": "ואזלי׳",
+   "b": "ואולי׳",
+   "choice": "B",
+   "text": "ואולי׳",
+   "sure": true,
    "box": [
-    166,
-    39,
-    892,
-    432
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1586,
+    2010,
+    2560,
+    2331
+   ]
   },
   {
    "id": 5,
-   "line": 0,
-   "a": "״יורה דעה״,",
-   "b": "**93**",
-   "choice": "other",
-   "text": "[?]",
+   "line": 15,
+   "a": "דהנהו",
+   "b": "דהגהו",
+   "choice": "B",
+   "text": "דהגהו",
    "sure": false,
    "box": [
-    166,
-    39,
-    892,
-    432
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    281,
+    2010,
+    1255,
+    2331
+   ]
   },
   {
    "id": 6,
-   "line": 0,
-   "a": "",
-   "b": "**יורה דעה**. Typing",
-   "choice": "other",
-   "text": "[?]",
+   "line": 20,
+   "a": "דומנן",
+   "b": "דזמנן",
+   "choice": "B",
+   "text": "דזמנן",
    "sure": false,
    "box": [
-    166,
-    39,
-    892,
-    432
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1087,
+    2496,
+    2061,
+    2820
+   ]
   },
   {
    "id": 7,
-   "line": 0,
-   "a": "page number 93. That׳s 20 lines or so of body text and about 8 lines of footnotes I׳d otherwise have to guess at, so I׳ve left them out.",
-   "b": "rest would mean guessing words, which the rules forbid.",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 21,
+   "a": "שבירך",
+   "b": "שבידך",
+   "choice": "B",
+   "text": "שבידך",
+   "sure": true,
    "box": [
-    166,
-    39,
-    892,
-    432
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    695,
+    2594,
+    1670,
+    2914
+   ]
   },
   {
    "id": 8,
-   "line": 1,
-   "a": "please cut",
-   "b": "re-cut the strips from the full 927×1519 page scan at its original resolution, or enlarge them about 3–4×, with more and narrower strips. The footnotes in the lower part of",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 29,
+   "a": "בתשובי׳",
+   "b": "בתשוב׳",
+   "choice": "B",
+   "text": "בתשוב׳",
+   "sure": true,
    "box": [
-    84,
-    1141,
-    132,
-    1468
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    1582,
+    3369,
+    2556,
+    3693
+   ]
   },
   {
    "id": 9,
-   "line": 1,
-   "a": "into horizontal strips at full resolution,",
-   "b": "will need",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 29,
+   "a": "תשובי׳",
+   "b": "תשוב׳",
+   "choice": "B",
+   "text": "תשוב׳",
+   "sure": true,
    "box": [
-    84,
-    1141,
-    132,
-    1468
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    960,
+    3369,
+    1935,
+    3693
+   ]
   },
   {
    "id": 10,
-   "line": 1,
-   "a": "6–8 lines per strip, and make 3–4x crops of",
-   "b": "4× crops. Then run",
-   "choice": "other",
-   "text": "[?]",
-   "sure": false,
+   "line": 29,
+   "a": "תשובי׳",
+   "b": "תשוב׳",
+   "choice": "B",
+   "text": "תשוב׳",
+   "sure": true,
    "box": [
-    84,
-    1141,
-    132,
-    1468
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    511,
+    3369,
+    1485,
+    3693
+   ]
   },
   {
    "id": 11,
-   "line": 1,
-   "a": "footnote area.",
-   "b": "page again.",
-   "choice": "other",
-   "text": "[?]",
+   "line": 33,
+   "a": "צ״ו",
+   "b": "צ״ז",
+   "choice": "B",
+   "text": "צ״ז",
    "sure": false,
    "box": [
-    84,
-    1141,
-    132,
-    1468
-   ],
-   "first": {
-    "choice": "other",
-    "text": "[?]"
-   },
-   "escalated": true
+    848,
+    3869,
+    1822,
+    4143
+   ]
+  },
+  {
+   "id": 12,
+   "line": 34,
+   "a": "י״א[העלת",
+   "b": "י״א[העלה",
+   "choice": "A",
+   "text": "י״א[העלת",
+   "sure": true,
+   "box": [
+    326,
+    3964,
+    1300,
+    4219
+   ]
+  },
+  {
+   "id": 13,
+   "line": 36,
+   "a": "ה״ה.",
+   "b": "ה״ח.",
+   "choice": "A",
+   "text": "ה״ה.",
+   "sure": false,
+   "box": [
+    674,
+    4112,
+    1648,
+    4382
+   ]
+  },
+  {
+   "id": 14,
+   "line": 42,
+   "a": "ג״א בכמת",
+   "b": "נ״א בכמה",
+   "choice": "other",
+   "text": "ג״א בכמה",
+   "sure": false,
+   "box": [
+    1845,
+    4616,
+    2819,
+    4795
+   ]
+  },
+  {
+   "id": 15,
+   "line": 42,
+   "a": "תיו״ד",
+   "b": "יו״ד",
+   "choice": "other",
+   "text": "חיו״ד",
+   "sure": true,
+   "box": [
+    1201,
+    4616,
+    2176,
+    4795
+   ]
   }
- ],
- "escalate_cost_usd": 0.0442,
- "escalate_tokens": 20097
+ ]
 }
