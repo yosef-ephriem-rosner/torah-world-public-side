@@ -164,9 +164,9 @@
   },
   "32": {
    "state": "decided",
-   "cost_usd": 0.1976,
-   "tokens": 63333,
-   "readA_cost": 0.034,
+   "cost_usd": 0.2936,
+   "tokens": 80636,
+   "readA_cost": 0.096,
    "readB_cost": 0.0386,
    "disputes": 11,
    "words": 157,
