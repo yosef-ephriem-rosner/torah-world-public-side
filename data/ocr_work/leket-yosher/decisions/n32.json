@@ -1,0 +1,173 @@
+{
+ "page": 32,
+ "model": "opus/medium",
+ "cost_usd": 0.0808,
+ "tokens": 19883,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 0,
+   "a": "can׳t",
+   "b": "couldn׳t",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    39,
+    892,
+    432
+   ]
+  },
+  {
+   "id": 2,
+   "line": 0,
+   "a": "page from the strip I was given. s01.jpg is the whole page shrunk to a",
+   "b": "page. Both strips opened as",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    39,
+    892,
+    432
+   ]
+  },
+  {
+   "id": 3,
+   "line": 0,
+   "a": "thumbnail, so",
+   "b": "thumbnails, about 300 px wide, and",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    39,
+    892,
+    432
+   ]
+  },
+  {
+   "id": 4,
+   "line": 0,
+   "a": "can׳t be made out.",
+   "b": "are too blurred to tell apart.",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    39,
+    892,
+    432
+   ]
+  },
+  {
+   "id": 5,
+   "line": 0,
+   "a": "״יורה דעה״,",
+   "b": "**93**",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    39,
+    892,
+    432
+   ]
+  },
+  {
+   "id": 6,
+   "line": 0,
+   "a": "",
+   "b": "**יורה דעה**. Typing",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    39,
+    892,
+    432
+   ]
+  },
+  {
+   "id": 7,
+   "line": 0,
+   "a": "page number 93. That׳s 20 lines or so of body text and about 8 lines of footnotes I׳d otherwise have to guess at, so I׳ve left them out.",
+   "b": "rest would mean guessing words, which the rules forbid.",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    39,
+    892,
+    432
+   ]
+  },
+  {
+   "id": 8,
+   "line": 1,
+   "a": "please cut",
+   "b": "re-cut the strips from the full 927×1519 page scan at its original resolution, or enlarge them about 3–4×, with more and narrower strips. The footnotes in the lower part of",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    84,
+    1141,
+    132,
+    1468
+   ]
+  },
+  {
+   "id": 9,
+   "line": 1,
+   "a": "into horizontal strips at full resolution,",
+   "b": "will need",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    84,
+    1141,
+    132,
+    1468
+   ]
+  },
+  {
+   "id": 10,
+   "line": 1,
+   "a": "6–8 lines per strip, and make 3–4x crops of",
+   "b": "4× crops. Then run",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    84,
+    1141,
+    132,
+    1468
+   ]
+  },
+  {
+   "id": 11,
+   "line": 1,
+   "a": "footnote area.",
+   "b": "page again.",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    84,
+    1141,
+    132,
+    1468
+   ]
+  }
+ ]
+}
