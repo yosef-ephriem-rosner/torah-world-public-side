@@ -132,10 +132,11 @@
    "readB_cost": 0.0237
   },
   "31": {
-   "state": "readA",
-   "cost_usd": 0.0345,
-   "tokens": 11503,
-   "readA_cost": 0.0345
+   "state": "readB",
+   "cost_usd": 0.0755,
+   "tokens": 23443,
+   "readA_cost": 0.0345,
+   "readB_cost": 0.041
   },
   "32": {
    "state": "readA",
