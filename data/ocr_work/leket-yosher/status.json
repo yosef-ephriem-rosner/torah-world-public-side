@@ -111,14 +111,16 @@
    "escalate_cost": 0.0982
   },
   "28": {
-   "state": "merged",
-   "cost_usd": 0.1661,
-   "tokens": 31347,
+   "state": "decided",
+   "cost_usd": 0.2615,
+   "tokens": 50400,
    "readA_cost": 0.0738,
    "readB_cost": 0.0923,
    "disputes": 9,
    "words": 310,
-   "dispute_rate": 0.029
+   "dispute_rate": 0.029,
+   "decide_cost": 0.0954,
+   "unsure": 6
   },
   "29": {
    "state": "merged",
