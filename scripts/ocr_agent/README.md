@@ -27,3 +27,11 @@ data/ocr_work/<slug>/ keeps pages/, meta, spec, map so the work can continue in 
   ascending, the order decides; a lone ambiguous number is typed as it looks. Those pages are rated 0.84-0.86.
 - `lines.py <img> [outprefix i,j]` - finds printed lines by ink projection; lists them, or crops the listed ones (for checking disputed words).
 - `dualread.py merge|log` - two-reader workflow (see ocr/STATE.md and docs/OCR_AGENT.md).
+
+## v2 tools (2026-12-08, leader session_01HZLToeW8ZdKJDyyaNy41GP) - driven by ocr/run.py
+- `snippets.py merged.txt page.jpg djvu.xml k outdir` - crops every ⟦A‖B⟧ dispute (row +-1 row, ~1000 px wide, letters ~30 px)
+  onto numbered sheets <= 1.15 MP + snippets.json. Rows/words by ink projection (column-aware), aligned to text lines by word counts.
+- `splitpos.py bookdir djvu.xml imgdir k [--write]` - places |SPLIT| from map.json using the djvu line's position on the scan.
+- `consistency.py bookdir` - book-level rare-word / confusable-letter and number-order check (errors both readers share).
+- `train_export.py slug` - data/ocr_train/<slug>.lines.jsonl (line boxes), .readers.jsonl, gold/<slug>.jsonl.
+- `ocr/run.py` - job runner: init/prep/readA/readB/merge/decide/escalate/final/status, `--push` saves after every page.
