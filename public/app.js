@@ -80,7 +80,7 @@ const ALIAS = { shemos: 'tanakh-exodus', mishnah: 'mishnah-berakhot', gemara: 'b
 const WHO_ORDER = ['Rashi', 'Tosafot', 'Onkelos', 'Ibn Ezra', 'Ramban', 'Rashbam', 'Sforno', 'Or HaChaim', 'Bartenura', 'Rambam', 'Tosafot Yom Tov', 'Ikar Tosafot Yom Tov', 'Rashba', 'Ritva', 'Meiri'];
 const whoRank = x => { const i = WHO_ORDER.indexOf(x); return i < 0 ? 100 : i; };
 const whoSort = (a, b) => whoRank(a) - whoRank(b) || a.localeCompare(b);
-const HEWHO = { Rashi: 'רש״י', Onkelos: 'אונקלוס', 'Ibn Ezra': 'אבן עזרא', Ramban: 'רמב״ן', Rashbam: 'רשב״ם', Sforno: 'ספורנו', 'Or HaChaim': 'אור החיים', Bartenura: 'ברטנורא', Rambam: 'רמב״ם', 'Tosafot Yom Tov': 'תוספות יום טוב', 'Ikar Tosafot Yom Tov': 'עיקר תוספות יום טוב', Tosafot: 'תוספות', Rashba: 'רשב״א', Ritva: 'ריטב״א', Meiri: 'מאירי' };
+const HEWHO = { Rashi: 'רש״י', Onkelos: 'אונקלוס', 'Ibn Ezra': 'אבן עזרא', Ramban: 'רמב״ן', Rashbam: 'רשב״ם', Sforno: 'ספורנו', 'Or HaChaim': 'אור החיים', Bartenura: 'ברטנורא', Rambam: 'רמב״ם', 'Tosafot Yom Tov': 'תוספות יום טוב', 'Ikar Tosafot Yom Tov': 'עיקר תוספות יום טוב', Tosafot: 'תוספות', Rashba: 'רשב״א', Ritva: 'ריטב״א', Meiri: 'מאירי', "Ba'al HaTurim": 'בעל הטורים', "Kitzur Ba'al HaTurim": 'קיצור בעל הטורים', 'Kli Yakar': 'כלי יקר', 'Haamek Davar': 'העמק דבר', 'Harchev Davar': 'הרחב דבר', "Da'at Zekenim": 'דעת זקנים', Malbim: 'מלבי״ם', Radak: 'רד״ק', Shadal: 'שד״ל', 'Saadia Gaon': 'רס״ג', 'Targum Jonathan': 'תרגום יונתן', Boaz: 'בועז', 'Hon Ashir': 'הון עשיר', 'Lechem Shamayim': 'לחם שמים', 'Melekhet Shelomoh': 'מלאכת שלמה', 'Mishnat Eretz Yisrael': 'משנת ארץ ישראל', 'Tiferet Yisrael': 'תפארת ישראל' };
 const LEVELS = { student: 'Student', working_man: 'Working man (baal habayis)', avreich: 'Avreich / kollel', talmid_chacham: 'Talmid chacham', rav: 'Rav / posek', rosh_yeshiva: 'Rosh yeshiva' };
 const PROS = ['avreich', 'rav', 'talmid_chacham', 'rosh_yeshiva'];
 const optLabel = (W, s) => lang === 'he' ? W.label(s) : `${W.lab2(s)} (${RLI}${W.label(s)}${PDI})`;
@@ -784,7 +784,7 @@ function renderSide() {
   $$('.tabs button', side).forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderSide(); });
   const tb = $('#tb', side);
   if (S.tab === 'commentary') {
-    if (hasCl) { const nb = h(`<div class="clbanner"><span>Mefarshim on this phrase: <b class="he">${esc(clText)}</b>${cmAll.length > cm.length ? ` · ${cmAll.length - cm.length} more on other parts of this ${t('seg').toLowerCase()}` : ''}</span> <button class="ghost sm" id="allcl">Whole ${esc(t('seg').toLowerCase())}</button></div>`); tb.append(nb); $('#allcl', nb).onclick = () => { S.selCl = null; $$('.w.clsel').forEach(x => x.classList.remove('clsel')); renderSide(); }; }
+    if (hasCl) { const nb = h(`<div class="clbanner"><span>Mefarshim on this phrase: <b class="he">${esc(clText)}</b>${cmAll.length > cm.length ? (lang === 'he' ? ` · ${cmAll.length - cm.length} נוספים בחלקים אחרים` : ` · ${cmAll.length - cm.length} more on other parts of this ${t('seg').toLowerCase()}`) : ''}</span> <button class="ghost sm" id="allcl">${lang === 'he' ? 'כל ה' + esc(t('seg')) : 'Whole ' + esc(t('seg').toLowerCase())}</button></div>`); tb.append(nb); $('#allcl', nb).onclick = () => { S.selCl = null; $$('.w.clsel').forEach(x => x.classList.remove('clsel')); renderSide(); }; }
     if (!cm.length) tb.insertAdjacentHTML('beforeend', '<p class="mut">No imported commentary on this segment.</p>');
     const by = {}; cm.forEach(c => (by[c.who] = by[c.who] || []).push(c));
     const whos = Object.keys(by).sort(whoSort);
