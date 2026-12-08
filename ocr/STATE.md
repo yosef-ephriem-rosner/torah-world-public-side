@@ -36,7 +36,16 @@ Done 2026-12-08: n13-n22 final (decider), n23-n27 from v1 checker; sections 0006
 n28-n32 read+decided+escalated by v2 (full pipeline ~$0.36-0.57/page clean, 69-90k tokens) - NOT yet final/assembled
 (sections 0021+ also need pages after n32). Spot check of 10 decisions: 7 right, 1 wrong (n19 #10 "1)" is printed "ו)"),
 2 undecidable from the scan.
-Next (needs user's go): run whole books; decide on API backend; consider dropping escalation (changed 24 of 101).
+n28-n32 final (pages/) too; not yet assembled (section 0021 = n28-n30 pre, see spec.json).
+
+## Decisions 2026-12-08 (user: "do whatever you think")
+- Whole books: GO. Use the SUBSCRIPTION (claude -p, cli backend) - user: within the weekly/5-hour limits it is far
+  cheaper than the API. No API backend unless the limits make the work too slow (ask first).
+- No Opus-high escalation: `run.py <slug> auto <pages> --push` (prep, readA, readB, merge, decide, final per page).
+- On a usage limit the runner exits with code 3: schedule a wake-up (send_later) after the reset; never wait in a loop.
+- Never commit by hand while a runner is active (same checkout); the runner pulls with --autostash.
+- Assemble + push sections as their pages become final (splitpos.py --write first), dispatch import every ~5 sections.
+- Open improvements: dualread splits a moved word into two disputes; look for a higher-resolution Leket Yosher scan.
 
 ## Progress
 | Book | slug | Status |
