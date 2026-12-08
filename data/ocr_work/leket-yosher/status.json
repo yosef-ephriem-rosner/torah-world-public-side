@@ -135,9 +135,10 @@
    "readA_cost": 0.0345
   },
   "32": {
-   "state": "prepped",
-   "cost_usd": 0.0,
-   "tokens": 0
+   "state": "readA",
+   "cost_usd": 0.034,
+   "tokens": 11505,
+   "readA_cost": 0.034
   }
  },
  "archive_id": "seferleetyosher00socgoog",
