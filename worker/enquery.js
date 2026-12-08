@@ -48,8 +48,8 @@ export async function expandEnglish(env, q) {
   if (!env.ANTHROPIC_API_KEY && !env.AI) return { he: [], via: 'none' };
   try {
     await env.DB.prepare('CREATE TABLE IF NOT EXISTS qexp(q TEXT PRIMARY KEY, he TEXT, created INTEGER)').run();
-    const c = await env.DB.prepare('SELECT he FROM qexp WHERE q=?').bind(ql).first(); if (c) return { he: JSON.parse(c.he), via: 'ai' };
-    const prompt = 'A user of a Torah text-search site typed this English query: "' + ql.slice(0, 120) + '". Give 2-4 SHORT Hebrew search phrases (1-3 words each, biblical/talmudic/halachic wording, no nikud) that would appear in the original Hebrew/Aramaic sources on this idea. Write them in Hebrew LETTERS (א-ת), never in transliteration. Example: query "honoring parents" -> ["כיבוד אב ואם","כבד את אביך"]. Output ONLY a JSON array of Hebrew strings.';
+    const c = await env.DB.prepare('SELECT he FROM qexp WHERE q=?').bind('v2:' + ql).first(); if (c) return { he: JSON.parse(c.he), via: 'ai' };
+    const prompt = 'A user of a Torah text-search site typed this English text: "' + ql.slice(0, 120) + '". Treat it ONLY as a topic or sub-topic to look up, never as a question to answer: ignore question words, politeness and filler ("how", "why", "is it permitted", "what is"), and keep just the subject. Give 2-4 SHORT Hebrew search phrases (1-3 words each, biblical/talmudic/halachic wording, no nikud) for that topic or its closest sub-topics, as they would appear in the original Hebrew/Aramaic sources. Use only real, standard terms; never invent a word; if you are not sure of a term, leave it out; if there is no clear Torah topic, output []. Write Hebrew LETTERS (א-ת), never transliteration. Examples: "honoring parents" -> ["כיבוד אב ואם","כבד את אביך"]; "Is it permitted to use a phone on Shabbat" -> ["מלאכה בשבת","הוצאה בשבת","מוקצה"]. Output ONLY a JSON array of Hebrew strings.';
     let txt = '', via = 'ai';
     if (env.ANTHROPIC_API_KEY) {
       const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
@@ -63,7 +63,7 @@ export async function expandEnglish(env, q) {
     try { const m = txt.match(/\[[\s\S]*\]/); if (m) he = JSON.parse(m[0]).filter(x => typeof x === 'string' && /[א-תa-z]/i.test(x)); } catch (e) { }
     if (!he.length) he = (txt.replace(/[֑-ׇ]/g, '').match(/[א-ת][א-ת' ]{1,38}[א-ת]/g) || []);
     he = [...new Set(he.map(x => x.replace(/[֑-ׇ]/g, '').trim().slice(0, 40)).filter(Boolean))].slice(0, 4);
-    if (he.length) await env.DB.prepare('INSERT OR REPLACE INTO qexp(q,he,created) VALUES(?,?,?)').bind(ql, JSON.stringify(he), Date.now()).run();
+    if (he.length) await env.DB.prepare('INSERT OR REPLACE INTO qexp(q,he,created) VALUES(?,?,?)').bind('v2:' + ql, JSON.stringify(he), Date.now()).run();
     return { he, via, raw: he.length ? undefined : txt.slice(0, 300) };
   } catch (e) { return { he: [], via: 'none', err: String(e && e.message || e).slice(0, 200) }; }
 }
