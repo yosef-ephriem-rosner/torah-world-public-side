@@ -13,7 +13,8 @@ def djvu_line_box(xml, k, a):
     obj = re.findall(r'<OBJECT.*?</OBJECT>', X, re.S)[k]
     ln = re.findall(r'<LINE>(.*?)</LINE>', obj, re.S)[a]
     B = [tuple(map(int, m.groups())) for m in re.finditer(r'<WORD coords="(\d+),(\d+),(\d+),(\d+)', ln)]
-    return min(b[0] for b in B), min(b[3] for b in B), max(b[2] for b in B), max(b[1] for b in B)
+    w = int(re.search(r'<OBJECT[^>]*width="(\d+)"', obj).group(1))  # djvu page width (scan px)
+    return min(b[0] for b in B), min(b[3] for b in B), max(b[2] for b in B), max(b[1] for b in B), w
 
 def main(d, xml, imgdir, k, write=False):
     M = json.load(open(os.path.join(d, 'map.json')))
@@ -25,7 +26,9 @@ def main(d, xml, imgdir, k, write=False):
     am = SN.align(rows, L)
     idx = []
     for a in starts:
-        x0, y0, x1, y1 = djvu_line_box(xml, k, a); cy = (y0 + y1) / 2; cx = (x0 + x1) / 2
+        x0, y0, x1, y1, w = djvu_line_box(xml, k, a)
+        f = Image.open(os.path.join(imgdir, f'n{k}.jpg')).size[0] / w  # image may be enlarged (run.py prep: 927 -> 3360 px)
+        x0, y0, x1, y1 = x0 * f, y0 * f, x1 * f, y1 * f; cy = (y0 + y1) / 2; cx = (x0 + x1) / 2
         def dist(r):
             R = rows[r]; ry0 = min(b[1] for b in R); ry1 = max(b[3] for b in R); rx0 = min(b[0] for b in R); rx1 = max(b[2] for b in R)
             return (0 if ry0 <= cy <= ry1 else min(abs(cy - ry0), abs(cy - ry1))) + (0 if rx0 - 50 <= cx <= rx1 + 50 else 5000)

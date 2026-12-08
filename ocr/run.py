@@ -61,7 +61,7 @@ def pages_arg(s):
 
 def git_save(slug, msg):
     att = ('\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
-           'Claude-Session: https://claude.ai/code/session_01HZLToeW8ZdKJDyyaNy41GP')
+           'Claude-Session: https://claude.ai/code/session_01HZLTohfF5XkfjJVBinA1oC')
     subprocess.run(['git', '-C', REPO, 'add', W(slug)], check=True)
     if subprocess.run(['git', '-C', REPO, 'diff', '--cached', '--quiet']).returncode == 0: return
     subprocess.run(['git', '-C', REPO, 'commit', '-q', '-m', msg + att], check=True)

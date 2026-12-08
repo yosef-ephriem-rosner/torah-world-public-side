@@ -1,6 +1,7 @@
 # OCR work - state file (the leader session keeps this current; continuation sessions start here)
 
-Leader session: session_01HZLToeW8ZdKJDyyaNy41GP ("Torah World: OCR leader v2", started 2026-12-08). Old leader session_01HZLToeocHgoimaKNZQ6dHN is retired.
+Leader session: session_01HZLTohfF5XkfjJVBinA1oC ("OCR leader v3", started 2026-12-08). Retired: session_01HZLToeW8ZdKJDyyaNy41GP (v2), session_01HZLToeocHgoimaKNZQ6dHN (v1).
+Leader commits while a runner is active: use a separate git worktree (never the runner checkout).
 Rules: docs/OCR_AGENT.md. Glossary: ocr/GLOSSARY.md. Tools: scripts/ocr_agent/README.md.
 
 ## Workflow
@@ -46,6 +47,12 @@ n28-n32 final (pages/) too; not yet assembled (section 0021 = n28-n30 pre, see s
 - Never commit by hand while a runner is active (same checkout); the runner pulls with --autostash.
 - Assemble + push sections as their pages become final (splitpos.py --write first), dispatch import every ~5 sections.
 - Open improvements: dualread splits a moved word into two disputes; look for a higher-resolution Leket Yosher scan.
+
+## v3 log (leader session_01HZLTohfF5XkfjJVBinA1oC)
+- Fixed: snippets.rows_from_ink treated black scan borders as ink (n30: 1 row instead of 49) -> decider snippets and
+  splitpos were wrong on such pages; borders are now blanked. splitpos scales djvu coords to the enlarged image.
+- Section 0021 assembled (split n30 before "ח״ב סי׳ כ״ו דבמקום"). Leket Yosher has 366 scan pages (n0-n365), 152 sections.
+- Runner: `python3 ocr/run.py leket-yosher auto 33-365 --push` started.
 
 ## Progress
 | Book | slug | Status |

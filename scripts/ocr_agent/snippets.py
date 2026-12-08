@@ -50,6 +50,10 @@ def rows_from_ink(img, s=2):
     g = img.convert('L'); w, h = g.size
     sm = g.resize((w // s, h // s)); W, H = sm.size; px = sm.load()
     B = [[1 if px[x, y] < 140 else 0 for x in range(W)] for y in range(H)]
+    # black scan borders (solid dark columns/rows, e.g. Leket Yosher n30) are not ink: blank them
+    for x in [x for x in range(W) if sum(B[y][x] for y in range(H)) > H * .5]:
+        for y in range(H): B[y][x] = 0
+    for y in [y for y in range(H) if sum(B[y]) > W * .5]: B[y] = [0] * W
     def bands(x0, x1, y0, y1):
         ink = [sum(B[y][x0:x1]) for y in range(y0, y1)]
         thr = max(1, (x1 - x0) * .003); out = []; y = 0
