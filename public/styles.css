@@ -423,3 +423,5 @@ footer#foot .brand{color:#f6e08f;font:700 24px/1 "Frank Ruhl Libre",serif;text-d
 @media(max-width:480px){header#top{padding-inline:8px}header#top .brand{font-size:15px;gap:5px}header#top .brand .logo{width:22px;height:22px}header#top .right{gap:4px}header#top .right button.icon{width:32px;height:32px}#lang.langseg span{padding:4px 7px;font-size:12px}header#top #who button{padding:5px 8px;font-size:12px}}
 /* Hebrew UI: the small "Torah World" next to the logo is translated to the same Hebrew name - hide the duplicate */
 html[lang=he] .brand small{display:none!important}
+/* Hebrew UI, topic cards: the English description is its own block so it does not wrap in the middle of the RTL line */
+html[lang=he] .tp-sub [lang=en]{display:block;text-align:right}
