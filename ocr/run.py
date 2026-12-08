@@ -9,6 +9,8 @@
   python3 ocr/run.py <slug> decide  <pages>   snippets + ONE decider call per page (Opus medium) -> decisions/n<k>.json
   python3 ocr/run.py <slug> escalate <pages>  snippets with sure=false -> Opus high, snippet only
   python3 ocr/run.py <slug> final   <pages>   apply decisions -> pages/n<k>.txt, disputes log, pages_meta quality
+  python3 ocr/run.py <slug> auto    <pages>   per page: prep, readA, readB, merge, decide, final (no escalation;
+                                              decided 2026-12-08: the Opus-high recheck changed 28 of 140 spots for ~20% cost)
   python3 ocr/run.py <slug> status            table of page states and cost
 Options: --push (commit + push after every page: the SAVE-AFTER-EVERY-PAGE rule), --backend cli|api (api: to build).
 <pages>: "13-22" or "13,15,17".
@@ -272,6 +274,17 @@ def main():
             elif cmd == 'decide': decide(slug, st, k, backend)
             elif cmd == 'escalate': decide(slug, st, k, backend, escalate=True)
             elif cmd == 'final': final(slug, st, k)
+            elif cmd == 'auto':
+                done = st['pages'].get(str(k), {}).get('state', 'todo')
+                for stage, need in (('prep', 'prepped'), ('readA', 'readA'), ('readB', 'readB'), ('merge', 'merged'),
+                                    ('decide', 'decided'), ('final', 'final')):
+                    if ORDER.index(done) >= ORDER.index(need): continue
+                    if stage == 'prep': prep(slug, st, k)
+                    elif stage in ('readA', 'readB'): read(slug, st, k, stage, backend)
+                    elif stage == 'merge': merge(slug, st, k)
+                    elif stage == 'decide': decide(slug, st, k, backend)
+                    else: final(slug, st, k)
+                    save_status(slug, st)
             else: raise SystemExit(__doc__)
         except UsageLimit as e:
             save_status(slug, st); print('USAGE LIMIT - stopped cleanly at page', k, ':', str(e)[:200]); sys.exit(3)

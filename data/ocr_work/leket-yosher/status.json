@@ -121,7 +121,7 @@
    "quality": 0.941
   },
   "28": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.3605,
    "tokens": 69089,
    "readA_cost": 0.0738,
@@ -131,10 +131,11 @@
    "dispute_rate": 0.029,
    "decide_cost": 0.0954,
    "unsure": 3,
-   "escalate_cost": 0.099
+   "escalate_cost": 0.099,
+   "quality": 0.951
   },
   "29": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.5655,
    "tokens": 89273,
    "readA_cost": 0.1186,
@@ -144,10 +145,11 @@
    "dispute_rate": 0.037,
    "decide_cost": 0.1416,
    "unsure": 16,
-   "escalate_cost": 0.1429
+   "escalate_cost": 0.1429,
+   "quality": 0.917
   },
   "30": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.771,
    "tokens": 155807,
    "readA_cost": 0.0851,
@@ -157,10 +159,11 @@
    "dispute_rate": 0.03,
    "decide_cost": 0.142,
    "unsure": 3,
-   "escalate_cost": 0.0961
+   "escalate_cost": 0.0961,
+   "quality": 0.96
   },
   "31": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.5464,
    "tokens": 126024,
    "readA_cost": 0.0862,
@@ -170,10 +173,11 @@
    "dispute_rate": 0.026,
    "decide_cost": 0.1254,
    "unsure": 4,
-   "escalate_cost": 0.0859
+   "escalate_cost": 0.0859,
+   "quality": 0.956
   },
   "32": {
-   "state": "decided",
+   "state": "final",
    "cost_usd": 0.6113,
    "tokens": 139260,
    "readA_cost": 0.096,
@@ -183,7 +187,8 @@
    "dispute_rate": 0.025,
    "decide_cost": 0.1202,
    "unsure": 4,
-   "escalate_cost": 0.0759
+   "escalate_cost": 0.0759,
+   "quality": 0.957
   }
  },
  "archive_id": "seferleetyosher00socgoog",
