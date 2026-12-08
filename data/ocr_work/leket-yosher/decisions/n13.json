@@ -17,7 +17,12 @@
     716,
     2678,
     1008
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "183."
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -32,7 +37,12 @@
     906,
     2866,
     1290
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "38"
+   },
+   "escalated": true
   },
   {
    "id": 3,
@@ -47,7 +57,12 @@
     1250,
     2900,
     1572
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "פרויזי."
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -62,7 +77,12 @@
     1628,
     2904,
     1940
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "לעביל"
+   },
+   "escalated": true
   },
   {
    "id": 5,
@@ -107,7 +127,12 @@
     2896,
     2900,
     3206
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "מהר״י"
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -116,13 +141,18 @@
    "b": "קלחנר.",
    "choice": "B",
    "text": "קלחנר.",
-   "sure": false,
+   "sure": true,
    "box": [
     1656,
     2998,
     2900,
     3278
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "קלחנר."
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -137,7 +167,12 @@
     4102,
     2898,
     4428
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "תנוכה"
+   },
+   "escalated": true
   },
   {
    "id": 10,
@@ -152,7 +187,12 @@
     4618,
     2894,
     4886
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "נחמית"
+   },
+   "escalated": true
   },
   {
    "id": 11,
@@ -161,13 +201,18 @@
    "b": "סרנזין,",
    "choice": "B",
    "text": "סרנזין,",
-   "sure": false,
+   "sure": true,
    "box": [
     868,
     750,
     1624,
     1016
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "סרנזין,"
+   },
+   "escalated": true
   },
   {
    "id": 12,
@@ -182,7 +227,12 @@
     1258,
     1622,
     1562
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "[בפוזנא]."
+   },
+   "escalated": true
   },
   {
    "id": 13,
@@ -197,7 +247,12 @@
     1608,
     1624,
     1988
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "18"
+   },
+   "escalated": true
   },
   {
    "id": 14,
@@ -272,7 +327,12 @@
     3188,
     1618,
     3490
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "87 שונדיל,"
+   },
+   "escalated": true
   },
   {
    "id": 19,
@@ -289,5 +349,7 @@
     4978
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.1037,
+ "escalate_tokens": 19223
 }
