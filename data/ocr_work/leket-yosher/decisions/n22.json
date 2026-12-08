@@ -9,15 +9,20 @@
    "line": 2,
    "a": "הפייט",
    "b": "הפיט",
-   "choice": "A",
-   "text": "הפייט",
-   "sure": false,
+   "choice": "B",
+   "text": "הפיט",
+   "sure": true,
    "box": [
     904,
     524,
     2824,
     863
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "הפייט"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -32,7 +37,12 @@
     700,
     2628,
     1079
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "הכו״ס"
+   },
+   "escalated": true
   },
   {
    "id": 3,
@@ -47,22 +57,32 @@
     700,
     2628,
     1079
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "לי״ו]"
+   },
+   "escalated": true
   },
   {
    "id": 4,
    "line": 9,
    "a": "מהחדיל״ין]",
    "b": "מהחדיל״ו]",
-   "choice": "A",
-   "text": "מהחדיל״ין]",
+   "choice": "B",
+   "text": "מהחדיל״ו]",
    "sure": false,
    "box": [
     676,
     1244,
     2620,
     1623
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "מהחדיל״ין]"
+   },
+   "escalated": true
   },
   {
    "id": 5,
@@ -122,7 +142,12 @@
     2312,
     2550,
     2691
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "יורא"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -167,7 +192,12 @@
     3166,
     2109,
     3565
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "הנכון"
+   },
+   "escalated": true
   },
   {
    "id": 12,
@@ -182,7 +212,12 @@
     3598,
     3256,
     4069
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "ספ״ין"
+   },
+   "escalated": true
   },
   {
    "id": 13,
@@ -191,13 +226,18 @@
    "b": "ז׳",
    "choice": "B",
    "text": "ז׳",
-   "sure": false,
+   "sure": true,
    "box": [
     0,
     4350,
     1920,
     4787
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ז׳"
+   },
+   "escalated": true
   },
   {
    "id": 14,
@@ -259,5 +299,7 @@
     5179
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.0982,
+ "escalate_tokens": 18934
 }
