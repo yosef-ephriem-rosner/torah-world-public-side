@@ -425,3 +425,5 @@ footer#foot .brand{color:#f6e08f;font:700 24px/1 "Frank Ruhl Libre",serif;text-d
 html[lang=he] .brand small{display:none!important}
 /* Hebrew UI, topic cards: the English description is its own block so it does not wrap in the middle of the RTL line */
 html[lang=he] .tp-sub [lang=en]{display:block;text-align:right}
+/* the "/" key hint in the hero was light text on a light key (looked like an empty box) */
+.hero kbd{color:var(--ink)}
