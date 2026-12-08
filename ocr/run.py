@@ -104,6 +104,10 @@ def prep(slug, st, k):
         url = f"https://archive.org/download/{st['archive_id']}/page/n{k}_w2400.jpg"
         req = urllib.request.Request(url, headers={'user-agent': 'TorahWorldBot/1.0'})
         open(fp, 'wb').write(urllib.request.urlopen(req, timeout=180).read())
+    from PIL import Image
+    im = Image.open(fp)
+    if im.size[0] < 2000:  # archive.org serves some pages only at scan size (e.g. 927 px): enlarge like its 3360 px pages
+        im.convert('L').resize((3360, int(im.size[1] * 3360 / im.size[0])), Image.LANCZOS).save(fp, quality=92)
     xml = C(slug, 'djvu.xml')
     if not os.path.exists(xml):
         try:
@@ -147,6 +151,9 @@ def read(slug, st, k, which, backend):
     p = p.replace('{BOOK}', st['book']).replace('{PAGE}', str(k)).replace('{STRIPS}', ', '.join(names)) \
          .replace('{GLOSSARY}', glossary(slug)).replace('{PREV}', prev or '(none)')
     txt, cost, tok, _ = call(backend, p, d, model, effort, max_turns=3)
+    heb = [l for l in txt.split('\n') if re.search(r'[\u05d0-\u05ea]{2}', l) and '[?]' not in l]
+    if len(heb) < 3 or re.search(r"can't transcribe|couldn't transcribe|cannot transcribe", txt, re.I):
+        raise RuntimeError('reader returned no usable text (image problem?): ' + txt[:150].replace('\n', ' '))
     sub = 'readerA' if which == 'readA' else 'readerB'
     os.makedirs(W(slug, sub), exist_ok=True)
     open(W(slug, sub, f'n{k}.txt'), 'w', encoding='utf-8').write(txt.strip() + '\n')

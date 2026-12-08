@@ -21,6 +21,20 @@ CURRENT DESIGN: ocr/WORKFLOW.md (v2, 2026-12-08) - lean script-driven pipeline; 
 9. Planned: run readers through the Anthropic API from a script (prompt caching on glossary/instructions, Batch API at 50% off,
    no chat usage limit). Needs the user's decision and an ANTHROPIC_API_KEY (via request_credential) - OPEN QUESTION.
 
+## v2 status (2026-12-08)
+Built: ocr/run.py (cli backend, status.json queue, --push saves every page), ocr/prompts/{read,decide}.txt,
+scripts/ocr_agent/{snippets,consistency,train_export,splitpos}.py. API backend NOT built (needs user's key + decision).
+Measured (Leket Yosher, list prices, plan usage via claude -p):
+- decide+escalate only, n13-n22: $2.07 for 10 pages ($0.13-0.30/page, 31-48k tokens); 148 disputes, 101 escalated,
+  24 changed by Opus high, 85 still "unsure" (mostly ג/נ identical in the bold font + 927 px scan: real ambiguity).
+- full v2 pipeline n28-n29: $0.36 and $0.57 per page (69k / 89k tokens). n30-n32: first run wasted (bug: 927 px images
+  -> thumbnails; fixed in prep: upscale to 3360 px; readers correctly refused to guess).
+- Tesseract 5 heb on n23-n27: 38-57% words wrong vs checked text (Opus low 2.4-6%, Opus medium 1.7-2.7%): useless here.
+Known issues: run.py runner and manual commits in the same checkout collide (don't commit by hand while a run is active);
+dualread splits a moved word into two disputes (e.g. "110"/"" + ""/"110"); decider "sure" flag over-fires on this scan.
+Next: run final + splitpos --write for n13-n22 (pages/), assemble sections 0006-0020, dispatch import. Await user's go
+for whole books and the API-key decision.
+
 ## Progress
 | Book | slug | Status |
 |---|---|---|
