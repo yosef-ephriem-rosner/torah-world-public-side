@@ -17,7 +17,12 @@
     356,
     2034,
     634
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "113"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -32,22 +37,32 @@
     356,
     3080,
     766
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": ""
+   },
+   "escalated": true
   },
   {
    "id": 3,
    "line": 2,
    "a": "ע״ם",
    "b": "ע״ס",
-   "choice": "B",
-   "text": "ע״ס",
-   "sure": false,
+   "choice": "A",
+   "text": "ע״ם",
+   "sure": true,
    "box": [
     1983,
     553,
     3076,
     849
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ע״ס"
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -69,30 +84,40 @@
    "line": 10,
    "a": "לממטיר",
    "b": "למפטיר",
-   "choice": "B",
-   "text": "למפטיר",
+   "choice": "A",
+   "text": "לממטיר",
    "sure": false,
    "box": [
     1203,
     1264,
     2394,
     1817
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "למפטיר"
+   },
+   "escalated": true
   },
   {
    "id": 6,
    "line": 13,
    "a": "משיב",
    "b": "משי״ב",
-   "choice": "B",
-   "text": "משי״ב",
+   "choice": "A",
+   "text": "משיב",
    "sure": false,
    "box": [
     0,
     1701,
     1190,
     2053
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "משי״ב"
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -107,7 +132,12 @@
     1909,
     1288,
     2267
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "שטיין הנ״ל."
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -116,13 +146,18 @@
    "b": "זצ״ל",
    "choice": "B",
    "text": "זצ״ל",
-   "sure": false,
+   "sure": true,
    "box": [
     1424,
     2012,
     2614,
     2377
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "זצ״ל"
+   },
+   "escalated": true
   },
   {
    "id": 9,
@@ -137,22 +172,32 @@
     2332,
     2825,
     2713
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "מורון."
+   },
+   "escalated": true
   },
   {
    "id": 10,
    "line": 22,
    "a": "קאטר.",
    "b": "קאמר.",
-   "choice": "A",
-   "text": "קאטר.",
+   "choice": "B",
+   "text": "קאמר.",
    "sure": false,
    "box": [
     2089,
     2671,
     3070,
     3012
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "קאטר."
+   },
+   "escalated": true
   },
   {
    "id": 11,
@@ -182,7 +227,12 @@
     3427,
     3067,
     3760
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "קטן."
+   },
+   "escalated": true
   },
   {
    "id": 13,
@@ -197,7 +247,12 @@
     4380,
     1190,
     4742
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "הנ״ל."
+   },
+   "escalated": true
   },
   {
    "id": 14,
@@ -212,7 +267,12 @@
     4487,
     3048,
     4848
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "aצ״ג"
+   },
+   "escalated": true
   },
   {
    "id": 15,
@@ -227,37 +287,54 @@
     4487,
     1190,
     4848
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "בי״ד"
+   },
+   "escalated": true
   },
   {
    "id": 16,
    "line": 42,
    "a": "8",
    "b": "",
-   "choice": "B",
-   "text": "",
+   "choice": "A",
+   "text": "8",
    "sure": false,
    "box": [
     1745,
     4826,
     2936,
     5056
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": ""
+   },
+   "escalated": true
   },
   {
    "id": 17,
    "line": 42,
    "a": "",
    "b": "8",
-   "choice": "B",
-   "text": "8",
+   "choice": "A",
+   "text": "",
    "sure": false,
    "box": [
     167,
     4826,
     1357,
     5056
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "8"
+   },
+   "escalated": true
   }
- ]
+ ],
+ "escalate_cost_usd": 0.157,
+ "escalate_tokens": 24107
 }
