@@ -47,7 +47,12 @@
     565,
     2077,
     906
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "---"
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -62,82 +67,112 @@
     629,
     1987,
     1010
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "זינאנאנאלע"
+   },
+   "escalated": true
   },
   {
    "id": 5,
    "line": 8,
    "a": "שיכשו הסריגים.",
    "b": "שיבשו הסרינים.",
-   "choice": "B",
-   "text": "שיבשו הסרינים.",
+   "choice": "other",
+   "text": "שיכשו הסרינים.",
    "sure": false,
    "box": [
     1912,
     1179,
     3008,
     1546
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "שיבשו הסרינים."
+   },
+   "escalated": true
   },
   {
    "id": 6,
    "line": 11,
    "a": "לגמרי,",
    "b": "לנמרי,",
-   "choice": "B",
-   "text": "לנמרי,",
+   "choice": "A",
+   "text": "לגמרי,",
    "sure": false,
    "box": [
     1179,
     1489,
     2984,
     1848
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "לנמרי,"
+   },
+   "escalated": true
   },
   {
    "id": 7,
    "line": 11,
    "a": "לגמרי",
    "b": "לנמרי",
-   "choice": "B",
-   "text": "לנמרי",
+   "choice": "A",
+   "text": "לגמרי",
    "sure": false,
    "box": [
     522,
     1489,
     2327,
     1848
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "לנמרי"
+   },
+   "escalated": true
   },
   {
    "id": 8,
    "line": 12,
    "a": "ג׳ בדי",
    "b": "ונ׳ ברי",
-   "choice": "B",
-   "text": "ונ׳ ברי",
+   "choice": "other",
+   "text": "וג׳ בדי",
    "sure": false,
    "box": [
     1862,
     1597,
     3004,
     1974
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ונ׳ ברי"
+   },
+   "escalated": true
   },
   {
    "id": 9,
    "line": 24,
    "a": "כפו",
    "b": "כסו",
-   "choice": "A",
-   "text": "כפו",
+   "choice": "B",
+   "text": "כסו",
    "sure": false,
    "box": [
     2066,
     2889,
     2982,
     3254
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "כפו"
+   },
+   "escalated": true
   },
   {
    "id": 10,
@@ -152,7 +187,12 @@
     3095,
     1804,
     3470
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "1),"
+   },
+   "escalated": true
   },
   {
    "id": 11,
@@ -227,22 +267,32 @@
     4187,
     2948,
     4576
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "בזה"
+   },
+   "escalated": true
   },
   {
    "id": 16,
    "line": 36,
    "a": "שכאן",
    "b": "שבאן",
-   "choice": "A",
-   "text": "שכאן",
+   "choice": "B",
+   "text": "שבאן",
    "sure": false,
    "box": [
     875,
     4187,
     2680,
     4576
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "שכאן"
+   },
+   "escalated": true
   },
   {
    "id": 17,
@@ -259,5 +309,7 @@
     4982
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.1148,
+ "escalate_tokens": 20268
 }
