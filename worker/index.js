@@ -163,14 +163,18 @@ R('GET', '/api/section', async ({ url, env }) => {
   const clauses = cobj && cobj.segs ? Object.fromEntries(Object.entries(cobj.segs).filter(([, v]) => v && v.cuts && v.cuts.length > 1).map(([i, v]) => [i, v.cuts])) : null;
   return json({ segments, comments, clauses, xrefs: xr.results.map(r => ({ idx: r.idx, cat: r.cat, items: JSON.parse(r.items) })), noteCounts: nc.results, align: al.results, sources });
 });
+let CATALOG_CACHE = null; // { at, books } kept per isolate for 5 min; the R2 reads below took ~5 s on a cold isolate
 R('GET', '/api/catalog', async ({ env }) => {
   // catalog.json (core books) + every catalog/<group>.json (other sessions add their own group files without touching the core one)
-  const books = new Map(); const add = async key => { const o = await env.R2.get(key); if (o) for (const b of (await o.json()).books || []) books.set(b.id, b); };
-  await add('catalog.json');
+  const hdr = { 'cache-control': 'public, max-age=300' };
+  if (CATALOG_CACHE && Date.now() - CATALOG_CACHE.at < 300000) return json({ schema: 1, books: CATALOG_CACHE.books }, 200, hdr);
+  const get = async key => { const o = await env.R2.get(key); return o ? (await o.json()).books || [] : []; };
   const list = await env.R2.list({ prefix: 'catalog/' });
-  for (const o of list.objects.sort((x, y) => x.key.localeCompare(y.key))) await add(o.key);
+  const keys = ['catalog.json', ...list.objects.map(o => o.key).sort((x, y) => x.localeCompare(y))];
+  const books = new Map(); for (const arr of await Promise.all(keys.map(get))) for (const b of arr) books.set(b.id, b);
   if (!books.size) return err('no catalog yet', 404);
-  return json({ schema: 1, books: [...books.values()] }, 200, { 'cache-control': 'public, max-age=300' });
+  CATALOG_CACHE = { at: Date.now(), books: [...books.values()] };
+  return json({ schema: 1, books: CATALOG_CACHE.books }, 200, hdr);
 });
 R('GET', '/api/manifest', async ({ url, env }) => {
   const work = url.searchParams.get('work'); if (!WORKS[work]) return err('bad book');
