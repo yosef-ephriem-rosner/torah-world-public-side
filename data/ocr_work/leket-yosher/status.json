@@ -189,6 +189,19 @@
    "unsure": 4,
    "escalate_cost": 0.0759,
    "quality": 0.957
+  },
+  "33": {
+   "state": "final",
+   "cost_usd": 0.4593,
+   "tokens": 67789,
+   "readA_cost": 0.1315,
+   "readB_cost": 0.1863,
+   "disputes": 20,
+   "words": 598,
+   "dispute_rate": 0.033,
+   "decide_cost": 0.1415,
+   "unsure": 15,
+   "quality": 0.92
   }
  },
  "archive_id": "seferleetyosher00socgoog",
