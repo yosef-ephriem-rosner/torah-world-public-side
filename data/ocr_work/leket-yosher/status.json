@@ -129,9 +129,10 @@
    "readA_cost": 0.0336
   },
   "31": {
-   "state": "prepped",
-   "cost_usd": 0.0,
-   "tokens": 0
+   "state": "readA",
+   "cost_usd": 0.0345,
+   "tokens": 11503,
+   "readA_cost": 0.0345
   },
   "32": {
    "state": "prepped",
