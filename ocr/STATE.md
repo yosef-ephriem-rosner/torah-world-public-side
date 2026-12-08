@@ -32,8 +32,11 @@ Measured (Leket Yosher, list prices, plan usage via claude -p):
 - Tesseract 5 heb on n23-n27: 38-57% words wrong vs checked text (Opus low 2.4-6%, Opus medium 1.7-2.7%): useless here.
 Known issues: run.py runner and manual commits in the same checkout collide (don't commit by hand while a run is active);
 dualread splits a moved word into two disputes (e.g. "110"/"" + ""/"110"); decider "sure" flag over-fires on this scan.
-Next: run final + splitpos --write for n13-n22 (pages/), assemble sections 0006-0020, dispatch import. Await user's go
-for whole books and the API-key decision.
+Done 2026-12-08: n13-n22 final (decider), n23-n27 from v1 checker; sections 0006-0020 assembled, pushed, import dispatched.
+n28-n32 read+decided+escalated by v2 (full pipeline ~$0.36-0.57/page clean, 69-90k tokens) - NOT yet final/assembled
+(sections 0021+ also need pages after n32). Spot check of 10 decisions: 7 right, 1 wrong (n19 #10 "1)" is printed "ו)"),
+2 undecidable from the scan.
+Next (needs user's go): run whole books; decide on API backend; consider dropping escalation (changed 24 of 101).
 
 ## Progress
 | Book | slug | Status |
