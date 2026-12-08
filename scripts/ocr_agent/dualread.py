@@ -24,7 +24,21 @@ def merge(a, b, out):
     wa, wb = words_with_line(A), words_with_line(B)
     sm = difflib.SequenceMatcher(None, [w for w, _ in wa], [w for w, _ in wb], autojunk=False)
     res = [[] for _ in A]; n = 0
-    for t, i1, i2, j1, j2 in sm.get_opcodes():
+    ops = sm.get_opcodes()
+    # a word that only MOVED (A has it here, B a few words later or earlier) is one pure delete + one pure insert of the
+    # same text: not a reading dispute. Keep A's position and drop both (was 2 disputes, e.g. "110"/"" + ""/"110").
+    txt = lambda W, a, b: ' '.join(w for w, _ in W[a:b])
+    moved = set()
+    for x, (t, i1, i2, j1, j2) in enumerate(ops):
+        if t != 'delete' or x in moved: continue
+        for y in range(max(0, x - 6), min(len(ops), x + 7)):
+            u = ops[y]
+            if y not in moved and u[0] == 'insert' and txt(wb, u[3], u[4]) == txt(wa, i1, i2):
+                moved |= {x, y}; break
+    for x, (t, i1, i2, j1, j2) in enumerate(ops):
+        if x in moved:
+            if t == 'delete': t = 'equal'
+            else: continue
         if t == 'equal':
             for w, li in wa[i1:i2]: res[li].append(w)
         else:
