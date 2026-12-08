@@ -21,12 +21,14 @@
    "unsure": 20
   },
   "15": {
-   "state": "merged",
-   "cost_usd": 0.0,
-   "tokens": 0,
+   "state": "decided",
+   "cost_usd": 0.1155,
+   "tokens": 20867,
    "disputes": 17,
    "words": 444,
-   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
+   "decide_cost": 0.1155,
+   "unsure": 13
   },
   "16": {
    "state": "merged",
