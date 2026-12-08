@@ -46,12 +46,15 @@
     if (!r || !r.topics || !r.topics.length || !app) return;
     const h1 = app.querySelector('h1'); if (!h1 || app.querySelector('#topiccards')) return;
     const top = r.topics.filter(x => x.score >= 0.62).slice(0, 3); if (!top.length) return;
+    const tr = await A('/topics/tree').catch(() => null), kids = {}; ((tr && tr.topics) || []).forEach(x => (kids[x.p || ''] = kids[x.p || ''] || []).push(x));
+    const tot = x => (x.n || 0) + (kids[x.id] || []).reduce((s, c) => s + tot(c), 0); // own + sub-topic passages, same as the topics page
+    if (app.querySelector('#topiccards')) return;
     const sec = document.createElement('section'); sec.id = 'topiccards'; sec.className = 'tp-cards'; sec.setAttribute('aria-labelledby', 'tp-h');
     sec.innerHTML = `<h2 id="tp-h" class="mut" style="font-size:14px;margin:6px 0">${E(t('Matching topics'))}</h2>` + top.map((x, i) => {
       const ps = (r.passages[x.id] || {}); const list = [];
       for (const c of CORP) for (const p of (ps[c] || []).slice(0, 2)) list.push({ c, p });
       return `<div class="card tp-card"><h3 style="font-size:20px;margin:0"><a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a> <span class="mut" style="font-size:14px">${E(alt(x) || '')}</span></h3>
-        <p class="tp-sub"><span lang="en" dir="ltr">${E(x.d || '')}</span> · <b>${x.n}</b> ${E(t('passages'))}</p>
+        <p class="tp-sub"><span lang="en" dir="ltr">${E(x.d || '')}</span> · <b>${tot(x)}</b> ${E(t('passages'))}</p>
         ${list.length ? `<ul class="tp-list">${list.slice(0, 6).map(({ c, p }) => `<li><span class="mut" style="font-size:12px">${E(t(c))}</span> <a class="tp-ref" href="${href(p)}">${E(wlabel(p))}</a>${badge(p)}</li>`).join('')}</ul>` : ''}
         <a class="btn" href="#/topics/${E(x.id)}">${E(t('Open topic'))}</a></div>`;
     }).join('');

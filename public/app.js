@@ -541,7 +541,7 @@ async function readPage(work, sec, sel) {
         <div class="sizer"><span class="mut" style="font-size:13px;flex:1">Commentary size</span><button class="ghost sm" id="cdown" aria-label="Smaller commentary text">A−</button><button class="ghost sm" id="cup" aria-label="Larger commentary text">A+</button></div>
         <h4>Show</h4>${chk('lmk', 'Markers (◆ commentary, ★ notes)', pref.get('mk', true))}${chk('lhl', 'Highlights of notes', pref.get('hl', true))}${chk('lsb', 'Side panel', pref.get('sb', true))}
       </div></details></div>
-    <div class="reader" id="rd"><div><div class="card" id="text"></div><div class="bottompager"><button class="ghost" id="prev2" ${i ? '' : 'disabled'}>◀ ${W.label(W.secs[i - 1] || sec)}</button><button class="ghost" id="next2" ${i < W.secs.length - 1 ? '' : 'disabled'}>${W.label(W.secs[i + 1] || sec)} ▶</button></div></div>
+    <div class="reader${type === 'daf' ? ' isdaf' : ''}" id="rd"><div><div class="card" id="text"></div><div class="bottompager"><button class="ghost" id="prev2" ${i ? '' : 'disabled'}>◀ ${W.label(W.secs[i - 1] || sec)}</button><button class="ghost" id="next2" ${i < W.secs.length - 1 ? '' : 'disabled'}>${W.label(W.secs[i + 1] || sec)} ▶</button></div></div>
       <aside class="card" id="side" aria-label="Commentary, links and notes"></aside></div><div class="backdrop" id="bd" hidden></div>`;
   const go = k => { if (W.secs[k] != null) location.hash = `#/read/${work}/${W.secs[k]}`; };
   $('#prev').onclick = $('#prev2').onclick = () => go(i - 1); $('#next').onclick = $('#next2').onclick = () => go(i + 1);
@@ -721,7 +721,7 @@ async function renderDaf(box, nc) {
   const bcs = getComputedStyle(box), inW = box.clientWidth - (parseFloat(bcs.paddingLeft) || 0) - (parseFloat(bcs.paddingRight) || 0), fixed = view === 'page', avail = inW - 2; box.classList.add('tz');
   const s = window.__PRECOMPUTE ? 1 : (fixed ? Math.max(PAGE_MIN, Math.min(1.15, avail / PAGE_W)) : 1);
   const width = fixed ? Math.round(PAGE_W * s) : Math.max(Math.min(520, inW), Math.min(960, inW - 2));
-  const stored = fixed && isDefault && rs && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f2'] : null;
+  const stored = fixed && isDefault && rs && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
   const k = fixed ? s : 1, px = v => (v * k) + 'px';
   const opts = {
     contentWidth: width + 'px', mainWidth: '46%', padding: { vertical: px(8), horizontal: px(14) }, innerPadding: px(4), outerPadding: px(4),

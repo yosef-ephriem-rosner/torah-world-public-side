@@ -41,7 +41,7 @@ main{max-width:1320px;margin:0 auto;padding:16px}footer{max-width:1320px;margin:
 details.view{position:relative}details.view>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}details.view>summary::-webkit-details-marker{display:none}
 details.view[open]>summary{border-color:var(--acc)}.viewpanel{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:25;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;width:min(320px,92vw);display:flex;flex-direction:column;gap:6px}
 .viewpanel h4{margin:6px 0 0;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}.viewpanel select{width:100%}.sizer{display:flex;gap:6px;align-items:center}
-.reader{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:16px;align-items:start}.reader.nosb{grid-template-columns:minmax(0,1fr)}.reader.nosb #side{display:none}
+.reader{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:16px;align-items:start}.reader.isdaf{grid-template-columns:minmax(0,7fr) minmax(300px,3fr)}.reader.nosb{grid-template-columns:minmax(0,1fr)}.reader.nosb #side{display:none}
 #text{direction:rtl;text-align:right;font:400 calc(23px*var(--ts,1))/calc(1.95*var(--ts,1)) "Frank Ruhl Libre","SBL Hebrew","Ezra SIL","Times New Roman",serif;scroll-margin-top:120px}
 .card.page{background:var(--paper);padding:22px 30px;overflow-x:auto;max-width:100%}
 .page .flow{text-align:justify;text-justify:inter-word;font:400 calc(24px*var(--ts,1))/calc(2.05*var(--ts,1)) "Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;direction:rtl}
@@ -73,7 +73,7 @@ details.cm{border:1px solid var(--line);border-radius:8px;margin:6px 0;backgroun
 .quote{direction:rtl;text-align:right;border-inline-start:3px solid var(--hl);padding:0 8px;margin:6px 0;color:var(--mut);font-family:"Frank Ruhl Libre",serif}.body-t{white-space:pre-wrap;margin:6px 0;overflow-wrap:anywhere}
 .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.vote{display:inline-flex;align-items:center;gap:4px}.vote button{background:none;color:var(--mut);border:1px solid var(--line);padding:0 8px;min-height:32px}.vote button.on{color:var(--acc-ink);background:var(--acc)}
 .tag{background:var(--bg);border-radius:10px;padding:1px 9px;font-size:12px;cursor:pointer;margin-inline-end:4px;display:inline-block}
-.row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.row>label{min-width:96px;color:var(--mut);font-size:13px}.row input,.row select{flex:1;min-width:120px}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.row>label{min-width:96px;color:var(--mut);font-size:13px}.row input,.row select{flex:1;min-width:120px}.row input[type=checkbox]{flex:0 0 auto;min-width:0}.row>label:has(input[type=checkbox]){display:inline-flex;align-items:center;gap:6px;min-width:0}
 /* modal + toast */
 #modal{position:fixed;inset:0;background:#0007;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:6vh 10px;overflow:auto}#modal[hidden]{display:none}
 .dlg{background:var(--card);border-radius:12px;padding:18px;width:min(560px,100%);box-shadow:0 20px 50px #0006}.dlg h2,.dlg h3{margin-top:0}
@@ -184,7 +184,7 @@ footer{margin-top:30px;padding:18px 16px;border-top:1px solid var(--line);color:
 .morebar{text-align:center;padding:16px}.morebar button{padding:10px 18px}
 
 /* second polish pass */
-#daf.rs .cs[data-who="Rashi"],#daf.rs .cs[data-who="Rashi"] *{font-family:"Noto Rashi Hebrew","Frank Ruhl Libre",serif}
+#daf.rs .cs[data-who="Rashi"],#daf.rs .cs[data-who="Rashi"] *,#daf.rs .cs[data-who="Tosafot"],#daf.rs .cs[data-who="Tosafot"] *{font-family:"Noto Rashi Hebrew","Frank Ruhl Libre",serif}
 .card.page.tz{padding:16px 18px 20px}
 .pagewrap{margin-inline:auto;max-width:100%}
 .starts{max-width:980px;margin:18px auto 4px}.starts h2{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:12px}
