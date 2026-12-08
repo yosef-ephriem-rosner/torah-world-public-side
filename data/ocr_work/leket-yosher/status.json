@@ -141,11 +141,14 @@
    "dispute_rate": 0.086
   },
   "31": {
-   "state": "readB",
+   "state": "merged",
    "cost_usd": 0.0755,
    "tokens": 23443,
    "readA_cost": 0.0345,
-   "readB_cost": 0.041
+   "readB_cost": 0.041,
+   "disputes": 1,
+   "words": 186,
+   "dispute_rate": 0.005
   },
   "32": {
    "state": "readB",
