@@ -9,7 +9,10 @@ Rules: docs/OCR_AGENT.md. Glossary: ocr/GLOSSARY.md. Tools: scripts/ocr_agent/RE
 3. scripts/ocr_agent/dualread.py merge -> the checker (Opus high) resolves only the ⟦A‖B⟧ disputes on tight crops.
 4. dualread.py log -> data/ocr_train/<slug>.disputes.jsonl; assemble.py -> data/ocr_fixes + data/ocr_train/<slug>.jsonl.
 5. Hard words found -> append to ocr/GLOSSARY.md (this is how sessions share them).
-6. Commit + push to main every ~5 sections (git pull --rebase first). When a book is complete, dispatch the ia_books workflow.
+6. SAVE AFTER EVERY PAGE (user rule, 2026-12-08): as soon as a page file exists (reading A, B, merged or checked), copy it to
+   data/ocr_work/<slug>/ and commit + push to main (git pull --rebase first). Nothing may live only in a scratch dir.
+   Assemble + push sections as soon as their pages are checked; dispatch the ia_books workflow after each batch of sections
+   (not only when the whole book is done), so the site updates page by page.
 7. Start a fresh continuation session at about 100k tokens; hand over ONLY through this file (progress + open questions).
 8. Keep context lean: load only the files above; add tools only when needed. Max 2-4 parallel readers (6 hit the 5-hour usage limit).
 9. Planned: run readers through the Anthropic API from a script (prompt caching on glossary/instructions, Batch API at 50% off,
@@ -19,7 +22,7 @@ Rules: docs/OCR_AGENT.md. Glossary: ocr/GLOSSARY.md. Tools: scripts/ocr_agent/RE
 | Book | slug | Status |
 |---|---|---|
 | 1 | teshuvot-geonim-kadmonim | done, published |
-| 4 | leket-yosher | sections 1-5 pushed; readers A/B running on scan pages n13-n27 (sections 6-20) in the leader's scratch dir |
+| 4 | leket-yosher | sections 1-5 pushed. n13-n27 read by A and B; n23-n27 checked; n13-n22 check unfinished (see data/ocr_work/leket-yosher/README.md). PAUSED by the user 2026-12-08 |
 | 2 | rashba-meyuchasot-laramban | not started (154 sections) |
 | 3 | kovetz-teshuvot-harambam | not started (197 unsure of 218) |
 
