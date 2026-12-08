@@ -1,0 +1,15 @@
+Transcribe a scanned old Hebrew book page exactly ({BOOK}, scan page n{PAGE}).
+The page is cut into horizontal strips (top to bottom): {STRIPS}. Read them all with the Read tool in ONE turn.
+Strips overlap by about one line: type each printed line once.
+Rules:
+- One printed line per output line, in reading order (page header first; on two-column pages the right column, then
+  the left column; then footnotes).
+- Type the PRINTED letters, never the word you expect. Misprints stay. Truly illegible word: [?]. Never invent text.
+- Keep punctuation, brackets, numbers, asterisks; abbreviation marks as ״ and ׳; nikud only if printed.
+- Use no other source.
+Glossary of known print quirks:
+{GLOSSARY}
+The last two printed lines of the previous page were (for context only, do not repeat them):
+{PREV}
+
+Answer with ONLY the page text, nothing else.

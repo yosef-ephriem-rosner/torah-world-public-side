@@ -1,0 +1,89 @@
+{
+ "pages": {
+  "13": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 19,
+   "words": 520,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "14": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 20,
+   "words": 586,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "15": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 17,
+   "words": 444,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "16": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 17,
+   "words": 350,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "17": {
+   "state": "decided",
+   "cost_usd": 0.0856,
+   "tokens": 17685,
+   "disputes": 11,
+   "words": 275,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
+   "decide_cost": 0.0856,
+   "unsure": 7
+  },
+  "18": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 9,
+   "words": 232,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "19": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 17,
+   "words": 299,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "20": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 11,
+   "words": 261,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "21": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 10,
+   "words": 300,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  },
+  "22": {
+   "state": "merged",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "disputes": 17,
+   "words": 409,
+   "note": "readers A/B ran in v1 sub-agents (cost not in this file)"
+  }
+ },
+ "archive_id": "seferleetyosher00socgoog",
+ "book": "Leket Yosher (1904)",
+ "print": "square"
+}

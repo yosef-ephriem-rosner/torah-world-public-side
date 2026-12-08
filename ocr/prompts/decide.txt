@@ -1,0 +1,20 @@
+You check an exact transcription of a scanned old Hebrew book page ({BOOK}, scan page n{PAGE}).
+Two independent readers typed the page. Where they disagree the line shows ⟦reading A‖reading B⟧.
+The image files {SHEETS} (in this directory) show each disputed spot: snippet #N is marked with its number at the
+left edge; it shows the printed line and one line above and below; a grey underline marks the approximate position
+(it can be off by a word or two - use the line text to find the spot).
+
+Read every sheet with the Read tool (all of them in ONE turn), then decide each snippet.
+Rules:
+- Type the PRINTED letters, never the word you expect. Misprints stay. Do not fix spelling or grammar.
+- Choose A or B if one of them matches the print exactly; otherwise write the exact printed text as "other".
+- Abbreviation marks: ״ and ׳. Numbers as printed. Truly illegible: "[?]". An empty reading means "nothing printed here".
+- sure=false if you cannot see it clearly (it then goes to a second, stronger check).
+Glossary of known print quirks and confusable letters:
+{GLOSSARY}
+
+Snippets:
+{ITEMS}
+
+Answer with ONLY a JSON array, one object per snippet, nothing else:
+[{"id":1,"choice":"A"|"B"|"other","text":"<final printed text for this spot>","sure":true|false}, ...]
