@@ -155,9 +155,9 @@
    "tokens": 84896,
    "readA_cost": 0.0862,
    "readB_cost": 0.1056,
-   "disputes": 1,
-   "words": 186,
-   "dispute_rate": 0.005,
+   "disputes": 15,
+   "words": 571,
+   "dispute_rate": 0.026,
    "decide_cost": 0.0426,
    "unsure": 1,
    "escalate_cost": 0.0252
