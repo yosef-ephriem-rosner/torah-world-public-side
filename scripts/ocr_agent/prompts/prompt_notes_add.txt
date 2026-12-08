@@ -1,0 +1,7 @@
+CORRECTION to the book note: the scan pages are NOT all index pages. Page types in this batch:
+- n13, n14 and the lower part of n15: alphabetical index ("מפתח השמות") in 2 columns, as described.
+- n15 upper part, n16-n26: a list of notes/corrections with the running head "חסרון להמנות" (or "לקט יושר") and a printed page number. Each printed line is: a page number (צד, rightmost column, only where it changes), a line number (שורה), then the note text; some notes run over several lines, some contain German glosses in Latin letters (e.g. "mhd. kumpost = Sauerkraut") and headings like "חלק יורה דעה.". Transcribe each printed line as: page number (if printed on that line), line number, note text, in that order, separated by spaces; Latin text exactly as printed. Where the page-number column is cut off at the scan edge, type only the visible digits followed by [?] (e.g. "1[?]"), never guess.
+- n27: the title "חסרון להמנות." with an introduction paragraph, then the same notes layout.
+- A small engraved vignette/ornament: skip it.
+- The scan order runs backwards (n18 is printed page 111, n20 is 109): that is expected, just transcribe each file as it is.
+Everything else in the instructions stays (reading order, numbers, printed letters only, [?] for illegible).

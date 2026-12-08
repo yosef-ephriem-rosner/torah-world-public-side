@@ -1,0 +1,15 @@
+Task: transcribe scanned pages of an old Hebrew book exactly, from the page images.
+
+Work only in DIR=__DIR__. Page images: DIR/img/n<k>.jpg for k in __PAGES__ (3360x5422 px).
+Book note: these are index pages of a 1904 Hebrew book (Leket Yosher, part 2): a header line (page number + title), then an alphabetical index in 2 columns (sometimes a new section heading like "II." or "III." with its own 2 columns, sometimes a footnote). Entries are bold Hebrew names followed by part letters (א / ב) and page numbers. In this bold font the digits 3/8 and 5/6 look alike: zoom on numbers. Within an entry the page numbers usually ascend; use that only to decide between 3/8 or 5/6 when the glyph itself is ambiguous.
+Zoom helper: `python3 -I /home/user/torah-world-public-side/scripts/ocr_agent/zoom.py <img> <out.jpg> y0 y1 [x0 x1]` (fractions of height/width) writes a crop resized to 2000 px wide. Look at crops with the Read tool; put them in DIR/crops. Crop ONE column at a time (about half the page width) in strips of about 10 printed lines.
+
+Method:
+- Pass 1: type every printed line, one printed line per output line, in reading order: header line, then the RIGHT column top to bottom, then the LEFT column; then the next section heading and its right column, left column; then footnotes.
+- Numbers: type them in reading order (right to left), e.g. visual "62 27 9 1 ב" is typed "ב 1 9 27 62". An asterisk printed on the right side of a number is typed before it ("*28"). Keep periods and commas where printed (visual ".148" is typed "148.").
+- Pass 2: zoom tighter on every doubtful word or number and correct it.
+- IMPORTANT: type the letters that are printed, even if they look like a misprint or not the word you expect. Never "fix" a name or word from your knowledge. A truly illegible word: write [?].
+- Use no other source (no web, no other repo files, no other reader's output).
+
+Output: DIR/n<k>.txt for each page (UTF-8, one printed line per line).
+Reply in at most 5 lines: pages done, words/numbers you are unsure of.

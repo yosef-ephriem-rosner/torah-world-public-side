@@ -1,0 +1,21 @@
+Task: you are the CHECKER for an exact transcription of scanned Hebrew book pages (Leket Yosher, 1904).
+Two independent readers transcribed each page; their disagreements are marked inline as ⟦reading A‖reading B⟧ in
+MRG/n<k>.txt (reading A's line layout). Your job: decide each marked spot from the page image, nothing else.
+
+Files: MRG=/tmp/claude-0/s/162318748437/scratchpad/ly/mrg, images /tmp/claude-0/s/162318748437/scratchpad/ly/w/img/n<k>.jpg.
+First read /home/user/torah-world-public-side/ocr/GLOSSARY.md (print quirks and known readings).
+Tools:
+- `python3 -I /home/user/torah-world-public-side/scripts/ocr_agent/lines.py <img>` lists printed text lines (y ranges);
+  `... lines.py <img> <outprefix> i,j` saves crops of those lines (2000 px wide). Line numbering may be off by 1-2 from the
+  text file (vignettes, rules): check the crop shows the right line.
+- `python3 -I /home/user/torah-world-public-side/scripts/ocr_agent/zoom.py <img> <out.jpg> y0 y1 [x0 x1]` (fractions) for tighter crops.
+Put crops in /tmp/claude-0/s/162318748437/scratchpad/ly/chk/.
+
+Rules: choose A, B, or a third reading if the print shows something else; type the PRINTED letters, never the expected
+word; [?] only if truly illegible. Do not change text outside the ⟦..⟧ marks unless you see an obvious error while zooming
+(then fix it and mention it). Ambiguous spot that a tight crop cannot settle: pick the likelier and list it as doubtful.
+Output: for each page write /tmp/claude-0/s/162318748437/scratchpad/ly/final/n<k>.txt (no ⟦ left).
+Append genuinely new hard words / quirks (not every dispute) to /home/user/torah-world-public-side/ocr/GLOSSARY.md under
+leket-yosher, one line each: `n<k> | reading | note`.
+Reply in at most 6 lines: per page number of disputes and number still doubtful; a per-page quality estimate (share of
+words you are confident are right, e.g. 0.95).
