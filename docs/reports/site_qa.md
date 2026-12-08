@@ -15,12 +15,14 @@
 | Home hero (EN+HE) | The "/" key hint looked like an empty box (light text on light key). | low | fixed | a78744c |
 | Reader side panel (HE) | "N more on other parts of this segment" and button "Whole segment" stayed English. | medium | fixed | bd14412 |
 | Reader side panel (HE) | Mefarshim buttons mixed Hebrew and English names (Kli Yakar, Malbim, Radak ...). Added Hebrew names for 18 well-known ones; the rest need a name list. | low | partly fixed | bd14412 |
-| Home (EN) | "Mishna" (library tile) vs "Mishnah" (start tile). | low | open - needs decision (which spelling) | - |
 | Reader Tanya (EN/HE) | Title "תניא · Part I; Likkutei Amarim / Title Page א": English section name inside a Hebrew label. Comes from catalog data. | low | open - needs decision (data) | - |
-| Nav menu "Learn" (HE) | Group labels such as "Minor Tractates", "Peninei Halakhah", "Rishonim halakhah" stay English (catalog data, many groups). | low | open - needs a Hebrew name list | - |
-| Topics (HE) | Search placeholder mixes Hebrew and English example words ("free will, lost objects"). Looks intentional (English queries work). | low | open - needs decision | - |
 | `#/me` when logged out | The login modal stays open after moving to another page with back/forward. | low | open | - |
 | `#/read/tanakh-genesis/999` | Unknown chapter silently shows chapter 1 (no message). | low | open - needs decision | - |
-| All pages | Browser tab title stays "Torah World · עולם התורה" on most pages (only topics sets its own). | low | open | - |
+| Library menu (HE) | Group names such as "Minor Tractates", "Peninei Halakhah", "Rishonim halakhah" were English. Added Hebrew names for the 36 groups found in the catalog. | low | fixed | 91486dc |
+| Home (EN) | "Mishna" vs "Mishnah": now "Mishnah" everywhere in the UI. | low | fixed | 91486dc |
+| Topics (HE) | Search placeholder had English example words; now Hebrew. | low | fixed | 91486dc |
+| All pages | Tab title was always the site name; chavrusa, shiurim, links, mefarshim, search, handwriting, topics now set their own. | low | fixed | 91486dc |
+| Search (all) | Nonsense Latin input ("xyzzyq") is transliterated to a Hebrew word and returns 10 unrelated hits instead of "no results". | low | open - needs decision (search behaviour) | - |
+| AI query help | Works (Workers AI, `via: ai-cf`, about 5 s). Question-style queries give weak results: the AI turns them into keyword guesses, some invented (e.g. "תלפיון שבת" for "phone on Shabbat"). | medium | open - needs decision (prompt / model change) | - |
 
 Checked on the live site (EN and HE, 1280 px and 390 px): home, chavrusa, about, terms, privacy, bookmarks, shiurim, links, topics, mefarshim, search (Hebrew, Latin, empty), handwriting, readers for Genesis, Psalms, Mishnah Berakhot, Gemara Berakhot 2a, Shulchan Arukh OC, Tanya, shelf page, Ctrl+K palette, reference jump ("Berakhot 2a", "בראשית א:א"), verse side panel. No horizontal overflow, no console errors, no 4xx/5xx requests on any of them.
