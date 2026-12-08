@@ -147,14 +147,16 @@
    "unsure": 14
   },
   "31": {
-   "state": "merged",
-   "cost_usd": 0.0755,
-   "tokens": 23443,
+   "state": "decided",
+   "cost_usd": 0.1181,
+   "tokens": 36854,
    "readA_cost": 0.0345,
    "readB_cost": 0.041,
    "disputes": 1,
    "words": 186,
-   "dispute_rate": 0.005
+   "dispute_rate": 0.005,
+   "decide_cost": 0.0426,
+   "unsure": 1
   },
   "32": {
    "state": "merged",
