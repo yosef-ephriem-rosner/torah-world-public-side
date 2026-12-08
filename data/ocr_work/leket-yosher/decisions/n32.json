@@ -77,7 +77,12 @@
     2010,
     1255,
     2331
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "דהגהו"
+   },
+   "escalated": true
   },
   {
    "id": 6,
@@ -86,13 +91,18 @@
    "b": "דזמנן",
    "choice": "B",
    "text": "דזמנן",
-   "sure": false,
+   "sure": true,
    "box": [
     1087,
     2496,
     2061,
     2820
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "דזמנן"
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -167,7 +177,12 @@
     3869,
     1822,
     4143
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "צ״ז"
+   },
+   "escalated": true
   },
   {
    "id": 12,
@@ -197,7 +212,12 @@
     4112,
     1648,
     4382
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "ה״ה."
+   },
+   "escalated": true
   },
   {
    "id": 14,
@@ -212,7 +232,12 @@
     4616,
     2819,
     4795
-   ]
+   ],
+   "first": {
+    "choice": "other",
+    "text": "ג״א בכמה"
+   },
+   "escalated": true
   },
   {
    "id": 15,
@@ -229,5 +254,7 @@
     4795
    ]
   }
- ]
+ ],
+ "escalate_cost_usd": 0.0759,
+ "escalate_tokens": 16972
 }
