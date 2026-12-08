@@ -112,15 +112,16 @@
   },
   "28": {
    "state": "decided",
-   "cost_usd": 0.2615,
-   "tokens": 50400,
+   "cost_usd": 0.3605,
+   "tokens": 69089,
    "readA_cost": 0.0738,
    "readB_cost": 0.0923,
    "disputes": 9,
    "words": 310,
    "dispute_rate": 0.029,
    "decide_cost": 0.0954,
-   "unsure": 6
+   "unsure": 3,
+   "escalate_cost": 0.099
   },
   "29": {
    "state": "decided",

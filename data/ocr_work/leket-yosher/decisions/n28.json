@@ -11,13 +11,18 @@
    "b": "ר״ג",
    "choice": "B",
    "text": "ר״ג",
-   "sure": false,
+   "sure": true,
    "box": [
     101,
     349,
     1253,
     906
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ר״ג"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -41,13 +46,18 @@
    "b": "בניאושטט(שס):",
    "choice": "B",
    "text": "בניאושטט(שס):",
-   "sure": false,
+   "sure": true,
    "box": [
     1322,
     1404,
     2474,
     1762
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "בניאושטט(שס):"
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -77,7 +87,12 @@
     1958,
     2517,
     2298
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "בתמוז"
+   },
+   "escalated": true
   },
   {
    "id": 6,
@@ -92,7 +107,12 @@
     2047,
     1722,
     2407
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "פתוחות והגי(ע)[ה]"
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -101,13 +121,18 @@
    "b": "הי״ן",
    "choice": "B",
    "text": "הי״ן",
-   "sure": false,
+   "sure": true,
    "box": [
     1364,
     2581,
     2516,
     3174
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "הי״ן"
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -137,7 +162,14 @@
     3059,
     1666,
     3358
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "שמהרי״י"
+   },
+   "escalated": true
   }
- ]
+ ],
+ "escalate_cost_usd": 0.099,
+ "escalate_tokens": 18689
 }
