@@ -9,15 +9,20 @@
    "line": 9,
    "a": "לגלח זקני",
    "b": "לנלח וקני",
-   "choice": "B",
-   "text": "לנלח וקני",
+   "choice": "A",
+   "text": "לגלח זקני",
    "sure": false,
    "box": [
     2244,
     1290,
     3316,
     1633
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "לנלח וקני"
+   },
+   "escalated": true
   },
   {
    "id": 2,
@@ -32,7 +37,12 @@
     1594,
     3320,
     1941
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "בניאושטט."
+   },
+   "escalated": true
   },
   {
    "id": 3,
@@ -47,7 +57,12 @@
     2258,
     3302,
     2703
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "בכ״ם"
+   },
+   "escalated": true
   },
   {
    "id": 4,
@@ -56,13 +71,18 @@
    "b": "לי.",
    "choice": "B",
    "text": "לי.",
-   "sure": false,
+   "sure": true,
    "box": [
     518,
     2786,
     1785,
     3127
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "לי."
+   },
+   "escalated": true
   },
   {
    "id": 5,
@@ -92,7 +112,12 @@
     3320,
     3314,
     3649
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "סגי."
+   },
+   "escalated": true
   },
   {
    "id": 7,
@@ -107,7 +132,12 @@
     3736,
     3316,
     4087
-   ]
+   ],
+   "first": {
+    "choice": "A",
+    "text": "ו״ך"
+   },
+   "escalated": true
   },
   {
    "id": 8,
@@ -146,13 +176,18 @@
    "b": "במסים",
    "choice": "B",
    "text": "במסים",
-   "sure": false,
+   "sure": true,
    "box": [
     2092,
     4160,
     3324,
     4503
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "במסים"
+   },
+   "escalated": true
   },
   {
    "id": 11,
@@ -167,7 +202,14 @@
     4588,
     3324,
     4949
-   ]
+   ],
+   "first": {
+    "choice": "B",
+    "text": "ממני."
+   },
+   "escalated": true
   }
- ]
+ ],
+ "escalate_cost_usd": 0.091,
+ "escalate_tokens": 18043
 }

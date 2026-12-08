@@ -79,13 +79,14 @@
   },
   "20": {
    "state": "decided",
-   "cost_usd": 0.0957,
-   "tokens": 18707,
+   "cost_usd": 0.1867,
+   "tokens": 36750,
    "disputes": 11,
    "words": 261,
    "note": "readers A/B ran in v1 sub-agents (cost not in this file)",
    "decide_cost": 0.0957,
-   "unsure": 8
+   "unsure": 6,
+   "escalate_cost": 0.091
   },
   "21": {
    "state": "decided",
