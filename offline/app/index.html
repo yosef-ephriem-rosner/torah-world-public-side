@@ -20,14 +20,16 @@
 /* data files register themselves here (script tags work from a USB drive / file:// without a server) */
 window.TW = { cat: null, secs: {}, waits: {},
   catalog: function (c) { TW.cat = c; },
-  sec: function (b, s, d) { TW.secs[b + '|' + s] = d; if (TW.waits['s' + b + '|' + s]) TW.waits['s' + b + '|' + s](); },
+  secp: function (b, n, list) { list.forEach(function (x) { TW.secs[b + '|' + x[0]] = x[1]; }); if (TW.waits['c' + b + '|' + n]) TW.waits['c' + b + '|' + n](); },
   smeta: function (m) { TW.sm = m; if (TW.waits.smeta) TW.waits.smeta(); },
   skeys: function (k) { TW.sk = k; if (TW.waits.skeys) TW.waits.skeys(); },
-  sh: function (k, key, d) { TW.shards = TW.shards || {}; TW.shards[k + '_' + key] = d; var w = TW.waits['h' + k + '_' + key]; if (w) w(); },
+  shp: function (k, n, d) { TW.shards = TW.shards || {}; for (var key in d) TW.shards[k + '_' + key] = d[key]; if (TW.waits['p' + k + n]) TW.waits['p' + k + n](); },
   load: function (url, waitKey) {
-    return new Promise(function (res, rej) {
+    TW.pending = TW.pending || {};
+    if (TW.pending[waitKey]) return TW.pending[waitKey];
+    return TW.pending[waitKey] = new Promise(function (res, rej) {
       TW.waits[waitKey] = res;
-      var s = document.createElement('script'); s.src = url; s.onerror = function () { rej(new Error('missing ' + url)); };
+      var s = document.createElement('script'); s.src = url; s.onerror = function () { delete TW.pending[waitKey]; rej(new Error('missing ' + url)); };
       document.head.appendChild(s);
     });
   }

@@ -15,6 +15,7 @@ function hebNum(n) {
 }
 function secLabel(b, sec) {
   var m = /^(\d+)([ab])$/.exec(sec); if (m) return 'דף ' + hebNum(+m[1]).replace(/[׳״]/g, '') + ' ע"' + (m[2] === 'a' ? 'א' : 'ב');
+  if (b.lab && b.lab[sec]) return b.lab[sec];
   if (/^\d+$/.test(sec)) return (b.sw || 'פרק') + ' ' + hebNum(+sec).replace(/[׳״]/g, '');
   return sec;
 }
@@ -27,14 +28,16 @@ function save() { try { localStorage.setItem('tw.set', JSON.stringify(S)); } cat
 function applyTheme() { document.body.classList.toggle('dark', !!S.dark); document.documentElement.style.setProperty('--size', S.size + 'px'); }
 function nikudOn(cat) { return S.nikud[cat] !== undefined ? S.nikud[cat] : (cat === 'Tanakh' || cat === 'Mishnah'); }
 function cantOn(cat) { return S.cant[cat] !== undefined ? S.cant[cat] : cat === 'Tanakh'; }
-function chosen(b) { var l = S.comm[b.cat]; if (!l) l = (C.default[b.cat] || []); return l; }
+function ckey(b) { return C.default[b.cat] ? b.cat : b.id; }
+function chosen(b) { var l = S.comm[ckey(b)]; if (!l) l = C.default[b.cat] || b.comm.slice(0, 3).map(function (c) { return c[0]; }); return l; }
 function strip(html, cat) { if (!nikudOn(cat)) return html.replace(NIK, ''); if (!cantOn(cat)) return html.replace(CANT, ''); return html; }
 
 /* ---------- data loading ---------- */
-function secUrl(b, sec) { return 'data/b/' + b + '/' + sec.replace(':', '_') + '.js'; }
+function chunkOf(bk, sec) { var i = bk.secs.indexOf(sec), n = 0; for (var j = 0; j < bk.ch.length; j++) if (bk.ch[j] <= i) n = j; return n; }
+function secUrl(b, sec) { return 'data/b/' + b + '/' + chunkOf(BY[b], sec) + '.js'; }
 function getSec(b, sec) {
   var k = b + '|' + sec; if (TW.secs[k]) return Promise.resolve(TW.secs[k]);
-  return TW.load(secUrl(b, sec), 's' + k).then(function () { return TW.secs[k]; });
+  return TW.load(secUrl(b, sec), 'c' + b + '|' + chunkOf(BY[b], sec)).then(function () { return TW.secs[k]; });
 }
 function hexkey(k) { var o = ''; for (var i = 0; i < k.length; i++) { var c = k.charCodeAt(i); o += c > 127 ? ('0000' + c.toString(16)).slice(-4) : k[i]; } return o; }
 
@@ -97,7 +100,9 @@ function reader(b, sec, q) {
 function drawText(q) {
   var b = CUR.b, d = CUR.d, cat = b.cat, want = chosen(b), html = '', who = {};
   b.comm.forEach(function (c) { who[c[0]] = c[1]; });
-  var hit = q && q.seg ? +q.seg : 0;
+  var hit = q && q.seg ? +q.seg : 0, top = '';
+  want.forEach(function (w) { var arr = d.c[w] && d.c[w]['0']; if (arr) arr.forEach(function (tx) { top += '<div class="com"><span class="w">' + esc(who[w] || w) + ' (על כל הקטע)</span>' + strip(tx, cat) + '</div>'; }); });
+  html = top;
   d.t.forEach(function (sg, idx) {
     var n = idx + 1, cm = '', cnt = 0;
     want.forEach(function (w) {
@@ -126,7 +131,7 @@ function panel(b, p) {
   $('#nk').onchange = function () { S.nikud[cat] = this.checked; save(); drawText(); };
   $('#ct').onchange = function () { S.cant[cat] = this.checked; save(); drawText(); };
   $('#dk').onchange = function () { S.dark = this.checked; save(); applyTheme(); };
-  var upd = function () { S.comm[cat] = [].slice.call(p.querySelectorAll('.cc:checked')).map(function (e) { return e.value; }); save(); drawText(); };
+  var upd = function () { S.comm[ckey(b)] = [].slice.call(p.querySelectorAll('.cc:checked')).map(function (e) { return e.value; }); save(); drawText(); };
   p.querySelectorAll('.cc').forEach(function (e) { e.onchange = upd; });
   $('#call').onclick = function () { p.querySelectorAll('.cc').forEach(function (e) { e.checked = true; }); upd(); };
   $('#cnone').onclick = function () { p.querySelectorAll('.cc').forEach(function (e) { e.checked = false; }); upd(); };
@@ -140,8 +145,8 @@ function decode(s) { if (!s) return []; var a = s.split(','), out = new Array(a.
 function shardKey(w) { return w.length >= 3 ? w.slice(0, 3) : w + '_'; }
 function loadShard(kind, key) {
   var id = kind + '_' + key; if (TW.shards && TW.shards[id]) return Promise.resolve(TW.shards[id]);
-  var have = (TW.sk[kind] || []).indexOf(key) >= 0; if (!have) return Promise.resolve({});
-  return TW.load('data/s/' + kind + '_' + hexkey(key) + '.js', 'h' + id).then(function () { return TW.shards[id]; }, function () { return {}; });
+  var pk = (TW.sk[kind] || {})[key]; if (pk === undefined) return Promise.resolve({});
+  return TW.load('data/s/' + kind + pk + '.js', 'p' + kind + pk).then(function () { return TW.shards[id] || {}; }, function () { return {}; });
 }
 function union(lists) { // sorted-merge union of sorted arrays
   if (lists.length === 1) return lists[0]; var all = [].concat.apply([], lists).sort(function (a, b) { return a - b; }), out = [];
@@ -158,7 +163,7 @@ async function wordPostings(kind, w, mode) {
     vv.exact.forEach(function (t) { (keys[shardKey(t)] = keys[shardKey(t)] || []).push(t); });
     await Promise.all(Object.keys(keys).map(async function (k) { var sh = await loadShard(kind, k); keys[k].forEach(function (t) { if (sh[t]) lists.push(decode(sh[t])); }); }));
   } else {
-    var ks = (TW.sk[kind] || []).filter(function (k) { return w.length >= 3 ? k === w.slice(0, 3) : k.indexOf(w) === 0; });
+    var ks = Object.keys(TW.sk[kind] || {}).filter(function (k) { return w.length >= 3 ? k === w.slice(0, 3) : k.indexOf(w) === 0; });
     await Promise.all(ks.map(async function (k) { var sh = await loadShard(kind, k); Object.keys(sh).forEach(function (t) { if (t.indexOf(w) === 0) lists.push(decode(sh[t])); }); }));
   }
   return lists.length ? union(lists) : [];
@@ -198,7 +203,7 @@ function searchPage(q) {
         var pl = await wordPostings(kind, words[wi], mode);
         acc = acc ? intersect(acc, pl) : pl; if (!acc.length) break;
       }
-      (acc || []).forEach(function (v) { hits.push(kind === 'c' ? { gid: Math.floor(v / 1024), who: v % 1024 } : { gid: v }); });
+      (acc || []).forEach(function (v) { hits.push(kind === 'c' ? { gid: Math.floor(v / 4096), who: v % 4096 } : { gid: v }); });
     }
     // scope filter
     var allowed = {}; C.books.forEach(function (b) { if (cats.indexOf(b.cat) >= 0 && (!bk || b.id === bk)) allowed[b.id] = 1; });

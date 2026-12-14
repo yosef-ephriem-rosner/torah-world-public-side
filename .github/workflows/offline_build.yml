@@ -1,5 +1,6 @@
 name: Build offline edition
-# Builds the USB/offline edition (folder + zip) from Sefaria's official export and attaches it as a downloadable artifact.
+# Builds the USB/offline edition (all books the importers can fetch under an allowed license) from Sefaria's official export
+# and publishes it as a GitHub Release. The newest release is always at .../releases/latest.
 on:
   workflow_dispatch:
     inputs:
@@ -10,10 +11,12 @@ on:
   push:
     branches: ['claude/bold-cray-x571ka']
     paths: ['offline/**', '.github/workflows/offline_build.yml']
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,10 +24,13 @@ jobs:
       - name: Build
         env:
           NO_COMM_INDEX: ${{ inputs.text_only_search && '1' || '' }}
-        run: offline/make_all.sh "$RUNNER_TEMP/ow"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: TorahWorld-Offline
-          path: ${{ runner.temp }}/ow/TorahWorld-Offline.zip
-          compression-level: 0
-          retention-days: 14
+        run: offline/make_all.sh "$RUNNER_TEMP/ow" 2>&1 | tail -n 400
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(date -u +%Y.%m.%d-%H%M)
+          cp "$RUNNER_TEMP/ow/TorahWorld-Offline.zip" "$RUNNER_TEMP/TorahWorld-Offline-$V.zip"
+          gh release create "offline-$V" "$RUNNER_TEMP/TorahWorld-Offline-$V.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Torah World offline edition $V" \
+            --notes "Offline edition for USB drives / PCs without internet. Download the zip, unzip it, open index.html. Free distribution only (CC-BY-NC / CC-BY-SA texts); see SOURCES.html inside."

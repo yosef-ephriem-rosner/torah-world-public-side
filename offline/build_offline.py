@@ -37,8 +37,8 @@ def enc(vals):
 
 def jdump(o): return json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 
-CAT_ORDER = ['Tanakh', 'Mishnah', 'Talmud', 'Halakhah', 'Midrash']
-CAT_HE = {'Tanakh': 'תנ"ך', 'Mishnah': 'משנה', 'Talmud': 'תלמוד בבלי', 'Halakhah': 'הלכה', 'Midrash': 'מדרש'}
+CAT_ORDER = ['Tanakh', 'Mishnah', 'Talmud', 'Yerushalmi', 'Tosefta', 'Halakhah', 'Midrash', 'Responsa', 'Musar', 'Chasidut', 'Kabbalah', 'Jewish Thought', 'Liturgy', 'Second Temple']
+CAT_HE = {'Tanakh': 'תנ"ך', 'Mishnah': 'משנה', 'Talmud': 'תלמוד בבלי', 'Halakhah': 'הלכה', 'Midrash': 'מדרש', 'Yerushalmi': 'תלמוד ירושלמי', 'Tosefta': 'תוספתא', 'Responsa': 'שו"ת', 'Musar': 'מוסר', 'Chasidut': 'חסידות', 'Kabbalah': 'קבלה', 'Jewish Thought': 'מחשבת ישראל', 'Liturgy': 'תפילה וליטורגיה', 'Second Temple': 'ספרות בית שני'}
 GROUP_HE = {'Torah': 'תורה', 'Prophets': 'נביאים', 'Writings': 'כתובים', 'Seder Zeraim': 'סדר זרעים', 'Seder Moed': 'סדר מועד',
             'Seder Nashim': 'סדר נשים', 'Mishneh Torah': 'משנה תורה', 'Shulchan Arukh': 'שולחן ערוך', 'Rif': 'רי"ף', 'Rosh': 'רא"ש', 'Sefer HaChinukh': 'ספר החינוך', 'Midrash Rabbah': 'מדרש רבה', 'Midrash Halakhah': 'מדרש הלכה', 'Midrash Aggadah': 'מדרש אגדה', 'Seder Nezikin': 'סדר נזיקין', 'Seder Kodashim': 'סדר קדשים', 'Seder Tahorot': 'סדר טהרות'}
 DEFAULT_COMM = {'Tanakh': ['Rashi'], 'Mishnah': ['Bartenura'], 'Talmud': ['Rashi', 'Tosafot']}
@@ -64,7 +64,8 @@ def main():
         ce = m.get('catalog_entry')
         if ce:   # content-B families (Halakhah / Midrash)
             m['category'] = ce['cat']; m['he_title'] = ce.get('he'); m['group'] = ce.get('group'); m['order'] = ce.get('order'); m['secword'] = ce.get('secWord')
-        if m.get('category') in CAT_ORDER: manifests.append(m)
+        if m.get('category') and m['category'] not in CAT_ORDER: CAT_ORDER.append(m['category']); CAT_HE.setdefault(m['category'], m['category'])
+        if m.get('category'): manifests.append(m)
     manifests.sort(key=lambda m: (CAT_ORDER.index(m['category']), m.get('order') if m.get('order') is not None else 9999))
     wid = {}                     # work -> short book id
     books = []; comm_ids = {}    # commentator short name -> global id
@@ -75,22 +76,34 @@ def main():
         work = m['work']; bid = work.replace('/', '-')
         wid[work] = bid
         secdir = m['_raw'] + '/sections/' + work
-        secs = sorted((os.path.basename(p)[:-5] for p in glob.glob(secdir + '/*.json')), key=natkey)
+        have = {os.path.basename(p)[:-5] for p in glob.glob(secdir + '/*.json')}
+        secs = [x for x in (m['secs'] if isinstance(m.get('secs'), list) else []) if x in have]
+        secs += sorted(have - set(secs), key=natkey) if secs else sorted(have, key=natkey)
         if not secs: continue
+        if len(have) > 1 and not isinstance(m.get('secs'), list): secs = sorted(have, key=natkey)
         os.makedirs(out + '/data/b/' + bid, exist_ok=True)
         lo = gid; cum = []; comm_he = {}; comm_lic = {}
-        for sec in secs:
+        chunk = []; chunk_len = 0; chunk_starts = []; chunk_no = 0
+        def flush():
+            nonlocal chunk, chunk_len, chunk_no
+            if not chunk: return
+            with open(out + '/data/b/%s/%d.js' % (bid, chunk_no), 'w', encoding='utf-8') as fh:
+                fh.write('TW.secp(%s,%d,[%s]);' % (jdump(bid), chunk_no, ','.join(chunk)))
+            chunk = []; chunk_len = 0; chunk_no += 1
+        for si, sec in enumerate(secs):
             d = json.load(open(secdir + '/' + sec + '.json'))
             segs = d['text']['segments']                       # list, index 0 = segment 1
             cm = {}
             for c in d['commentary']:
-                cm[c['who']] = c['seg']
+                cm[c['who']] = dict(c['seg'])
+                if c.get('unplaced'): cm[c['who']]['0'] = c['unplaced']     # section-level commentary (shown at the top)
                 comm_he.setdefault(c['who'], re.split(r'\s+על\s+', c.get('he_title') or c['who'])[0])
                 comm_lic.setdefault(c['who'], {'t': c['title'], 'v': c['version'], 'l': c['license'], 's': c['source']})
             # section file: t = base segments, c = {who: {segIndex(1-based): [texts]}}
-            js = 'TW.sec(%s,%s,%s);' % (jdump(bid), jdump(sec), jdump({'t': segs, 'c': cm}))
-            with open(out + '/data/b/%s/%s.js' % (bid, sec.replace(':', '_')), 'w', encoding='utf-8') as fh: fh.write(js)
-            nfiles += 1
+            js = '[%s,%s]' % (jdump(sec), jdump({'t': segs, 'c': cm}))
+            if chunk and chunk_len + len(js) > 700000: flush()
+            if not chunk: chunk_starts.append(si)
+            chunk.append(js); chunk_len += len(js)
             # ---- search postings
             base0 = gid
             for i, sg in enumerate(segs):
@@ -99,23 +112,24 @@ def main():
                 for who, sm in cm.items():
                     cid = comm_ids.setdefault(who, len(comm_ids))
                     for seg, texts in sm.items():
-                        try: g = base0 + int(seg) - 1
+                        try: g = base0 + max(int(seg), 1) - 1
                         except ValueError: continue
                         if g < base0 or g >= base0 + len(segs): g = base0
                         for tx in texts:
-                            for w in set(norm_words(tx)): comm_post[w].add(g * 1024 + cid)
+                            for w in set(norm_words(tx)): comm_post[w].add(g * 4096 + cid)
                             ncomm += 1
             gid += len(segs); nsegs += len(segs); cum.append(gid - lo)
+        flush(); nfiles += chunk_no
         bookmeta.append([lo, secs, cum])
         for who in comm_he: comm_ids.setdefault(who, len(comm_ids))
         books.append({'id': bid, 'he': m.get('he_title') or m['book'], 'en': m['book'], 'cat': m['category'], 'group': m.get('group') or '',
-                      'secs': secs, 'kind': m.get('kind'), 'sw': m.get('secword') or '',
+                      'secs': secs, 'ch': chunk_starts, 'lab': (m.get('secLabels') if isinstance(m.get('secLabels'), dict) else None), 'kind': m.get('kind'), 'sw': m.get('secword') or '',
                       'comm': [[w, comm_he[w], comm_ids[w]] for w in sorted(comm_he)],
                       'base': m['base']})
         for who, i in comm_lic.items(): sources.append((m['book'], who, comm_he[who], i))
         print('book', bid, len(secs), 'sections', len(comm_he), 'commentators', flush=True)
-    if len(comm_ids) > 1024: sys.exit('too many commentators for the 1024 slot encoding')
-    cat = {'schema': 1, 'built': __import__('datetime').date.today().isoformat(), 'cats': [{'id': c, 'he': CAT_HE[c]} for c in CAT_ORDER],
+    if len(comm_ids) > 4096: sys.exit('too many commentators for the 4096 slot encoding')
+    cat = {'schema': 1, 'built': __import__('datetime').date.today().isoformat(), 'cats': [{'id': c, 'he': CAT_HE.get(c, c)} for c in CAT_ORDER if any(b['cat'] == c for b in books)],
            'groups': GROUP_HE, 'default': DEFAULT_COMM, 'who': {str(i): w for w, i in comm_ids.items()}, 'books': books}
     with open(out + '/data/catalog.js', 'w', encoding='utf-8') as fh: fh.write('TW.catalog(' + jdump(cat) + ');')
     with open(out + '/data/s/meta.js', 'w', encoding='utf-8') as fh: fh.write('TW.smeta(' + jdump({'books': [b['id'] for b in books], 'meta': bookmeta, 'nsegs': nsegs, 'comm': not a.no_comm_index}) + ');')
@@ -127,14 +141,20 @@ def main():
             key = w[:3] if len(w) >= 3 else w + '_'
             vals = sorted(v)
             shards[key][w] = enc(vals)
-        total = 0
-        for key, d in shards.items():
-            body = 'TW.sh(%s,%s,%s);' % (jdump(kind), jdump(key), jdump(d))
-            fn = '%s/data/s/%s_%s.js' % (out, kind, hexkey(key))
-            with open(fn, 'w', encoding='utf-8') as fh: fh.write(body)
-            total += len(body)
-        print('search', kind, len(shards), 'shards', total // 1048576, 'MB', flush=True)
-        return sorted(shards)
+        total = 0; packs = {}; pid = 0; cur = {}; cur_len = 0
+        def flushp():
+            nonlocal pid, cur, cur_len, total
+            if not cur: return
+            body = 'TW.shp(%s,%d,%s);' % (jdump(kind), pid, jdump(cur))
+            with open('%s/data/s/%s%d.js' % (out, kind, pid), 'w', encoding='utf-8') as fh: fh.write(body)
+            total += len(body); pid += 1; cur = {}; cur_len = 0
+        for key in sorted(shards):
+            d = shards[key]; n = sum(len(k) + len(v) + 6 for k, v in d.items())
+            if cur and cur_len + n > 600000: flushp()
+            cur[key] = d; cur_len += n; packs[key] = pid
+        flushp()
+        print('search', kind, len(shards), 'shards in', pid, 'files', total // 1048576, 'MB', flush=True)
+        return packs
     keys = {}
     keys['b'] = write_shards('b', base_post, False)
     if not a.no_comm_index: keys['c'] = write_shards('c', comm_post, True)
