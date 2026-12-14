@@ -1,0 +1,30 @@
+name: Build offline edition
+# Builds the USB/offline edition (folder + zip) from Sefaria's official export and attaches it as a downloadable artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      text_only_search:
+        description: 'Search the base texts only (much smaller package)'
+        type: boolean
+        default: false
+  push:
+    branches: ['claude/bold-cray-x571ka']
+    paths: ['offline/**', '.github/workflows/offline_build.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Build
+        env:
+          NO_COMM_INDEX: ${{ inputs.text_only_search && '1' || '' }}
+        run: offline/make_all.sh "$RUNNER_TEMP/ow"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TorahWorld-Offline
+          path: ${{ runner.temp }}/ow/TorahWorld-Offline.zip
+          compression-level: 0
+          retention-days: 14

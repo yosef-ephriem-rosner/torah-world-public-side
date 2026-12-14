@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עולם התורה – מהדורה לא מקוונת</title>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<header id="top">
+  <a class="brand" href="#/">עולם התורה <small>מהדורה לא מקוונת</small></a>
+  <nav>
+    <a href="#/" id="n-home">ספרים</a>
+    <a href="#/search" id="n-search">חיפוש</a>
+    <a href="#/about" id="n-about">הוראות ורישיונות</a>
+  </nav>
+</header>
+<main id="main"><p class="loading">טוען…</p></main>
+<script>
+/* data files register themselves here (script tags work from a USB drive / file:// without a server) */
+window.TW = { cat: null, secs: {}, waits: {},
+  catalog: function (c) { TW.cat = c; },
+  sec: function (b, s, d) { TW.secs[b + '|' + s] = d; if (TW.waits['s' + b + '|' + s]) TW.waits['s' + b + '|' + s](); },
+  smeta: function (m) { TW.sm = m; if (TW.waits.smeta) TW.waits.smeta(); },
+  skeys: function (k) { TW.sk = k; if (TW.waits.skeys) TW.waits.skeys(); },
+  sh: function (k, key, d) { TW.shards = TW.shards || {}; TW.shards[k + '_' + key] = d; var w = TW.waits['h' + k + '_' + key]; if (w) w(); },
+  load: function (url, waitKey) {
+    return new Promise(function (res, rej) {
+      TW.waits[waitKey] = res;
+      var s = document.createElement('script'); s.src = url; s.onerror = function () { rej(new Error('missing ' + url)); };
+      document.head.appendChild(s);
+    });
+  }
+};
+</script>
+<script src="data/catalog.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>
