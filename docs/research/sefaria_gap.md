@@ -138,3 +138,5 @@ Full list: JSON `hebrew_missing.all`.
 * ND versions (not allowed): 39.
 * Unknown/empty/other (not allowed): 2122 versions (1364 on catalog titles); Hebrew-only-unknown titles not in catalog: 629.
 * Not legal advice; see docs/reports/license-review.md for the per-publisher verdicts (ASK/NOT ALLOWED groups still apply to titles listed above whose allowed version is flagged there).
+
+Note on section 2: all 17 missing titles are already known exclusions, not new finds: 5 x Gur Aryeh (deliberately held, editorial copyright of the 1989-95 edition unclear; `HOLD` in audit_licenses.py) and 12 "Reference" titles (Aruch-type dictionaries/bibliographies, outside the import categories). All 17 are Public Domain by the license field. Non-English translations (es, fa, ...) carry no allowed license in the export; the 39 ND versions are Spanish Tanakh (CC-BY-NC-ND).
