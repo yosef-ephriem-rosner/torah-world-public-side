@@ -52,7 +52,7 @@ def main():
     os.makedirs(out + '/data/b'); os.makedirs(out + '/data/s'); os.makedirs(out + '/app')
     # ---- app files
     for f in ('index.html',): shutil.copy(os.path.join(HERE, 'app', f), out + '/' + f)
-    for f in ('app.js', 'style.css'): shutil.copy(os.path.join(HERE, 'app', f), out + '/app/' + f)
+    for f in ('app.js', 'style.css', 'parshiyot.js'): shutil.copy(os.path.join(HERE, 'app', f), out + '/app/' + f)
     shutil.copy(os.path.join(HERE, 'readme_he.txt'), out + '/קראו אותי.txt'); shutil.copy(os.path.join(HERE, 'open.bat'), out + '/פתח.bat')
     os.makedirs(out + '/app/fonts')
     for f in glob.glob(ROOT + '/public/fonts/*'): shutil.copy(f, out + '/app/fonts/')
@@ -71,7 +71,7 @@ def main():
     books = []; comm_ids = {}    # commentator short name -> global id
     gid = 0; bookmeta = []       # for search decoding: [lo, [secs], [cumulative counts]]
     base_post = collections.defaultdict(list); comm_post = collections.defaultdict(set)
-    sources = []; nfiles = 0; nsegs = 0; ncomm = 0
+    sources = []; nfiles = 0; nsegs = 0; ncomm = 0; slen = bytearray()
     for bi, m in enumerate(manifests):
         work = m['work']; bid = work.replace('/', '-')
         wid[work] = bid
@@ -107,7 +107,8 @@ def main():
             # ---- search postings
             base0 = gid
             for i, sg in enumerate(segs):
-                for w in set(norm_words(sg)): base_post[w].append(base0 + i)
+                nw = norm_words(sg); slen.append(min(255, len(nw)))
+                for w in set(nw): base_post[w].append(base0 + i)
             if not a.no_comm_index:
                 for who, sm in cm.items():
                     cid = comm_ids.setdefault(who, len(comm_ids))
@@ -132,6 +133,8 @@ def main():
     cat = {'schema': 1, 'built': __import__('datetime').date.today().isoformat(), 'cats': [{'id': c, 'he': CAT_HE.get(c, c)} for c in CAT_ORDER if any(b['cat'] == c for b in books)],
            'groups': GROUP_HE, 'default': DEFAULT_COMM, 'who': {str(i): w for w, i in comm_ids.items()}, 'books': books}
     with open(out + '/data/catalog.js', 'w', encoding='utf-8') as fh: fh.write('TW.catalog(' + jdump(cat) + ');')
+    import base64
+    with open(out + '/data/s/len.js', 'w') as fh: fh.write('TW.slen("' + base64.b64encode(bytes(slen)).decode() + '");')
     with open(out + '/data/s/meta.js', 'w', encoding='utf-8') as fh: fh.write('TW.smeta(' + jdump({'books': [b['id'] for b in books], 'meta': bookmeta, 'nsegs': nsegs, 'comm': not a.no_comm_index}) + ');')
 
     # ---- search shards: key = first 3 letters (2-letter terms: 'xy_')
