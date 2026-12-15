@@ -26,6 +26,9 @@ for s in SEEDS:
     if not ok(s): continue
     html = get(s); time.sleep(1)
     for h in re.findall(r'href=["\'](https?://[^"\'#]+)', html):
+        h = h.replace('&amp;', '&')
+        if 'google.com/url?' in h: h = urllib.parse.parse_qs(urllib.parse.urlsplit(h).query).get('q', [''])[0]
+        if not h.startswith('http'): continue
         d = urllib.parse.urlsplit(h).netloc.lower().removeprefix('www.')
         if d and d not in urllib.parse.urlsplit(s).netloc and d not in sites and not any(x in d for x in ('google.', 'facebook.', 'youtube.', 'amazon.', 'twitter.', 'wikipedia.', 'archive.org', 'sefaria.org', 'hebrewbooks.org')):
             sites[d] = h
