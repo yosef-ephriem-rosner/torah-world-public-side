@@ -27,7 +27,7 @@ def call(method, url, data=None, tries=30):
     raise RuntimeError('gave up: ' + url.split('/objects/')[-1])
 md5 = lambda b: hashlib.md5(b).hexdigest()
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['sections', 'packs', 'archive']); ap.add_argument('--state', default='s2_done.txt'); ap.add_argument('--skip', default=''); ap.add_argument('--only', default=''); ap.add_argument('--threads', type=int, default=2); ap.add_argument('--bucket', default='torah-world-data')
+    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['sections', 'packs', 'archive']); ap.add_argument('--state', default='s2_done.txt'); ap.add_argument('--skip', default=''); ap.add_argument('--only', default=''); ap.add_argument('--threads', type=int, default=2); ap.add_argument('--bucket', default='torah-world-data'); ap.add_argument('--include-bavli', action='store_true')
     a = ap.parse_args()
     acct = os.environ.get('CLOUDFLARE_ACCOUNT_ID') or json.loads(call('GET', API + '/accounts'))['result'][0]['id']
     base = f'{API}/accounts/{acct}/r2/buckets/{a.bucket}/objects'; u = lambda k: base + '/' + urllib.parse.quote(k, safe='/')
@@ -48,8 +48,14 @@ def main():
             if f in d: d[f] = N.walk(d[f], c)
         return c
     if a.mode == 'sections':
-        ks = [k for k in keys('sections/') if k.endswith('.json') and not k.startswith('sections/_dont-use') and not k.startswith('sections/bavli/')]
+        ks = [k for k in keys('sections/') if k.endswith('.json') and not k.startswith('sections/_dont-use') and (a.include_bavli or not k.startswith('sections/bavli/'))]
         if only: ks = [k for k in ks if any(k.startswith('sections/' + o.replace('-', '/', 1) + '/') for o in only)]
+        # also pick up files that were moved but whose fixed copy was never written (an interrupted run)
+        live = set(ks); P = 'sections/_dont-use-stage1/'
+        lost = ['sections/' + k[len(P):] for k in keys(P) if k.endswith('.json') and not k.startswith(P + 'packs/')]
+        lost = [k for k in lost if k not in live and (a.include_bavli or not k.startswith('sections/bavli/'))]
+        if only: lost = [k for k in lost if any(k.startswith('sections/' + o.replace('-', '/', 1) + '/') for o in only)]
+        print('missing live copies to rebuild:', len(lost), flush=True); done -= set(lost); ks += lost
         def job(k):
             if k in done: return
             bk = 'sections/_dont-use-stage1/' + k[len('sections/'):]; raw = call('GET', u(k)); recovered = False
