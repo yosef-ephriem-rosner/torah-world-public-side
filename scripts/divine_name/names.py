@@ -1,0 +1,68 @@
+"""Letter-level rewriting of holy names (all letters written as code points, so no holy name appears literally in this file).
+Rules (see convert_move.py for how files are moved first):
+  four-letter name  -> DALET + trope + geresh          (any vowels; prefix letters kept)
+  God-name family   -> HE becomes KUF                   (word starts, after up to 3 prefix letters, with ALEF LAMED HE YOD ... or ALEF LAMED VAV HE ...)
+  short God-name    -> ALEF becomes KUF                 (pointed text only: ALEF with tsere, then LAMED; not after a bare HE prefix: ambiguous)
+  Almighty-name     -> DALET becomes KUF                (pointed text only: SHIN with shin-dot, DALET, YOD)
+Everything else (every other letter, vowel, trope, tag) is kept. Tags inside words are skipped when matching."""
+import re
+L = lambda *c: ''.join(chr(x) for x in c)
+ALEF, LAMED, HE, YOD, VAV, DALET, KUF, SHIN = 0x5d0, 0x5dc, 0x5d4, 0x5d9, 0x5d5, 0x5d3, 0x5e7, 0x5e9
+MARKS = '\u0591-\u05bd\u05bf-\u05c7'            # points and trope, not maqaf
+M = '[' + MARKS + ']*'
+FOUR = re.compile(L(YOD) + M + L(HE) + M + L(VAV) + M + L(HE) + M)
+TROPE = re.compile('[\u0591-\u05af]')
+TAG = re.compile(r'<[^>]*>')
+TOK = re.compile('[\u05d0-\u05ea' + MARKS + ']+')
+PRE = set(L(0x5d5, 0x5d1, 0x5d4, 0x5db, 0x5dc, 0x5de, 0x5e9))
+TSERE, SHIN_DOT, SEGOL_LIKE = '\u05b5', '\u05c1', '\u05b6'
+ALLOWED = {(chr(HE), chr(KUF)), (chr(ALEF), chr(KUF)), (chr(DALET), chr(KUF))}
+
+def four(s): return FOUR.sub(lambda m: chr(DALET) + ''.join(TROPE.findall(m.group(0))) + "'", s)
+
+def rewrite(s):
+    """-> (new string, {'four':n,'god':n,'short':n,'almighty':n})"""
+    cnt = {'four': len(FOUR.findall(s)), 'god': 0, 'short': 0, 'almighty': 0}
+    s = four(s)
+    plain, pos = [], []
+    i = 0
+    for m in re.finditer(r'<[^>]*>|.', s, re.S):
+        if m.group(0)[0] == '<' and len(m.group(0)) > 1: continue
+        plain.append(m.group(0)); pos.append(m.start())
+    plain = ''.join(plain); out = list(s)
+    for t in TOK.finditer(plain):
+        tok = t.group(0); letters = []   # (letter, marks, index in plain)
+        for k, ch in enumerate(tok):
+            if '\u05d0' <= ch <= '\u05ea': letters.append([ch, '', t.start() + k])
+            elif letters: letters[-1][1] += ch
+        sk = ''.join(x[0] for x in letters)
+        for p in range(0, min(4, len(sk) + 1)):
+            if p and sk[p - 1] not in PRE: break
+            core = sk[p:]
+            if core[:4] == L(ALEF, LAMED, HE, YOD) and len(core) >= 4: out[pos[letters[p + 2][2]]] = chr(KUF); cnt['god'] += 1; break
+            if core[:4] == L(ALEF, LAMED, VAV, HE): out[pos[letters[p + 3][2]]] = chr(KUF); cnt['god'] += 1; break
+            if core == L(ALEF, LAMED) and TSERE in letters[p][1] and not re.search('[\u05b0-\u05bb\u05c7]', letters[p + 1][1]) and L(HE) not in sk[:p]:
+                out[pos[letters[p][2]]] = chr(KUF); cnt['short'] += 1; break
+            if core == L(SHIN, DALET, YOD) and SHIN_DOT in letters[p][1]:
+                out[pos[letters[p + 1][2]]] = chr(KUF); cnt['almighty'] += 1; break
+    return ''.join(out), cnt
+
+def walk(x, c):
+    if isinstance(x, str):
+        y, k = rewrite(x)
+        for n in c: c[n] += k[n]
+        return y
+    if isinstance(x, list): return [walk(i, c) for i in x]
+    if isinstance(x, dict): return {k: walk(v, c) for k, v in x.items()}
+    return x
+NEW = lambda: {'four': 0, 'god': 0, 'short': 0, 'almighty': 0}
+
+def verify(old, new):
+    """same whitespace tokens; differing tokens differ only by allowed letter swaps or by the four-letter rewrite"""
+    a, b = re.findall(r'\S+', old), re.findall(r'\S+', new)
+    if len(a) != len(b): return False
+    for x, y in zip(a, b):
+        if x == y: continue
+        if FOUR.search(x): continue
+        if len(x) != len(y) or any(p != q and (p, q) not in ALLOWED for p, q in zip(x, y)): return False
+    return True
