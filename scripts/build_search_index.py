@@ -30,8 +30,27 @@ TAG = re.compile(r'<[^>]*>')
 BR = re.compile(r'<br\s*/?>', re.I)      # <br> separates words; any other tag (e.g. <big>ב</big>ראשית) is removed without splitting the word
 MINLEN, MAXLEN, BLOCK = 2, 24, 128
 
-def words(s):
-    return TRT_translate(TAG.sub('', BR.sub(' ', s))).split()
+# The texts write holy names with a changed letter (scripts/divine_name/names.py). Index them under the ordinary spelling so a search finds them
+# either way. All letters are code points so no name is spelled in this file.
+_L = lambda *c: ''.join(map(chr, c))
+_KUF, _HE, _DALET = chr(0x5e7), chr(0x5d4), chr(0x5d3)
+_SHORT = re.compile(_KUF + '(?=[\u0591-\u05af]*\u05b5[\u0591-\u05bd]*' + chr(0x5dc) + ')')
+_FOUR = re.compile('(?<![\u05d0-\u05ea])' + _DALET + "[\u0591-\u05af]*'(?![\u05d0-\u05ea])")
+_FOURW = _L(0x5d9, 0x5d4, 0x5d5, 0x5d4)
+
+def canon(w):
+    for p in range(min(4, len(w))):
+        if p and w[p - 1] not in PREFIX: break
+        c = w[p:]
+        if c.startswith(_L(0x5d0, 0x5dc, 0x5e7, 0x5d9)): return w[:p + 2] + _HE + w[p + 3:]
+        if c.startswith(_L(0x5d0, 0x5dc, 0x5d5, 0x5e7)): return w[:p + 3] + _HE + w[p + 4:]
+        if c == _L(0x5e9, 0x5e7, 0x5d9): return w[:p + 1] + _DALET + w[p + 2:]
+    return w
+
+def words(s, tanakh=False):
+    s = _SHORT.sub(chr(0x5d0), TAG.sub('', BR.sub(' ', s)))
+    if tanakh: s = _FOUR.sub(_FOURW, s)
+    return [canon(w) for w in TRT_translate(s).split()]
 def TRT_translate(s): return s.translate(TRT)
 
 def keys_of(w):
@@ -109,7 +128,7 @@ def cmd_partial(a):
         doc = json.load(open(os.path.join(d, sec + '.json'), encoding='utf-8'))
         segs = doc['text']['segments']; secinfo.append([sec, len(segs)]); docs_title = docs_title or doc.get('book')
         for i, s in enumerate(segs):
-            for w in {w for w in words(s) if MINLEN <= len(w) <= MAXLEN}: base[w].append(lid + i)
+            for w in {w for w in words(s, cat == 'tanakh') if MINLEN <= len(w) <= MAXLEN}: base[w].append(lid + i)
         for c in doc.get('commentary', []):
             if c['who'] not in whoid: whoid[c['who']] = len(who); who.append({'who': c['who'], 'title': c.get('title'), 'he': c.get('he_title')})
             wi = whoid[c['who']]

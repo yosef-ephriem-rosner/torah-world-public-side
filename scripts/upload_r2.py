@@ -26,6 +26,15 @@ def call(method, url, data=None, ctype=None, tries=7):
         time.sleep(wait + (i * 0.3))
     raise RuntimeError(err)
 
+def body(path):
+    """file bytes, with holy names rewritten (scripts/divine_name/names.py) in section text so that imports never bring the full spellings back"""
+    raw = open(path, 'rb').read()
+    p = path.replace(os.sep, '/')
+    if not p.endswith('.json') or not ('/sections/' in '/' + p or '/catalog' in '/' + p): return raw
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'divine_name'))
+    import names
+    return json.dumps(names.walk(json.loads(raw), names.NEW()), ensure_ascii=False, separators=(',', ':')).encode()
+
 def account():
     a = os.environ.get('CLOUDFLARE_ACCOUNT_ID')
     if a: return a
@@ -44,7 +53,7 @@ def main():
     def up(path):
         key = os.path.relpath(path, a.dir).replace(os.sep, '/')
         try:
-            call('PUT', base + urllib.parse.quote(key, safe='/'), open(path, 'rb').read(), 'application/json; charset=utf-8')
+            call('PUT', base + urllib.parse.quote(key, safe='/'), body(path), 'application/json; charset=utf-8')
         except Exception as e:
             failed.append((key, str(e))); return
         done[0] += 1

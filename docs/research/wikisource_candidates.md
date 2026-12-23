@@ -1,0 +1,48 @@
+# Wikisource candidates (not in works.json, not in live catalog)
+
+Generated from docs/wikisource/discovered.json; prefixes/section words are NOT yet probed live (Wikimedia unreachable here). Fields starting with `_` in the JSON must be stripped before pasting into works.json. Ranked by learner value (unique rishonim/commentary first, then extra editions).
+
+| # | Title | he | est. sections | Why valuable | License / note |
+|---|---|---|---|---|---|
+| 1 | Rambam on Mishnah Avot (Wikisource edition) | רמב"ם על מסכת אבות | 7 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 2 | Rambam on Mishnah Shabbat (Wikisource edition) | רמב"ם על מסכת שבת | 25 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 3 | Rambam on Mishnah Pesachim (Wikisource edition) | רמב"ם על מסכת פסחים | 11 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 4 | Rambam on Mishnah Yevamot (Wikisource edition) | רמב"ם על מסכת יבמות | 17 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 5 | Rambam on Mishnah Ketubot (Wikisource edition) | רמב"ם על מסכת כתובות | 14 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 6 | Rambam on Mishnah Gittin (Wikisource edition) | רמב"ם על מסכת גיטין | 10 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 7 | Rambam on Mishnah Bava Kamma (Wikisource edition) | רמב"ם על מסכת בבא קמא | 11 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 8 | Rambam on Mishnah Bava Metzia (Wikisource edition) | רמב"ם על מסכת בבא מציעא | 11 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 9 | Rambam on Mishnah Bava Batra (Wikisource edition) | רמב"ם על מסכת בבא בתרא | 11 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 10 | Rambam on Mishnah Sanhedrin (Wikisource edition) | רמב"ם על מסכת סנהדרין | 12 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 11 | Rambam on Mishnah Nedarim (Wikisource edition) | רמב"ם על מסכת נדרים | 12 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 12 | Rambam on Mishnah Chullin (Wikisource edition) | רמב"ם על מסכת חולין | 13 | Rambam's Mishnah commentary (Ibn Tibbon Hebrew); core rishon, not in catalog as separate book | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 13 | Letters of the Rambam (Wikisource edition) | אגרות הרמב"ם | 16 | Hashkafic/halakhic letters (Yemen, Marseilles, Ibn Tibbon...) | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 14 | Rambam Introductions to the Mishnah (Wikisource edition) | הקדמות הרמב"ם | 18 | Shemoneh Perakim-type introductions, Seder introductions | PD base (verify per work); transcription CC-BY-SA. prefix covers "הקדמת הרמב"ם ל..." pages (high) |
+| 15 | Rabbeinu Bachya on Exodus (Wikisource edition) | רבינו בחיי על שמות | 38 | Four-method Torah commentary; only Genesis is in catalog | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 16 | Rabbeinu Bachya on Deuteronomy (Wikisource edition) | רבינו בחיי על דברים | 35 | Four-method Torah commentary; only Genesis is in catalog | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 17 | Rabbeinu Bachya on Numbers (Wikisource edition) | רבינו בחיי על במדבר | 19 | Four-method Torah commentary; only Genesis is in catalog | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 18 | Mekhilta (Wikisource edition) | מכילתא | 12 | Tannaitic midrash on Exodus; Sefaria has de-Rabbi Yishmael/RShbY but not this edition | PD base (verify per work); transcription CC-BY-SA. prefix must be probed: samples include ביאור:/שרי האלף pages (low) |
+| 19 | Sippurei Maasiyot (Breslov, Wikisource edition) | סיפורי מעשיות (ברסלב) | 17 | Rebbe Nachman's tales (Lemberg 1862 print) | PD base (verify per work); transcription CC-BY-SA.  (high) |
+| 20 | Kohelet Rabbah (Wikisource edition) | קהלת רבה | 16 | Missing Rabbah on Megillat Kohelet; only partial pages shown | PD base (verify per work); transcription CC-BY-SA. partial in sample (high) |
+| 21 | Midrash Zuta (Buber) (Wikisource edition) | מדרש זוטא (בובר) | 15 | Midrash on Shir/Ruth/Eicha/Kohelet | PD base (verify per work); transcription CC-BY-SA. Buber edition 1894, PD (high) |
+| 22 | Yalkut Shimoni (Wikisource edition) | ילקוט שמעוני | 13 | Classic midrash anthology | PD base (verify per work); transcription CC-BY-SA. partial pages only; catalog has ילקוט שמעוני על התורה (low) |
+| 23 | Haamek Davar on Exodus (Wikisource edition) | העמק דבר על שמות | 16 | Netziv (d.1893, PD); major acharon Torah commentary | PD base (verify per work); transcription CC-BY-SA. only partial transcription (~16 pages) (medium) |
+| 24 | Haamek Davar on Numbers (Wikisource edition) | העמק דבר על במדבר | 8 | Netziv (d.1893, PD); major acharon Torah commentary | PD base (verify per work); transcription CC-BY-SA. only partial transcription (~8 pages) (medium) |
+| 25 | Ibn Ezra on Numbers (Wikisource edition) | אבן עזרא על במדבר | 23 | Completes Ibn Ezra set (Genesis/Exodus already) | PD base (verify per work); transcription CC-BY-SA. partial coverage (medium) |
+| 26 | Ibn Ezra on Leviticus (Wikisource edition) | אבן עזרא על ויקרא | 15 | Completes Ibn Ezra set (Genesis/Exodus already) | PD base (verify per work); transcription CC-BY-SA. partial coverage (medium) |
+| 27 | Ibn Ezra on Deuteronomy (Wikisource edition) | אבן עזרא על דברים | 11 | Completes Ibn Ezra set (Genesis/Exodus already) | PD base (verify per work); transcription CC-BY-SA. partial coverage (medium) |
+| 28 | Ibn Ezra on Ruth (Wikisource edition) | אבן עזרא על רות | 27 | Completes Ibn Ezra set (Genesis/Exodus already) | PD base (verify per work); transcription CC-BY-SA. partial coverage (medium) |
+| 29 | Rashbam on Exodus (Wikisource edition) | רשב"ם על שמות | 19 | Peshat commentary; Genesis already live | PD base (verify per work); transcription CC-BY-SA. partial (medium) |
+| 30 | Rashbam on Ecclesiastes (Wikisource edition) | רשב"ם על קהלת | 7 | Peshat commentary | PD base (verify per work); transcription CC-BY-SA. partial (medium) |
+| 31 | Rashi on Genesis (Wikisource edition) | רש"י על בראשית | 1136 | Most-studied commentary; extra edition for comparison (Sefaria edition exists) | PD base (verify per work); transcription CC-BY-SA. verse-level pages, sections follow prefix labels (medium) |
+| 32 | Rashi on Exodus (Wikisource edition) | רש"י על שמות | 900 | Most-studied commentary; extra edition for comparison (Sefaria edition exists) | PD base (verify per work); transcription CC-BY-SA. verse-level pages, sections follow prefix labels (medium) |
+| 33 | Rashi on Leviticus (Wikisource edition) | רש"י על ויקרא | 658 | Most-studied commentary; extra edition for comparison (Sefaria edition exists) | PD base (verify per work); transcription CC-BY-SA. verse-level pages, sections follow prefix labels (medium) |
+| 34 | Rashi on Numbers (Wikisource edition) | רש"י על במדבר | 736 | Most-studied commentary; extra edition for comparison (Sefaria edition exists) | PD base (verify per work); transcription CC-BY-SA. verse-level pages, sections follow prefix labels (medium) |
+| 35 | Rashi on Deuteronomy (Wikisource edition) | רש"י על דברים | 700 | Most-studied commentary; extra edition for comparison (Sefaria edition exists) | PD base (verify per work); transcription CC-BY-SA. verse-level pages, sections follow prefix labels (medium) |
+| 36 | Rashi on Psalms (Wikisource edition) | רש"י על תהלים | 1678 | Rashi on Nevi'im/Ketuvim; extra edition | PD base (verify per work); transcription CC-BY-SA. verse-level pages (medium) |
+| 37 | Rashi on Isaiah (Wikisource edition) | רש"י על ישעיהו | 1192 | Rashi on Nevi'im/Ketuvim; extra edition | PD base (verify per work); transcription CC-BY-SA. verse-level pages (medium) |
+| 38 | Rashi on Job (Wikisource edition) | רש"י על איוב | 881 | Rashi on Nevi'im/Ketuvim; extra edition | PD base (verify per work); transcription CC-BY-SA. verse-level pages (medium) |
+| 39 | Rashi on Proverbs (Wikisource edition) | רש"י על משלי | 731 | Rashi on Nevi'im/Ketuvim; extra edition | PD base (verify per work); transcription CC-BY-SA. verse-level pages (medium) |
+| 40 | Chevel Nachalato (Wikisource edition) | חבל נחלתו | 36 | Multi-volume halakhic responsa, ~600 pages | PD base (verify per work); transcription CC-BY-SA. BASE WORK LIKELY MODERN: verify author death date/permission before import (low) |
+
+Skipped: already in catalog under same/similar title (Ramban, Abarbanel, Rif, Mishnah Berurah-type items, Sefer HaChinuch, Minchat Chinuch, Tur/SA, Netziv etc. partly), modern copyrighted (Chashukei Chemed), tiny stubs (<6 pages), piyyut, Ein Mishpat notes.

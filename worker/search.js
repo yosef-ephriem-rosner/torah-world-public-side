@@ -10,7 +10,21 @@ const TAGS = /<[^>]*>/g, BR = /<br\s*\/?>/gi;
 const strip = s => s.replace(BR, ' ').replace(TAGS, '');
 const BLOCK = 128;
 const fold = w => w.replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]);
-export const words = s => strip(s).replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]).replace(/[^א-ת]+/g, ' ').trim().split(' ').filter(Boolean);
+// Holy names are written in the texts with a changed letter; match them under the ordinary spelling (same rules as canon() in scripts/build_search_index.py).
+const U = (...c) => String.fromCharCode(...c);
+const SHORT = new RegExp(U(0x5e7) + '(?=[\\u0591-\\u05af]*\\u05b5[\\u0591-\\u05bd]*' + U(0x5dc) + ')', 'g');
+const FOUR = new RegExp('^' + U(0x5d3) + "[\\u0591-\\u05af]*'$"), FOURW = U(0x5d9, 0x5d4, 0x5d5, 0x5d4);
+const canon = w => {
+  for (let p = 0; p < Math.min(4, w.length); p++) {
+    if (p && !PREFIX.includes(w[p - 1])) break;
+    const c = w.slice(p), sw = (i, x) => w.slice(0, p + i) + U(x) + w.slice(p + i + 1);
+    if (c.startsWith(U(0x5d0, 0x5dc, 0x5e7, 0x5d9))) return sw(2, 0x5d4);
+    if (c.startsWith(U(0x5d0, 0x5dc, 0x5d5, 0x5e7))) return sw(3, 0x5d4);
+    if (c === U(0x5e9, 0x5e7, 0x5d9)) return sw(1, 0x5d3);
+  }
+  return w;
+};
+export const words = s => strip(s).replace(SHORT, U(0x5d0)).replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]).replace(/[^א-ת]+/g, ' ').trim().split(' ').filter(Boolean).map(canon);
 const keysOf = w => { const o = [w]; for (let i = 0; i < 2 && w.length >= 3 && PREFIX.includes(w[0]); i++) { w = w.slice(1); o.push(w); } return o; };
 const keyOf = (t, split) => { let k = ''; for (let i = 0; i < 2; i++) k += String.fromCharCode(96 + CODE[t[i]]); if (split && split.includes(k)) k = t.length >= 3 ? k + String.fromCharCode(96 + CODE[t[2]]) : k + '_'; return k; };
 
@@ -245,7 +259,7 @@ async function priorOf(env, m) {
 // ---- matching helpers
 function tokens(text) {
   const plain = strip(text), out = []; let m; TOKEN.lastIndex = 0;
-  while ((m = TOKEN.exec(plain))) { const w = fold(m[0]); if (w) out.push({ w, a: m.index, b: m.index + m[0].length }); }
+  while ((m = TOKEN.exec(plain))) { const w = canon(fold(m[0].replace(SHORT, U(0x5d0)))); if (w) out.push({ w, four: FOUR.test(m[0]), a: m.index, b: m.index + m[0].length }); }
   return { plain, out };
 }
 // slot = {alts: Map(term -> fuzzy?1:0), wild?}; token matches by equality, or (pref, exact alt) by prefix-stripped forms
@@ -264,7 +278,7 @@ function analyze(text, spec, L, X) {
     const pos = [], sl = u.slots, k = sl.length;
     for (let i = 0; i + k <= n; i++) {
       let ok = true, fz = 0; const fzs = [];
-      for (let j = 0; j < k; j++) { const h = slotHit(sl[j], out[i + j].w, pref); if (h < 0) { ok = false; break; } if (h) fz = 1; fzs.push(h); }
+      for (let j = 0; j < k; j++) { let h = slotHit(sl[j], out[i + j].w, pref); if (h < 0 && out[i + j].four) h = slotHit(sl[j], FOURW, pref); if (h < 0) { ok = false; break; } if (h) fz = 1; fzs.push(h); }
       if (ok) pos.push({ s: i, e: i + k - 1, fz, fzs });
     }
     if (!pos.length) return null; occ.push(pos);

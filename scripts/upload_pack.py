@@ -12,7 +12,7 @@ The index is uploaded LAST for each book, so readers never see a half-written bo
 import argparse, json, os, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
-from upload_r2 import call, account, API  # same REST helper with retries/backoff
+from upload_r2 import call, account, API, body  # same REST helper with retries/backoff
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('--bucket', default=os.environ.get('R2_BUCKET', 'torah-world-data')); ap.add_argument('--pack-mb', type=float, default=8); ap.add_argument('--threads', type=int, default=2)
@@ -36,7 +36,7 @@ def main():
             name = f'{stamp}-{k}.bin'; put(f'packs/{bid}/{name}', bytes(cur), 'application/octet-stream'); n_obj[0] += 1; files.append(name); k += 1; cur = bytearray()
         for fn in sorted(os.listdir(d)):
             if not fn.endswith('.json'): continue
-            data = open(os.path.join(d, fn), 'rb').read()
+            data = body(os.path.join(d, fn))
             if cur and len(cur) + len(data) > limit: flush()
             secs[fn[:-5]] = [len(files), len(cur), len(data)]; cur += data
         flush()
@@ -56,7 +56,7 @@ def main():
             if n.endswith('.json'): others.append(os.path.join(root, n))
     def up(path):
         key = os.path.relpath(path, a.dir).replace(os.sep, '/')
-        try: put(key, open(path, 'rb').read(), 'application/json; charset=utf-8'); n_obj[0] += 1
+        try: put(key, body(path), 'application/json; charset=utf-8'); n_obj[0] += 1
         except Exception as e: failed.append((key, str(e)))
     with ThreadPoolExecutor(a.threads) as ex: list(ex.map(up, others))
     print(f'done: {n_obj[0]} objects uploaded, {len(failed)} failed')

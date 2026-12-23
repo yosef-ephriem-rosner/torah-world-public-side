@@ -1019,5 +1019,455 @@
    "פרק",
    "Chapter"
   ]
+ },
+ {
+  "id": "rambam-mishnah-avot",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Avot (Wikisource edition)",
+  "he": "רמב\"ם על מסכת אבות",
+  "prefix": [
+   "רמב\"ם על אבות "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-shabbat",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Shabbat (Wikisource edition)",
+  "he": "רמב\"ם על מסכת שבת",
+  "prefix": [
+   "רמב\"ם על שבת "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-pesachim",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Pesachim (Wikisource edition)",
+  "he": "רמב\"ם על מסכת פסחים",
+  "prefix": [
+   "רמב\"ם על פסחים "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-yevamot",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Yevamot (Wikisource edition)",
+  "he": "רמב\"ם על מסכת יבמות",
+  "prefix": [
+   "רמב\"ם על יבמות "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-ketubot",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Ketubot (Wikisource edition)",
+  "he": "רמב\"ם על מסכת כתובות",
+  "prefix": [
+   "רמב\"ם על כתובות "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-gittin",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Gittin (Wikisource edition)",
+  "he": "רמב\"ם על מסכת גיטין",
+  "prefix": [
+   "רמב\"ם על גיטין "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-bava-kamma",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Bava Kamma (Wikisource edition)",
+  "he": "רמב\"ם על מסכת בבא קמא",
+  "prefix": [
+   "רמב\"ם על בבא קמא "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-bava-metzia",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Bava Metzia (Wikisource edition)",
+  "he": "רמב\"ם על מסכת בבא מציעא",
+  "prefix": [
+   "רמב\"ם על בבא מציעא "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-bava-batra",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Bava Batra (Wikisource edition)",
+  "he": "רמב\"ם על מסכת בבא בתרא",
+  "prefix": [
+   "רמב\"ם על בבא בתרא "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-sanhedrin",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Sanhedrin (Wikisource edition)",
+  "he": "רמב\"ם על מסכת סנהדרין",
+  "prefix": [
+   "רמב\"ם על סנהדרין "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-nedarim",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Nedarim (Wikisource edition)",
+  "he": "רמב\"ם על מסכת נדרים",
+  "prefix": [
+   "רמב\"ם על נדרים "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-mishnah-chullin",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam on Mishnah Chullin (Wikisource edition)",
+  "he": "רמב\"ם על מסכת חולין",
+  "prefix": [
+   "רמב\"ם על חולין "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rambam-igrot",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Letters of the Rambam (Wikisource edition)",
+  "he": "אגרות הרמב\"ם",
+  "prefix": [
+   "אגרות הרמב\"ם/"
+  ],
+  "sw": [
+   "אגרת",
+   "Letter"
+  ]
+ },
+ {
+  "id": "rambam-hakdamot",
+  "cat": "halakhah",
+  "cat_en": "Halakhah",
+  "group": "Rambam",
+  "title": "Rambam Introductions to the Mishnah (Wikisource edition)",
+  "he": "הקדמות הרמב\"ם",
+  "prefix": [
+   "הקדמת הרמב\"ם "
+  ],
+  "sw": [
+   "הקדמה",
+   "Introduction"
+  ]
+ },
+ {
+  "id": "rabbeinu-bachya-shemot",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rabbeinu Bachya (Wikisource)",
+  "title": "Rabbeinu Bachya on Exodus (Wikisource edition)",
+  "he": "רבינו בחיי על שמות",
+  "prefix": [
+   "רבינו בחיי על שמות "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rabbeinu-bachya-devarim",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rabbeinu Bachya (Wikisource)",
+  "title": "Rabbeinu Bachya on Deuteronomy (Wikisource edition)",
+  "he": "רבינו בחיי על דברים",
+  "prefix": [
+   "רבינו בחיי על דברים "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rabbeinu-bachya-bamidbar",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rabbeinu Bachya (Wikisource)",
+  "title": "Rabbeinu Bachya on Numbers (Wikisource edition)",
+  "he": "רבינו בחיי על במדבר",
+  "prefix": [
+   "רבינו בחיי על במדבר "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "mechilta",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Halakhah",
+  "title": "Mekhilta (Wikisource edition)",
+  "he": "מכילתא",
+  "prefix": [
+   "מכילתא"
+  ],
+  "sw": [
+   "פרשה",
+   "Parasha"
+  ]
+ },
+ {
+  "id": "sippurei-maasiyot",
+  "cat": "musar",
+  "cat_en": "Chasidut",
+  "group": "Breslov",
+  "title": "Sippurei Maasiyot (Breslov, Wikisource edition)",
+  "he": "סיפורי מעשיות (ברסלב)",
+  "prefix": [
+   "ספר סיפורי מעשיות/"
+  ],
+  "sw": [
+   "מעשה",
+   "Tale"
+  ]
+ },
+ {
+  "id": "kohelet-rabbah",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Rabbah",
+  "title": "Kohelet Rabbah (Wikisource edition)",
+  "he": "קהלת רבה",
+  "prefix": [
+   "קהלת רבה "
+  ],
+  "sw": [
+   "פרשה",
+   "Section"
+  ]
+ },
+ {
+  "id": "midrash-zuta",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Aggadah",
+  "title": "Midrash Zuta (Buber) (Wikisource edition)",
+  "he": "מדרש זוטא (בובר)",
+  "prefix": [
+   "מדרש זוטא (בובר)/"
+  ],
+  "sw": [
+   "פרשה",
+   "Section"
+  ]
+ },
+ {
+  "id": "yalkut-shimoni",
+  "cat": "midrash",
+  "cat_en": "Midrash",
+  "group": "Midrash Aggadah",
+  "title": "Yalkut Shimoni (Wikisource edition)",
+  "he": "ילקוט שמעוני",
+  "prefix": [
+   "ילקוט שמעוני "
+  ],
+  "sw": [
+   "רמז",
+   "Remez"
+  ]
+ },
+ {
+  "id": "haamek-davar-shemot",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Netziv (Wikisource)",
+  "title": "Haamek Davar on Exodus (Wikisource edition)",
+  "he": "העמק דבר על שמות",
+  "prefix": [
+   "העמק דבר על שמות "
+  ],
+  "sw": [
+   "פסוק",
+   "Verse"
+  ]
+ },
+ {
+  "id": "haamek-davar-bamidbar",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Netziv (Wikisource)",
+  "title": "Haamek Davar on Numbers (Wikisource edition)",
+  "he": "העמק דבר על במדבר",
+  "prefix": [
+   "העמק דבר על במדבר "
+  ],
+  "sw": [
+   "פסוק",
+   "Verse"
+  ]
+ },
+ {
+  "id": "ibn-ezra-bamidbar",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Numbers (Wikisource edition)",
+  "he": "אבן עזרא על במדבר",
+  "prefix": [
+   "אבן עזרא על במדבר"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-vayikra",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Leviticus (Wikisource edition)",
+  "he": "אבן עזרא על ויקרא",
+  "prefix": [
+   "אבן עזרא על ויקרא"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-devarim",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Deuteronomy (Wikisource edition)",
+  "he": "אבן עזרא על דברים",
+  "prefix": [
+   "אבן עזרא על דברים"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "ibn-ezra-rut",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Ibn Ezra (Wikisource)",
+  "title": "Ibn Ezra on Ruth (Wikisource edition)",
+  "he": "אבן עזרא על רות",
+  "prefix": [
+   "אבן עזרא על רות"
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rashbam-shemot",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rashbam (Wikisource)",
+  "title": "Rashbam on Exodus (Wikisource edition)",
+  "he": "רשב\"ם על שמות",
+  "prefix": [
+   "רשב\"ם על שמות "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
+ },
+ {
+  "id": "rashbam-kohelet",
+  "cat": "tanakh",
+  "cat_en": "Tanakh",
+  "group": "Rashbam (Wikisource)",
+  "title": "Rashbam on Ecclesiastes (Wikisource edition)",
+  "he": "רשב\"ם על קהלת",
+  "prefix": [
+   "רשב\"ם על קהלת "
+  ],
+  "sw": [
+   "פרק",
+   "Chapter"
+  ]
  }
 ]

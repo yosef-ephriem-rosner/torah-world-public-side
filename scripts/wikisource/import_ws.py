@@ -26,6 +26,10 @@ def clean(w):
     w = re.sub(r'<!--.*?-->', '', w, flags=re.S); w = re.sub(r'<noinclude>.*?</noinclude>', '', w, flags=re.S); w = re.sub(r'<ref[^>]*>.*?</ref>', '', w, flags=re.S)
     w = re.sub(r'</?(?:includeonly|onlyinclude|nowiki|poem|center|small|big|span|div|br|sup|sub|b|i)[^>]*>', '', w)
     for _ in range(6): w = re.sub(r'\{\{[^{}]*\}\}', '', w)
+    w = re.sub(r'<[^<>\n]*/>', '', w)                                   # self-closing section tags like <קטע התחלה=א/>
+    w = re.sub(r'</?(?:קטע|section|pages|ref|references|gallery|templatestyles|noinclude)[^<>\n]*>', '', w)
+    w = re.sub(r'^[ :*#;]+', '', w, flags=re.M)                          # indent/list markers
+    w = re.sub(r'^\s*\*?\s*ראו גם:?\s*$', '', w, flags=re.M)
     w = re.sub(r'\[\[(?:קטגוריה|Category|קובץ|File):[^\]]*\]\]', '', w)
     w = re.sub(r'\[\[[^\]|]*\|([^\]]*)\]\]', r'\1', w); w = re.sub(r'\[\[([^\]]*)\]\]', r'\1', w); w = re.sub(r'\[https?://\S+ ([^\]]*)\]', r'\1', w)
     w = re.sub(r"'{2,}", '', w); w = re.sub(r'^=+\s*(.*?)\s*=+\s*$', r'\1', w, flags=re.M)
