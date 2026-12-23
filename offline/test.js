@@ -1,0 +1,21 @@
+// Opens a finished offline folder from file:// with every network request blocked and checks it: node offline/test.js DIR
+const { chromium } = require('playwright'); const path = require('path'); const DIR = path.resolve(process.argv[2]), U = 'file://' + DIR + '/index.html', SHOT = process.argv[3];
+(async () => {
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1400, height: 950 } }), p = await c.newPage(); let bad = 0, net = 0; const errs = [];
+  await c.route(/^(https?|wss?):/, r => { net++; r.abort(); }); p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  const ok = (n, v, x = '') => { console.log(v ? 'ok  ' : 'FAIL', n, x); if (!v) bad++; }, shot = n => SHOT && p.screenshot({ path: `${SHOT}/${n}.png` });
+  let t = Date.now(); await p.goto(U); await p.waitForSelector('.hero'); const n = await p.evaluate(() => Object.keys(WORKS).length); ok('home', n > 1200, `${n} books, ${Date.now() - t} ms`); await shot('home');
+  t = Date.now(); await p.evaluate(() => { location.hash = '#/read/bavli-berakhot/2a'; }); await p.waitForFunction(() => window.__dafDone && __dafDone.sec === '2a'); const d = await p.evaluate(() => __dafDone); ok('daf', d.height > 400, `${Date.now() - t} ms`); await shot('daf');
+  // one section of every category + a random sample of sections of all books
+  const r = await p.evaluate(async () => { const all = Object.entries(WORKS), out = { n: 0, seg: 0, com: 0, bad: [] }; const pick = []; let x = 7; const rnd = k => (x = (x * 48271) % 2147483647) % k; for (let i = 0; i < 160; i++) { const [id, w] = all[rnd(all.length)]; pick.push([id, w.secs[rnd(w.secs.length)]]); } for (const [w, s] of pick) try { const d = await api(`/section?work=${w}&sec=${encodeURIComponent(s)}`); out.n++; out.seg += d.segments.length; out.com += d.comments.length; if (!d.sources.text.license) out.bad.push(w + ' no license'); await fetch(`/api/links?work=${w}&sec=${encodeURIComponent(s)}`).then(q => q.json()); } catch (e) { out.bad.push(w + ' ' + s + ' ' + e.message); } return out; });
+  ok('random sections', !r.bad.length, JSON.stringify(r).slice(0, 400));
+  for (const [q, want] of [['שמע ישראל', 5], ['"בראשית ברא"', 5], ['חזון איש', 5], ['מאימתי קורין את שמע', 5], ['shabbos', 3], ['ואהבת לרעך -כמוך', 1]]) { t = Date.now(); const s = await p.evaluate(q => api('/search?q=' + encodeURIComponent(q)).then(j => ({ n: j.text.length, f: j.text.slice(0, 3).map(h => h.work + ' ' + h.sec + ':' + h.idx), more: j.more }), e => ({ n: 0, e: e.message })), q); ok('search ' + q, s.n >= want, `${Date.now() - t} ms ${JSON.stringify(s)}`); }
+  await p.evaluate(() => { location.hash = '#/search?q=' + encodeURIComponent('שמע ישראל'); }); await p.waitForTimeout(2500); await shot('search');
+  const tp = await p.evaluate(() => fetch('/api/topics?q=' + encodeURIComponent('כיבוד הורים')).then(r => r.json())); ok('topics', JSON.stringify(tp).length > 200, JSON.stringify(tp).slice(0, 120));
+  const y = await p.evaluate(() => { let miss = []; for (let i = 0; i < 2711; i++) { const x = TWOFF.dafYomi(new Date(2020, 0, 5 + i)); if (!x || (!x.href && x.id !== 'bavli-shekalim')) miss.push(i); } return [TWOFF.DY.reduce((a, x) => a + +x[1] - 1, 0), miss.length, miss.slice(0, 5)]; }); ok('daf yomi table', y[0] === 2711 && !y[1], JSON.stringify(y));
+  await p.evaluate(async () => { await api('/notes', { body: { work: 'tanakh-exodus', sec: '1', idx: 1, kind: 'note', body: 'בדיקה של הערה', visibility: 'private' } }); await TWOFF.flush(); }); await p.reload(); await p.waitForFunction(() => window.TWOFF && window.api);
+  ok('note kept after reopening', await p.evaluate(async () => (await api('/notes?work=tanakh-exodus&sec=1')).notes.length) === 1);
+  const pr = await p.evaluate(async () => { TWP.log = []; await TWP.make('bavli-shabbat', ['2a', '2b', '21b'], { size: 'A4', m: 8, nikud: false, taamim: false, rashi: true }); return TWP.log; }); ok('A4 pages', pr.length === 3 && pr.every(x => !x[3] && x[4] <= 1), JSON.stringify(pr));
+  ok('no network use', net === 0, net); ok('no script errors', !errs.length, [...new Set(errs)].slice(0, 5).join(' | ').slice(0, 600));
+  await b.close(); process.exitCode = bad ? 1 : 0; console.log(bad ? bad + ' FAILED' : 'ALL OK');
+})().catch(e => { console.log('FAIL', e.message); process.exit(1); });

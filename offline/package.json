@@ -1,0 +1,1 @@
+{ "private": true, "description": "Build tools of the offline edition", "dependencies": { "esbuild": "0.28.2", "sql.js": "^1.10.0" } }

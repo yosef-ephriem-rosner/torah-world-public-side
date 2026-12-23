@@ -17,4 +17,4 @@ Texts and commentary come from [Sefaria](https://www.sefaria.org) (official data
 PolyForm Noncommercial 1.0.0 (see `LICENSE`): the source is visible, but commercial use is not permitted. Content licenses are separate and listed per text; third-party licenses are in `NOTICE`.
 
 ## Offline edition (USB / PCs without internet)
-`offline/` builds a self-contained folder (open `index.html`, no server): Tanakh, Mishnah, Bavli, Mishneh Torah, Shulchan Arukh, Rif, Rosh, Chinukh and Midrash, each with all openly licensed mefarshim, plus full-text search (words, prefixes, phrases; text and/or mefarshim). Build: `offline/make_all.sh` (or the workflow "Build offline edition", which attaches the zip as an artifact). See `offline/README.md`.
+`offline/` turns the live site (same page, same worker code, same data) into a folder that opens from `index.html` with no server and no internet, with A4 Vilna-style printing. See `offline/README.md`.

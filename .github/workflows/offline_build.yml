@@ -1,36 +1,39 @@
-name: Build offline edition
-# Builds the USB/offline edition (all books the importers can fetch under an allowed license) from Sefaria's official export
-# and publishes it as a GitHub Release. The newest release is always at .../releases/latest.
+name: Offline edition (build + release)
+# Copies the live site's data (read only), builds the USB / no-internet edition and publishes it as a GitHub Release.
+# Run it by hand after adding books or changing the site. The R2 copy is cached, so later runs only fetch what changed.
 on:
   workflow_dispatch:
     inputs:
-      text_only_search:
-        description: 'Search the base texts only (much smaller package)'
-        type: boolean
-        default: false
-  push:
-    branches: ['claude/bold-cray-x571ka']
-    paths: ['offline/**', '.github/workflows/offline_build.yml']
-permissions:
-  contents: write
+      pdfs: { description: 'Also make the A4 PDF files of the Shas', type: boolean, default: false }
+permissions: { contents: write }
+concurrency: offline-build
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 350
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - name: Build
-        env:
-          NO_COMM_INDEX: ${{ inputs.text_only_search && '1' || '' }}
-        run: offline/make_all.sh "$RUNNER_TEMP/ow" 2>&1 | tail -n 400
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/cache/restore@v4
+        with: { path: work/r2, key: offline-r2-none, restore-keys: offline-r2- }
+      - run: offline/make_all.sh work
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: work/r2, key: 'offline-r2-${{ github.run_id }}' }
+      - name: Test without internet
         run: |
-          V=$(date -u +%Y.%m.%d-%H%M)
-          cp "$RUNNER_TEMP/ow/TorahWorld-Offline.zip" "$RUNNER_TEMP/TorahWorld-Offline-$V.zip"
-          gh release create "offline-$V" "$RUNNER_TEMP/TorahWorld-Offline-$V.zip" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Torah World offline edition $V" \
-            --notes "Offline edition for USB drives / PCs without internet. Download the zip, unzip it, open index.html. Free distribution only (CC-BY-NC / CC-BY-SA texts); see SOURCES.html inside."
+          npm i --no-save --prefix work playwright@1 && (cd work && npx playwright install --with-deps chromium)
+          NODE_PATH=work/node_modules node offline/test.js work/TorahWorld-Offline
+      - name: PDF files
+        if: inputs.pdfs
+        run: NODE_PATH=work/node_modules node offline/make_pdfs.js work/TorahWorld-Offline "work/TorahWorld-A4-Shas"
+      - name: Release
+        run: |
+          V=$(date -u +%Y.%m.%d-%H%M); cd work; zip -q -r -0 "TorahWorld-Offline-$V.zip" TorahWorld-Offline
+          F=("TorahWorld-Offline-$V.zip"); if [ -d TorahWorld-A4-Shas ]; then zip -q -r -0 "TorahWorld-A4-Shas-$V.zip" TorahWorld-A4-Shas; F+=("TorahWorld-A4-Shas-$V.zip"); fi
+          gh release create "offline-$V" "${F[@]}" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Torah World offline $V" --notes-file ../offline/RELEASE_NOTES.md
