@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'divine_name'))
 import names as N
 SRC, OUT = sys.argv[1], sys.argv[2]; ONLY = set(sys.argv[sys.argv.index('--books') + 1].split(',')) if '--books' in sys.argv else None
+PARTIAL = '--partial' in sys.argv   # leave out links that were not fetched yet
 CHUNK = 2 << 20
 GOD = re.compile(N.L(N.ALEF) + N.M + N.L(N.LAMED) + N.M + '(?:' + N.L(N.HE) + N.M + N.L(N.YOD) + '|' + N.L(N.VAV) + N.M + N.L(N.HE) + ')')
 def dirty(t): return bool(N.FOUR.search(t) or GOD.search(t))
@@ -47,6 +48,7 @@ def book(w, secl):
                 if secs: g.add(ik, dumps({'files': [name], 'secs': secs})); g.add(f'{d}/{w}/{name}', bytes(out))
                 continue
             idx = json.loads(rd(ik))
+            if PARTIAL and d != 'packs' and not all(ex(f'{d}/{w}/' + idx['files'][e[0]]) for e in idx['secs'].values()): continue
             for sec, e in idx['secs'].items():
                 f = idx['files'][e[0]]
                 if f not in files: files[f] = rd(f'{d}/{w}/{f}')

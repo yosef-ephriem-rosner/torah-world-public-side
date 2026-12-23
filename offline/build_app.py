@@ -29,7 +29,7 @@ h = h.replace('<script src="app/app.js"></script>', '<script src="app/app.js"></
 for f, c in (('fonts', css), ('styles', css2)): h = h.replace(f'<link rel="stylesheet" href="app/{f}.css">', '<style>' + c + '</style>')
 left = re.findall(r'(?:src|href)="/[^"]*"', h); print('left absolute:', left) if left else None
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8', newline='\n').write(h)
-shutil.copy(os.path.join(HERE, 'readme_he.txt'), os.path.join(OUT, 'קראו אותי.txt')); shutil.copy(os.path.join(HERE, 'open.bat'), os.path.join(OUT, 'פתח.bat'))
+shutil.copy(os.path.join(HERE, 'readme_he.txt'), os.path.join(OUT, 'README-hebrew.txt')); shutil.copy(os.path.join(HERE, 'open.bat'), os.path.join(OUT, 'OPEN.bat'))
 shutil.copy(os.path.join(HERE, 'node_modules/sql.js/LICENSE'), os.path.join(APP, 'sql.js-LICENSE.txt'))
 for f in ('LICENSE', 'NOTICE'): shutil.copy(os.path.join(ROOT, f), os.path.join(APP, f + '.txt'))
 print('app files', sum(os.path.getsize(os.path.join(APP, f)) for f in os.listdir(APP)) // 1000, 'KB')

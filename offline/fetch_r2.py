@@ -61,26 +61,29 @@ books = {}
 for k in ['catalog.json'] + sorted(x for x in ALL if x.startswith('catalog/')):
     for b in json.load(open(os.path.join(OUT, k))).get('books', []): books[b['id']] = b
 v = json.load(open(os.path.join(OUT, 'search/manifest.json')))['v']; ALL.update(ls(f'search/{v}/'))
-idx = [k for k in ALL if k.endswith('index.json') and k.startswith(('packs/', 'linkpacks/', 'clausepacks/')) and k.split('/')[1] in books]
-many(idx + [k for k in ALL if k.startswith('manifest/') and k[9:-5] in books], 'indexes')
-many([k for k in ALL if k.startswith(f'search/{v}/')], 'search')
-need, nopack = [], [b for b in books if f'packs/{b}/index.json' not in ALL]
-for k in idx:
-    d = json.load(open(os.path.join(OUT, k))); used = {e[0] for e in d['secs'].values()}
-    need += [os.path.dirname(k) + '/' + f for i, f in enumerate(d['files']) if i in used]
-missing = [k for k in need if k not in ALL]
-# books that were never packed: one file per section (same for their links / placement / clauses when those have no index)
-single = []
-for w in nopack:
-    a = ls('sections/' + w.replace('-', '/', 1) + '/'); ALL.update(a); single += [f"sections/{w.replace('-', '/', 1)}/{s}.json" for s in books[w]['secs']]
+# 1) every book's text + mefarshim and the search index; 2) links, clauses, placement (text.done marks the end of part 1)
+def used(idx):
+    out = []
+    for k in idx:
+        d = json.load(open(os.path.join(OUT, k))); u = {e[0] for e in d['secs'].values()}; out += [os.path.dirname(k) + '/' + f for i, f in enumerate(d['files']) if i in u]
+    return out
+missing = []
+def have_all(keys): missing.extend(k for k in keys if k not in ALL); return [k for k in keys if k in ALL]
+pidx = [f'packs/{b}/index.json' for b in books if f'packs/{b}/index.json' in ALL]; nopack = [b for b in books if f'packs/{b}/index.json' not in ALL]
+many([k for k in ALL if k.startswith(f'search/{v}/')], 'search'); many(pidx, 'pack indexes'); many(have_all(used(pidx)), 'packs')
+secs = lambda w: [f"sections/{w.replace('-', '/', 1)}/{s}.json" for s in books[w]['secs']]
+for name, pick in (('bavli', lambda w: w.startswith('bavli-')), ('mishnah', lambda w: w.startswith('mishnah-')), ('other single books', lambda w: not w.startswith(('bavli-', 'mishnah-')))):
+    ws = [w for w in nopack if pick(w)]
+    for w in ws: ALL.update(ls('sections/' + w.replace('-', '/', 1) + '/'))
+    many(have_all([k for w in ws for k in secs(w)]), name)
+many([k for k in ALL if k.startswith('manifest/') and k[9:-5] in books], 'manifests')
+open(os.path.join(OUT, 'text.done'), 'w').write('ok'); print('TEXT DONE', len(books), 'books, missing', len(missing), flush=True)
+idx = [k for k in ALL if k.endswith('index.json') and k.startswith(('linkpacks/', 'clausepacks/')) and k.split('/')[1] in books]
+many(idx, 'link indexes'); single = []
 for kind in ('links', 'linksin', 'placement', 'clauses'):
     d = 'clausepacks' if kind == 'clauses' else 'linkpacks'; lone = [w for w in books if f'{d}/{w}/{kind}.index.json' not in ALL]
-    a = {} if not lone else ls(kind + '/') if len(lone) > 60 else {k: v for w in lone for k, v in ls(kind + '/' + (w.replace('-', '/', 1) if kind == 'clauses' else w) + '/').items()}
-    keep = {kind + '/' + (w.replace('-', '/', 1) if kind == 'clauses' else w) + '/' for w in lone}; a = {k: v for k, v in a.items() if k.rsplit('/', 1)[0] + '/' in keep}; ALL.update(a); single += list(a); print(kind, 'books without index', len(lone), 'single files', len(a), flush=True)
-missing += [k for k in single if k not in ALL]; print('books', len(books), 'without packs', len(nopack), 'missing files', len(missing), missing[:10], flush=True)
-many([k for k in need if k in ALL and k.startswith('packs/')], 'packs')
-many([k for k in need if k in ALL and k.startswith('clausepacks/')], 'clauses')
-many([k for k in single if k in ALL], 'single sections')
-many([k for k in need if k in ALL and k.startswith('linkpacks/')], 'links')
+    a = {} if not lone else ls(kind + '/') if len(lone) > 60 else {k: x for w in lone for k, x in ls(kind + '/' + (w.replace('-', '/', 1) if kind == 'clauses' else w) + '/').items()}
+    keep = {kind + '/' + (w.replace('-', '/', 1) if kind == 'clauses' else w) for w in lone}; a = {k: x for k, x in a.items() if k.rsplit('/', 1)[0] in keep}; ALL.update(a); single += list(a); print(kind, 'books without index', len(lone), 'single files', len(a), flush=True)
+many(single, 'single link files'); many(have_all(used(idx)), 'links and clauses'); print('missing', len(missing), missing[:10], flush=True)
 json.dump({'time': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'books': len(books), 'missing': missing, 'nopack': nopack}, open(os.path.join(OUT, 'fetched.json'), 'w'))
 print('DONE', flush=True)
