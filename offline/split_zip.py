@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Split a finished folder into ordinary zip files below a size limit; unzipping all of them in one place gives the whole folder: split_zip.py DIR OUTPREFIX [MB]"""
 import os, sys, zipfile
-D, P, MAX = sys.argv[1].rstrip('/'), sys.argv[2], float(sys.argv[3] if len(sys.argv) > 3 else 470) * 1e6
+D, P, MAX = sys.argv[1].rstrip('/'), sys.argv[2], float(sys.argv[3] if len(sys.argv) > 3 else 370) * 1e6
 fs = sorted(os.path.join(r, f) for r, _, x in os.walk(D) for f in x); parts, size = [[]], 0
 for f in fs:
     s = os.path.getsize(f) + 300
