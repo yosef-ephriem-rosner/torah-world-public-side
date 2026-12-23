@@ -17,6 +17,7 @@
   TZ_DEFAULT.chumash.inner = ['Onkelos', 'Onkelos (Targum Onkelos, vocalized according to t)'];
   // The mefarshim of the Vilna page where they are not Rashi and Tosafot: Rashbam in Bava Batra (from 29a), Ran in Nedarim, the Mefaresh and Rosh in Tamid
   for (const [k, v] of Object.entries({ Ran: 'ר״ן', Mefaresh: 'המפרש', 'Commentary of the Rosh': 'פירוש הרא״ש' })) if (!HEWHO[k]) HEWHO[k] = v;
+  HEWHO['Onkelos (Targum Onkelos, vocalized according to t)'] = 'אונקלוס';
   const VILNA = { 'bavli-bava-batra': [['Rashi', 'Rashbam'], ['Tosafot']], 'bavli-nedarim': [['Rashi'], ['Ran', 'Tosafot']], 'bavli-tamid': [['Mefaresh'], ['Commentary of the Rosh']] }, cfg0 = tzCfg;
   tzCfg = function () {
     const c = cfg0(), v = S && VILNA[S.work]; if (!v || c.custom) return c; const av = new Set(S.data.comments.map(x => x.who)), [inner, outer] = v.map(l => l.filter(w => av.has(w)));
