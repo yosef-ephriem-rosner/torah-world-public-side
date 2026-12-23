@@ -19,6 +19,10 @@ async function handle(path, opt = {}) {
   if (['catalog', 'manifest', 'links', 'layouts'].includes(top)) return worker.fetch(mk(url, opt, false), env);
   session = session || sign(); try { await session; } catch (e) { console.warn('notes database unavailable', e); return worker.fetch(mk(url, opt, false), { R2, DB: NODB }); }
   const r = await worker.fetch(mk(url, opt, true), env);
+  if (top === 'search' && r.ok) {   // -excluded words can empty a whole page of results: go on to the first page that has some
+    let j = await r.json(); for (let i = 0; i < 12 && !j.text.length && j.more && j.next; i++) { url.searchParams.set('after', j.next); const k = await (await worker.fetch(mk(url, opt, true), env)).json(); if (!k.text) break; j = { ...j, ...k, notes: j.notes }; }
+    return reply(j);
+  }
   if (top === 'section' && r.ok && has('offline/legacy.json')) {   // hand-made cross references + Onkelos word pairs (kept in the online database)
     legacy = legacy || (await R2.get('offline/legacy.json')).json(); const l = (await legacy)[url.searchParams.get('work') + '|' + url.searchParams.get('sec')];
     if (l) { const j = await r.json(); j.xrefs = l.xrefs; j.align = l.align; return reply(j); }
