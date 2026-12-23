@@ -15,6 +15,13 @@
   };
   // Targum Onkelos is listed under its edition's name in some books: use it for the default Chumash page there too
   TZ_DEFAULT.chumash.inner = ['Onkelos', 'Onkelos (Targum Onkelos, vocalized according to t)'];
+  // The mefarshim of the Vilna page where they are not Rashi and Tosafot: Rashbam in Bava Batra (from 29a), Ran in Nedarim, the Mefaresh and Rosh in Tamid
+  for (const [k, v] of Object.entries({ Ran: 'ר״ן', Mefaresh: 'המפרש', 'Commentary of the Rosh': 'פירוש הרא״ש' })) if (!HEWHO[k]) HEWHO[k] = v;
+  const VILNA = { 'bavli-bava-batra': [['Rashi', 'Rashbam'], ['Tosafot']], 'bavli-nedarim': [['Rashi'], ['Ran', 'Tosafot']], 'bavli-tamid': [['Mefaresh'], ['Commentary of the Rosh']] }, cfg0 = tzCfg;
+  tzCfg = function () {
+    const c = cfg0(), v = S && VILNA[S.work]; if (!v || c.custom) return c; const av = new Set(S.data.comments.map(x => x.who)), [inner, outer] = v.map(l => l.filter(w => av.has(w)));
+    return inner.join() === c.inner.join() && outer.join() === c.outer.join() || !inner.length ? c : { inner, outer, custom: true };   // custom = the stored Rashi/Tosafot page sizes do not apply
+  };
   // ---- daf yomi (cycle 14 began 5 January 2020; 2,711 days)
   const DY = 'berakhot 64,shabbat 157,eruvin 105,pesachim 121,shekalim 22,yoma 88,sukkah 56,beitzah 40,rosh-hashanah 35,taanit 31,megillah 32,moed-katan 29,chagigah 27,yevamot 122,ketubot 112,nedarim 91,nazir 66,sotah 49,gittin 90,kiddushin 82,bava-kamma 119,bava-metzia 119,bava-batra 176,sanhedrin 113,makkot 24,shevuot 49,avodah-zarah 76,horayot 14,zevachim 120,menachot 110,chullin 142,bekhorot 61,arakhin 34,temurah 34,keritot 28,meilah 37,niddah 73'.split(',').map(x => x.split(' '));
   function dafYomi(d = new Date()) {

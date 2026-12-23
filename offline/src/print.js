@@ -25,7 +25,14 @@
       const M = lines(c.main), I = lines(c.inner), O = lines(c.outer), a = clash(M, I), b = clash(M, O), e = clash(I, O); bad = Math.max(a, b, e); if (!bad) break;
       if (a) up('inner', a); if (b) up('outer', b); if (e && !a && !b) up(v.inner > v.outer ? 'inner' : 'outer', e);
     }
-    P.clash = bad; const H = Math.max(c.main.el.offsetHeight, c.inner.el.offsetHeight, c.outer.el.offsetHeight); h.style.height = H + 'px'; return H;
+    const high = () => Math.max(c.main.el.offsetHeight, c.inner.el.offsetHeight, c.outer.el.offsetHeight), hit = () => { const M = lines(c.main), I = lines(c.inner), O = lines(c.outer); return clash(M, I) || clash(M, O) || clash(I, O); }, put = (k, x) => h.style.setProperty('--spacerHeights-' + k, x + 'px');
+    // the other way round: a commentary that stays narrow below the end of the others may widen earlier
+    if (!bad) for (const k of v.inner > v.outer ? ['inner', 'outer'] : ['outer', 'inner']) {
+      if (v[k] < 60) continue; const H0 = high(); put(k, v[k] - 40); if (hit() || high() >= H0) { put(k, v[k]); continue; }
+      let lo = 0, hi = v[k] - 40; for (let i = 0; i < 7 && hi - lo > 8; i++) { const m = (lo + hi) / 2; put(k, m); if (hit()) lo = m; else hi = m; } v[k] = hi; put(k, hi);
+    }
+    P.clash = bad; const H = high(); h.style.height = H + 'px';
+    P.used = [c.main, c.inner, c.outer].reduce((a, x) => a + lines(x).reduce((q, l) => q + (l.r - l.l) * (x === c.main ? 27 : 17), 0), 0) / (H * h.offsetWidth); return H;
   }
   function lay(box, t, W, amud) {   // -> height at design width W (font 19/13)
     box.innerHTML = ''; const h = el('pdaf' + (P.rashi ? ' rs' : '')); h.style.width = W + 'px'; box.append(h);
@@ -44,9 +51,9 @@
     while (!best && W < maxW) { W = Math.min(maxW, Math.round(W * 1.03) + 1); H = lay(box, t, W, amud); if (H <= R * W && !P.clash) best = { W, H }; }
     if (!best) return null; if (W !== best.W) lay(box, t, best.W, amud); return best;
   }
-  function sheet(o, head, right) {
+  function sheet(o, head, right, who) {
     const [pw, ph] = SIZES[o.size], s = el('psheet'); s.style.width = pw + 'mm'; s.style.height = (ph - 0.5) + 'mm';
-    s.innerHTML = `<div class="phead" style="left:${o.m}mm;right:${o.m}mm;top:${o.m - 2}mm"><b>${esc(right)}</b><span>${esc(head)}</span><i>עולם התורה</i></div>`;
+    s.innerHTML = `<div class="phead" style="left:${o.m}mm;right:${o.m}mm;top:${o.m - 2}mm"><b>${esc(right)}</b><span>${esc(head)}</span><i>${esc(who)} · עולם התורה</i></div>`;
     const b = el('pbody'); b.style.cssText = `left:${o.m}mm;top:${o.m + 6}mm;width:${pw - 2 * o.m}mm;height:${ph - 2 * o.m - 6}mm`; s.append(b); return [s, b, (pw - 2 * o.m) * MM, (ph - 2 * o.m - 6) * MM];
   }
   const place = (b, w, f) => { const h = b.firstChild; h.style.transform = `scale(${w / f.W})`; h.style.transformOrigin = '100% 0'; const pt = 13 * w / f.W * 0.75; P.minFont = Math.min(P.minFont, pt); return pt; };
@@ -57,11 +64,11 @@
     try {
       const isDaf = W.type === 'daf', cfg = o.cfg || tzCfg(), amud = isDaf && sec.endsWith('b') ? 'b' : 'a', idx = data.segments.map(x => x.idx), name = W.he.replace(/^גמרא /, 'מסכת ');
       const right = isDaf ? W.label(sec).replace('דף ', '') : W.label(sec);
-      const add = () => { const [s, b, w, h] = sheet(o, name, right); root.append(s); return [s, b, w, h]; };
+      const who = [...cfg.inner, ...cfg.outer].map(w => HEWHO[w] || w).join(' · '), add = () => { const [s, b, w, h] = sheet(o, name, right, who); root.append(s); return [s, b, w, h]; };
       if (!idx.length) return 0;
       if (isDaf || o.one) {
         const [s, b, w, h] = add(), t = texts(data, cfg, o, idx[0], idx[idx.length - 1], true), f = fit(b, t, amud, w, h, 640, isDaf ? 2400 : 1500);
-        if (f) { place(b, w, f); P.log.push([work, sec, f.W, P.clash, +(f.H / f.W * w / h).toFixed(3)]); return 1; } s.remove(); if (o.one) return 0;
+        if (f) { place(b, w, f); P.log.push([work, sec, f.W, P.clash, +(f.H / f.W * w / h).toFixed(3), +P.used.toFixed(2)]); return 1; } s.remove(); if (o.one) return 0;
       }
       if (!cfg.inner.length && !cfg.outer.length) { flow(root, texts(data, cfg, o, idx[0], idx[idx.length - 1], true).main, o, name, right); return 1; }
       let i = 0, n = 0; const D = 1000;   // other books: as many verses/segments as fit on each sheet
@@ -78,14 +85,15 @@
   };
   function flow(root, html, o, name, right) { const d = el('pflow' + (o.rashi ? ' rs' : ''), `<h3>${esc(name)} · ${esc(right)}</h3><div>${html}</div>`); d.style.padding = o.m + 'mm'; root.append(d); }
   P.root = function (o) {
-    let r = document.getElementById('twp'); if (r) r.remove(); r = el(); r.id = 'twp'; document.body.append(r);
+    let r = document.getElementById('twp'); if (r) r.remove(); r = el('he'); r.id = 'twp';   // .he = the page translator leaves it alone
+     document.body.append(r);
     let st = document.getElementById('twpst'); if (!st) { st = document.createElement('style'); st.id = 'twpst'; document.head.append(st); }
     const [w, h] = SIZES[o.size];
     st.textContent = `#twp{position:absolute;left:-20000px;top:0;direction:rtl;color:#000;background:#fff;text-align:justify;font-family:${FF}}
 #twp .psheet{contain:size;position:relative;overflow:hidden;background:#fff;break-after:page;break-inside:avoid}#twp .psheet:last-child{break-after:auto}
 #twp .phead{position:absolute;display:grid;grid-template-columns:1fr auto 1fr;font:15px ${FF};border-bottom:.6px solid #000;height:6mm;line-height:5.4mm}#twp .phead b{font-size:18px}#twp .phead span{font-weight:700}#twp .phead i{font-style:normal;font-size:10px;text-align:left}
 #twp .pbody{position:absolute;overflow:visible}#twp .pdaf{color:#000}#twp .pdaf.plain{font:19px/27px ${FF}}#twp .pn{font-size:.72em}#twp .cn{font-size:.9em;font-weight:700;background:none;color:#000;padding:0;border:0}#twp .dh{text-decoration:none;border:0;color:#000}#twp *{color:#000!important}
-#twp .rs .cs[data-who="Rashi"],#twp .rs .cs[data-who="Rashi"] *,#twp .rs .cs[data-who="Tosafot"],#twp .rs .cs[data-who="Tosafot"] *{font-family:"Noto Rashi Hebrew",${FF}}
+#twp .rs .cs,#twp .rs .cs *:not(.cn){font-family:"Noto Rashi Hebrew",${FF}}
 #twp .pflow{width:${w}mm;box-sizing:border-box;break-after:page;font:15px/1.5 ${FF}}#twp .fm{font-size:19px;margin-bottom:8px}
 @media print{@page{size:${w}mm ${h}mm;margin:0}html,body{background:#fff!important;margin:0!important;padding:0!important}body.twprint>*:not(#twp){display:none!important}body.twprint #twp{position:static;left:0}}`;
     return r;
@@ -97,7 +105,6 @@
   P.clear = () => { document.body.classList.remove('twprint'); const r = document.getElementById('twp'); if (r) r.remove(); };
   P.dialog = function () {
     if (!S || !S.W) return; const { work, sec, W } = S, he = lang === 'he', T = (e, h) => he ? h : e, i0 = W.secs.indexOf(sec), opts = k => W.secs.map((x, i) => `<option value="${i}" ${i === k ? 'selected' : ''}>${esc(W.label(x))}</option>`).join(''), isDaf = W.type === 'daf', f = flags();
-    const cfg = tzCfg();
     const d = modal(`<h3>${T('Print / save as PDF', 'הדפסה / שמירה כ-PDF')} · ${esc(W.he)}</h3><p class="mut">${isDaf ? T('Vilna-style page: each amud fills one sheet.', 'צורת הדף: כל עמוד ממלא דף נייר אחד.') : T('Vilna-style pages with the mefarshim you chose for this kind of book.', 'צורת הדף עם המפרשים שבחרתם לסוג ספר זה.')}</p>
     <div class="row"><label>${T('From', 'מ')}</label><select id="pf">${opts(i0)}</select><label>${T('To', 'עד')}</label><select id="pt">${opts(i0)}</select></div>
     <div class="row"><label>${T('Paper', 'נייר')}</label><select id="ps"><option>A4</option><option>A3</option><option>Letter</option></select><label>${T('Margins', 'שוליים')}</label><select id="pm"><option value="8">8 mm</option><option value="12">12 mm</option><option value="18">18 mm</option></select></div>
@@ -108,7 +115,6 @@
     q('#pf').onchange = () => { if (+q('#pt').value < +q('#pf').value) q('#pt').value = q('#pf').value; };
     q('#pgo').onclick = async () => {
       const a = +q('#pf').value, b = Math.max(a, +q('#pt').value), o = { size: q('#ps').value, m: +q('#pm').value, nikud: q('#pn').checked, taamim: !!(q('#pta') && q('#pta').checked), rashi: q('#pr').checked };
-      if (S && S.data && S.work === work && isDaf && cfg.custom) o.cfg = { inner: cfg.inner, outer: cfg.outer };
       q('#pgo').disabled = true;
       try { await P.make(work, W.secs.slice(a, b + 1), o, (i, n) => { q('#pp').textContent = `${i + 1} / ${n}`; }); closeModal(); document.body.classList.add('twprint'); addEventListener('afterprint', () => setTimeout(P.clear, 500), { once: true }); setTimeout(() => print(), 60); }
       catch (e) { P.clear(); if (e.message !== 'stopped') { q('#pp').textContent = e.message; q('#pgo').disabled = false; } }
