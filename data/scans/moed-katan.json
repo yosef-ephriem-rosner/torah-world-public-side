@@ -71,10 +71,7 @@
 "6b": {
 "leaf": 121,
 "score": 0.378,
-"margin": 0.083,
-"status": "unconfirmed",
-"rival": 0.272,
-"guess": 121
+"status": "ocr"
 },
 "7a": {
 "leaf": 122,
@@ -385,11 +382,12 @@
 "rival": 0.672
 },
 "29a": {
-"leaf": 455,
-"score": 0.751,
-"margin": 0.112,
-"status": "ocr",
-"rival": 0.47
+"leaf": 166,
+"score": 0.638,
+"margin": -0.112,
+"status": "unconfirmed",
+"rival": 0.512,
+"guess": 166
 }
 }
 }

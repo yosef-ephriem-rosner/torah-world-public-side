@@ -1,0 +1,127 @@
+{
+"work": "bavli-tamid",
+"volume": "A19",
+"file": "Talmud_Bavli_Shas_Vilna_A_V19_Bekhorot_'Arakhin_Temurah_Keritot_Me'ilah_Kinim_Tamid_Middot_1885_images",
+"year": 1885,
+"leaves": 690,
+"pages": {
+"25b": {
+"leaf": 489,
+"score": 0.78,
+"margin": 0.173,
+"status": "ocr",
+"rival": 0.5
+},
+"26a": {
+"leaf": 490,
+"score": 0.925,
+"margin": 0.604,
+"status": "ocr",
+"rival": 0.449
+},
+"26b": {
+"leaf": 491,
+"score": 0.534,
+"margin": 0.213,
+"status": "ocr",
+"rival": 0.18
+},
+"27a": {
+"leaf": 492,
+"score": 0.9,
+"margin": 0.468,
+"status": "ocr",
+"rival": 0.294
+},
+"27b": {
+"leaf": 493,
+"score": 0.907,
+"margin": 0.592,
+"status": "ocr",
+"rival": 0.667
+},
+"28a": {
+"leaf": 494,
+"score": 0.495,
+"status": "ocr"
+},
+"28b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 495
+},
+"29a": {
+"leaf": 496,
+"score": 0.938,
+"margin": 0.522,
+"status": "ocr",
+"rival": 0.714
+},
+"29b": {
+"leaf": 497,
+"score": 0.377,
+"status": "ocr"
+},
+"30a": {
+"leaf": 498,
+"score": 0.933,
+"margin": 0.397,
+"status": "ocr",
+"rival": 0.675
+},
+"30b": {
+"leaf": 499,
+"score": 0.942,
+"margin": 0.464,
+"status": "ocr",
+"rival": 0.671
+},
+"31a": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 500
+},
+"31b": {
+"leaf": 501,
+"score": 0.794,
+"margin": 0.369,
+"status": "ocr",
+"rival": 0.604
+},
+"32a": {
+"leaf": 502,
+"score": 0.938,
+"margin": 0.749,
+"status": "ocr",
+"rival": 0.664
+},
+"32b": {
+"leaf": 509,
+"score": 0.397,
+"margin": 0.208,
+"status": "unconfirmed",
+"rival": -0.335,
+"guess": 503
+},
+"33a": {
+"leaf": 510,
+"score": 0.506,
+"margin": 0.128,
+"status": "unconfirmed",
+"rival": 0.094,
+"guess": 504
+},
+"33b": {
+"leaf": 511,
+"score": 0.233,
+"margin": -0.179,
+"status": "unconfirmed",
+"rival": -0.2,
+"guess": 505
+}
+}
+}

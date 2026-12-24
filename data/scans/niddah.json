@@ -1,0 +1,1006 @@
+{
+"work": "bavli-niddah",
+"volume": "A20",
+"file": "Talmud_Bavli_Shas_Vilna_A_V20_Niddah_Seder-Tohorot_1886_images",
+"year": 1886,
+"leaves": 532,
+"pages": {
+"2a": {
+"leaf": 10,
+"score": 0.876,
+"margin": 0.336,
+"status": "ocr",
+"rival": 0.564
+},
+"2b": {
+"leaf": 11,
+"score": 0.904,
+"margin": 0.393,
+"status": "ocr",
+"rival": 0.659
+},
+"3a": {
+"leaf": 12,
+"score": 0.414,
+"margin": -0.045,
+"status": "unconfirmed",
+"rival": 0.162,
+"guess": 12
+},
+"3b": {
+"leaf": 13,
+"score": 0.941,
+"margin": 0.613,
+"status": "ocr",
+"rival": 0.482
+},
+"4a": {
+"leaf": 14,
+"score": 0.335,
+"margin": -0.093,
+"status": "unconfirmed",
+"rival": 0.139,
+"guess": 14
+},
+"4b": {
+"leaf": 15,
+"score": 0.855,
+"margin": 0.562,
+"status": "ocr",
+"rival": 0.562
+},
+"5a": {
+"leaf": 16,
+"score": 0.868,
+"margin": 0.526,
+"status": "ocr",
+"rival": 0.55
+},
+"5b": {
+"leaf": 17,
+"score": 0.381,
+"status": "ocr"
+},
+"6a": {
+"leaf": 18,
+"score": 0.934,
+"margin": 0.514,
+"status": "ocr",
+"rival": 0.706
+},
+"6b": {
+"leaf": 19,
+"score": 0.91,
+"margin": 0.667,
+"status": "ocr",
+"rival": 0.648
+},
+"7a": {
+"leaf": 20,
+"score": 0.488,
+"margin": 0.175,
+"status": "ocr",
+"rival": 0.331
+},
+"7b": {
+"leaf": 21,
+"score": 0.875,
+"margin": 0.613,
+"status": "ocr",
+"rival": 0.597
+},
+"8a": {
+"leaf": 22,
+"score": 0.84,
+"margin": 0.635,
+"status": "ocr",
+"rival": 0.685
+},
+"8b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 23
+},
+"9a": {
+"leaf": 24,
+"score": 0.905,
+"margin": 0.648,
+"status": "ocr",
+"rival": 0.647
+},
+"9b": {
+"leaf": 25,
+"score": 0.319,
+"margin": 0.038,
+"status": "unconfirmed",
+"rival": -0.154,
+"guess": 25
+},
+"10a": {
+"leaf": 26,
+"score": 0.937,
+"margin": 0.464,
+"status": "ocr",
+"rival": 0.718
+},
+"10b": {
+"leaf": 27,
+"score": 0.894,
+"margin": 0.682,
+"status": "ocr",
+"rival": 0.596
+},
+"11a": {
+"leaf": 28,
+"score": 0.929,
+"margin": 0.625,
+"status": "ocr",
+"rival": 0.646
+},
+"11b": {
+"leaf": 29,
+"score": 0.869,
+"margin": 0.535,
+"status": "ocr",
+"rival": 0.566
+},
+"12a": {
+"leaf": 30,
+"score": 0.873,
+"margin": 0.598,
+"status": "ocr",
+"rival": 0.626
+},
+"12b": {
+"leaf": 31,
+"score": 0.234,
+"margin": -0.1,
+"status": "unconfirmed",
+"rival": 0.13,
+"guess": 31
+},
+"13a": {
+"leaf": 32,
+"score": 0.211,
+"margin": -0.047,
+"status": "unconfirmed",
+"rival": 0.095,
+"guess": 32
+},
+"13b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 33
+},
+"14a": {
+"leaf": 34,
+"score": 0.925,
+"margin": 0.657,
+"status": "ocr",
+"rival": 0.669
+},
+"14b": {
+"leaf": 35,
+"score": 0.917,
+"margin": 0.661,
+"status": "ocr",
+"rival": 0.65
+},
+"15a": {
+"leaf": 36,
+"score": 0.965,
+"margin": 0.709,
+"status": "ocr",
+"rival": 0.714
+},
+"15b": {
+"leaf": 37,
+"score": 0.938,
+"margin": 0.72,
+"status": "ocr",
+"rival": 0.699
+},
+"16a": {
+"leaf": 38,
+"score": 0.252,
+"margin": -0.004,
+"status": "unconfirmed",
+"rival": 0.133,
+"guess": 38
+},
+"16b": {
+"leaf": 39,
+"score": 0.385,
+"margin": 0.191,
+"status": "ocr",
+"rival": 0.279
+},
+"17a": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 40
+},
+"17b": {
+"leaf": 41,
+"score": 0.35,
+"margin": 0.124,
+"status": "ocr",
+"rival": 0.199
+},
+"18a": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 42
+},
+"18b": {
+"leaf": 43,
+"score": 0.909,
+"margin": 0.612,
+"status": "ocr",
+"rival": 0.703
+},
+"19a": {
+"leaf": 44,
+"score": 0.855,
+"margin": 0.631,
+"status": "ocr",
+"rival": 0.587
+},
+"19b": {
+"leaf": 45,
+"score": 0.516,
+"margin": 0.248,
+"status": "ocr",
+"rival": 0.337
+},
+"20a": {
+"leaf": 46,
+"score": 0.924,
+"margin": 0.776,
+"status": "ocr",
+"rival": 0.7
+},
+"20b": {
+"leaf": 47,
+"score": 0.682,
+"margin": 0.5,
+"status": "ocr",
+"rival": 0.509
+},
+"21a": {
+"leaf": 48,
+"score": 0.938,
+"margin": 0.728,
+"status": "ocr",
+"rival": 0.572
+},
+"21b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 49
+},
+"22a": {
+"leaf": 50,
+"score": 0.913,
+"margin": 0.629,
+"status": "ocr",
+"rival": 0.646
+},
+"22b": {
+"leaf": 51,
+"score": 0.929,
+"margin": 0.742,
+"status": "ocr",
+"rival": 0.621
+},
+"23a": {
+"leaf": 52,
+"score": 0.69,
+"margin": 0.382,
+"status": "ocr",
+"rival": 0.485
+},
+"23b": {
+"leaf": 53,
+"score": 0.923,
+"margin": 0.677,
+"status": "ocr",
+"rival": 0.734
+},
+"24a": {
+"leaf": 54,
+"score": 0.936,
+"margin": 0.609,
+"status": "ocr",
+"rival": 0.713
+},
+"24b": {
+"leaf": 55,
+"score": 0.913,
+"margin": 0.745,
+"status": "ocr",
+"rival": 0.585
+},
+"25a": {
+"leaf": 56,
+"score": 0.253,
+"status": "ocr"
+},
+"25b": {
+"leaf": 57,
+"score": 0.911,
+"margin": 0.746,
+"status": "ocr",
+"rival": 0.66
+},
+"26a": {
+"leaf": 58,
+"score": 0.446,
+"margin": 0.27,
+"status": "ocr",
+"rival": 0.277
+},
+"26b": {
+"leaf": 59,
+"score": 0.665,
+"margin": 0.484,
+"status": "ocr",
+"rival": 0.508
+},
+"27a": {
+"leaf": 60,
+"score": 0.909,
+"margin": 0.717,
+"status": "ocr",
+"rival": 0.607
+},
+"27b": {
+"leaf": 61,
+"score": 0.901,
+"margin": 0.599,
+"status": "ocr",
+"rival": 0.711
+},
+"28a": {
+"leaf": 62,
+"score": 0.856,
+"margin": 0.605,
+"status": "ocr",
+"rival": 0.492
+},
+"28b": {
+"leaf": 63,
+"score": 0.929,
+"margin": 0.566,
+"status": "ocr",
+"rival": 0.715
+},
+"29a": {
+"leaf": 64,
+"score": 0.914,
+"margin": 0.657,
+"status": "ocr",
+"rival": 0.617
+},
+"29b": {
+"leaf": 65,
+"score": 0.873,
+"margin": 0.6,
+"status": "ocr",
+"rival": 0.638
+},
+"30a": {
+"leaf": 66,
+"score": 0.584,
+"margin": 0.291,
+"status": "ocr",
+"rival": 0.311
+},
+"30b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 67
+},
+"31a": {
+"leaf": 68,
+"score": 0.967,
+"margin": 0.852,
+"status": "ocr",
+"rival": 0.783
+},
+"31b": {
+"leaf": 69,
+"score": 0.602,
+"margin": 0.396,
+"status": "ocr",
+"rival": 0.417
+},
+"32a": {
+"leaf": 70,
+"score": 0.367,
+"margin": -0.097,
+"status": "unconfirmed",
+"rival": 0.161,
+"guess": 70
+},
+"32b": {
+"leaf": 71,
+"score": 0.951,
+"margin": 0.652,
+"status": "ocr",
+"rival": 0.67
+},
+"33a": {
+"leaf": 72,
+"score": 0.939,
+"margin": 0.672,
+"status": "ocr",
+"rival": 0.684
+},
+"33b": {
+"leaf": 73,
+"score": 0.203,
+"margin": -0.039,
+"status": "unconfirmed",
+"rival": -0.042,
+"guess": 73
+},
+"34a": {
+"leaf": 74,
+"score": 0.835,
+"margin": 0.536,
+"status": "ocr",
+"rival": 0.691
+},
+"34b": {
+"leaf": 75,
+"score": 0.831,
+"margin": 0.502,
+"status": "ocr",
+"rival": 0.501
+},
+"35a": {
+"leaf": 76,
+"score": 0.984,
+"margin": 0.653,
+"status": "ocr",
+"rival": 0.654
+},
+"35b": {
+"leaf": 77,
+"score": 0.945,
+"margin": 0.682,
+"status": "ocr",
+"rival": 0.636
+},
+"36a": {
+"leaf": 78,
+"score": 0.448,
+"status": "ocr"
+},
+"36b": {
+"leaf": 79,
+"score": 0.547,
+"margin": 0.189,
+"status": "ocr",
+"rival": 0.368
+},
+"37a": {
+"leaf": 80,
+"score": 0.77,
+"margin": 0.399,
+"status": "ocr",
+"rival": 0.551
+},
+"37b": {
+"leaf": 81,
+"score": 0.921,
+"margin": 0.545,
+"status": "ocr",
+"rival": 0.611
+},
+"38a": {
+"leaf": 82,
+"score": 0.252,
+"margin": -0.073,
+"status": "unconfirmed",
+"rival": 0.147,
+"guess": 82
+},
+"38b": {
+"leaf": 83,
+"score": 0.928,
+"margin": 0.587,
+"status": "ocr",
+"rival": 0.667
+},
+"39a": {
+"leaf": 84,
+"score": 0.801,
+"margin": 0.502,
+"status": "ocr",
+"rival": 0.538
+},
+"39b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 85
+},
+"40a": {
+"leaf": 86,
+"score": 0.222,
+"margin": -0.091,
+"status": "unconfirmed",
+"rival": 0.1,
+"guess": 86
+},
+"40b": {
+"leaf": 87,
+"score": 0.937,
+"margin": 0.645,
+"status": "ocr",
+"rival": 0.834
+},
+"41a": {
+"leaf": 88,
+"score": 0.304,
+"status": "ocr"
+},
+"41b": {
+"leaf": 89,
+"score": 0.839,
+"margin": 0.583,
+"status": "ocr",
+"rival": 0.593
+},
+"42a": {
+"leaf": 90,
+"score": 0.939,
+"margin": 0.59,
+"status": "ocr",
+"rival": 0.712
+},
+"42b": {
+"leaf": 91,
+"score": 0.888,
+"margin": 0.608,
+"status": "ocr",
+"rival": 0.699
+},
+"43a": {
+"leaf": 92,
+"score": 0.919,
+"margin": 0.704,
+"status": "ocr",
+"rival": 0.661
+},
+"43b": {
+"leaf": 93,
+"score": 0.886,
+"margin": 0.661,
+"status": "ocr",
+"rival": 0.611
+},
+"44a": {
+"leaf": 94,
+"score": 0.424,
+"status": "ocr"
+},
+"44b": {
+"leaf": 95,
+"score": 0.872,
+"margin": 0.634,
+"status": "ocr",
+"rival": 0.63
+},
+"45a": {
+"leaf": 96,
+"score": 0.895,
+"margin": 0.646,
+"status": "ocr",
+"rival": 0.661
+},
+"45b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 97
+},
+"46a": {
+"leaf": 98,
+"score": 0.858,
+"margin": 0.511,
+"status": "ocr",
+"rival": 0.627
+},
+"46b": {
+"leaf": 99,
+"score": 0.794,
+"margin": 0.507,
+"status": "ocr",
+"rival": 0.633
+},
+"47a": {
+"leaf": 100,
+"score": 0.898,
+"margin": 0.734,
+"status": "ocr",
+"rival": 0.716
+},
+"47b": {
+"leaf": 101,
+"score": 0.965,
+"margin": 0.783,
+"status": "ocr",
+"rival": 0.775
+},
+"48a": {
+"leaf": 102,
+"score": 0.892,
+"margin": 0.676,
+"status": "ocr",
+"rival": 0.717
+},
+"48b": {
+"leaf": 103,
+"score": 0.939,
+"margin": 0.708,
+"status": "ocr",
+"rival": 0.612
+},
+"49a": {
+"leaf": 104,
+"score": 0.918,
+"margin": 0.599,
+"status": "ocr",
+"rival": 0.729
+},
+"49b": {
+"leaf": 105,
+"score": 0.859,
+"margin": 0.561,
+"status": "ocr",
+"rival": 0.54
+},
+"50a": {
+"leaf": 106,
+"score": 0.526,
+"margin": 0.358,
+"status": "ocr",
+"rival": 0.358
+},
+"50b": {
+"leaf": 107,
+"score": 0.961,
+"margin": 0.697,
+"status": "ocr",
+"rival": 0.73
+},
+"51a": {
+"leaf": 108,
+"score": 0.757,
+"margin": 0.526,
+"status": "ocr",
+"rival": 0.493
+},
+"51b": {
+"leaf": 109,
+"score": 0.739,
+"margin": 0.582,
+"status": "ocr",
+"rival": 0.58
+},
+"52a": {
+"leaf": 110,
+"score": 0.37,
+"margin": 0.164,
+"status": "ocr",
+"rival": 0.259
+},
+"52b": {
+"leaf": 111,
+"score": 0.912,
+"margin": 0.748,
+"status": "ocr",
+"rival": 0.755
+},
+"53a": {
+"leaf": 112,
+"score": 0.566,
+"margin": 0.287,
+"status": "ocr",
+"rival": 0.357
+},
+"53b": {
+"leaf": 113,
+"score": 0.9,
+"margin": 0.674,
+"status": "ocr",
+"rival": 0.676
+},
+"54a": {
+"leaf": 114,
+"score": 0.981,
+"margin": 0.736,
+"status": "ocr",
+"rival": 0.762
+},
+"54b": {
+"leaf": 115,
+"score": 0.779,
+"margin": 0.526,
+"status": "ocr",
+"rival": 0.567
+},
+"55a": {
+"leaf": 116,
+"score": 0.904,
+"margin": 0.712,
+"status": "ocr",
+"rival": 0.638
+},
+"55b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 117
+},
+"56a": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 118
+},
+"56b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 119
+},
+"57a": {
+"leaf": 120,
+"score": 0.309,
+"status": "ocr"
+},
+"57b": {
+"leaf": 121,
+"score": 0.85,
+"margin": 0.603,
+"status": "ocr",
+"rival": 0.625
+},
+"58a": {
+"leaf": 122,
+"score": 0.945,
+"margin": 0.754,
+"status": "ocr",
+"rival": 0.698
+},
+"58b": {
+"leaf": 123,
+"score": 0.91,
+"margin": 0.741,
+"status": "ocr",
+"rival": 0.605
+},
+"59a": {
+"leaf": 124,
+"score": 0.933,
+"margin": 0.628,
+"status": "ocr",
+"rival": 0.757
+},
+"59b": {
+"leaf": 125,
+"score": 0.935,
+"margin": 0.703,
+"status": "ocr",
+"rival": 0.761
+},
+"60a": {
+"leaf": 126,
+"score": 0.886,
+"margin": 0.642,
+"status": "ocr",
+"rival": 0.653
+},
+"60b": {
+"leaf": 127,
+"score": 0.896,
+"margin": 0.724,
+"status": "ocr",
+"rival": 0.674
+},
+"61a": {
+"leaf": 128,
+"score": 0.848,
+"margin": 0.725,
+"status": "ocr",
+"rival": 0.634
+},
+"61b": {
+"leaf": 129,
+"score": 0.913,
+"margin": 0.7,
+"status": "ocr",
+"rival": 0.738
+},
+"62a": {
+"leaf": 130,
+"score": 0.941,
+"margin": 0.737,
+"status": "ocr",
+"rival": 0.635
+},
+"62b": {
+"leaf": 131,
+"score": 0.942,
+"margin": 0.636,
+"status": "ocr",
+"rival": 0.766
+},
+"63a": {
+"leaf": 132,
+"score": 0.952,
+"margin": 0.785,
+"status": "ocr",
+"rival": 0.748
+},
+"63b": {
+"leaf": 133,
+"score": 0.923,
+"margin": 0.727,
+"status": "ocr",
+"rival": 0.627
+},
+"64a": {
+"leaf": 134,
+"score": 0.794,
+"margin": 0.498,
+"status": "ocr",
+"rival": 0.55
+},
+"64b": {
+"leaf": 135,
+"score": 0.904,
+"margin": 0.654,
+"status": "ocr",
+"rival": 0.621
+},
+"65a": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 136
+},
+"65b": {
+"leaf": 137,
+"score": 0.703,
+"margin": 0.526,
+"status": "ocr",
+"rival": 0.408
+},
+"66a": {
+"leaf": 138,
+"score": 0.953,
+"margin": 0.764,
+"status": "ocr",
+"rival": 0.622
+},
+"66b": {
+"leaf": 139,
+"score": 0.932,
+"margin": 0.741,
+"status": "ocr",
+"rival": 0.768
+},
+"67a": {
+"leaf": 140,
+"score": 0.917,
+"margin": 0.714,
+"status": "ocr",
+"rival": 0.728
+},
+"67b": {
+"leaf": null,
+"score": null,
+"margin": null,
+"status": "unconfirmed",
+"guess": 141
+},
+"68a": {
+"leaf": 142,
+"score": 0.966,
+"margin": 0.751,
+"status": "ocr",
+"rival": 0.659
+},
+"68b": {
+"leaf": 143,
+"score": 0.295,
+"status": "ocr"
+},
+"69a": {
+"leaf": 144,
+"score": 0.923,
+"margin": 0.733,
+"status": "ocr",
+"rival": 0.629
+},
+"69b": {
+"leaf": 145,
+"score": 0.659,
+"margin": 0.42,
+"status": "ocr",
+"rival": 0.538
+},
+"70a": {
+"leaf": 146,
+"score": 0.931,
+"margin": 0.721,
+"status": "ocr",
+"rival": 0.81
+},
+"70b": {
+"leaf": 147,
+"score": 0.937,
+"margin": 0.779,
+"status": "ocr",
+"rival": 0.752
+},
+"71a": {
+"leaf": 148,
+"score": 0.902,
+"margin": 0.743,
+"status": "ocr",
+"rival": 0.736
+},
+"71b": {
+"leaf": 149,
+"score": 0.878,
+"margin": 0.678,
+"status": "ocr",
+"rival": 0.679
+},
+"72a": {
+"leaf": 150,
+"score": 0.904,
+"margin": 0.623,
+"status": "ocr",
+"rival": 0.647
+},
+"72b": {
+"leaf": 151,
+"score": 0.784,
+"margin": 0.527,
+"status": "ocr",
+"rival": 0.503
+},
+"73a": {
+"leaf": 152,
+"score": 0.935,
+"margin": 0.687,
+"status": "ocr",
+"rival": 0.711
+}
+}
+}

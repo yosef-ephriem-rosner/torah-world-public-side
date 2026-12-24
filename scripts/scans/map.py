@@ -42,7 +42,9 @@ def run(vol, work, cat, eye):
     M = np.array(M)
     for t in ts:                                   # tractates are independent: printed order in the volume is not assumed
         rows = [i for i, k in enumerate(keys) if k[0] == t]; m = M[rows]; k = len(rows)
-        D = np.zeros((k + 1, n + 1)); G = np.maximum(m - 0.2, -1)
+        sure = [(int(q.argmax()) - i) for i, q in enumerate(m) if np.sort(q)[-1] - np.sort(q)[-2] > .3]; mid = int(np.median(sure)) if sure else 0
+        near = np.abs(np.arange(n)[None, :] - np.arange(k)[:, None] - mid) <= 8     # a leaf far from the run is a quotation elsewhere, never the page itself
+        D = np.zeros((k + 1, n + 1)); G = np.where(near, m - 0.2, -1)
         for i in range(1, k + 1):
             best = np.maximum(D[i-1][1:], D[i-1][:-1] + G[i-1]); D[i][1:] = np.maximum.accumulate(best)
         i, j, path = k, n, {}
@@ -60,11 +62,25 @@ def run(vol, work, cat, eye):
                 if sc >= MIN and sc - oth >= MARGIN and sc - col >= MARGIN: row['status'] = 'ocr'
             if sec in e: row = {**row, 'leaf': e[sec], 'status': 'eye' if e[sec] is not None else 'unconfirmed'}
             stat[row['status']] += 1; out[sec] = row
-        ks = list(out); conf = [i for i, s in enumerate(ks) if out[s]['status'] != 'unconfirmed']   # a run of open amudim that fits exactly between two confirmed ones: a guess to look at, still not shown
+        ks = list(out); off = lambda i: out[ks[i]]['leaf'] - i; ch = True
+        while ch:                                                 # a match that stands alone at its own offset is not trusted
+            ch = False; con = [i for i, s in enumerate(ks) if out[s]['status'] != 'unconfirmed']
+            for q, i in enumerate(con):
+                nb = con[max(0, q - 1):q] + con[q + 1:q + 2]
+                if out[ks[i]]['status'] == 'ocr' and all(off(i) != off(x) for x in nb): out[ks[i]]['status'] = 'unconfirmed'; ch = True; break
+        conf = [i for i, s in enumerate(ks) if out[s]['status'] != 'unconfirmed']   # a run of open amudim that fits exactly between two confirmed ones: a guess to look at, still not shown
         for x, y in zip(conf, conf[1:]):
             if out[ks[y]]['leaf'] - out[ks[x]]['leaf'] == y - x:
                 for i in range(x + 1, y):
                     if ks[i] not in eye.get(t, {}): out[ks[i]]['guess'] = out[ks[x]]['leaf'] + i - x
+        for x, r in ((conf[0], range(conf[0])), (conf[-1], range(conf[-1] + 1, k))):          # before the first / after the last confirmed one
+            for i in r:
+                if ks[i] not in eye.get(t, {}): out[ks[i]]['guess'] = out[ks[x]]['leaf'] + i - x
+        for i, s in enumerate(ks):                                 # sequence and text agree: the guessed leaf is also the best leaf for this amud and vice versa
+            g = out[s].get('guess')
+            if g is not None and g < n and m[i][g] >= .2 and m[i].argmax() == g and M[:, g].argmax() == rows[i]:
+                out[s] = {'leaf': g, 'score': round(float(m[i][g]), 3), 'status': 'ocr'}
+        stat = {q: sum(v['status'] == q for v in out.values()) for q in stat}
         used = [v['leaf'] for v in out.values() if v['status'] != 'unconfirmed']; assert used == sorted(set(used)), t
         jumps = []; prev = None
         for ix, (s, v) in enumerate(out.items()):

@@ -36,10 +36,7 @@
 "4a": {
 "leaf": 14,
 "score": 0.256,
-"margin": 0.013,
-"status": "unconfirmed",
-"rival": 0.216,
-"guess": 14
+"status": "ocr"
 },
 "4b": {
 "leaf": 15,
@@ -163,10 +160,7 @@
 "13a": {
 "leaf": 32,
 "score": 0.281,
-"margin": 0.142,
-"status": "unconfirmed",
-"rival": 0.209,
-"guess": 32
+"status": "ocr"
 },
 "13b": {
 "leaf": 33,
