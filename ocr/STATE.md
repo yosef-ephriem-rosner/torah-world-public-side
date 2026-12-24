@@ -86,3 +86,6 @@ Build list in ocr/WORKFLOW.md section 9, in a FRESH session (this leader's conte
   WORKFLOW.md section 7 was measured with 5.5, so pages n23-n27 (already checked) are re-read first as an accuracy test.
 - The runner now pushes its own work branch, never main (a push to main redeploys the live site). Decisions record the model that answered.
 - One checkout per book: status.json is not safe for two runners in the same checkout.
+- PRIORITY (user, 2026-12-25): image-to-text goes first to seforim the site does NOT have that are base seforim or mefarshim on them: Tanakh, Mishnah, Gemara,
+  Yerushalmi, Tosefta, Midrashim and every sefer from the time of the Tannaim and Amoraim with its commentaries, Tur, Shulchan Aruch, Rambam, Rif.
+  Queue: data/checklist/ocr_queue.json (branch claude/seforim-checklist). Leket Yosher and the other two responsa books wait.
