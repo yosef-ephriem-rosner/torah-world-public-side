@@ -83,13 +83,18 @@ def glossary(slug):
                      or p.startswith(f'## {slug}')).strip()
 
 
+def clean_reply(t):
+    """drop the chat header line ("Reply #N") that the owner's session rules add to every answer; it is never part of a page"""
+    return re.sub(r'^\s*(?:[*_`#]*\s*Reply\s*#?\s*\d+[ .:*_`]*\r?\n)+', '', t, flags=re.I)
+
+
 def call_cli(prompt, cwd, model, effort, max_turns=4):
     cmd = ['claude', '-p', prompt, '--model', model, '--effort', effort, '--max-turns', str(max_turns),
            '--output-format', 'json', '--strict-mcp-config', '--tools', 'Read', '--allowedTools', 'Read']
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=900)
     try: j = json.loads(r.stdout)
     except Exception: raise RuntimeError(f'claude -p failed: {r.stdout[-500:]} {r.stderr[-500:]}')
-    txt = j.get('result') or ''
+    txt = clean_reply(j.get('result') or '')
     if j.get('is_error') and re.search(r'limit|429|quota', txt + str(j.get('subtype')), re.I): raise UsageLimit(txt)
     MODELS_SEEN.update(m for m in (j.get('modelUsage') or {}) if 'opus' in m)   # 'opus' = the newest Opus; record which one really answered
     u = j.get('usage', {})
@@ -160,6 +165,7 @@ def read(slug, st, k, which, backend):
     heb = [l for l in txt.split('\n') if re.search(r'[\u05d0-\u05ea]{2}', l) and '[?]' not in l]
     if len(heb) < 3 or re.search(r"can't transcribe|couldn't transcribe|cannot transcribe", txt, re.I):
         raise RuntimeError('reader returned no usable text (image problem?): ' + txt[:150].replace('\n', ' '))
+    if re.search(r'Reply\s*#', txt): raise RuntimeError('chat header left inside the page text')
     sub = 'readerA' if which == 'readA' else 'readerB'
     os.makedirs(W(slug, sub), exist_ok=True)
     open(W(slug, sub, f'n{k}.txt'), 'w', encoding='utf-8').write(txt.strip() + '\n')

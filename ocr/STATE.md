@@ -89,3 +89,8 @@ Build list in ocr/WORKFLOW.md section 9, in a FRESH session (this leader's conte
 - PRIORITY (user, 2026-12-25): image-to-text goes first to seforim the site does NOT have that are base seforim or mefarshim on them: Tanakh, Mishnah, Gemara,
   Yerushalmi, Tosefta, Midrashim and every sefer from the time of the Tannaim and Amoraim with its commentaries, Tur, Shulchan Aruch, Rambam, Rif.
   Queue: data/checklist/ocr_queue.json (branch claude/seforim-checklist). Leket Yosher and the other two responsa books wait.
+- Accuracy test of claude-opus-5-6 (2026-12-25): on n25 the final text differs from the old checked text in 7 words; all 7 were compared with the scan by eye and
+  the NEW reading is right each time (e.g. גידעמאנן, not נידעמאנן). So checked/n25 has 7 errors and the old "0.8-1.6%" figures were measured against an imperfect
+  reference. A and B now disagree on 1-2% of words (before: 2-6%), about 53k tokens / $0.27 per page (before 69-90k). n23 also differs mostly on the same letters
+  (ג/נ, ד/ר), not adjudicated word by word. Pages n24, n26, n27 were not finished.
+- Session rules of the owner add a "Reply #N" line to every answer; run.py removes it (clean_reply) and refuses a page that still has it.
