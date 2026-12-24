@@ -1,0 +1,58 @@
+# One per line. site <url> | hub <url> (page whose outside links are followed) | oai <endpoint> [set ...] ("*" = all sets whose name looks relevant). Text after " # " is a name.
+hub https://hebrewcollege.edu/resources/gann-library/free-library-resources/
+hub https://guides.library.jhu.edu/jewish-studies/research-resources
+hub https://guides.library.jhu.edu/jewish-studies/hebrew-literature
+hub https://libguides.library.hunter.cuny.edu/Hebrew/more
+hub https://huc.edu/libraries/free-online-resources/free-online-resources-judaica-manuscripts/
+hub https://guides.libraries.emory.edu/Jewish-Studies/books
+hub https://guides.library.yale.edu/jewishstudies
+hub https://library-guides.ucl.ac.uk/hebrew-jewish-studies/books
+hub https://guides.lib.umich.edu/NE/hebrew
+hub https://www.jmberlin.de/en/node/7499
+hub https://sammlungen.ub.uni-frankfurt.de/judaica
+hub https://opensiddur.org/help/recommended-links
+hub https://www.toratemetfreeware.com/
+hub https://benyehuda.org/
+oai https://sammlungen.ub.uni-frankfurt.de/oai/ *
+oai https://digital.slub-dresden.de/oai/ *
+oai https://oai.sbb.berlin/ *
+oai https://real-ms.mtak.hu/cgi/oai2 *
+oai https://menadoc.bibliothek.uni-halle.de/oai/ *
+oai https://www.e-rara.ch/oai/ *
+oai https://www.e-manuscripta.ch/oai/ *
+oai https://digital.ub.uni-potsdam.de/oai/ *
+oai https://quod.lib.umich.edu/cgi/o/oai/oai *
+site https://sammlungen.ub.uni-frankfurt.de/freimann # Frankfurt: Freimann collection (Hebraica/Judaica prints)
+site https://sammlungen.ub.uni-frankfurt.de/hebrinc # Frankfurt: Hebrew incunabula
+site https://www.digitale-sammlungen.de/en/hebrew-manuscripts # Bavarian State Library: Hebrew manuscripts
+site https://openn.library.upenn.edu/ # OPenn (Penn, Cairo Genizah, Katz Center manuscripts)
+site https://digital.bodleian.ox.ac.uk/ # Digital Bodleian (Hebrew manuscripts)
+site https://digi.vatlib.it/ # Vatican Library (Hebrew manuscripts)
+site https://cudl.lib.cam.ac.uk/collections/genizah # Cambridge Genizah
+site https://digitalcollections.jtsa.edu/ # JTS digital collections
+site https://cbj.jhi.pl/ # Central Jewish Library, Warsaw
+site https://polona.pl/ # Polona, National Library of Poland
+site https://www.bibliotheque-numerique-aiu.org/ # Alliance Israelite Universelle digital library
+site https://gallica.bnf.fr/ # Gallica (BnF)
+site https://tanach.us/License.html # Tanach.us (UXLC Tanakh)
+site https://www.mechon-mamre.org/copy.htm # Mechon Mamre
+site https://hebrewbooks.org/ # HebrewBooks
+site https://www.nli.org.il/en/discover/manuscripts/hebrew-manuscripts # NLI Ktiv
+site https://opensiddur.org/ # Open Siddur Project
+site https://benyehuda.org/ # Project Ben-Yehuda
+site https://dicta.org.il/ # Dicta
+site https://www.toratemetfreeware.com/ # Torat Emet
+site https://www.daat.ac.il/ # Daat
+site https://www.yiddishbookcenter.org/ # Yiddish Book Center digital library
+site https://www.gutenberg.org/ebooks/subject/2289 # Project Gutenberg
+site https://www.genizah.org/ # Friedberg Genizah
+site https://kabbalahmedia.info/ # Kabbalah Media
+site https://www.hamichlol.org.il/ # Hamichlol
+site https://digital.staatsbibliothek-berlin.de/ # Berlin State Library digital
+site https://www.halachayomit.co.il/ # Halacha Yomit
+site https://www.responsa.co.il/ # Bar-Ilan Responsa
+site https://www.loc.gov/collections/hebraic-manuscripts/ # Library of Congress Hebraic manuscripts
+site https://digitalcollections.nypl.org/ # NYPL digital collections (Dorot)
+site https://digitalcollections.universiteitleiden.nl/ # Leiden University (Or. 4720 Yerushalmi)
+site https://www5.kb.dk/en/nb/samling/js/index.html # Royal Danish Library Judaica
+site https://he.wikisource.org/wiki/Special:Version # Hebrew Wikisource
