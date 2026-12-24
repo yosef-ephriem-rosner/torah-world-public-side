@@ -199,7 +199,7 @@ async function loadCatalog() {
     for (const b of cat.books) {
       const daf = b.type === 'daf';
       WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, he: (b.cat === 'Talmud' ? 'גמרא ' : '') + b.he, en: (b.cat === 'Talmud' ? 'Gemara ' : '') + b.title, type: b.type, secs: b.secs,
-        label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries };
+        label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels };
     }
   } catch { /* keep the built-in books */ }
 }
@@ -519,6 +519,8 @@ async function readPage(work, sec, sel) {
   app.innerHTML = '<div class="skel" style="width:40%;height:28px"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel"></div><div class="skel" style="width:60%"></div>';
   let data; try { data = await api(`/section?work=${work}&sec=${encodeURIComponent(sec)}`); } catch (e) { if (my === navId) app.innerHTML = `<div class="empty"><h1>This section isn't available yet</h1><p>${esc(e.message)}</p><p><a href="#/read/${work}/${W.secs[0]}">Go to the beginning of ${esc(W.he)}</a> · <a href="#/">Home</a></p></div>`; return; }
   if (my !== navId) return;
+  try { await COMPANIONS.add(work, sec, data); } catch { /* the page works without them */ }
+  if (my !== navId) return;
   const i = W.secs.indexOf(sec), type = W.type;
   S = { work, sec, W, data, sel: null, tab: 'commentary', notes: [], layers: { mk: true, hl: true }, links: { links: [], incoming: [] } };
   document.title = `${W.he} · ${W.label(sec)} — Torah World`; pushRecent(work, sec);
@@ -590,9 +592,16 @@ function segHTML(sg, num, nc, lead) {
 }
 
 // ---------- Vilna-style layout (tzuras hadaf) for every kind of book, with a live choice of mefarshim
-const TZ_DEFAULT = { daf: { inner: ['Rashi'], outer: ['Tosafot'] }, mishnah: { inner: ['Bartenura'], outer: ['Tosafot Yom Tov', 'Ikar Tosafot Yom Tov'] }, tanakh: { inner: ['Rashi'], outer: ['Ibn Ezra', 'Ramban'] }, chumash: { inner: ['Onkelos'], outer: ['Rashi'] }, yerushalmi: { inner: ['Penei Moshe'], outer: ['Korban HaEdah', 'Mareh HaPanim'] }, tosefta: { inner: ['Tosefta Kifshutah'], outer: ['Masoret HaTosefta'] } };
+const TZ_DEFAULT = { daf: { inner: ['Rashi'], outer: ['Tosafot'] }, mishnah: { inner: ['Bartenura'], outer: ['Tosafot Yom Tov', 'Ikar Tosafot Yom Tov'] }, tanakh: { inner: ['Rashi'], outer: ['Ibn Ezra', 'Ramban'] }, chumash: { inner: ['Onkelos'], outer: ['Rashi'] }, yerushalmi: { inner: ['Penei Moshe'], outer: ['Korban HaEdah', 'Mareh HaPanim'] }, tosefta: { inner: ['Tosefta Kifshutah'], outer: ['Masoret HaTosefta'] },
+  rambam: { inner: ["Hasagot HaRa'avad", 'Kessef Mishneh'], outer: ['Maggid Mishneh', 'Lechem Mishneh'] },
+  tur: { inner: ['Beit Yosef', 'Darkhei Moshe'], outer: ['Bach'] },
+  saoc: { inner: ['Turei Zahav'], outer: ['Magen Avraham'] }, sayd: { inner: ['Turei Zahav'], outer: ['Siftei Kohen'] }, saeh: { inner: ['Chelkat Mechokek'], outer: ['Beit Shmuel'] }, sacm: { inner: ["Me'irat Einayim"], outer: ['Siftei Kohen'] },
+  rif: { inner: ['Hagahot HaBach'], outer: [] },
+  midrash: { inner: ['Matnot Kehunah', 'Rashi'], outer: ['Etz Yosef', 'Perush Maharzu'] } };
+Object.assign(HEWHO, COMPANIONS.NAMES, { "Hasagot HaRa'avad": 'השגות הראב״ד', 'Kessef Mishneh': 'כסף משנה', 'Maggid Mishneh': 'מגיד משנה', 'Lechem Mishneh': 'לחם משנה', 'Turei Zahav': 'ט״ז', "Me'irat Einayim": 'סמ״ע', 'Hagahot HaBach': 'הגהות הב״ח', 'Matnot Kehunah': 'מתנות כהונה', 'Etz Yosef': 'עץ יוסף', 'Perush Maharzu': 'פירוש מהרז״ו', "Yefeh To'ar": 'יפה תואר' });
+const TZ_BOOKS = [[/^halakhah-mishneh-torah/, 'rambam'], [/^halakhah-tur(-|$)/, 'tur'], [/^halakhah-shulchan-arukh-orach/, 'saoc'], [/^halakhah-shulchan-arukh-yoreh/, 'sayd'], [/^halakhah-shulchan-arukh-even/, 'saeh'], [/^halakhah-shulchan-arukh-choshen/, 'sacm'], [/^halakhah-rif-/, 'rif'], [/^midrash-/, 'midrash']];
 const CHUMASH = ['tanakh-genesis', 'tanakh-exodus', 'tanakh-leviticus', 'tanakh-numbers', 'tanakh-deuteronomy'];
-const tzKind = () => S.W.type === 'daf' ? 'daf' : /^mishnah-/.test(S.work) ? 'mishnah' : CHUMASH.includes(S.work) ? 'chumash' : /^tanakh-/.test(S.work) ? 'tanakh' : /^yerushalmi-/.test(S.work) ? 'yerushalmi' : /^tosefta-/.test(S.work) ? 'tosefta' : 'other';
+const tzKind = () => S.W.type === 'daf' ? 'daf' : /^mishnah-/.test(S.work) ? 'mishnah' : CHUMASH.includes(S.work) ? 'chumash' : /^tanakh-/.test(S.work) ? 'tanakh' : /^yerushalmi-/.test(S.work) ? 'yerushalmi' : /^tosefta-/.test(S.work) ? 'tosefta' : (TZ_BOOKS.find(([re]) => re.test(S.work)) || [0, 'other'])[1];
 function tzAvail() { const c = {}; S.data.comments.forEach(x => c[x.who] = (c[x.who] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([who, n]) => ({ who, n })); }
 function tzCfg() {
   const av = new Set(tzAvail().map(x => x.who)), kind = tzKind(), d = TZ_DEFAULT[kind] || { inner: [], outer: [] };
@@ -715,7 +724,7 @@ async function renderDaf(box, nc) {
   const nikud = flags().nikud, view = (isDaf && dafView() !== 'live' && isDefault) ? 'page' : 'live';
   const strip = stripT;
   const main = data.segments.map(sg => segHTML({ idx: sg.idx, he: strip(sg.he) }, '', nc)).join('');
-  const side = whos => { const ord = whos.slice(); return data.comments.filter(c => ord.includes(c.who)).map((c, k) => ({ c, k })).sort((a, b) => (a.c.idx - b.c.idx) || (ord.indexOf(a.c.who) - ord.indexOf(b.c.who)) || (a.k - b.k)).map(({ c }) => `<span class="cs" data-idx="${c.idx}" data-who="${esc(c.who)}">${ord.length > 1 ? `<span class="cn">${esc(HEWHO[c.who] || c.who)}</span> ` : ''}${dhBold(strip(c.he), c.who)}</span>`).join(' '); };
+  const side = whos => { const ord = whos.slice(); return data.comments.filter(c => ord.includes(c.who)).map((c, k) => ({ c, k })).sort((a, b) => ((a.c.pos ?? a.c.idx) - (b.c.pos ?? b.c.idx)) || (ord.indexOf(a.c.who) - ord.indexOf(b.c.who)) || (a.k - b.k)).map(({ c }) => `<span class="cs" data-idx="${c.idx}" data-who="${esc(c.who)}">${ord.length > 1 ? `<span class="cn">${esc(HEWHO[c.who] || c.who)}</span> ` : ''}${dhBold(strip(c.he), c.who)}</span>`).join(' '); };
   const nm = l => l.map(w => HEWHO[w] || w).join(' · ') || '—';
   box.insertAdjacentHTML('afterbegin', `<div class="mut dafkey" style="text-align:center;font-size:12px">${view === 'page' ? 'צורת הדף' : 'Live layout'} · ${esc(nm(cfg.inner))} (inner) · ${esc(nm(cfg.outer))} (outer) — click any part for notes &amp; the full commentary · <button class="linkbtn" id="tzopen">⚙ Mefarshim</button></div>`);
   const tzb = $('#tzopen', box); if (tzb) tzb.onclick = mefarshimModal;
@@ -1021,6 +1030,7 @@ async function shelfPage(work, sec, who) {
   if (!sec || !W.secs.includes(sec)) sec = W.secs[0];
   app.innerHTML = '<div class="skel" style="width:40%;height:28px"></div><div class="skel"></div><div class="skel"></div>';
   let data; try { data = await api(`/section?work=${work}&sec=${encodeURIComponent(sec)}`); } catch (e) { if (my === navId) app.innerHTML = `<div class="empty"><h1>Not available yet</h1><p>${esc(e.message)}</p><p><a href="#/read/${work}/${W.secs[0]}">Back to the book</a></p></div>`; return; }
+  try { await COMPANIONS.add(work, sec, data); } catch { /* the page works without them */ }
   if (my !== navId) return;
   S = null; const whos = [...new Set(data.comments.map(c => c.who))].sort(whoSort); if (!who || !whos.includes(who)) who = whos[0] || '';
   const mine = data.comments.filter(c => c.who === who).sort((a, b) => (a.idx || 0) - (b.idx || 0) || a.n - b.n);
