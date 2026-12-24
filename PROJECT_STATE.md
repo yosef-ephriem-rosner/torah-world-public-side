@@ -69,6 +69,6 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-22 (holy-name spellings): section texts, commentaries, packs and catalog titles in R2 now write holy names with a changed letter (rules: scripts/divine_name/names.py, letters as code points; never write the names out). Originals were moved, not edited: `sections/_dont-use/`, `sections/_dont-use-stage1/`, `before-names/` - do not use and do not delete. Bavli included; its old layouts are in `layouts-before-names/` and are being recalculated. Importers (upload_r2.py, upload_pack.py) apply the same rewrite. worker/search.js matches both spellings against the existing index (needs a Worker deploy from this branch, not yet done). Left unchanged: unpointed short/Shaddai forms, short name after a bare he prefix.
 
 ## English layer (2026-12-24, branch claude/seforim-english)
-- Built: 640 books, 17,212 sections with English (`docs/ENGLISH_LAYER.md`). Upload to `en/` runs at about 540 files per 5 minutes, so about 2.7 hours in all.
+- Built: 640 books, 17,212 sections with English (`docs/ENGLISH_LAYER.md`). Upload to `en/` is capped at 540 files per 5 minutes; measured 300 to 600, so about 2.5 to 4.5 hours in all.
 - Resume upload: `CLOUDFLARE_API_TOKEN=... python3 scripts/import_en.py upload --work DIR` (skips what is in the bucket already). If DIR is lost, first `python3 scripts/import_en.py build --work DIR` (about 10 minutes) and `python3 scripts/import_en.py index --work DIR`.
 - Not done: commentaries, Targum, books listed as skipped in DIR/reports.
