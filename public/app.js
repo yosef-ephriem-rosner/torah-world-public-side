@@ -200,7 +200,7 @@ async function loadCatalog() {
     for (const b of cat.books) {
       if (PROFILE.bookOut(b.id)) continue;
       const daf = b.type === 'daf';
-      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, he: (b.cat === 'Talmud' ? 'גמרא ' : '') + b.he, en: (b.cat === 'Talmud' ? 'Gemara ' : '') + b.title, type: b.type, secs: b.secs,
+      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, he: (daf ? 'גמרא ' : '') + b.he, en: (daf ? 'Gemara ' : '') + b.title, type: b.type, secs: b.secs,
         label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels, hid: !PROFILE.inLean(b) };
     }
   } catch { /* keep the built-in books */ }
@@ -592,6 +592,7 @@ async function readPage(work, sec, sel) {
   await renderText();
   if (my !== navId) return;
   TWX.load(work, sec);
+  if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources) {
     const s = data.sources, lic = x => `${esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
     $('#rmain').insertAdjacentHTML('beforeend', `<details class="card src" style="font-size:12px"><summary>Sources &amp; licenses</summary><div><b>Text:</b> ${esc(s.text.version)} — ${lic(s.text)}</div>${s.commentary.slice().sort((a, b) => whoSort(a.who, b.who)).map(c => `<div><b>${esc(c.who)}:</b> ${esc(c.version)} — ${lic(c)}</div>`).join('')}${(s.others || []).length ? `<div style="margin-top:6px"><b>${lang === 'he' ? 'מהדורות נוספות להשוואה' : 'Other versions to compare'}:</b> ${s.others.map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' · ')}</div>` : ''}<div class="mut" style="margin-top:6px">Texts come from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a> and keep their own licenses. Non-commercial use; attribution required.</div></details>`);
