@@ -429,7 +429,7 @@ html[lang=he] .tp-sub [lang=en]{display:block;text-align:right}
 .hero kbd{color:var(--ink)}
 
 /* ---- extras: English translation and photos of the original page (public/extras.js) */
-.xbtn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.rbar button.xbtn[aria-pressed=true],.rbar button.xbtn[aria-pressed=true]:hover:not(:disabled){background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .xbtn[hidden],#scanpane[hidden],#enpane[hidden],.scnav[hidden]{display:none}
 #rmain{min-width:0}.xtext{min-width:0}
 .enl{display:block;font:400 calc(15.5px*var(--ts,1))/1.55 system-ui,sans-serif;color:var(--mut);text-align:left;margin:2px 0 12px;padding-inline-start:10px;border-inline-start:3px solid var(--line)}
@@ -449,11 +449,11 @@ html[lang=he] .tp-sub [lang=en]{display:block;text-align:right}
   .reader.xscan{grid-template-columns:minmax(0,1fr)}
   .reader.xscan .xsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
   .reader.xscan #scanpane{position:sticky;top:122px}
-  .reader.xscan #side{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,42vw);max-height:none;z-index:45;margin:0;border-radius:0;box-shadow:0 0 40px #0005;visibility:hidden;opacity:0;transition:opacity .15s}
+  .reader.xscan #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(560px,46vw);max-height:none;z-index:45;margin:0;border-radius:0;box-shadow:0 0 40px #0005;visibility:hidden;opacity:0;transition:opacity .15s}
   .reader.xscan #side.open{visibility:visible;opacity:1}
   .reader.xscan~*{min-width:0}
   body:has(.reader.xscan) .only-sheet{display:inline-flex;align-items:center}
   .reader.xscan .backdrop{position:fixed;inset:0;background:#0003;z-index:44}.reader.xscan .backdrop[hidden]{display:none}
 }
-@media(max-width:900px){#scanpane{margin-bottom:12px}.scview{max-height:70vh}}
+@media(max-width:900px){.reader.isdaf,.reader.nosb,.reader.xscan{grid-template-columns:minmax(0,1fr)}#scanpane{margin-bottom:12px}.scview{max-height:70vh}}
 @media print{#scanpane .scbar{display:none}.scview{max-height:none;overflow:visible}}

@@ -723,7 +723,7 @@ async function renderDaf(box, nc) {
   const wrap = document.createElement('div'); wrap.className = 'pagewrap'; wrap.append(holder); box.append(wrap);
   if (view === 'page') await ensureLayouts(S.work);
   const bcs = getComputedStyle(box), inW = box.clientWidth - (parseFloat(bcs.paddingLeft) || 0) - (parseFloat(bcs.paddingRight) || 0), fixed = view === 'page', avail = inW - 2; box.classList.add('tz');
-  const s = window.__PRECOMPUTE ? 1 : (fixed ? Math.max(PAGE_MIN, Math.min(1.15, avail / PAGE_W)) : 1);
+  const s = window.__PRECOMPUTE ? 1 : (fixed ? Math.max(document.querySelector('.reader.xscan') ? 0.54 : PAGE_MIN, Math.min(1.15, avail / PAGE_W)) : 1);
   const width = fixed ? Math.round(PAGE_W * s) : Math.max(Math.min(520, inW), Math.min(960, inW - 2));
   const stored = fixed && isDefault && rs && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
   const k = fixed ? s : 1, px = v => (v * k) + 'px';
