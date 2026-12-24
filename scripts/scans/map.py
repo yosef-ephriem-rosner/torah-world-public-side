@@ -75,10 +75,10 @@ def run(vol, work, cat, eye):
                     if ks[i] not in eye.get(t, {}): out[ks[i]]['guess'] = out[ks[x]]['leaf'] + i - x
         for x, r in ((conf[0], range(conf[0])), (conf[-1], range(conf[-1] + 1, k))):          # before the first / after the last confirmed one
             for i in r:
-                if ks[i] not in eye.get(t, {}): out[ks[i]]['guess'] = out[ks[x]]['leaf'] + i - x
+                if ks[i] not in eye.get(t, {}) and 0 <= out[ks[x]]['leaf'] + i - x < n: out[ks[i]]['guess'] = out[ks[x]]['leaf'] + i - x
         for i, s in enumerate(ks):                                 # sequence and text agree: the guessed leaf is also the best leaf for this amud and vice versa
             g = out[s].get('guess')
-            if g is not None and g < n and m[i][g] >= .2 and m[i].argmax() == g and M[:, g].argmax() == rows[i]:
+            if g is not None and conf[0] - 2 < i < conf[-1] + 2 and g < n and m[i][g] >= .2 and m[i].argmax() == g and M[:, g].argmax() == rows[i]:
                 out[s] = {'leaf': g, 'score': round(float(m[i][g]), 3), 'status': 'ocr'}
         stat = {q: sum(v['status'] == q for v in out.values()) for q in stat}
         used = [v['leaf'] for v in out.values() if v['status'] != 'unconfirmed']; assert used == sorted(set(used)), t

@@ -7,5 +7,6 @@ t = sys.argv[1]; p = os.path.join(DATA, 'eye.json'); e = json.load(open(p)) if o
 P = json.load(open(os.path.join(DATA, t + '.json')))['pages']; d = e.setdefault(t, {})
 d.update({s: v['guess'] for s, v in P.items() if 'guess' in v})
 for a in sys.argv[2:]:
-    s, l = a.split('='); assert s in P; d[s] = json.loads(l)
+    s, l = a.split('='); x, _, y = s.partition('-'); k = list(P)            # sec=leaf, sec=null or sec-sec=null
+    for q in k[k.index(x):k.index(y or x) + 1]: d[q] = json.loads(l)
 json.dump(e, open(p, 'w'), indent=0); print(t, len(d), 'by eye')

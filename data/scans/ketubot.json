@@ -37,9 +37,8 @@
 "leaf": 14,
 "score": 0.422,
 "margin": -0.158,
-"status": "unconfirmed",
-"rival": 0.28,
-"guess": 14
+"status": "eye",
+"rival": 0.28
 },
 "4b": {
 "leaf": 15,
@@ -166,11 +165,10 @@
 "rival": 0.538
 },
 "13b": {
-"leaf": null,
+"leaf": 33,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 33
+"status": "eye"
 },
 "14a": {
 "leaf": 34,
@@ -208,11 +206,10 @@
 "rival": 0.584
 },
 "16b": {
-"leaf": null,
+"leaf": 39,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 39
+"status": "eye"
 },
 "17a": {
 "leaf": 40,
@@ -288,17 +285,15 @@
 "leaf": 50,
 "score": 0.461,
 "margin": -0.079,
-"status": "unconfirmed",
-"rival": 0.037,
-"guess": 50
+"status": "eye",
+"rival": 0.037
 },
 "22b": {
 "leaf": 51,
 "score": 0.252,
 "margin": -0.281,
-"status": "unconfirmed",
-"rival": 0.159,
-"guess": 51
+"status": "eye",
+"rival": 0.159
 },
 "23a": {
 "leaf": 52,
@@ -311,9 +306,8 @@
 "leaf": 53,
 "score": 0.315,
 "margin": -0.295,
-"status": "unconfirmed",
-"rival": -0.047,
-"guess": 53
+"status": "eye",
+"rival": -0.047
 },
 "24a": {
 "leaf": 54,
@@ -330,11 +324,10 @@
 "rival": 0.312
 },
 "25a": {
-"leaf": null,
+"leaf": 56,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 56
+"status": "eye"
 },
 "25b": {
 "leaf": 57,
@@ -363,11 +356,10 @@
 "status": "ocr"
 },
 "27b": {
-"leaf": null,
+"leaf": 61,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 61
+"status": "eye"
 },
 "28a": {
 "leaf": 62,
@@ -387,9 +379,8 @@
 "leaf": 64,
 "score": 0.765,
 "margin": -0.005,
-"status": "unconfirmed",
-"rival": 0.614,
-"guess": 64
+"status": "eye",
+"rival": 0.614
 },
 "29b": {
 "leaf": 65,
@@ -420,11 +411,10 @@
 "rival": 0.645
 },
 "31b": {
-"leaf": null,
+"leaf": 69,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 69
+"status": "eye"
 },
 "32a": {
 "leaf": 70,
@@ -434,11 +424,10 @@
 "rival": 0.676
 },
 "32b": {
-"leaf": null,
+"leaf": 71,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 71
+"status": "eye"
 },
 "33a": {
 "leaf": 72,
@@ -512,9 +501,8 @@
 "leaf": 82,
 "score": 0.223,
 "margin": -0.136,
-"status": "unconfirmed",
-"rival": 0.058,
-"guess": 82
+"status": "eye",
+"rival": 0.058
 },
 "38b": {
 "leaf": 83,
@@ -531,11 +519,10 @@
 "rival": 0.534
 },
 "39b": {
-"leaf": null,
+"leaf": 85,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 85
+"status": "eye"
 },
 "40a": {
 "leaf": 86,
@@ -600,9 +587,8 @@
 "leaf": 95,
 "score": 0.217,
 "margin": -0.09,
-"status": "unconfirmed",
-"rival": 0.121,
-"guess": 95
+"status": "eye",
+"rival": 0.121
 },
 "45a": {
 "leaf": 96,
@@ -692,9 +678,8 @@
 "leaf": 108,
 "score": 0.448,
 "margin": -0.104,
-"status": "unconfirmed",
-"rival": 0.266,
-"guess": 108
+"status": "eye",
+"rival": 0.266
 },
 "51b": {
 "leaf": 109,
@@ -714,9 +699,8 @@
 "leaf": 111,
 "score": 0.212,
 "margin": -0.004,
-"status": "unconfirmed",
-"rival": 0.108,
-"guess": 111
+"status": "eye",
+"rival": 0.108
 },
 "53a": {
 "leaf": 112,
@@ -759,11 +743,10 @@
 "rival": 0.492
 },
 "56a": {
-"leaf": null,
+"leaf": 118,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 118
+"status": "eye"
 },
 "56b": {
 "leaf": 119,
@@ -809,9 +792,8 @@
 "leaf": 125,
 "score": 0.341,
 "margin": -0.057,
-"status": "unconfirmed",
-"rival": 0.229,
-"guess": 125
+"status": "eye",
+"rival": 0.229
 },
 "60a": {
 "leaf": 126,
@@ -870,11 +852,10 @@
 "rival": 0.394
 },
 "64a": {
-"leaf": null,
+"leaf": 134,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 134
+"status": "eye"
 },
 "64b": {
 "leaf": 135,
@@ -922,9 +903,8 @@
 "leaf": 141,
 "score": 0.217,
 "margin": -0.02,
-"status": "unconfirmed",
-"rival": 0.15,
-"guess": 141
+"status": "eye",
+"rival": 0.15
 },
 "68a": {
 "leaf": 142,
@@ -1002,11 +982,10 @@
 "rival": 0.682
 },
 "73b": {
-"leaf": null,
+"leaf": 153,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 153
+"status": "eye"
 },
 "74a": {
 "leaf": 154,
@@ -1072,11 +1051,10 @@
 "rival": 0.612
 },
 "78b": {
-"leaf": null,
+"leaf": 163,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 163
+"status": "eye"
 },
 "79a": {
 "leaf": 164,
@@ -1103,9 +1081,8 @@
 "leaf": 167,
 "score": 0.338,
 "margin": -0.156,
-"status": "unconfirmed",
-"rival": 0.179,
-"guess": 167
+"status": "eye",
+"rival": 0.179
 },
 "81a": {
 "leaf": 168,
@@ -1202,11 +1179,10 @@
 "rival": 0.516
 },
 "88a": {
-"leaf": null,
+"leaf": 182,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 182
+"status": "eye"
 },
 "88b": {
 "leaf": 183,
@@ -1223,11 +1199,10 @@
 "rival": 0.291
 },
 "89b": {
-"leaf": null,
+"leaf": 185,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 185
+"status": "eye"
 },
 "90a": {
 "leaf": 186,
@@ -1282,9 +1257,8 @@
 "leaf": 193,
 "score": 0.291,
 "margin": -0.308,
-"status": "unconfirmed",
-"rival": 0.212,
-"guess": 193
+"status": "eye",
+"rival": 0.212
 },
 "94a": {
 "leaf": 194,
@@ -1353,16 +1327,14 @@
 "leaf": 203,
 "score": 0.328,
 "margin": -0.167,
-"status": "unconfirmed",
-"rival": 0.227,
-"guess": 203
+"status": "eye",
+"rival": 0.227
 },
 "99a": {
-"leaf": null,
+"leaf": 204,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 204
+"status": "eye"
 },
 "99b": {
 "leaf": 205,
@@ -1393,26 +1365,23 @@
 "rival": 0.665
 },
 "101b": {
-"leaf": null,
+"leaf": 209,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 209
+"status": "eye"
 },
 "102a": {
-"leaf": null,
+"leaf": 210,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 210
+"status": "eye"
 },
 "102b": {
 "leaf": 211,
 "score": 0.325,
 "margin": -0.025,
-"status": "unconfirmed",
-"rival": 0.194,
-"guess": 211
+"status": "eye",
+"rival": 0.194
 },
 "103a": {
 "leaf": 212,
@@ -1457,11 +1426,10 @@
 "rival": 0.355
 },
 "106a": {
-"leaf": null,
+"leaf": 218,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 218
+"status": "eye"
 },
 "106b": {
 "leaf": 219,
@@ -1551,9 +1519,8 @@
 "leaf": 231,
 "score": 0.339,
 "margin": -0.03,
-"status": "unconfirmed",
-"rival": 0.266,
-"guess": 231
+"status": "eye",
+"rival": 0.266
 }
 }
 }

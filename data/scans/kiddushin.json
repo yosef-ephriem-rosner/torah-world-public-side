@@ -23,9 +23,8 @@
 "leaf": 12,
 "score": 0.2,
 "margin": -0.166,
-"status": "unconfirmed",
-"rival": 0.13,
-"guess": 12
+"status": "eye",
+"rival": 0.13
 },
 "3b": {
 "leaf": 13,
@@ -38,9 +37,8 @@
 "leaf": 14,
 "score": 0.36,
 "margin": -0.031,
-"status": "unconfirmed",
-"rival": 0.265,
-"guess": 14
+"status": "eye",
+"rival": 0.265
 },
 "4b": {
 "leaf": 15,
@@ -74,9 +72,8 @@
 "leaf": 19,
 "score": 0.278,
 "margin": -0.142,
-"status": "unconfirmed",
-"rival": 0.125,
-"guess": 19
+"status": "eye",
+"rival": 0.125
 },
 "7a": {
 "leaf": 20,
@@ -122,9 +119,8 @@
 "leaf": 26,
 "score": 0.342,
 "margin": 0.073,
-"status": "unconfirmed",
-"rival": -0.038,
-"guess": 26
+"status": "eye",
+"rival": -0.038
 },
 "10b": {
 "leaf": 27,
@@ -162,11 +158,10 @@
 "rival": 0.71
 },
 "13a": {
-"leaf": null,
+"leaf": 32,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 32
+"status": "eye"
 },
 "13b": {
 "leaf": 33,
@@ -183,11 +178,10 @@
 "rival": 0.725
 },
 "14b": {
-"leaf": null,
+"leaf": 35,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 35
+"status": "eye"
 },
 "15a": {
 "leaf": 36,
@@ -211,11 +205,10 @@
 "rival": 0.404
 },
 "16b": {
-"leaf": null,
+"leaf": 39,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 39
+"status": "eye"
 },
 "17a": {
 "leaf": 40,
@@ -267,11 +260,10 @@
 "rival": 0.657
 },
 "20b": {
-"leaf": null,
+"leaf": 47,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 47
+"status": "eye"
 },
 "21a": {
 "leaf": 48,
@@ -344,11 +336,10 @@
 "rival": 0.629
 },
 "26a": {
-"leaf": null,
+"leaf": 58,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 58
+"status": "eye"
 },
 "26b": {
 "leaf": 59,
@@ -419,11 +410,10 @@
 "rival": 0.535
 },
 "31b": {
-"leaf": null,
+"leaf": 69,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 69
+"status": "eye"
 },
 "32a": {
 "leaf": 70,
@@ -433,26 +423,23 @@
 "rival": 0.769
 },
 "32b": {
-"leaf": null,
+"leaf": 71,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 71
+"status": "eye"
 },
 "33a": {
 "leaf": 72,
 "score": 0.332,
 "margin": -0.013,
-"status": "unconfirmed",
-"rival": 0.205,
-"guess": 72
+"status": "eye",
+"rival": 0.205
 },
 "33b": {
-"leaf": null,
+"leaf": 73,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 73
+"status": "eye"
 },
 "34a": {
 "leaf": 74,
@@ -490,11 +477,10 @@
 "rival": 0.456
 },
 "36b": {
-"leaf": null,
+"leaf": 79,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 79
+"status": "eye"
 },
 "37a": {
 "leaf": 80,
@@ -575,570 +561,492 @@
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 91
+"status": "unconfirmed"
 },
 "43a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 92
+"status": "unconfirmed"
 },
 "43b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 93
+"status": "unconfirmed"
 },
 "44a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 94
+"status": "unconfirmed"
 },
 "44b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 95
+"status": "unconfirmed"
 },
 "45a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 96
+"status": "unconfirmed"
 },
 "45b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 97
+"status": "unconfirmed"
 },
 "46a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 98
+"status": "unconfirmed"
 },
 "46b": {
-"leaf": 102,
+"leaf": null,
 "score": 0.411,
 "margin": 0.237,
 "status": "unconfirmed",
-"rival": 0.097,
-"guess": 99
+"rival": 0.097
 },
 "47a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 100
+"status": "unconfirmed"
 },
 "47b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 101
+"status": "unconfirmed"
 },
 "48a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 102
+"status": "unconfirmed"
 },
 "48b": {
-"leaf": 103,
+"leaf": null,
 "score": 0.296,
-"status": "ocr"
+"margin": 0.059,
+"status": "unconfirmed",
+"rival": 0.005
 },
 "49a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 104
+"status": "unconfirmed"
 },
 "49b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 105
+"status": "unconfirmed"
 },
 "50a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 106
+"status": "unconfirmed"
 },
 "50b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 107
+"status": "unconfirmed"
 },
 "51a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 108
+"status": "unconfirmed"
 },
 "51b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 109
+"status": "unconfirmed"
 },
 "52a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 110
+"status": "unconfirmed"
 },
 "52b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 111
+"status": "unconfirmed"
 },
 "53a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 112
+"status": "unconfirmed"
 },
 "53b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 113
+"status": "unconfirmed"
 },
 "54a": {
-"leaf": 115,
+"leaf": null,
 "score": 0.244,
 "margin": -0.058,
 "status": "unconfirmed",
-"rival": -0.024,
-"guess": 114
+"rival": -0.024
 },
 "54b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 115
+"status": "unconfirmed"
 },
 "55a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 116
+"status": "unconfirmed"
 },
 "55b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 117
+"status": "unconfirmed"
 },
 "56a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 118
+"status": "unconfirmed"
 },
 "56b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 119
+"status": "unconfirmed"
 },
 "57a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 120
+"status": "unconfirmed"
 },
 "57b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 121
+"status": "unconfirmed"
 },
 "58a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 122
+"status": "unconfirmed"
 },
 "58b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 123
+"status": "unconfirmed"
 },
 "59a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 124
+"status": "unconfirmed"
 },
 "59b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 125
+"status": "unconfirmed"
 },
 "60a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 126
+"status": "unconfirmed"
 },
 "60b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 127
+"status": "unconfirmed"
 },
 "61a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 128
+"status": "unconfirmed"
 },
 "61b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 129
+"status": "unconfirmed"
 },
 "62a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 130
+"status": "unconfirmed"
 },
 "62b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 131
+"status": "unconfirmed"
 },
 "63a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 132
+"status": "unconfirmed"
 },
 "63b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 133
+"status": "unconfirmed"
 },
 "64a": {
-"leaf": 130,
+"leaf": null,
 "score": 0.302,
 "margin": -0.086,
 "status": "unconfirmed",
-"rival": -0.207,
-"guess": 134
+"rival": -0.207
 },
 "64b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 135
+"status": "unconfirmed"
 },
 "65a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 136
+"status": "unconfirmed"
 },
 "65b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 137
+"status": "unconfirmed"
 },
 "66a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 138
+"status": "unconfirmed"
 },
 "66b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 139
+"status": "unconfirmed"
 },
 "67a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 140
+"status": "unconfirmed"
 },
 "67b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 141
+"status": "unconfirmed"
 },
 "68a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 142
+"status": "unconfirmed"
 },
 "68b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 143
+"status": "unconfirmed"
 },
 "69a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 144
+"status": "unconfirmed"
 },
 "69b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 145
+"status": "unconfirmed"
 },
 "70a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 146
+"status": "unconfirmed"
 },
 "70b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 147
+"status": "unconfirmed"
 },
 "71a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 148
+"status": "unconfirmed"
 },
 "71b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 149
+"status": "unconfirmed"
 },
 "72a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 150
+"status": "unconfirmed"
 },
 "72b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 151
+"status": "unconfirmed"
 },
 "73a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 152
+"status": "unconfirmed"
 },
 "73b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 153
+"status": "unconfirmed"
 },
 "74a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 154
+"status": "unconfirmed"
 },
 "74b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 155
+"status": "unconfirmed"
 },
 "75a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 156
+"status": "unconfirmed"
 },
 "75b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 157
+"status": "unconfirmed"
 },
 "76a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 158
+"status": "unconfirmed"
 },
 "76b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 159
+"status": "unconfirmed"
 },
 "77a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 160
+"status": "unconfirmed"
 },
 "77b": {
-"leaf": 156,
+"leaf": null,
 "score": 0.248,
 "margin": -0.155,
 "status": "unconfirmed",
-"rival": -0.63,
-"guess": 161
+"rival": -0.63
 },
 "78a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 162
+"status": "unconfirmed"
 },
 "78b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 163
+"status": "unconfirmed"
 },
 "79a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 164
+"status": "unconfirmed"
 },
 "79b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 165
+"status": "unconfirmed"
 },
 "80a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 166
+"status": "unconfirmed"
 },
 "80b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 167
+"status": "unconfirmed"
 },
 "81a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 168
+"status": "unconfirmed"
 },
 "81b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 169
+"status": "unconfirmed"
 },
 "82a": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 170
+"status": "unconfirmed"
 },
 "82b": {
 "leaf": null,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 171
+"status": "unconfirmed"
 }
 }
 }

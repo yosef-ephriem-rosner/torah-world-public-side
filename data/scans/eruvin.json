@@ -249,11 +249,10 @@
 "rival": 0.296
 },
 "19b": {
-"leaf": null,
+"leaf": 43,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 43
+"status": "eye"
 },
 "20a": {
 "leaf": 44,
@@ -462,11 +461,10 @@
 "rival": 0.642
 },
 "35a": {
-"leaf": null,
+"leaf": 74,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 74
+"status": "eye"
 },
 "35b": {
 "leaf": 75,
@@ -514,9 +512,8 @@
 "leaf": 81,
 "score": 0.268,
 "margin": -0.235,
-"status": "unconfirmed",
-"rival": 0.125,
-"guess": 81
+"status": "eye",
+"rival": 0.125
 },
 "39a": {
 "leaf": 82,
@@ -540,11 +537,10 @@
 "rival": 0.626
 },
 "40b": {
-"leaf": null,
+"leaf": 85,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 85
+"status": "eye"
 },
 "41a": {
 "leaf": 86,
@@ -839,11 +835,10 @@
 "rival": 0.74
 },
 "62a": {
-"leaf": null,
+"leaf": 128,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 128
+"status": "eye"
 },
 "62b": {
 "leaf": 129,
@@ -905,9 +900,8 @@
 "leaf": 137,
 "score": 0.453,
 "margin": -0.054,
-"status": "unconfirmed",
-"rival": 0.236,
-"guess": 137
+"status": "eye",
+"rival": 0.236
 },
 "67a": {
 "leaf": 138,
@@ -966,11 +960,10 @@
 "rival": 0.745
 },
 "71a": {
-"leaf": null,
+"leaf": 146,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 146
+"status": "eye"
 },
 "71b": {
 "leaf": 147,
@@ -980,19 +973,17 @@
 "rival": 0.709
 },
 "72a": {
-"leaf": null,
+"leaf": 148,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 148
+"status": "eye"
 },
 "72b": {
 "leaf": 149,
 "score": 0.348,
 "margin": -0.088,
-"status": "unconfirmed",
-"rival": 0.018,
-"guess": 149
+"status": "eye",
+"rival": 0.018
 },
 "73a": {
 "leaf": 150,
@@ -1044,11 +1035,10 @@
 "rival": 0.663
 },
 "76b": {
-"leaf": null,
+"leaf": 157,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 157
+"status": "eye"
 },
 "77a": {
 "leaf": 158,
@@ -1124,9 +1114,8 @@
 "leaf": 168,
 "score": 0.251,
 "margin": -0.041,
-"status": "unconfirmed",
-"rival": 0.176,
-"guess": 168
+"status": "eye",
+"rival": 0.176
 },
 "82b": {
 "leaf": 169,
@@ -1146,9 +1135,8 @@
 "leaf": 171,
 "score": 0.43,
 "margin": -0.008,
-"status": "unconfirmed",
-"rival": 0.318,
-"guess": 171
+"status": "eye",
+"rival": 0.318
 },
 "84a": {
 "leaf": 172,
