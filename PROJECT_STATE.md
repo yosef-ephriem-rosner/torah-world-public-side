@@ -1,4 +1,4 @@
-# PROJECT_STATE (updated 2026-12-03)
+# PROJECT_STATE (updated 2026-12-25). Start with docs/HANDOFF.md
 
 ## Goal
 Torah-learning site: real text + mefarshim, notes/Q&A anchored to exact words, fixed "tzuras hadaf" for Gemara, bookshelf of mefarshim, chavrusa board. Non-commercial, legal, sources credited.
