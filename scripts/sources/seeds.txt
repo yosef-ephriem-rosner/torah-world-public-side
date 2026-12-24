@@ -65,3 +65,74 @@ site https://digitalcollections.nypl.org/ # NYPL digital collections (Dorot)
 site https://digitalcollections.universiteitleiden.nl/ # Leiden University (Or. 4720 Yerushalmi)
 site https://www5.kb.dk/en/nb/samling/js/index.html # Royal Danish Library Judaica
 site https://he.wikisource.org/wiki/Special:Version # Hebrew Wikisource
+site https://pninim.org/ # Pninim, the free library
+site https://ph.yhb.org.il/terms/ # Peninei Halakha, Yeshivat Har Bracha
+site https://yhb.org.il/ # Yeshivat Har Bracha: articles and shiurim
+site https://likuteitorah.com/print/ # LikuteiTorah.com
+site https://www.yeshiva.org.il/wiki/ # Wikiyeshiva
+site https://torahtoolkit.com/license # TorahToolkit
+site https://chavruti.ai/sources # Chavruti
+site https://ohrhachaimtorah.com/licenses # Ohr HaChaim Online Library
+site https://hameshiv.com/library/credits # HaMeshiv library
+site https://e-sfarim.com/en/credits # Heichal HaSefarim
+site https://www.betmidrashonline.com/en/licencias # Bet Midrash Online
+site https://sephardai.com/credits # SephardAI
+site https://otzaria.org/ # Otzaria
+site https://wiki.jewishbooks.org.il/mediawiki/wiki/ # Otzar HaSefarim HaYehudi HaShitufi
+site https://otzarhabina.com/ # Otzar HaBina
+site https://breslevsheli.co.il/questions/2002 # Breslev Sheli: seforim of Rav Eliezer Shlomo Schick (Mohorosh)
+site https://breslevpedia.com/ # Breslevpedia
+site https://or-breslev.co.il/ # Or Breslev (Or HaGanuz)
+site https://asif.co.il/ # Asif library of the hesder yeshivot
+site https://daat.ac.il/daat/bibliogr/tnaey.htm # Daat virtual library: terms
+site https://hatorah.co.il/sources # HaTorah.co.il
+site https://text.chabadpedia.com/ # ChabadText
+site https://he.jic.io/ # Hebrew Library (JIC)
+site https://app.talmedia.org/about # Talmedia
+site https://chabadlibrary.org/books/ # Lubavitch library
+site https://alhatorah.org/ # AlHaTorah.org
+site https://mobile.tora.ws/ # On Your Way (Uvelechtecha BaDerech)
+site https://pnimi.org/ # Pnimi library
+site https://rambam.si/ # Rambam.si
+site https://yadmeir.co.il/ # Yad Meir
+site https://olamot.net/ # Olamot (Rav Zalman Nechemia Goldberg circle and others)
+site https://www.dafyomi.co.il/ # Kollel Iyun HaDaf
+site https://shemayisrael.com/parsha/ # Shema Yisrael Torah Network
+site https://www.daf-yomi.com/ # Daf Yomi Portal
+site https://etzion.org.il/ # Torat Har Etzion (VBM)
+site https://www.torahanytime.com/ # TorahAnytime
+site https://torah.kby.org/terms # Torat HaKerem (Kerem BeYavneh)
+site https://www.steinsaltz-center.org/ # Steinsaltz Center
+site https://www.otzar.org/ # Otzar HaChochma
+site https://talmud-francais.com/a-propos # Talmud en francais
+site https://torahtree.com/terms # Torah Tree
+site https://uriel.org.il/credits # Lomdim Emunah
+site https://mikraot.net/terms/ # Mikraot
+site https://breslov.info/ # Breslov.info
+site https://breslovbooks.com/ # Breslov Books
+site https://torahdownloads.org/ # TorahDownloads
+site https://kleikodesh.github.io/ # Klei Kodesh
+site https://tashma.co.il/ # Ta Shma
+site https://koltorah.org/ # Kol Torah
+site https://ohr.edu/ # Ohr Somayach
+site https://www.chassidus.com/ # Chassidus.com
+site https://gemara.org/ # Daily Gemara shiur, Crown Heights
+site https://www.dailyhalacha.com/ # Daily Halacha, Rabbi Eli Mansour
+site https://www.hadar.org/torah-tefillah # Hadar Institute
+site https://shiurindex.org/ # ShiurIndex
+site https://www.kolhalashon.com/ # Kol HaLashon
+site https://machon.co.il/ # Machon Beit Aharon VeYisrael
+site https://kodesh.snunit.k12.il/ # Snunit Kodesh
+site https://net-sah.org/ # Machon Mishnat HaRambam
+site https://hadran.org.il/ # Hadran
+site https://www.torahweb.org/ # TorahWeb
+site https://baalshemtovhouse.com/manuscripts # Baal Shem Tov House
+site https://www.toraland.org.il/ # Machon HaTorah VeHaaretz
+site https://www.sefaria.org/ # Sefaria
+site https://www.hebrewbooks.org/ # HebrewBooks
+site https://library.yctorah.org/ # YCT library
+site https://valleycommunitykollel.com/daf-yomi # Valley Community Kollel, Rav Michael Shaliach-Tzibur
+site https://www.dafyomiyicc.org/ # Young Israel of Century City Daf Yomi
+site https://www.halachabrura.org/ # Machon Halacha Berurah: virtual library
+site https://www.breslovtorah.com/ # Breslov Torah, Rabbi Nasan Maimon
+site https://kolaliyah.app/sources # Kol Aliyah: Torah reading recordings

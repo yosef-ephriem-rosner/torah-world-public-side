@@ -1,0 +1,51 @@
+# Search queries used on 2026-12-24 for the ordinary web search. One per line; # = section. For people or agents: discover.py does not read this file.
+# web search, Hebrew
+ספרי קודש להורדה חינם מותר להעתיק ולהפיץ ללא זכויות יוצרים
+מאגר תורני פתוח רשיון קריאייטיב קומונס ספרים תורניים להורדה
+תוכנת מאגר תורני קוד פתוח אוצריא ספרים נחלת הכלל
+ספרייה תורנית חינמית ספרים להורדה PDF "כל הרוצה להעתיק" OR "מותר ומצוה להעתיק"
+"מותר להעתיק ולהפיץ" ספר הלכה להורדה מכון תורני אתר
+"אין זכויות יוצרים" ספרי הרב להורדה חינם שיעורים וספרים "להפיץ"
+הרב "ויתר על זכויות יוצרים" ספריו להורדה חינם באתר
+ספרי ברסלב להורדה חינם "מותר להעתיק" OR "מותר להדפיס" OR "ללא זכויות"
+מכון להוצאת ספרים תורניים ספרי המכון להורדה חינם PDF מהדורה מבוארת רמב"ם שולחן ערוך
+ירושלמי תוספתא פירוש להורדה חינם PDF אתר המחבר "מותר לצלם"
+חידושים על הש"ס להורדה חינם אתר ישיבה כולל ספרים קובץ וורד docx
+רשימת אתרים תורניים ספרים סרוקים להורדה חינם קישורים
+חידושי תורה ספר להורדה "ברישיון ייחוס" OR "CC BY-SA" OR "CC BY-NC" הרב מחבר משנה גמרא הלכה
+"זכות ההעתקה מותרת" OR "רשות נתונה לכל אדם להעתיק" OR "לא שמרתי זכויות" ספר תורני אתר להורדה
+# web search, other languages
+free open source library Torah books Creative Commons Hebrew texts download seforim
+seforim public domain digital library "public domain" Mishneh Torah Shulchan Aruch Talmud commentaries free download text
+Torah commentary book "Creative Commons" license free download rabbi Talmud Mishnah pdf
+list of Torah websites free seforim online download links directory hebrewbooks daat toratemet chabadlibrary
+digitized Hebrew printed books collection public domain "no known copyright" Mishnah Talmud Venice Soncino library open IIIF
+Tosefta Midrash digital edition "Creative Commons" Hebrew text TEI open data rabbinic literature project
+jüdische Texte Talmud Mischna Tosefta Digitalisat gemeinfrei Hebraica Sammlung Download Bibliothek
+иудаизм Талмуд Мишна Тора книги бесплатно свободная лицензия Creative Commons еврейские тексты библиотека
+ספרים אידיש תורה חסידות פריי דאונלאוד ספרים חינם אינטערנעט ביבליאטעק
+biblioteca judía libros Torá Talmud Shulján Aruj español licencia Creative Commons dominio público descargar
+# Exa (meaning-based search; gave most of the finds)
+אתר ספרים תורניים להורדה חינם שבו כתוב שמותר להעתיק ולהפיץ את הספרים לזיכוי הרבים
+Jewish Torah texts website licensed under Creative Commons Attribution, Hebrew commentary on Talmud, Mishnah or Rambam, free to copy and distribute
+מאגר "ים החכמה" ספרים תורניים רישיון העתקה למאגרים תורניים חינמיים מותרת
+"לכל מאן דבעי" רשות להדפיס ולהעתיק את הספר אין זכויות יוצרים מכון ספרים תורה להורדה
+ספרי הרב להורדה חינם באתר, הזכויות אינן שמורות, כל הרוצה להדפיס רשאי, ביאור על מסכתות הש"ס או הרמב"ם
+רישיון CC BY-SA ספרייה תורנית דיגיטלית מקורות ורישיונות הספרים באתר טקסט מלא מפרשי הש"ס
+דיגיטציה OCR ספרי קודש ישנים טקסט מוגה נחלת הכלל להורדה חופשית פרויקט הקלדת ספרים תורניים
+rabbi website "permission is granted" to copy and distribute divrei Torah, shiurim or sefer freely, no copyright, Jewish
+תנאי שימוש אתר תורה רישיון Creative Commons ייחוס שימוש לא מסחרי שיעורים מאמרים ישיבה
+textes juifs Torah Talmud Michna traduction française licence Creative Commons domaine public bibliothèque en ligne téléchargement
+Hebrew sefer released by the author under Creative Commons license, commentary on Mishnah, Gemara, Shulchan Aruch or Rambam, free PDF
+site offering Mishneh Torah or Shulchan Aruch commentary text dataset "CC BY" Hebrew GitHub Zenodo 2026 seforim transcription project
+כל הרוצה להעתיק ולהדפיס יבוא ויטול, ספר על מסכת, שולחן ערוך או רמב"ם, הורדה חינם מאתר המחבר, אין שום זכויות
+# Exa, shiurim
+שיעורי תורה להורדה mp3 מותר להעתיק ולהפיץ את השיעורים אתר הרב גמרא הלכה
+Torah shiurim audio podcast licensed Creative Commons Attribution, Gemara, Mishnah, Tanakh classes free to copy and share
+Mechon Hadar copyright policy Creative Commons Attribution audio lectures shiurim source sheets
+שיעורי גמרא דף יומי הקלטות רישיון קריאייטיב קומונס CC BY
+Orthodox rabbi gemara shiur podcast "Creative Commons" OR "feel free to share and repost" Mishnah Yomi Tanach Rambam audio archive permission to redistribute
+# archive.org API: mediatype:(audio OR movies) AND licenseurl:* with each of
+shiur, shiurim, gemara, "daf yomi", masechet, mishna, שיעור, גמרא, משנה, הרב, "mishneh torah", rambam, "shulchan aruch", "mishna berura", parsha, tanya, breslov, yeshiva
+# one Exa agent run and one Nimble Web Search Agent run
+Exhaustive list of websites offering free or openly licensed libraries of Torah books (seforim), with the exact license or copying terms and its URL
