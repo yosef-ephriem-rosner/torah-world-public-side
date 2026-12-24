@@ -279,17 +279,28 @@ def cmd_build(a):
         for i, r in enumerate(ex.map(build, jobs)):
             if len(jobs) < 30 or i % 50 == 0 or r.get('forbidden'): print(r['id'], f"{r['secs']}/{r['total']}", r.get('main') or r.get('skipped'), (r.get('forbidden') or [])[:2], flush=True)
 
+def fix(f):
+    """apply the current name rules once more to a built file; returns forbidden forms still there"""
+    d = json.load(open(f)); n = json.loads(json.dumps(d)); bad = []
+    for v in n['versions']:
+        v['title'] = names_en.rewrite_en(v['title']); v['seg'] = {k: names_en.rewrite_en(x) for k, x in v['seg'].items()}
+        bad += [[d['work'], d['sec'], q] for x in [v['title'], *v['seg'].values()] for q in [names_en.scan(x)] if q]
+    if n != d: json.dump(n, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+    return bad, n != d
+
 def cmd_index(a):
+    with cf.ProcessPoolExecutor(4) as ex: fx = list(ex.map(fix, glob.glob(a.work + '/out/en/*/*.json'), chunksize=100))
+    print(len(fx), 'files checked for holy names,', sum(x[1] for x in fx), 'rewritten; forbidden left:', [y for x in fx for y in x[0]][:10])
     books = {}; S = collections.Counter(); lic = collections.Counter(); skip = collections.Counter(); why = collections.Counter(); bad = []
     for f in sorted(glob.glob(a.work + '/reports/*.json')):
         r = json.load(open(f)); c = r['id'].split('-')[0]
         if r.get('skipped'): skip[re.sub(r'[\d:].*', '', r['skipped'])[:60]] += 1
         for l in r['log']: why[re.sub(r'[\d(].*', '', l[-1]).strip()[:60]] += 1
         if r['secs']:
-            books[r['id']] = dict(secs=r['secs'], total=r['total'], version=r['main']); S[c + ' books'] += 1; S[c + ' secs'] += r['secs']; bad += r['forbidden']
+            books[r['id']] = dict(secs=r['secs'], total=r['total'], version=r['main']); S[c + ' books'] += 1; S[c + ' secs'] += r['secs']
             for v in r['versions']: lic[v['license']] += 1
     json.dump(dict(schema=1, books=books), open(a.work + '/out/en/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    out = dict(books=len(books), sections=sum(b['secs'] for b in books.values()), by_cat=dict(S), versions_by_license=dict(lic), books_skipped=dict(skip), log_reasons=dict(why.most_common(25)), forbidden=bad)
+    out = dict(books=len(books), sections=sum(b['secs'] for b in books.values()), by_cat=dict(S), versions_by_license=dict(lic), books_skipped=dict(skip), log_reasons=dict(why.most_common(25)), forbidden=[y for x in fx for y in x[0]])
     json.dump(out, open(a.work + '/summary.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(out, ensure_ascii=False, indent=1)[:5000])
 
 def cmd_upload(a):
@@ -297,6 +308,11 @@ def cmd_upload(a):
     if not U.TOKEN: sys.exit('CLOUDFLARE_API_TOKEN missing')
     base = f"{U.API}/accounts/{U.account()}/r2/buckets/{os.environ.get('R2_BUCKET', 'torah-world-data')}/objects/"
     sf = a.work + '/uploaded.json'; done = json.load(open(sf)) if os.path.exists(sf) else {}; lock = threading.Lock(); nxt = [time.time()]; gap = 300 / min(a.per5min, 590); fail = []; n = [0]
+    cur = ''; lst = base.rstrip('/')     # what is really in the bucket (the etag of an object is its md5), so a lost work folder can be rebuilt and resumed
+    while True:
+        d = json.loads(U.call('GET', f'{lst}?prefix=en/&per_page=1000' + (f'&cursor={urllib.parse.quote(cur)}' if cur else ''))[1])
+        done.update({o['key']: o['etag'].strip('"') for o in d['result'] if o['key'] != 'en/index.json'}); cur = (d.get('result_info') or {}).get('cursor')
+        if not cur or not (d['result_info'].get('is_truncated')): break
     ids = [r for r in json.load(open(a.work + '/out/en/index.json'))['books'] if not a.cat or r.split('-')[0] in a.cat]
     ids.sort(key=lambda i: (ORDER.index(i.split('-')[0]), 'mishneh-torah' not in i, 'shulchan-arukh' not in i, i))
     files = [f for i in ids for f in sorted(glob.glob(f'{a.work}/out/en/{glob.escape(i)}/*.json'))]
