@@ -213,6 +213,14 @@ R('GET', '/api/extras', async ({ url, env }) => {
   const pages = ((sc && sc.pages && sc.pages[sec]) || []).filter(p => IMG_KEY.test(p.img || ''));
   return json({ en: (e && e.versions) || [], scans: pages, sources: pages.length ? sc.sources || [] : [] }, 200, { 'cache-control': 'public, max-age=300' });
 });
+// second Gemara text for versions without Steinsaltz material (scripts/altbase.py)
+const ALT = new Map();
+R('GET', '/api/altbase', async ({ url, env }) => {
+  const work = url.searchParams.get('work'), sec = url.searchParams.get('sec'); if (!WORKS[work] || !/^\d{1,3}[ab]$/.test(sec || '')) return err('bad ref');
+  let c = ALT.get(work); if (!c || Date.now() - c.at > 600000) { const o = await r2get(env, 'altbase/' + work + '.json'); c = { at: Date.now(), d: o ? await o.json() : null }; if (ALT.size > 4) ALT.clear(); ALT.set(work, c); }
+  if (!c.d || !c.d.secs[sec]) return err('no second text', 404);
+  return json({ segments: c.d.secs[sec], version: c.d.version, license: c.d.license, source: c.d.source }, 200, { 'cache-control': 'public, max-age=3600' });
+});
 R('GET', '/api/layouts', async ({ url, env }) => {
   const work = url.searchParams.get('work'); if (!WORKS[work]) return err('bad book');
   const o = await env.R2.get('layouts/' + work + '.json'); if (!o) return json({}, 200, { 'cache-control': 'public, max-age=300' });

@@ -25,7 +25,7 @@ const TWX = (() => {
     const r = await fetch(`/api/extras?work=${work}&sec=${encodeURIComponent(sec)}`).catch(() => null);
     const j = r && r.ok ? await r.json().catch(() => null) : null;
     if (!S || S.work !== work || S.sec !== sec) return;
-    X = { en: (j && j.en) || [], scans: (j && j.scans) || [], sources: (j && j.sources) || [] };
+    X = { en: PROFILE.english((j && j.en) || []), scans: (j && j.scans) || [], sources: (j && j.sources) || [] };
     const eb = $('#enbtn'), sb = $('#scbtn'); if (!eb || !sb) return;
     eb.hidden = !X.en.length; sb.hidden = !X.scans.length;
     eb.onclick = () => { pref.set(kindKey('en'), !enOn()); sync(true); };

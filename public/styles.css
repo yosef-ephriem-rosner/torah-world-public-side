@@ -457,3 +457,10 @@ html[lang=he] .tp-sub [lang=en]{display:block;text-align:right}
 }
 @media(max-width:900px){.reader.isdaf,.reader.nosb,.reader.xscan{grid-template-columns:minmax(0,1fr)}#scanpane{margin-bottom:12px}.scview{max-height:70vh}}
 @media print{#scanpane .scbar{display:none}.scview{max-height:none;overflow:visible}}
+
+/* ---- versions (public/versions.js) */
+.vers{display:grid;gap:8px;margin:12px 0}.verc{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.verc:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}.verc small{display:block;color:var(--mut);font-size:13px;line-height:1.45}.verc input{margin-top:4px}
+[data-lean="1"] .navx,[data-version=strict] .navx[href="#/links"],[data-version=strict] .navx[href="#/shiurim"]{display:none!important}
+[data-lean="1"] footer a[href="#/shiurim"],[data-lean="1"] footer a[href="#/links"],[data-lean="1"] footer a[href="#/handwriting"],[data-version=strict] footer a[href="#/links"],[data-version=strict] footer a[href="#/shiurim"]{display:none}
+.peek{flex:1 1 100%;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.pkt{font-weight:600;font-size:13px}.pkx{font-size:17px;line-height:1.7;max-height:260px;overflow:auto;margin-top:4px}

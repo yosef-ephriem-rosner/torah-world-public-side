@@ -18,7 +18,8 @@ SITE = 'https://torah-world.yosefrosner39.workers.dev'
 BOOKS = 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json'
 ORDER = ['tanakh', 'mishnah', 'bavli', 'halakhah', 'midrash', 'musar', 'yerushalmi', 'tosefta', 'jewishthought', 'chasidut', 'kabbalah', 'liturgy', 'secondtemple', 'responsa']
 CHUNK = int(re.search(r'^CHUNK\s*=\s*(\d+)', open(os.path.join(HERE, 'import_thought.py')).read(), re.M).group(1))
-# owner decision: no Davidson/Steinsaltz/Koren; not translations or not suitable: emoji, AI output, other languages
+# owner decision 2026-12-25: the William Davidson (Steinsaltz) English is used for the Bavli (readers can block it, public/profile.js); other Koren/Steinsaltz stay out; not translations or not suitable: emoji, AI output, other languages
+DAVIDSON = re.compile(r'^William Davidson Edition - English$')
 EXCLUDE = re.compile(r'(?i)davidson|steinsaltz|koren|emoji|\bAI\b|gpt|\bGerman\b|Deutsch|fran[cç]ais|espa[nñ]ol|traduc|tradu[zç]|into Hebrew|yiddish|artscroll|oz vehadar')
 PREF = ['JPS 1917', 'Metsudah Chumash', 'Kulp', 'Silverstein', 'published by JPS', 'Touger', 'Minor Tractates', 'Guggenheimer', 'Hyamson', 'Sefaria Midrash Rabbah', 'Open Mishnah', 'Metsudah', 'Eighteen Treatises', 'Feuer', 'Glazer']
 LAST = re.compile(r'(?i)gender|with onkelos|contemporary torah|modernized|jewish english')
@@ -161,7 +162,7 @@ def build(job):
             if lang and lang[1] != 'en': log.append([name, 'not English: ' + lang[1]]); continue
             m = head_meta(e['json_url']); lic = norm(m.get('license'))
             if not lic: log.append([name, f"license not allowed: {m.get('license')}"]); continue
-            if EXCLUDE.search(name) or re.search(r'(?i)koren|steinsaltz', str(m.get('versionSource'))): log.append([name, 'excluded by rule']); continue
+            if not (DAVIDSON.search(name) and bid.startswith('bavli-')) and (EXCLUDE.search(name) or re.search(r'(?i)koren|steinsaltz', str(m.get('versionSource')))): log.append([name, 'excluded by rule']); continue
             d = export(e['json_url']); lic = norm(d.get('license'))
             al = d.get('actualLanguage')
             if not lic or (al and al != 'en'): log.append([name, f'license/language on full file: {d.get("license")} {al}']); continue

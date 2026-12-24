@@ -189,7 +189,8 @@ document.addEventListener('click', e => { const d = e.target.closest && e.target
 // ---------- catalog: the list of books comes from R2 (catalog.json); the six built-in books are the fallback
 const HEGROUP = { Torah: 'תורה', Prophets: 'נביאים', Writings: 'כתובים', 'Seder Zeraim': 'סדר זרעים', 'Seder Moed': 'סדר מועד', 'Seder Nashim': 'סדר נשים', 'Seder Nezikin': 'סדר נזיקין', 'Seder Kodashim': 'סדר קדשים', 'Seder Tahorot': 'סדר טהרות', 'Mefarshim': 'מפרשים', 'Mishneh Torah Commentaries': 'מפרשי משנה תורה', 'Halakhah Rishonim': 'הלכה – ראשונים', 'Shulchan Arukh Commentaries': 'מפרשי השולחן ערוך', 'Rishonim': 'ראשונים', 'Midrash Aggadah': 'מדרש אגדה', 'Halakhah Acharonim': 'הלכה – אחרונים', 'Peninei Halakhah': 'פניני הלכה', 'Commentaries': 'מפרשים', 'Halakhah (other)': 'הלכה (אחר)', 'Minor Tractates': 'מסכתות קטנות', 'Rif (Wikisource)': 'רי״ף (ויקיטקסט)', 'Abarbanel (Wikisource)': 'אברבנאל (ויקיטקסט)', 'Ibn Ezra (Wikisource)': 'אבן עזרא (ויקיטקסט)', 'Halakhah Commentaries': 'מפרשי ההלכה', 'Rishonim halakhah': 'הלכה – ראשונים', 'Modern Halakhah': 'הלכה בת זמננו', 'Sifrei Mitzvot': 'ספרי מצוות', 'Tur Commentaries': 'מפרשי הטור', 'Midrash Rabbah': 'מדרש רבה', 'Ramban (Wikisource)': 'רמב״ן (ויקיטקסט)', 'Tur': 'טור', 'Midrash Halakhah': 'מדרש הלכה', 'Guides': 'מדריכים', 'Acharonim halakhah': 'הלכה – אחרונים', 'Breslov': 'ברסלב', 'Midrash commentary': 'מפרשי המדרש', 'archive.org scans': 'סריקות מ־archive.org', 'Acharonim responsa': 'שו״ת אחרונים', 'Rishonim musar': 'מוסר ראשונים', 'Rav Kook': 'הרב קוק', 'Rambam': 'רמב״ם', 'Piyyut': 'פיוט', 'Rabbeinu Bachya (Wikisource)': 'רבנו בחיי (ויקיטקסט)', 'Rishonim responsa': 'שו״ת ראשונים', 'Rashbam (Wikisource)': 'רשב״ם (ויקיטקסט)' };
 const CAT_TITLES = { Tanakh: 'Tanach · תנ״ך', Mishnah: 'Mishnah · משנה', Talmud: 'Gemara · גמרא', Yerushalmi: 'Yerushalmi · ירושלמי', Tosefta: 'Tosefta · תוספתא', Midrash: 'Midrash · מדרש', Halakhah: 'Halakhah · הלכה', Kabbalah: 'Kabbalah · קבלה', Chasidut: 'Chasidut · חסידות', Musar: 'Musar · מוסר', Liturgy: 'Liturgy · תפילה' };
-function catList() { const seen = []; for (const w of Object.values(WORKS)) if (!seen.includes(w.cat)) seen.push(w.cat); const base = ['Tanakh', 'Mishnah', 'Talmud']; return [...base.filter(c => seen.includes(c)), ...seen.filter(c => !base.includes(c))].map(c => [c, CAT_TITLES[c] || c]); }
+const LIB = () => Object.entries(WORKS).filter(([, w]) => !w.hid); // the books of the chosen version (public/versions.js); w.hid = left out by "Lean", still openable from a link
+function catList() { const seen = []; for (const [, w] of LIB()) if (!seen.includes(w.cat)) seen.push(w.cat); const base = ['Tanakh', 'Mishnah', 'Talmud']; return [...base.filter(c => seen.includes(c)), ...seen.filter(c => !base.includes(c))].map(c => [c, CAT_TITLES[c] || c]); }
 let HIER = {};
 async function loadCatalog() {
   try { HIER = await (await fetch('/hier.json')).json(); } catch { HIER = {}; }
@@ -197,9 +198,10 @@ async function loadCatalog() {
     const cat = await (await fetch('/api/catalog')).json(); if (!cat.books || !cat.books.length) return;
     for (const k of Object.keys(WORKS)) delete WORKS[k];
     for (const b of cat.books) {
+      if (PROFILE.bookOut(b.id)) continue;
       const daf = b.type === 'daf';
       WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, he: (b.cat === 'Talmud' ? 'גמרא ' : '') + b.he, en: (b.cat === 'Talmud' ? 'Gemara ' : '') + b.title, type: b.type, secs: b.secs,
-        label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels };
+        label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels, hid: !PROFILE.inLean(b) };
     }
   } catch { /* keep the built-in books */ }
 }
@@ -210,7 +212,7 @@ const shortEn = w => w.en.replace(/^Gemara /, '').replace(/^Mishneh Torah, /, ''
 const pathOf = (id, w) => { const h = HIER[id]; if (h && h.length) return h.map(([en, he]) => ({ en, he })); return (w.group || '').split(' / ').filter(Boolean).map(g => ({ en: g, he: HEGROUP[g] || '' })); };
 function treeOf(cat) {
   const root = { kids: new Map(), books: [], ord: 1e9 };
-  for (const [id, w] of Object.entries(WORKS)) if (w.cat === cat) {
+  for (const [id, w] of LIB()) if (w.cat === cat) {
     let n = root; for (const p of pathOf(id, w)) { if (!n.kids.has(p.en)) n.kids.set(p.en, { en: p.en, he: p.he, kids: new Map(), books: [], ord: 1e9 }); n = n.kids.get(p.en); }
     n.books.push([id, w]);
   }
@@ -230,7 +232,7 @@ function nodeHTML(n, depth) {
   return out;
 }
 function booksByCat() {
-  const out = {}; for (const [id, w] of Object.entries(WORKS)) { ((out[w.cat] = out[w.cat] || {})[w.group] = out[w.cat][w.group] || []).push([id, w]); }
+  const out = {}; for (const [id, w] of LIB()) { ((out[w.cat] = out[w.cat] || {})[w.group] = out[w.cat][w.group] || []).push([id, w]); }
   for (const c of Object.values(out)) for (const g of Object.values(c)) g.sort((a, b) => a[1].order - b[1].order);
   return out;
 }
@@ -313,7 +315,20 @@ function renderLinksTab(tb, sel) {
     if (items.length > 14) { const more = h(`<button class="ghost sm">show all ${items.length}</button>`); more.onclick = () => { $$('a,span', cb).forEach(x => x.hidden = false); more.remove(); }; box.append(more); }
     tb.append(box);
   }
+  tb.onclick = peekLink;
   return true;
+}
+// one connected paragraph shown in place, without leaving the page (first click); its title opens the full page
+async function peekLink(e) {
+  const a = e.target.closest('a.xi.site'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const m = /^#\/read\/([^/]+)\/([^/]+)(?:\/(\d+))?/.exec(a.getAttribute('href')); if (!m) return; e.preventDefault();
+  const box = a.closest('.chipbox'), old = $('.peek', box); if (old) { const same = old._a === a; old.remove(); if (same) return; }
+  const d = h('<div class="peek"><p class="mut">…</p></div>'); d._a = a; box.append(d);
+  try {
+    let j = await api(`/section?work=${m[1]}&sec=${m[2]}`); j = await PROFILE.section(m[1], decodeURIComponent(m[2]), j);
+    const at = +(m[3] || 0), sg = at ? j.segments.filter(s => s.idx === at) : j.segments.slice(0, 2);
+    d.innerHTML = `<a class="pkt" href="${esc(a.getAttribute('href'))}">${esc(secLabel(m[1], decodeURIComponent(m[2])))}${at ? ' · ' + at : ''} ↗</a><div class="he pkx">${sg.map(s => stripT(s.he)).join('<br>') || '—'}</div>`;
+  } catch (x) { d.innerHTML = `<p class="mut">${esc(x.message)}</p>`; }
 }
 
 
@@ -367,7 +382,7 @@ function openFamily(c) {
 }
 // command palette (Ctrl/Cmd+K): jump to any book, search the texts, switch scheme/language
 function cmdk() {
-  const items = Object.entries(WORKS).map(([id, w]) => ({ id, label: shortHe(w), sub: shortEn(w), href: `#/read/${id}/${encodeURIComponent(w.secs[0])}`, q: (w.he + ' ' + w.en + ' ' + id).toLowerCase(), cat: w.cat }));
+  const items = LIB().map(([id, w]) => ({ id, label: shortHe(w), sub: shortEn(w), href: `#/read/${id}/${encodeURIComponent(w.secs[0])}`, q: (w.he + ' ' + w.en + ' ' + id).toLowerCase(), cat: w.cat }));
   const actions = [
     { label: lang === 'he' ? 'מעבר לאנגלית' : 'Switch to Hebrew interface', sub: 'עב', act: () => $('#lang').click(), q: 'language hebrew english עברית' },
     { label: 'Color scheme: Classic', sub: '', act: () => applyScheme('classic', true), q: 'scheme theme classic color' },
@@ -452,6 +467,7 @@ function pushRecent(work, sec) { const r = pref.get('recent', []).filter(x => x.
 // ---------- router
 const app = $('#app');
 function route() {
+  if (PROFILE.pageOut(location.hash.replace(/^#\/?/, '').split(/[/?]/)[0])) { location.replace('#/'); return; }
   const hash = location.hash.replace(/^#\/?/, ''), [path, qs] = hash.split('?'), p = path.split('/');
   window.scrollTo(0, 0);
   { // default tab title per page (pages that know more, e.g. the reader, overwrite it)
@@ -493,7 +509,7 @@ function refLookup(q) {
 $('#sform').onsubmit = e => { e.preventDefault(); const q = $('#sq').value.trim(); if (!q) return; const rf = refLookup(q); location.hash = rf ? `#/read/${rf.id}/${rf.sec}${rf.idx ? '/' + rf.idx : ''}` : '#/search?q=' + encodeURIComponent(q); };
 function home() {
   document.title = 'Torah World · עולם התורה';
-  const bc = booksByCat(), recent = pref.get('recent', []).filter(r => WORKS[r.work]).slice(0, 6), total = Object.keys(WORKS).length;
+  const bc = booksByCat(), recent = pref.get('recent', []).filter(r => WORKS[r.work]).slice(0, 6), total = LIB().length;
   app.innerHTML = `<div class="hero">${HERO_ART}<h1>עולם התורה</h1><p class="mut" id="schemetag">Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.</p>
     <form class="finder" id="finder" role="search" aria-label="Find a book"><input id="bookq" type="search" placeholder="Find a book… (e.g. Berakhot, תהילים)" aria-label="Find a book" autocomplete="off"><button>Find</button></form>
     <div class="mut" style="font-size:13px">${total} books · press <kbd>/</kbd> to search the texts</div></div>
@@ -513,18 +529,20 @@ function home() {
 // ---------- reader
 let S = null; // reader state
 let navId = 0;
+function notHere() { app.innerHTML = `<div class="empty"><h1>This book is not part of the version you chose</h1><p><button class="ghost" onclick="PROFILE.open()">Choose your version</button> · <a href="#/">Home</a></p></div>`; }
 async function readPage(work, sec, sel) {
-  const my = ++navId, W = WORKS[work]; if (!W) return home();
+  const my = ++navId, W = WORKS[work]; if (!W) return PROFILE.bookOut(work) ? notHere() : home();
   if (!sec || !W.secs.includes(sec)) sec = W.secs[0];
   app.innerHTML = '<div class="skel" style="width:40%;height:28px"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel"></div><div class="skel" style="width:60%"></div>';
   let data; try { data = await api(`/section?work=${work}&sec=${encodeURIComponent(sec)}`); } catch (e) { if (my === navId) app.innerHTML = `<div class="empty"><h1>This section isn't available yet</h1><p>${esc(e.message)}</p><p><a href="#/read/${work}/${W.secs[0]}">Go to the beginning of ${esc(W.he)}</a> · <a href="#/">Home</a></p></div>`; return; }
   if (my !== navId) return;
   try { await COMPANIONS.add(work, sec, data); } catch { /* the page works without them */ }
+  data = await PROFILE.section(work, sec, data);
   if (my !== navId) return;
   const i = W.secs.indexOf(sec), type = W.type;
   S = { work, sec, W, data, sel: null, tab: 'commentary', notes: [], layers: { mk: true, hl: true }, links: { links: [], incoming: [] } };
   document.title = `${W.he} · ${W.label(sec)} — Torah World`; pushRecent(work, sec);
-  fetch(`/api/links?work=${work}&sec=${encodeURIComponent(sec)}`).then(r => r.ok ? r.json() : null).then(j => { if (j && my === navId && S.work === work && S.sec === sec) { S.links = j; if (S.sel) renderSide(); } }).catch(() => { });
+  fetch(`/api/links?work=${work}&sec=${encodeURIComponent(sec)}`).then(r => r.ok ? r.json() : null).then(j => { if (j && my === navId && S.work === work && S.sec === sec) { S.links = PROFILE.links(j); if (S.sel) renderSide(); } }).catch(() => { });
   const catName = (CAT_TITLES[W.cat] || W.cat || '').split(' · ')[0], f = flags();
   const chk = (id, label, on) => `<label class="chk"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${label}</label>`;
   app.innerHTML = `<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> › <span>${esc(catName)}</span> › <span>${esc(W.group ? (HEGROUP[W.group] || W.group) : '')}</span></nav>
@@ -679,6 +697,7 @@ async function renderText() {
   }
 }
 async function renderTextInner(box) {
+  if (S.data.noAlt) { box.innerHTML = '<p class="mut" style="text-align:center;padding:30px">This page has no text edition yet in the version you chose. The mefarshim and the original page are available.</p>'; return; }
   const { nc } = counts();
   if (S.W.type === 'daf' && dafView() === 'simple') renderSimple(box, nc);
   else if (S.W.type === 'daf' || tzOn()) await renderDaf(box, nc);
@@ -734,7 +753,7 @@ async function renderDaf(box, nc) {
   const bcs = getComputedStyle(box), inW = box.clientWidth - (parseFloat(bcs.paddingLeft) || 0) - (parseFloat(bcs.paddingRight) || 0), fixed = view === 'page', avail = inW - 2; box.classList.add('tz');
   const s = window.__PRECOMPUTE ? 1 : (fixed ? Math.max(document.querySelector('.reader.xscan') ? 0.54 : PAGE_MIN, Math.min(1.15, avail / PAGE_W)) : 1);
   const width = fixed ? Math.round(PAGE_W * s) : Math.max(Math.min(520, inW), Math.min(960, inW - 2));
-  const stored = fixed && isDefault && rs && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
+  const stored = fixed && isDefault && rs && !data.alt && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
   const k = fixed ? s : 1, px = v => (v * k) + 'px';
   const opts = {
     contentWidth: width + 'px', mainWidth: '46%', padding: { vertical: px(8), horizontal: px(14) }, innerPadding: px(4), outerPadding: px(4),
@@ -940,12 +959,12 @@ async function noteModal(a) {
 // ---------- search
 async function searchPage(q) {
   const o = window._so || (window._so = { layer: 'all', pref: false, phrase: false, cat: '', book: '', who: '', sort: 'relevance' });
-  const bookOpts = Object.keys(WORKS || {}).map(id => `<option value="${esc(id)}">${esc(WORKS[id].he || id)}</option>`).join('');
+  const bookOpts = LIB().map(([id]) => `<option value="${esc(id)}">${esc(WORKS[id].he || id)}</option>`).join('');
   const card = x => `<div class="card"><a href="#/read/${ALIAS[x.work] || x.work}/${x.sec}/${x.idx}">${esc(secLabel(x.work, x.sec))} · ${x.idx}</a>${x.kind === 'comm' ? ` <span class="pill">${esc(x.who)}</span>` : ''}${x.fuzzy ? ` <span class="pill fzp" title="Matched by close spelling">~ ${esc((x.matched || []).join(', '))}</span>` : ''}<div class="he">${x.kind ? x.he : esc(String(x.he).replace(/<[^>]+>/g, ''))}</div></div>`;
   async function run(after) {
     const qs = new URLSearchParams({ q, layer: o.layer }); if (o.sort && o.sort !== 'relevance') qs.set('sort', o.sort); if (o.pref) qs.set('pref', '1'); if (o.phrase) qs.set('phrase', '1');
     if (o.cat) qs.set('cat', o.cat); if (o.book) qs.set('book', o.book); if (o.who) qs.set('who', o.who); if (after) qs.set('after', after);
-    return api('/search?' + qs);
+    const res = await api('/search?' + qs); res.text = PROFILE.hits(res.text || []); return res;
   }
   $('#sq').value = q; app.innerHTML = `<h1 style="font-size:28px">Search: ${esc(q)}</h1><p class="mut">…</p>`;
   try {
@@ -973,7 +992,7 @@ async function searchPage(q) {
 // ---------- about / licenses, terms, privacy
 async function aboutPage() {
   document.title = 'About & licenses — Torah World';
-  const opts = Object.entries(WORKS).sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0)).map(([id, w]) => `<option value="${esc(id)}">${esc(w.he)} — ${esc(w.en)}</option>`).join('');
+  const opts = LIB().sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0)).map(([id, w]) => `<option value="${esc(id)}">${esc(w.he)} — ${esc(w.en)}</option>`).join('');
   if (lang === 'he' && window.HE) { document.title = 'אודות ורישיונות — עולם התורה'; app.innerHTML = HE.ABOUT(opts); } else
   app.innerHTML = `<h1 style="font-size:30px">About &amp; licenses</h1>
   <div class="card"><h2 style="font-size:19px">What this is</h2><p>Torah World is a free, non-commercial site for learning Tanach, Mishnah, Gemara and many other sefarim with their mefarshim, with notes, questions and answers anchored to exact words, and a chavrusa board.</p>
@@ -1011,7 +1030,7 @@ function bookmarksPage() {
 // ---------- one mefaresh on its own page
 async function mefarshimPage(work) {
   const app = $('#app');
-  const books = Object.entries(WORKS).map(([id, w]) => ({ ...w, id })).filter(w => !(w.commentaries === 0));
+  const books = LIB().map(([id, w]) => ({ ...w, id })).filter(w => !(w.commentaries === 0));
   if (!work) {
     app.innerHTML = `<h1>Mefarshim bookshelf</h1><p class="mut">Pick a book to see all of its commentaries. Each can be read on its own, chapter by chapter.</p><input id="mfq" type="search" placeholder="Filter books" aria-label="Filter books"><div id="mfl" class="chips"></div>`;
     const draw = q => { $('#mfl').innerHTML = books.filter(w => !q || (w.he + ' ' + (w.en || w.id)).toLowerCase().includes(q.toLowerCase())).slice(0, 300).map(w => `<a class="chip" href="#/mefarshim/${w.id}">${esc(w.he)}${w.en ? ' · ' + esc(w.en) : ''}</a>`).join(''); };
@@ -1031,6 +1050,7 @@ async function shelfPage(work, sec, who) {
   app.innerHTML = '<div class="skel" style="width:40%;height:28px"></div><div class="skel"></div><div class="skel"></div>';
   let data; try { data = await api(`/section?work=${work}&sec=${encodeURIComponent(sec)}`); } catch (e) { if (my === navId) app.innerHTML = `<div class="empty"><h1>Not available yet</h1><p>${esc(e.message)}</p><p><a href="#/read/${work}/${W.secs[0]}">Back to the book</a></p></div>`; return; }
   try { await COMPANIONS.add(work, sec, data); } catch { /* the page works without them */ }
+  data = await PROFILE.section(work, sec, data);
   if (my !== navId) return;
   S = null; const whos = [...new Set(data.comments.map(c => c.who))].sort(whoSort); if (!who || !whos.includes(who)) who = whos[0] || '';
   const mine = data.comments.filter(c => c.who === who).sort((a, b) => (a.idx || 0) - (b.idx || 0) || a.n - b.n);

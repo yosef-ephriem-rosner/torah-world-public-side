@@ -19,7 +19,7 @@ const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css
 http.createServer(async (rq, rs) => {
   try {
     const url = new URL(rq.url, 'http://x');
-    if (url.pathname.startsWith('/api/extras') || url.pathname.startsWith('/img/')) { const r = await worker.fetch(new Request(url, { method: rq.method }), { R2, DB: { prepare() { throw new Error('no db'); } } }); rs.writeHead(r.status, Object.fromEntries(r.headers)); rs.end(Buffer.from(await r.arrayBuffer())); return; }
+    if (url.pathname.startsWith('/api/extras') || url.pathname.startsWith('/api/altbase') || url.pathname.startsWith('/img/')) { const r = await worker.fetch(new Request(url, { method: rq.method }), { R2, DB: { prepare() { throw new Error('no db'); } } }); rs.writeHead(r.status, Object.fromEntries(r.headers)); rs.end(Buffer.from(await r.arrayBuffer())); return; }
     if (url.pathname.startsWith('/api/')) { if (rq.method !== 'GET') { rs.writeHead(405); return rs.end('{}'); } const r = await fetch(LIVE + rq.url, { headers: { 'user-agent': 'Mozilla/5.0' } }); rs.writeHead(r.status, { 'content-type': r.headers.get('content-type') || 'application/json' }); rs.end(Buffer.from(await r.arrayBuffer())); return; }
     let f = path.join('public', path.normalize(url.pathname === '/' ? 'index.html' : url.pathname)); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = 'public/index.html';
     rs.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); rs.end(fs.readFileSync(f));
