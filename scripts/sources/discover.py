@@ -34,7 +34,7 @@ def tryget(u):
     try: return net.get(u, cap=300000)[2]
     except Exception: return ''
 
-GH = ['sefaria', 'talmud', 'mishnah', 'mishna', 'gemara', 'torah', 'hebrew texts', 'hebrew corpus', 'midrash', 'rambam', 'mishneh torah', 'tanakh', 'seforim', 'sefarim', 'responsa hebrew', 'shulchan aruch', 'siddur', 'rabbinic', 'tosefta', 'targum', 'judaica', 'zohar', 'תלמוד', 'תורה', 'ספרי קודש', 'topic:talmud', 'topic:torah', 'topic:jewish', 'topic:judaism', 'topic:hebrew', 'topic:tanakh', 'topic:mishnah', 'user:mitkin89']
+GH = ['sefaria', 'talmud', 'mishnah', 'mishna', 'gemara', 'torah', 'hebrew texts', 'hebrew corpus', 'midrash', 'rambam', 'mishneh torah', 'tanakh', 'seforim', 'sefarim', 'responsa hebrew', 'shulchan aruch', 'siddur', 'rabbinic', 'tosefta', 'targum', 'judaica', 'zohar', 'תלמוד', 'תורה', 'ספרי קודש', 'topic:talmud', 'topic:torah', 'topic:jewish', 'topic:judaism', 'topic:hebrew', 'topic:tanakh', 'topic:mishnah', 'user:mitkin89', 'openseforim']
 def github(cap):
     seen, out = {}, []
     for q in GH:
@@ -188,7 +188,7 @@ def sites(seed_sites, hubs, cap):
         h = net.host(u).removeprefix('www.')
         if not h or SKIP.search(h) or re.search(r'proxy|\blogin|ezp|\bjobs?\b|donate', u): return
         s = rel(a + ' ' + urllib.parse.unquote(u)) + (2 if HOLD.search(a) else 0) + (2 if lvl == 0 else 0)
-        o = cand.get(h); 
+        o = cand.get(h)
         if s >= 2 and (not o or s > o[0]): cand[h] = (s, notrack(u), a, lvl)
     own = {net.host(u).removeprefix('www.') for u, _ in seed_sites}
     def hub(u):

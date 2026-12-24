@@ -10,6 +10,7 @@ hub https://library-guides.ucl.ac.uk/hebrew-jewish-studies/books
 hub https://guides.lib.umich.edu/NE/hebrew
 hub https://www.jmberlin.de/en/node/7499
 hub https://sammlungen.ub.uni-frankfurt.de/judaica
+hub https://openseforim.org/resources/
 hub https://en.wikipedia.org/wiki/Open_Source_Judaism
 hub https://en.wikipedia.org/wiki/List_of_digital_library_projects
 hub https://en.wikipedia.org/wiki/Hebrew_manuscripts
@@ -30,6 +31,9 @@ oai https://quod.lib.umich.edu/cgi/o/oai/oai *
 site https://sammlungen.ub.uni-frankfurt.de/freimann # Frankfurt: Freimann collection (Hebraica/Judaica prints)
 site https://sammlungen.ub.uni-frankfurt.de/jd # Frankfurt: Yiddish prints
 site https://www.digitale-sammlungen.de/en/hebrew-manuscripts # Bavarian State Library: Hebrew manuscripts
+site https://openseforim.org/ # Open Seforim: checked Hebrew texts with English translation
+site https://openseforim.org/defus/ # Defus: index of open scans of printed Hebrew books 1469-1920
+site https://www.digitale-sammlungen.de/en/faq # Bavarian State Library: terms of its digital copies
 site https://openn.library.upenn.edu/ # OPenn (Penn, Cairo Genizah, Katz Center manuscripts)
 site https://digital.bodleian.ox.ac.uk/terms/ # Digital Bodleian (Hebrew manuscripts)
 site https://digi.vatlib.it/ # Vatican Library (Hebrew manuscripts)
