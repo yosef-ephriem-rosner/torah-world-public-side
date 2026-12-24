@@ -27,7 +27,7 @@ for t in a.what:
     def strip(s):
         im = page(m['volume'], pick[s][0]); im = im.resize((740, max(1, im.height * 740 // im.width)))
         o = Image.new('RGB', (860, 82), 'white'); o.paste(im.crop((0, 0, 740, 80)), (0, 0)); ImageDraw.Draw(o).text((748, 25), f'{s} {pick[s][1]}\n n{pick[s][0]}', fill='red', font_size=22); return o
-    with ThreadPoolExecutor(2) as ex: S = list(ex.map(strip, order))
+    with ThreadPoolExecutor(int(os.environ.get('SCANS_FETCH', '2'))) as ex: S = list(ex.map(strip, order))
     n = a.rows * 2
     for k in range(0, len(S), n):
         q = S[k:k+n]; r = (len(q) + 1) // 2; sh = Image.new('RGB', (1720, 82 * r), 'white')

@@ -31,7 +31,7 @@ VOLS = {
 }
 VOL_OF = {t: v for v, (_, _, ts) in VOLS.items() for t in ts}
 
-def ia_url(stem, suffix): return f'https://archive.org/download/{ITEM}/{urllib.parse.quote(stem + suffix)}'
+def ia_url(stem, suffix): return f'https://archive.org/download/{ITEM}/{urllib.parse.quote(stem + suffix, safe="/'")}'
 def page_url(stem, leaf): return f'https://archive.org/details/{ITEM}/{urllib.parse.quote(stem)}/page/n{leaf}/mode/1up'
 
 def fetch(url, path):
