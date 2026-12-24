@@ -548,7 +548,8 @@ export default {
     }
     try {
       const u = await me(req, env);
-      if (url.pathname.startsWith('/api/topics')) { const tr = await topicsApi({ req, env, url, u, json, err, limited }); if (tr) return tr; }
+      if (url.pathname.startsWith('/api/topics')) { const namesOk = (o, ...x) => json(JSON.parse(JSON.stringify(o).replace(/\bGod\b/g, 'G-d').replace(/\bLORD\b/g, 'L-RD')), ...x); // owner's rule: holy names are never spelled out
+        const tr = await topicsApi({ req, env, url, u, json: namesOk, err, limited }); if (tr) return tr; }
       if (url.pathname.startsWith('/api/phone')) { const pr = await phoneApi({ req, env, url }); if (pr) return pr; }
       if (url.pathname.startsWith('/api/hw')) { if (req.method === 'POST' && !url.pathname.startsWith('/api/hw/agent') && req.headers.get('origin') && new URL(req.headers.get('origin')).host !== url.host) return err('bad origin', 403); const hr = await hwApi({ req, env, url, u, json, err }); if (hr) return hr; }
       for (const [m, re, f] of routes) {

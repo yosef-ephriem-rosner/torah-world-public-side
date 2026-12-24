@@ -394,6 +394,11 @@ export async function searchText(env, url) {
   const parsed = parseQuery(q, P);
   if (!parsed.units.length) return { text: [], more: false, meta: { note: 'query too short' } };
   const layers = layer === 'all' ? ['base', 'comm'] : [layer];
+  // kab=0: leave out kabbalah (the site's default); ignored when the reader asked for kabbalah or for one book
+  if (P.get('kab') === '0' && !ranges) {
+    ranges = m.books.filter(b => !b.id.startsWith('kabbalah-')).map(b => [b.lo, b.hi]).sort((x, y) => x[0] - y[0]); const mg = [];
+    for (const r of ranges) { if (mg.length && mg[mg.length - 1][1] === r[0]) mg[mg.length - 1][1] = r[1]; else mg.push([...r]); } ranges = mg;
+  }
   const ctx = { env, m, P, limit, pref, layers, ranges, whoSet, sort, after: P.get('after') || '', prior: await priorOf(env, m), secs: 0, cand: 0 };
   const exp = [];                                                      // expansions {from,to:[..]}
   // 1. build the query units (Latin words -> Hebrew terms)

@@ -962,11 +962,11 @@ async function noteModal(a) {
 async function topicInSearch(q) {
   if (PROFILE.lean || q.trim().split(/\s+/).length > 14) return;
   try {
-    const j = await api('/topics?q=' + encodeURIComponent(q)), T = (j.topics || []).filter(t => t.score >= (t.how === 'words' ? 0.8 : 0.66)).slice(0, 3); if (!T.length || !$('#so-r') || $('#sq').value.trim() !== q.trim()) return;
+    const j = await api('/topics?q=' + encodeURIComponent(q)), T = (j.topics || []).filter(t => t.score >= (/words/.test(t.how) ? 0.8 : 0.74)).slice(0, 3); if (!T.length || !$('#so-r') || $('#sq').value.trim() !== q.trim()) return;
     const d = await api('/topics/' + encodeURIComponent(T[0].id)).catch(() => null), refs = [];
-    for (const arr of Object.values((d && d.passages) || {})) for (const x of (Array.isArray(arr) ? arr : arr.items || [])) if (x.w && WORKS[x.w] && !WORKS[x.w].hid) refs.push(x);
+    for (const arr of Object.values((d && d.passages) || {})) for (const x of (Array.isArray(arr) ? arr : arr.items || [])) if (x.w && (pref.get('kab', false) || !/^kabbalah-/.test(x.w)) && WORKS[x.w] && !WORKS[x.w].hid) refs.push(x);
     const he = lang === 'he', nm = t => he ? t.he : `${t.en} · ${t.he}`;
-    $('#so-r').insertAdjacentHTML('beforebegin', `<div class="card tpin"><span class="mut">${he ? 'נושא' : 'Topic'}</span> <a class="tpin1" href="#/topics/${esc(T[0].id)}">${esc(nm(T[0]))}</a>${T[0].d && !he ? `<div class="mut">${esc(T[0].d)}</div>` : ''}${refs.length ? `<div class="chips">${refs.slice(0, 8).map(x => `<a class="chip he" href="#/read/${esc(x.w)}/${esc(x.s)}${x.i ? '/' + (+x.i) : ''}">${esc(secLabel(x.w, x.s))}</a>`).join('')}</div>` : ''}${T.length > 1 ? `<div class="mut" style="margin-top:6px">${he ? 'אולי גם' : 'Also'}: ${T.slice(1).map(t => `<a href="#/topics/${esc(t.id)}">${esc(nm(t))}</a>`).join(' · ')}</div>` : ''}</div>`);
+    $('#so-r').insertAdjacentHTML('beforebegin', `<div class="card tpin"><span class="mut">${/words/.test(T[0].how) ? (he ? 'נושא' : 'Topic') : (he ? 'אולי הנושא' : 'Perhaps the topic')}</span> <a class="tpin1" href="#/topics/${esc(T[0].id)}">${esc(nm(T[0]))}</a>${T[0].d && !he ? `<div class="mut">${esc(T[0].d)}</div>` : ''}${refs.length ? `<div class="chips">${refs.slice(0, 8).map(x => `<a class="chip he" href="#/read/${esc(x.w)}/${esc(x.s)}${x.i ? '/' + (+x.i) : ''}">${esc(secLabel(x.w, x.s))}</a>`).join('')}</div>` : ''}${T.length > 1 ? `<div class="mut" style="margin-top:6px">${he ? 'אולי גם' : 'Also'}: ${T.slice(1).map(t => `<a href="#/topics/${esc(t.id)}">${esc(nm(t))}</a>`).join(' · ')}</div>` : ''}</div>`);
   } catch { /* results stand without it */ }
 }
 async function searchPage(q) {
@@ -976,6 +976,7 @@ async function searchPage(q) {
   async function run(after) {
     const qs = new URLSearchParams({ q, layer: o.layer }); if (o.sort && o.sort !== 'relevance') qs.set('sort', o.sort); if (o.pref) qs.set('pref', '1'); if (o.phrase) qs.set('phrase', '1');
     if (o.cat) qs.set('cat', o.cat); if (o.book) qs.set('book', o.book); if (o.who) qs.set('who', o.who); if (after) qs.set('after', after);
+    if (!pref.get('kab', false) && !o.cat && !o.book) qs.set('kab', '0');
     const res = await api('/search?' + qs); res.text = PROFILE.hits(res.text || []); return res;
   }
   $('#sq').value = q; app.innerHTML = `<h1 style="font-size:28px">Search: ${esc(q)}</h1><p class="mut">…</p>`;
@@ -991,12 +992,13 @@ async function searchPage(q) {
       <div class="row"><label for="so-s">Sort</label><select id="so-s"><option value="relevance">relevance</option><option value="reading">reading order</option></select>
       <details class="tips"><summary>Search tips</summary><ul><li>Several words: all must appear (closest first)</li><li>"in quotes": exact phrase</li><li>-word: leave a word out</li><li>near:3 : all words within 3 words</li><li>You can type in Latin letters (bereshis, shema yisroel) and misspell: close spellings are found too</li></ul></details></div>
       <div class="row"><label><input type="checkbox" id="so-p" ${o.pref ? 'checked' : ''}> ignore prefixes (ו ה ב כ ל מ ש)</label><label><input type="checkbox" id="so-x" ${o.phrase ? 'checked' : ''}> exact phrase</label><button class="sm" id="so-g">Search</button><span class="mut">Nikud, trop, punctuation and final letters are ignored.</span></div></div>
-      <h2 style="font-size:20px">Text &amp; commentary (${r.text.length}${r.more ? '+' : ''})</h2><div id="so-r">${r.text.map(card).join('') || '<p class="mut">No matches in the text.</p>'}</div>${r.more ? '<button class="ghost" id="so-m">More results</button>' : ''}
+      <h2 style="font-size:20px">Text &amp; commentary (${r.text.length}${r.more ? '+' : ''})</h2>${!o.cat && !o.book && !PROFILE.lean ? `<p class="kabn"><span>${pref.get('kab', false) ? (lang === 'he' ? 'הקבלה כלולה בחיפוש' : 'Kabbalah is included in the search') : (lang === 'he' ? 'קבלה כבויה כברירת מחדל' : 'Kabbalah is off by default')}</span> <button type="button" class="ghost sm" id="so-kab" role="switch" aria-checked="${pref.get('kab', false)}">${pref.get('kab', false) ? (lang === 'he' ? 'כיבוי' : 'Turn off') : (lang === 'he' ? 'הפעלה' : 'Turn on')}</button></p>` : ''}<div id="so-r">${r.text.map(card).join('') || '<p class="mut">No matches in the text.</p>'}</div>${r.more ? '<button class="ghost" id="so-m">More results</button>' : ''}
       <h2 style="font-size:20px">Notes (${r.notes.length})</h2>` + (r.notes.map(n => `<div class="card"><a href="#/read/${ALIAS[n.work] || n.work}/${n.sec}/${n.idx}">${esc(secLabel(n.work, n.sec))} · ${n.idx}</a> <span class="mut">${esc(n.author)} · ${esc(LEVELS[n.level] || n.level)}</span><div><b>${esc(n.title || '')}</b></div><div class="body-t">${esc(n.body.slice(0, 300))}</div></div>`).join('') || '<p class="mut">No matching notes.</p>');
     $('#so-l').value = o.layer; $('#so-s').value = o.sort || 'relevance'; $('#so-c').value = o.cat; $('#so-b').value = o.book;
     $('#so-g').onclick = () => { o.layer = $('#so-l').value; o.cat = $('#so-c').value; o.book = $('#so-b').value; o.who = $('#so-w').value.trim(); o.sort = $('#so-s').value; o.pref = $('#so-p').checked; o.phrase = $('#so-x').checked; searchPage(q); };
     const mb = $('#so-m'); let nxt = r.next;
     if (mb) mb.onclick = async () => { mb.disabled = true; try { const r2 = await run(nxt); $('#so-r').insertAdjacentHTML('beforeend', r2.text.map(card).join('')); nxt = r2.next; if (!r2.more) mb.remove(); else mb.disabled = false; } catch (e) { toast(e.message); mb.disabled = false; } };
+    if ($('#so-kab')) $('#so-kab').onclick = () => { pref.set('kab', !pref.get('kab', false)); searchPage(q); };
     topicInSearch(q);
     if (window.shiurimInSearch) shiurimInSearch(q, app);
   } catch (e) { app.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
