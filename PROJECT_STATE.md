@@ -72,3 +72,9 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - Built: 640 books, 17,212 sections with English (`docs/ENGLISH_LAYER.md`). Upload to `en/` is capped at 540 files per 5 minutes; measured 300 to 600, so about 2.5 to 4.5 hours in all.
 - Resume upload: `CLOUDFLARE_API_TOKEN=... python3 scripts/import_en.py upload --work DIR` (skips what is in the bucket already). If DIR is lost, first `python3 scripts/import_en.py build --work DIR` (about 10 minutes) and `python3 scripts/import_en.py index --work DIR`.
 - Not done: commentaries, Targum, books listed as skipped in DIR/reports.
+- 2026-12-25 (one long session): OWNER PRIORITIES for this site: (1) better search and other gains for it, (2) finding and importing more legal seforim. Both come right after registering the NPO.
+  Live: English (enpacks/, scripts/import_en.py + pack_en.py; William Davidson English for the Bavli by owner decision), photos of the Vilna Shas (img/, scans/; scripts/scans, workflow scans.yml finishes what is
+  missing), Vilna-style page + separate mefarshim joined to their base sefer (public/companions.js), versions General / Haredi / strict / Lean / without Steinsaltz (public/versions.js, docs/VERSIONS.md, test
+  tests/versions.mjs; lists are a DRAFT until a rav checks them), second Gemara text (altbase/, scripts/altbase.py), 375 Dicta seforim (scripts/dicta/import_dicta.py; machine-read, warning line on the page).
+  Sources: docs/sources/BEST_NEW.md (ranked, legal evidence), docs/checklist/ (what is missing). Image-to-text (ocr/) is paused until the owner says so; queue data/checklist/ocr_queue.json.
+  Undo Dicta: delete R2 catalog/dicta.json. Rules: a push to main redeploys the live site; new books need the owner's yes; holy names always through scripts/divine_name.
