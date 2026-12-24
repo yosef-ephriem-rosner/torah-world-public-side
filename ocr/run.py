@@ -75,6 +75,7 @@ def git_save(slug, msg):
 
 
 def glossary(slug):
+    slug = os.environ.get('OCR_GLOSSARY_SLUG', slug)
     g = open(os.path.join(REPO, 'ocr', 'GLOSSARY.md'), encoding='utf-8').read()
     # general sections + this book's section only (keeps the prompt short)
     parts = re.split(r'\n(?=## )', g)
