@@ -1,0 +1,38 @@
+{
+ "page": 10,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0369,
+ "tokens": 12169,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 35,
+   "a": "סרום",
+   "b": "סדום",
+   "choice": "A",
+   "text": "סרום",
+   "sure": false,
+   "box": [
+    0,
+    2315,
+    873,
+    2535
+   ]
+  },
+  {
+   "id": 2,
+   "line": 47,
+   "a": "1*",
+   "b": "*1",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    885,
+    3055,
+    1758,
+    3207
+   ]
+  }
+ ]
+}

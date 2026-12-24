@@ -23,6 +23,19 @@
    "decide_cost": 0.04,
    "unsure": 2,
    "quality": 0.963
+  },
+  "10": {
+   "state": "final",
+   "cost_usd": 0.2244,
+   "tokens": 43180,
+   "readA_cost": 0.0913,
+   "readB_cost": 0.0962,
+   "disputes": 2,
+   "words": 603,
+   "dispute_rate": 0.003,
+   "decide_cost": 0.0369,
+   "unsure": 2,
+   "quality": 0.96
   }
  },
  "archive_id": "liuimmimidrashel00unse",
