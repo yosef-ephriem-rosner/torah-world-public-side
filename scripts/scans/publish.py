@@ -11,7 +11,7 @@ def put(key, data, ctype, tries=7):
     assert key.startswith(('scans/', 'img/')); err = None
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(BASE + key, data=data, method='PUT', headers={'Authorization': 'Bearer ' + os.environ.get('CLOUDFLARE_API_TOKEN', 'dummy'), 'Content-Type': ctype}), timeout=120) as r: return r.status
+            with urllib.request.urlopen(urllib.request.Request(BASE + key, data=data, method='PUT', headers={'Authorization': 'Bearer ' + os.environ.get('CLOUDFLARE_API_TOKEN', 'dummy'), 'Content-Type': ctype}), timeout=40) as r: return r.status
         except urllib.error.HTTPError as e:
             err = f'HTTP {e.code} {e.read()[:200]!r}'
             if e.code not in (429, 500, 502, 503, 504): break
