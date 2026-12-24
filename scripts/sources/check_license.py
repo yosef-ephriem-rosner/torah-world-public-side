@@ -55,7 +55,7 @@ def find(text, url=''):
 
 def _pick(fs, labels, scopes=None):
     c = [f for f in fs if f['label'] in labels and (not scopes or f['scope'] in scopes)]
-    return min(c, key=lambda f: (f['scope'] != 'content', 'about' in f['url'], len(f['quote']) < 25, len(f['quote']))) if c else None
+    return min(c, key=lambda f: (f['scope'] != 'content', not re.search(r'\b(?:all|most|our|this (?:site|website|collection|dataset|repository)|these|unser\w*|sämtliche)\b', f['quote'], I), 'about' in f['url'], len(f['quote']) < 25, len(f['quote']))) if c else None
 
 def verdict_page(fs):
     """Web site: findings from all its pages -> (verdict, reason, license, evidence finding)."""
@@ -78,7 +78,9 @@ def verdict_page(fs):
         if f['label'] in ('NOC-NC', 'PERMISSION', 'CUSTOM', 'NEGATED'): return 'ASK', {'NOC-NC': 'not in copyright, but the library limits commercial use', 'PERMISSION': 'permission needed for some uses'}.get(f['label'], 'own wording, not a standard license'), '', f
     return 'ASK', 'no license statement found', '', (fs[0] if fs else None)
 
-ORIGINS = re.compile(r'sefaria|wikisource|hebrew ?books|mechon.?mamre|torat?.?emet|otzaria|bar.?ilan|judaic (?:classics|library)|soncino|artscroll|chabad|(?:various|multiple|several|many|different|public|online|open) (?:\w+ )?sources|(?:collected|scraped|crawled|aggregated|compiled|downloaded|taken|sourced) from', I)
+ORIGINS = re.compile(r'sefaria|wikisource|hebrew ?books|mechon.?mamre|torat?.?emet|otzaria|bar.?ilan|judaic (?:classics|library)|soncino|artscroll|chabad|westminster leningrad|openscriptures|\bWLC\b|ETCBC|BHSA|gutenberg|internet archive|archive\.org|google books|(?:various|multiple|several|many|different|public|online|open) (?:\w+ )?sources|(?:collected|scraped|crawled|aggregated|compiled|downloaded|taken|sourced) from', I)
+# Without words on where the text comes from, the uploader's label is not enough.
+PROVENANCE = re.compile(r'transcri(?:bed|ption|bing)|manuscripts?|\bscans?\b|scanned|print(?:ed|ing)|edition|author|published|public domain|digiti[sz]ed|\b(?:1[4-9]|20)\d\d\b.{0,40}(?:edition|print)|כתב.?יד|מהדורת|דפוס', I)
 PERTEXT = re.compile(r'(?:each|every|per|individual)[ -](?:text|book|version|work|file|item)s?[^.\n]{0,80}licen[sc]e|licen[sc]es? (?:vary|varies|differ)|licen[sc]e (?:field|for each|per)', I)
 def verdict_repo(spdx, license_text, readme, desc=''):
     """Repository or dataset. The label is what the uploader chose, so it proves nothing about texts copied from elsewhere."""
@@ -102,7 +104,7 @@ def verdict_repo(spdx, license_text, readme, desc=''):
     pick = rgood or (ev if lab in OPEN else None)
     if not pick: return 'ASK', 'no license found', '', None
     if orig: return 'ASK', f'one label over texts taken from elsewhere ("{orig.group(0)}"): check each text\'s origin', '', pick
-    if len((readme or '').strip()) < 200: return 'ASK', 'open label, but the origin of the texts is not described', '', pick
+    if len((readme or '').strip()) < 200 or not PROVENANCE.search(readme): return 'ASK', 'open label, but the origin of the texts is not described', '', pick
     return 'ALLOWED', 'open license, no sign of copied third-party texts (confirm the edition by hand)', pick['label'], pick
 
 def verdict_items(rights, sample):
@@ -126,14 +128,14 @@ LEGAL = [(re.compile(p, I), w) for p, w in [
     (r'licen[sc]|lizenz|copyright|copy\.htm|rights|nutzungsbed|terms|conditions|רישיון|זכויות|תנאי|reuse|re-use|droits|urheber|mentions.l|prawa|permissions?\b', 3), (r'legal|policy|policies|rechtlich|nutzung|impressum|faq|regulamin', 2), (r'about|über|ueber|אודות|a.propos|o.nas', 1)]]
 def check_site(url, extra=(), max_pages=6):
     """Fetch homepage + likely license pages. -> dict(verdict, reason, license, quote, evidence_url, text, title, pages)."""
-    fs, pages, text, title, err = [], [], '', '', ''
+    fs, pages, text, title, err, out = [], [], '', '', '', []
     todo, seen = [url, *extra], set()
     while todo and len(pages) < max_pages:
         u = todo.pop(0)
         if u.rstrip('/') in seen: continue
         seen.add(u.rstrip('/'))
         try: fu, ct, h = net.get(u)
-        except net.Refused as e: err = err or str(e); pages or None; continue
+        except net.Refused as e: err = err or str(e); continue
         except Exception as e: err = err or type(e).__name__ + ' ' + str(getattr(e, 'code', '')); continue
         if not re.search(r'html|text/plain|xml', ct): continue
         t = net.to_text(h) if 'html' in ct else h; pages.append(fu); fs += find(t, fu)
@@ -142,13 +144,14 @@ def check_site(url, extra=(), max_pages=6):
         text += t[:20000] + '\n'
         rank = {}
         for l, a in net.links(h, fu):
+            if net.host(l) != net.host(fu) and len(out) < 300: out.append((l, a))
             if net.host(l) != net.host(fu) or re.search(r'\.(pdf|jpe?g|png|zip|docx?)$', l, I): continue
             w = max((w for rx, w in LEGAL if rx.search(a) or rx.search(urllib.parse.unquote(urllib.parse.urlsplit(l).path[-60:]))), default=0)
             if w and len(a) < 80: rank[l] = max(w, rank.get(l, 0))
         if len(pages) <= 2: todo += sorted((l for l in rank if l.rstrip('/') not in seen), key=lambda l: -rank[l])[:4]
     if not pages: return {'verdict': 'ASK', 'reason': 'site not readable by our bot: ' + (err or 'unknown'), 'license': '', 'quote': '', 'evidence_url': url, 'text': '', 'title': '', 'pages': 0}
     v, r, lic, f = verdict_page(fs)
-    return {'verdict': v, 'reason': r, 'license': lic, 'quote': f['quote'] if f else '', 'evidence_url': f['url'] if f else pages[0], 'text': text, 'title': title, 'pages': len(pages)}
+    return {'verdict': v, 'reason': r, 'license': lic, 'quote': f['quote'] if f else '', 'evidence_url': f['url'] if f else pages[0], 'text': text, 'title': title, 'pages': len(pages), 'out': out}
 
 NS = '{http://www.openarchives.org/OAI/2.0/}'; DC = '{http://purl.org/dc/elements/1.1/}'
 def oai_sets(ep):
@@ -179,4 +182,4 @@ def check_oai(ep, spec):
     return {'verdict': v, 'reason': r, 'license': lic, 'quote': f['quote'] if f else '', 'evidence_url': u, 'size': size, 'languages': dict(langs.most_common(4)), 'titles': titles}
 
 if __name__ == '__main__':
-    r = check_site(sys.argv[1]); r.pop('text'); print(datetime.date.today(), r)
+    r = check_site(sys.argv[1]); r.pop('text'); r.pop('out', 0); print(datetime.date.today(), r)

@@ -8,7 +8,7 @@ def load(): return {r['id']: r for r in json.load(open(J, encoding='utf-8'))} if
 def verdict(r): return (r.get('manual') or {}).get('verdict') or r['verdict']
 def score(r):
     n = r.get('size_open') or r.get('size') or 0; import math
-    return round({'ALLOWED': 50, 'ASK': 20, 'NOT_ALLOWED': 0}[verdict(r)] + min(30, 8 * math.log10(n + 1)) + (0 if r.get('already_known') else 10) + min(10, r.get('rel', 4)), 1)
+    return round({'ALLOWED': 50, 'ASK': 20, 'NOT_ALLOWED': 0}[verdict(r)] + min(30, 8 * math.log10(n + 1)) + (0 if r.get('already_known') else 10) + min(10, r.get('rel', 4)) - (35 if r.get('research_data') else 0) - (0 if (r.get('manual') or {}).get('verdict') != 'ALLOWED' else -15), 1)
 def merge(reg, recs):
     new = 0
     for r in recs:

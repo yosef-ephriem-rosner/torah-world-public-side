@@ -38,6 +38,7 @@ class T(unittest.TestCase):
         self.assertEqual(r('CC-BY-4.0', '', LONG + 'Texts were taken from Sefaria.')[0], 'ASK')
         self.assertEqual(r('CC0-1.0', '', LONG)[0], 'ALLOWED')
         self.assertEqual(r('CC0-1.0', '', 'short')[0], 'ASK')
+        self.assertEqual(r('CC0-1.0', '', 'The whole Mishnah in one JSON file, very easy to use. ' * 6)[0], 'ASK')  # origin not told
         self.assertEqual(r('cc-by-nc-nd-4.0', '', LONG)[0], 'NOT_ALLOWED')
         self.assertEqual(r('MIT', '', LONG + '\nThe code is MIT. The texts are licensed under CC BY-SA 4.0.')[2], 'CC-BY-SA')
         self.assertEqual(r('CC-BY-4.0', '', LONG + 'Each text has its own license.')[0], 'ASK')

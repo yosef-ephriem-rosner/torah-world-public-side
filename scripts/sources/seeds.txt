@@ -10,6 +10,11 @@ hub https://library-guides.ucl.ac.uk/hebrew-jewish-studies/books
 hub https://guides.lib.umich.edu/NE/hebrew
 hub https://www.jmberlin.de/en/node/7499
 hub https://sammlungen.ub.uni-frankfurt.de/judaica
+hub https://en.wikipedia.org/wiki/Open_Source_Judaism
+hub https://en.wikipedia.org/wiki/List_of_digital_library_projects
+hub https://en.wikipedia.org/wiki/Hebrew_manuscripts
+hub https://huji-il.libguides.com/open-access-resources_eng
+hub https://guides.lib.uconn.edu/judaicstudies/digitizedmss
 hub https://opensiddur.org/help/recommended-links
 hub https://www.toratemetfreeware.com/
 hub https://benyehuda.org/
@@ -23,10 +28,10 @@ oai https://www.e-manuscripta.ch/oai/ *
 oai https://digital.ub.uni-potsdam.de/oai/ *
 oai https://quod.lib.umich.edu/cgi/o/oai/oai *
 site https://sammlungen.ub.uni-frankfurt.de/freimann # Frankfurt: Freimann collection (Hebraica/Judaica prints)
-site https://sammlungen.ub.uni-frankfurt.de/hebrinc # Frankfurt: Hebrew incunabula
+site https://sammlungen.ub.uni-frankfurt.de/jd # Frankfurt: Yiddish prints
 site https://www.digitale-sammlungen.de/en/hebrew-manuscripts # Bavarian State Library: Hebrew manuscripts
 site https://openn.library.upenn.edu/ # OPenn (Penn, Cairo Genizah, Katz Center manuscripts)
-site https://digital.bodleian.ox.ac.uk/ # Digital Bodleian (Hebrew manuscripts)
+site https://digital.bodleian.ox.ac.uk/terms/ # Digital Bodleian (Hebrew manuscripts)
 site https://digi.vatlib.it/ # Vatican Library (Hebrew manuscripts)
 site https://cudl.lib.cam.ac.uk/collections/genizah # Cambridge Genizah
 site https://digitalcollections.jtsa.edu/ # JTS digital collections
@@ -44,7 +49,7 @@ site https://dicta.org.il/ # Dicta
 site https://www.toratemetfreeware.com/ # Torat Emet
 site https://www.daat.ac.il/ # Daat
 site https://www.yiddishbookcenter.org/ # Yiddish Book Center digital library
-site https://www.gutenberg.org/ebooks/subject/2289 # Project Gutenberg
+site https://www.gutenberg.org/policy/license.html # Project Gutenberg
 site https://www.genizah.org/ # Friedberg Genizah
 site https://kabbalahmedia.info/ # Kabbalah Media
 site https://www.hamichlol.org.il/ # Hamichlol
