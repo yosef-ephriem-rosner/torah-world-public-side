@@ -153,4 +153,4 @@ The strict version has no links to outside sites at all.
 
 ## Lean
 
-460 of 1262 books.
+476 of 1637 books.
