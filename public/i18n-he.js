@@ -101,5 +101,8 @@
   // QA additions: strings that stayed English in the Hebrew UI
   Object.assign(E, { 'Handwriting to text': 'כתב יד לטקסט', 'Request a sefer': 'בקשת ספר', 'Listen, read transcripts, search them': 'האזינו, קראו תמלולים וחפשו בהם', 'Torah sites & links': 'קישורים לאתרי תורה', 'YUTorah, OU, Chabad, Kol Halashon and more': 'YUTorah, OU, חב״ד, קול הלשון ועוד' });
   P.push([/^Text & commentary \((\d+)\)$/, m => 'טקסט ומפרשים (' + m[1] + ')'], [/^Search:\s*$/, () => 'חיפוש:'], [/^Live layout · (.+) \(inner\) · (.+) \(outer\) — click any part for notes & the full commentary ·?$/, m => 'פריסה חיה · ' + m[1] + ' (פנימי) · ' + m[2] + ' (חיצוני) — לחצו על כל חלק להערות ולמפרשים המלאים ·'], [/^צורת הדף · (.+) \(inner\) · (.+) \(outer\) — click any part for notes & the full commentary ·?$/, m => 'צורת הדף · ' + m[1] + ' (פנימי) · ' + m[2] + ' (חיצוני) — לחצו על כל חלק להערות ולמפרשים המלאים ·']);
+  Object.assign(E, { 'Original page': 'הדף המקורי', 'Show the English translation': 'הצגת התרגום לאנגלית', 'Show a photo of the original printed page': 'הצגת צילום הדף המודפס המקורי', 'English version': 'גרסת התרגום', 'Holy names are abbreviated': 'השמות הקדושים מקוצרים', 'source': 'מקור', 'Fit': 'התאמה',
+    'Previous photo': 'הצילום הקודם', 'Next photo': 'הצילום הבא', 'Zoom in': 'הגדלה', 'Zoom out': 'הקטנה', 'Close original page': 'סגירת הדף המקורי', 'Original page, scroll to move': 'הדף המקורי, גללו כדי לזוז', 'The photo could not be loaded.': 'לא ניתן לטעון את הצילום.',
+    'Photo of the original print: holy names appear in full. Treat printouts with care.': 'צילום הדפוס המקורי: השמות הקדושים מופיעים במלואם. יש לנהוג בכבוד בדפים מודפסים.' });
   window.HE = { E, P, ABOUT, TEXTS, FOOT, FOOTLINKS };
 })();

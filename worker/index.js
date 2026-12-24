@@ -101,6 +101,7 @@ async function getKindDoc(env, work, kind, sec) {
   if (kind === 'clauses') { const o = await env.R2.get('clauses/' + work.replace('-', '/') + '/' + sec + '.json'); return o ? await o.json() : null; }
   const o = await env.R2.get(kind + '/' + work + '/' + sec + '.json'); return o ? await o.json() : null;
 }
+const IMG_KEY = /^img\/[a-z]{3,14}-[a-z0-9-]{1,120}\/[0-9A-Za-z._-]{1,40}\.webp$/;
 const routes = [];
 const R = (m, p, f) => routes.push([m, new RegExp('^' + p.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), f]);
 
@@ -188,6 +189,20 @@ R('GET', '/api/links', async ({ url, env }) => {
   const [a, b] = await Promise.all([getKindDoc(env, work, 'links', sec), getKindDoc(env, work, 'linksin', sec)]);
   const out = { links: a ? a.links : [], incoming: b ? b.links : [] };
   return json(out, 200, { 'cache-control': 'public, max-age=300' });
+});
+// English translation versions + photos of the original printed page for one section (both optional; written by scripts/import_en.py and scripts/scans/)
+const SCANS_CACHE = new Map(); // work -> { at, doc }, per isolate, 10 min
+R('GET', '/api/extras', async ({ url, env }) => {
+  const work = url.searchParams.get('work'), sec = url.searchParams.get('sec');
+  if (!WORKS[work] || !sec || !/^[0-9A-Za-z.:_-]{1,30}$/.test(sec)) return err('bad ref');
+  const scans = async () => {
+    const c = SCANS_CACHE.get(work); if (c && Date.now() - c.at < 600000) return c.doc;
+    const o = await r2get(env, 'scans/' + work + '.json'), doc = o ? await o.json() : null;
+    if (SCANS_CACHE.size > 40) SCANS_CACHE.clear(); SCANS_CACHE.set(work, { at: Date.now(), doc }); return doc;
+  };
+  const [e, sc] = await Promise.all([r2get(env, 'en/' + work + '/' + sec + '.json').then(o => o ? o.json() : null).catch(() => null), scans().catch(() => null)]);
+  const pages = ((sc && sc.pages && sc.pages[sec]) || []).filter(p => IMG_KEY.test(p.img || ''));
+  return json({ en: (e && e.versions) || [], scans: pages, sources: pages.length ? sc.sources || [] : [] }, 200, { 'cache-control': 'public, max-age=300' });
 });
 R('GET', '/api/layouts', async ({ url, env }) => {
   const work = url.searchParams.get('work'); if (!WORKS[work]) return err('bad book');
@@ -501,6 +516,12 @@ async function limited(req, env, path, u) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith('/img/')) { // page photos, our own copies in R2
+      const key = url.pathname.slice(1); if (!IMG_KEY.test(key) || (req.method !== 'GET' && req.method !== 'HEAD')) return new Response('not found', { status: 404 });
+      const o = await env.R2.get(key, { onlyIf: req.headers }); if (!o) return new Response('not found', { status: 404 });
+      const hd = { 'content-type': 'image/webp', 'cache-control': 'public, max-age=2592000', etag: o.httpEtag, 'x-content-type-options': 'nosniff' };
+      return o.body ? new Response(req.method === 'HEAD' ? null : o.body, { headers: hd }) : new Response(null, { status: 304, headers: hd });
+    }
     if (!url.pathname.startsWith('/api/')) {
       const a = ASSETS[url.pathname] || ASSETS['/index.html'];
       const font = url.pathname.startsWith('/fonts/');

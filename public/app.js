@@ -438,7 +438,7 @@ let alq = 0; new MutationObserver(() => { if (!alq) alq = requestAnimationFrame(
 // keyboard: / = search, arrows = next/previous section, Esc = close dialog or side sheet
 document.addEventListener('keydown', e => {
   const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
-  if (e.key === 'Escape') { if (!$('#modal').hidden) { closeModal(); return; } if (S && S.sel && innerWidth <= 900) { selectSeg(null); return; } }
+  if (e.key === 'Escape') { if (!$('#modal').hidden) { closeModal(); return; } if (S && S.sel && TWX.sheet()) { selectSeg(null); return; } }
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === '/') { e.preventDefault(); $('#sq').focus(); return; }
   if (S && S.W && /^#\/read\//.test(location.hash) && $('#next')) {
@@ -533,6 +533,8 @@ async function readPage(work, sec, sel) {
       <button class="ghost icon" id="bm" aria-label="Bookmark this page" aria-pressed="${isBookmarked(work, sec)}" title="Bookmark">${ico('star', isBookmarked(work, sec) ? 'fill' : '')}</button>
       <button class="ghost only-sheet" id="opensb" aria-label="Open commentary and notes panel">☰ Panel</button>
       <button class="ghost" id="tzbtn" aria-label="מפרשים – choose mefarshim to show" title="Choose mefarshim">מפרשים</button>
+      <button class="ghost xbtn" id="enbtn" aria-pressed="false" title="Show the English translation" hidden>English</button>
+      <button class="ghost xbtn" id="scbtn" aria-pressed="false" title="Show a photo of the original printed page" hidden>Original page</button>
       <details class="view" id="viewmenu"><summary>⚙ View</summary><div class="viewpanel">
         ${type !== 'daf' && tzAvail().length ? `<h4>Layout</h4><select id="tview" aria-label="Page layout"><option value="page" ${tzOn() ? 'selected' : ''}>צורת הדף · Vilna-style page with mefarshim</option><option value="simple" ${tzOn() ? '' : 'selected'}>Simple text</option></select>` : ''}
         ${type === 'daf' ? `<h4>Layout</h4><select id="dview" aria-label="Page layout"><option value="page" ${dafView() === 'page' ? 'selected' : ''}>צורת הדף · Printed page (fixed)</option><option value="live" ${dafView() === 'live' ? 'selected' : ''}>Adaptive layout (fits window)</option><option value="simple" ${dafView() === 'simple' ? 'selected' : ''}>Simple text (best on phones)</option></select>` : ''}
@@ -541,7 +543,7 @@ async function readPage(work, sec, sel) {
         <div class="sizer"><span class="mut" style="font-size:13px;flex:1">Commentary size</span><button class="ghost sm" id="cdown" aria-label="Smaller commentary text">A−</button><button class="ghost sm" id="cup" aria-label="Larger commentary text">A+</button></div>
         <h4>Show</h4>${chk('lmk', 'Markers (◆ commentary, ★ notes)', pref.get('mk', true))}${chk('lhl', 'Highlights of notes', pref.get('hl', true))}${chk('lsb', 'Side panel', pref.get('sb', true))}
       </div></details></div>
-    <div class="reader${type === 'daf' ? ' isdaf' : ''}" id="rd"><div><div class="card" id="text"></div><div class="bottompager"><button class="ghost" id="prev2" ${i ? '' : 'disabled'}>◀ ${W.label(W.secs[i - 1] || sec)}</button><button class="ghost" id="next2" ${i < W.secs.length - 1 ? '' : 'disabled'}>${W.label(W.secs[i + 1] || sec)} ▶</button></div></div>
+    <div class="reader${type === 'daf' ? ' isdaf' : ''}" id="rd"><div id="rmain"><div class="xsplit"><section class="card" id="scanpane" aria-label="Original page" hidden></section><div class="xtext"><div class="card" id="text"></div><section class="card" id="enpane" aria-label="English" hidden></section></div></div><div class="bottompager"><button class="ghost" id="prev2" ${i ? '' : 'disabled'}>◀ ${W.label(W.secs[i - 1] || sec)}</button><button class="ghost" id="next2" ${i < W.secs.length - 1 ? '' : 'disabled'}>${W.label(W.secs[i + 1] || sec)} ▶</button></div></div>
       <aside class="card" id="side" aria-label="Commentary, links and notes"></aside></div><div class="backdrop" id="bd" hidden></div>`;
   const go = k => { if (W.secs[k] != null) location.hash = `#/read/${work}/${W.secs[k]}`; };
   $('#prev').onclick = $('#prev2').onclick = () => go(i - 1); $('#next').onclick = $('#next2').onclick = () => go(i + 1);
@@ -569,9 +571,10 @@ async function readPage(work, sec, sel) {
   applyView();
   await renderText();
   if (my !== navId) return;
+  TWX.load(work, sec);
   if (data.sources) {
     const s = data.sources, lic = x => `${esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
-    $('#text').parentElement.insertAdjacentHTML('beforeend', `<details class="card src" style="font-size:12px"><summary>Sources &amp; licenses</summary><div><b>Text:</b> ${esc(s.text.version)} — ${lic(s.text)}</div>${s.commentary.slice().sort((a, b) => whoSort(a.who, b.who)).map(c => `<div><b>${esc(c.who)}:</b> ${esc(c.version)} — ${lic(c)}</div>`).join('')}${(s.others || []).length ? `<div style="margin-top:6px"><b>${lang === 'he' ? 'מהדורות נוספות להשוואה' : 'Other versions to compare'}:</b> ${s.others.map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' · ')}</div>` : ''}<div class="mut" style="margin-top:6px">Texts come from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a> and keep their own licenses. Non-commercial use; attribution required.</div></details>`);
+    $('#rmain').insertAdjacentHTML('beforeend', `<details class="card src" style="font-size:12px"><summary>Sources &amp; licenses</summary><div><b>Text:</b> ${esc(s.text.version)} — ${lic(s.text)}</div>${s.commentary.slice().sort((a, b) => whoSort(a.who, b.who)).map(c => `<div><b>${esc(c.who)}:</b> ${esc(c.version)} — ${lic(c)}</div>`).join('')}${(s.others || []).length ? `<div style="margin-top:6px"><b>${lang === 'he' ? 'מהדורות נוספות להשוואה' : 'Other versions to compare'}:</b> ${s.others.map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' · ')}</div>` : ''}<div class="mut" style="margin-top:6px">Texts come from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a> and keep their own licenses. Non-commercial use; attribution required.</div></details>`);
   }
   await loadSectionNotes();
   if (my !== navId) return;
@@ -660,6 +663,7 @@ async function renderText() {
   const full = S.data.segments, big = S.W.type !== 'daf' && full.length > 250;
   if (big) { S.vis = S.vis || 120; S.data.segments = full.slice(0, S.vis); }
   try { await renderTextInner(box); } finally { S.data.segments = full; }
+  TWX.afterText();
   if (big && S.vis < full.length) {
     const more = h(`<div class="morebar"><button class="ghost" id="showmore">Show the next 120 of ${full.length - S.vis} remaining sections ▾</button></div>`);
     box.append(more); $('#showmore', more).onclick = () => { S.vis += 120; renderText().then(paintHighlights); };
@@ -777,8 +781,8 @@ function selectSeg(idx, tab, who, cl) {
   $$('.sg').forEach(r => r.classList.toggle('sel', +r.dataset.idx === idx));
   if (idx) { const r = $(`.sg[data-idx="${idx}"]`); if (r && !tab) r.scrollIntoView({ block: 'nearest' }); }
   history.replaceState(null, '', `#/read/${S.work}/${S.sec}${idx ? '/' + idx : ''}`);
-  renderSide();
-  if (innerWidth <= 900 && $('#side')) { $('#side').classList.toggle('open', !!idx); const bd = $('#bd'); if (bd) bd.hidden = !idx; }
+  renderSide(); TWX.mark(idx);
+  if (TWX.sheet() && $('#side')) { $('#side').classList.toggle('open', !!idx); const bd = $('#bd'); if (bd) bd.hidden = !idx; }
 }
 function linkCount(sel, xr) {
   const L = S.links || { links: [], incoming: [] }, noise = l => { const s = (l.to && l.to.sefaria) || (l.from && l.from.sefaria) || ''; return /Dictionary|Jastrow|Footnotes to the English|Lexicon|Klein Dictionary/i.test(s); }, okc = l => (l.confidence ?? 1) >= 0.6 && !noise(l);
