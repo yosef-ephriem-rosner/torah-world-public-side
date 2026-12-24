@@ -371,6 +371,9 @@ const idfOf = (N, n) => Math.log(1 + (N - n + 0.5) / (n + 0.5));
 // ================= main =================
 const CANON = { tanakh: 1.25, mishnah: 1.2, bavli: 1.15, yerushalmi: 1.05, midrash: 1.05, halakhah: 1.03, liturgy: 0.85 };
 const MAX_SECS = 24, SCAN_FULL = 6000, SLICES = 16, SLICE_CAP = 200;
+// words that the prints use for one another (censorship and shorthand); searched together as equals. Letters are in the index form (final letters folded)
+const SAME = [['עכומ', 'גוי', 'נכרי', 'כותי'], ['עכומ', 'גוימ', 'נכרימ', 'כותימ'], ['הקבה', 'קבה'], ['אעפ', 'אפעלפי'], ['קש', 'קריאתשמע'], ['יוכ', 'יוהכ'], ['בהמ', 'ברכתהמזונ'], ['חוצלארצ', 'חול'], ['חבירו', 'חברו']];
+const sameWords = w => { const o = new Set(); for (const g of SAME) if (g.includes(w)) g.forEach(x => o.add(x)); const p = /^([בלהומכש])(.{3,})$/.exec(w); if (!o.size && p) for (const g of SAME) if (g.includes(p[2])) g.forEach(x => o.add(p[1] + x)); o.delete(w); return [...o].slice(0, 6); };
 export async function searchText(env, url) {
   const t0 = Date.now(), P = url.searchParams;
   const m = await manifest(env); if (!m) return null;
@@ -397,7 +400,7 @@ export async function searchText(env, url) {
   const translit = [];
   for (const u of parsed.units) for (const s of u.slots) {
     if (s.lat) { const hs = await translitTerms(env, m, s.lat, layers); s.alts = new Map(hs.map(h => [h.t, 0])); s.tr = s.lat; if (hs.length) translit.push(disp(hs[0].t)); }
-    else { s.alts = new Map([[s.w, 0]]); if (s.w.length < 2 || s.w.length > 24) s.noIdx = true; }
+    else { s.alts = new Map([[s.w, 0]]); if (!u.ph && fuzzyOn) for (const x of sameWords(s.w)) s.alts.set(x, 0); if (s.w.length < 2 || s.w.length > 24) s.noIdx = true; }
   }
   const spec = { units: parsed.units, excl: new Set(parsed.excl), near: parsed.near, pref };
   const out = { text: [], more: false, next: '' };
@@ -452,6 +455,20 @@ export async function searchText(env, url) {
         if (all.length >= limit) break;
       }
       if (all.length) { relaxed = true; all.sort((a, b) => b.score - a.score); res = { hits: all.slice(0, limit), more: false, next: '', cand: res.cand }; }
+    }
+  }
+  // 4. question of 3-7 words with a thin result page: also look for paragraphs that hold all words but one, and rank everything together by closeness.
+  //    (all words somewhere in one long paragraph is often a worse answer than most of them side by side)
+  if (fuzzyOn && !relaxed && !ctx.after && res.hits.length < limit && !parsed.near) {
+    const singles = spec.units.map((u, i) => i).filter(i => !spec.units[i].ph && !spec.units[i].slots[0].noIdx);
+    if (singles.length >= 3 && spec.units.length <= 7) {
+      const hk = h => h.work + '|' + h.sec + '|' + h.idx + '|' + h.kind + '|' + (h.who || ''), seen = new Set(res.hits.map(hk)), all = [];
+      const order = singles.slice().sort((a, b) => spec.units[a].slots[0].df - spec.units[b].slots[0].df).slice(0, 2);   // leave out one of the rarest words: they are what makes the page thin
+      for (const ui of order) {
+        const miss = spec.units[ui].slots[0], r3 = await runSpec(ctx, { ...spec, units: spec.units.filter((_, i) => i !== ui) }), mw = miss.w || [...miss.alts.keys()][0];
+        for (const h of r3.hits) if (!seen.has(hk(h))) { seen.add(hk(h)); all.push({ ...h, relaxed: true, missing: mw, score: Math.round(h.score * 45) / 100 }); }
+      }
+      if (all.length) res = { ...res, hits: res.hits.concat(all).sort((a, b) => b.score - a.score).slice(0, limit) };
     }
   }
   if (parsed.latin.length) { const hq = unitsToQuery(spec, parsed, new Map(), new Set()); if (hq) suggest.unshift({ q: hq, why: 'transliteration' }); if (hq) translit.splice(0, translit.length, hq); }

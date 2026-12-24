@@ -958,6 +958,17 @@ async function noteModal(a) {
   };
 }
 // ---------- search
+// the subject the question is about (343 hand-made topics, matched by words and by meaning), shown above the paragraphs
+async function topicInSearch(q) {
+  if (PROFILE.lean || q.trim().split(/\s+/).length > 14) return;
+  try {
+    const j = await api('/topics?q=' + encodeURIComponent(q)), T = (j.topics || []).filter(t => t.score >= (t.how === 'words' ? 0.8 : 0.66)).slice(0, 3); if (!T.length || !$('#so-r') || $('#sq').value.trim() !== q.trim()) return;
+    const d = await api('/topics/' + encodeURIComponent(T[0].id)).catch(() => null), refs = [];
+    for (const arr of Object.values((d && d.passages) || {})) for (const x of (Array.isArray(arr) ? arr : arr.items || [])) if (x.w && WORKS[x.w] && !WORKS[x.w].hid) refs.push(x);
+    const he = lang === 'he', nm = t => he ? t.he : `${t.en} · ${t.he}`;
+    $('#so-r').insertAdjacentHTML('beforebegin', `<div class="card tpin"><span class="mut">${he ? 'נושא' : 'Topic'}</span> <a class="tpin1" href="#/topics/${esc(T[0].id)}">${esc(nm(T[0]))}</a>${T[0].d && !he ? `<div class="mut">${esc(T[0].d)}</div>` : ''}${refs.length ? `<div class="chips">${refs.slice(0, 8).map(x => `<a class="chip he" href="#/read/${esc(x.w)}/${esc(x.s)}${x.i ? '/' + (+x.i) : ''}">${esc(secLabel(x.w, x.s))}</a>`).join('')}</div>` : ''}${T.length > 1 ? `<div class="mut" style="margin-top:6px">${he ? 'אולי גם' : 'Also'}: ${T.slice(1).map(t => `<a href="#/topics/${esc(t.id)}">${esc(nm(t))}</a>`).join(' · ')}</div>` : ''}</div>`);
+  } catch { /* results stand without it */ }
+}
 async function searchPage(q) {
   const o = window._so || (window._so = { layer: 'all', pref: false, phrase: false, cat: '', book: '', who: '', sort: 'relevance' });
   const bookOpts = LIB().map(([id]) => `<option value="${esc(id)}">${esc(WORKS[id].he || id)}</option>`).join('');
@@ -986,6 +997,7 @@ async function searchPage(q) {
     $('#so-g').onclick = () => { o.layer = $('#so-l').value; o.cat = $('#so-c').value; o.book = $('#so-b').value; o.who = $('#so-w').value.trim(); o.sort = $('#so-s').value; o.pref = $('#so-p').checked; o.phrase = $('#so-x').checked; searchPage(q); };
     const mb = $('#so-m'); let nxt = r.next;
     if (mb) mb.onclick = async () => { mb.disabled = true; try { const r2 = await run(nxt); $('#so-r').insertAdjacentHTML('beforeend', r2.text.map(card).join('')); nxt = r2.next; if (!r2.more) mb.remove(); else mb.disabled = false; } catch (e) { toast(e.message); mb.disabled = false; } };
+    topicInSearch(q);
     if (window.shiurimInSearch) shiurimInSearch(q, app);
   } catch (e) { app.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
 }

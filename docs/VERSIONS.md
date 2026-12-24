@@ -3,8 +3,8 @@
 DRAFT made by software. Not a ruling: the owner and the rav he asks decide. Change it in `public/versions.js`, then run `node scripts/version_report.mjs <catalog.json>`.
 
 * **General** (כללי): leaves out nothing
-* **Haredi** (חרדי): leaves out steinsaltz, modern, academic, outside, weblinks
-* **Haredi · strict** (חרדי · מחמיר): leaves out steinsaltz, modern, academic, outside, weblinks, kook, ashlag, alllinks
+* **Haredi** (חרדי): leaves out steinsaltz, disputed, nontorah, weblinks
+* **Haredi · strict** (חרדי · מחמיר): leaves out steinsaltz, disputed, nontorah, weblinks, newkabbalah, alllinks
 
 ## steinsaltz (4 books)
 
@@ -15,15 +15,22 @@ Mefarshim inside other books: Steinsaltz, Steinsaltz Introductions
 * מחזור קורן לראש השנה; אשכנז · The Koren Rosh HaShana Mahzor; Ashkenaz
 * מחזור קורן ליום הכיפורים; אשכנז · The Koren Yom Kippur Mahzor; Ashkenaz
 
-## modern (69 books)
+## disputed (85 books)
 
+Mefarshim inside other books: Ein Ayah, Shadal, Reggio
+
+* עין אי"ה · Ein Ayah
 * אֲהֵבוּךָ עַד מָוֶת · Ahevukha Ad Mavet
+* אם למקרא · Em LaMikra
+* אוהב גר · Ohev Ger
+* ביאור יש"ר על התורה · Reggio on Torah
 * איש כלבבו; שמואל · Ish Kilvavo; on Samuel
 * שיג ושיח; מהדורה עברית · Covenant and Conversation; Hebrew Edition
 * אני מאמין; קריאה שבועית בפרשת השבוע · I Believe; A Weekly Reading of the Jewish Bible
 * רעיונות משני חיים; קריאות חדשות בפרשת השבוע · Judaism's Life Changing Ideas; A Weekly Reading of the Jewish Bible
 * שיעורים במנהיגות; מהדורה עברית · Lessons in Leadership; Hebrew Edition
 * קראתי בכל לב · Karati Bekhol Lev
+* שבת הארץ · Shabbat HaAretz
 * חיים היא; הלכה ונשים בצומתי חיים · She Is Life; Halakha and Women at Life's Crossroads
 * פניני הלכה, ברכות · Peninei Halakhah, Berakhot
 * פניני הלכה, ימים נוראים · Peninei Halakhah, Days of Awe
@@ -44,8 +51,10 @@ Mefarshim inside other books: Steinsaltz, Steinsaltz Introductions
 * פניני הלכה, העם והארץ · Peninei Halakhah, The Nation and the Land
 * פניני הלכה, תפילת נשים · Peninei Halakhah, Women's Prayer
 * פניני הלכה, זמנים · Peninei Halakhah, Zemanim
-* תלמוד מהו? · What is the Talmud
+* דרשוני כרך א · Dirshuni I
+* דרשוני כרך ב · Dirshuni II
 * קול דודי דופק · Kol Dodi Dofek
+* מורה נבוכי הזמן · Moreh Nevukhei HaZeman
 * פניך אבקש · Panekha Avakesh
 * לחגוג את החיים; למצוא את האושר במקומות מפתיעים · Celebrating Life; Finding Happiness in Unexpected Places
 * מועדים לשיחה; קריאות חדשות בחגי ישראל · Ceremony and Celebration; Introduction to the Holidays
@@ -65,7 +74,15 @@ Mefarshim inside other books: Steinsaltz, Steinsaltz Introductions
 * הצדק הסוציאלי והצדק המשפטי והמוסרי שלנו · Justice in the Jewish State according to the Torah
 * לנבוכי התקופה · LeNevukhei HaTekufah
 * דרשות אל עמי · Sermons Unto My People
+* מאמר הדור · Ma'amar Hador
+* מדבר שור · Midbar Shur
+* מידות הראי"ה · Middot HaRa'ayah
+* מוסר אביך · Musar Avikha
+* אורות · Orot
+* אורות הקודש · Orot HaKodesh
+* אורות התורה · Orot HaTorah
 * ספר יסודי התורה · Sefer Yesodei HaTorah
+* דברי שלום ואמת · Words of Peace and Truth
 * זכור ושמור · Zakhor VeShamor
 * אדם מן האדמה · Adam Min HaAdamah
 * על כפות המנעול; דרשות לימי התשובה וליום הכיפורים · Al Kapot HaMan'ul; Homilies for the Days of Awe
@@ -86,27 +103,14 @@ Mefarshim inside other books: Steinsaltz, Steinsaltz Introductions
 * משפטי עוזיאל · Mishpetei Uziel
 * נשמת הבית · Nishmat HaBayit
 * שו"ת בני בנים · Responsa Benei Banim
+* עין איה · Ein Ayah
 
-## academic (13 books)
+## nontorah (18 books)
 
-Mefarshim inside other books: Shadal, Reggio, Cassuto, JPS 1985 Footnotes
+Mefarshim inside other books: Cassuto, JPS 1985 Footnotes
 
-* תפסיר רס"ג · Tafsir Rasag
-* אם למקרא · Em LaMikra
-* אוהב גר · Ohev Ger
-* ביאור יש"ר על התורה · Reggio on Torah
-* דרשוני כרך א · Dirshuni I
-* דרשוני כרך ב · Dirshuni II
-* מורה נבוכי הזמן · Moreh Nevukhei HaZeman
-* דברי שלום ואמת · Words of Peace and Truth
+* תלמוד מהו? · What is the Talmud
 * לפשוטו של מדרש · Learning to Read Midrash
-* ספרי זוטא; מדרשה של לוד · Sifrei Zuta; Midrashah shel Lod
-* מדרש תנאים על ספר דברים · Midrash Tannaim on Deuteronomy
-* רות רבה (לרנר) · Ruth Rabbah (Lerner)
-* תשובות הגאונים (הרכבי) · Teshuvot HaGeonim (Harkavy)
-
-## outside (16 books)
-
 * בן סירא · Ben Sira
 * ספר היובלים · Book of Jubilees
 * ספר יהודית · Book of Judith
@@ -124,22 +128,7 @@ Mefarshim inside other books: Shadal, Reggio, Cassuto, JPS 1985 Footnotes
 * קדמוניות היהודים · The Antiquities of the Jews
 * מלחמת היהודים · The War of the Jews
 
-## kook (10 books)
-
-Mefarshim inside other books: Ein Ayah
-
-* עין אי"ה · Ein Ayah
-* שבת הארץ · Shabbat HaAretz
-* מאמר הדור · Ma'amar Hador
-* מדבר שור · Midbar Shur
-* מידות הראי"ה · Middot HaRa'ayah
-* מוסר אביך · Musar Avikha
-* אורות · Orot
-* אורות הקודש · Orot HaKodesh
-* אורות התורה · Orot HaTorah
-* עין איה · Ein Ayah
-
-## ashlag (3 books)
+## newkabbalah (3 books)
 
 * השפעה; הלימוד המרכזי של הקבלה · Giving; The Essential Teaching of the Kabbalah
 * אור פנימי על תלמוד עשר הספירות · Ohr Penimi on Talmud Eser HaSefirot
