@@ -13,7 +13,7 @@ REL = [(re.compile(p, re.I), w) for p, w in [
     (r'\bhebrew\b|\bjewish\b|jüdisch|jud[aä]i|עברית', 1)]]
 DATA = re.compile(r'texts?\b|corpus|corpora|dataset|\bdata\b|export|database|\bjson\b|\bxml\b|\btei\b|editions?|translation|transcri|digital|library|books?|seforim|sefarim|manuscript|ocr|parquet|טקסט|מאגר|ספר', re.I)
 HOLD = re.compile(r'digiti[sz]ed|digital (?:library|collections?|books?)|scans?|full.?text|download|manuscripts?|e-?books?|digitalisat|repository|archive|להורדה|מאגר|ספרי', re.I)
-SKIP = re.compile(r'(?:^|\.)(?:google|facebook|youtube|youtu|twitter|x|instagram|linkedin|amazon|tiktok|whatsapp|t|apple|microsoft|paypal|pinterest|vimeo|flickr|eventbrite|springshare|libguides|libapps|libanswers|worldcat|oclc|jstor|proquest|ebscohost|ebsco|exlibrisgroup|adobe|w3|wordpress|wixsite|creativecommons|schema|gstatic|doi|orcid|bit|mailchi|constantcontact|cloudflare|wikipedia|wikimedia|wikidata|rightsstatements|gravatar|jquery|brill|oxfordreference|degruyter|cambridge)\.[a-z.]{2,}$')
+SKIP = re.compile(r'(?:^|\.)(?:google|archive|mozilla|forward|github|sefaria|varady|blogspot|substack|academia|zeno|facebook|youtube|youtu|twitter|x|instagram|linkedin|amazon|tiktok|whatsapp|t|apple|microsoft|paypal|pinterest|vimeo|flickr|eventbrite|springshare|libguides|libapps|libanswers|worldcat|oclc|jstor|proquest|ebscohost|ebsco|exlibrisgroup|adobe|w3|wordpress|wixsite|creativecommons|schema|gstatic|doi|orcid|bit|mailchi|constantcontact|cloudflare|wikipedia|wikimedia|wikidata|rightsstatements|gravatar|jquery|brill|oxfordreference|degruyter|cambridge)\.[a-z.]{2,}$')
 KNOWN = re.compile(r'archive\.org|sefaria\.org|github\.com/sefaria/|wikisource\.org|tanach\.us|mechon-mamre|hebrewbooks|dicta\.org\.il|opensiddur|benyehuda|toratemetfreeware|nli\.org\.il|hathitrust|mehdie/sefaria|yutorah|chabad\.org|alldaf|aish\.com|thetorah\.com|torahanytime|kolhalashon|torah\.org$|gutenberg\.org|openiti|genizah\.org', re.I)
 # Research data about texts (graphs, embeddings, bibliographies) is not a sefer: ranked far below.
 STUDY = re.compile(r'embedding|benchmark|leaderboard|knowledge graph|\bRDF\b|statistic|occurrences|gematri|bibliograph|spectral|inventory|system prompt|\bLLM|language models?|tokeni[sz]ed|\baudio\b|speech|survey|linker|supplementary|(?:accompanying|supporting) (?:the |this )?(?:article|chapter|paper)|data set accompanying|museum|codes?\b.{0,20}torah|torah codes|calendar|zmanim|\bapp\b|plugin|extension|\bbot\b|\bAPI\b|\bMCP\b|website|frontend|\bclient\b', re.I)
@@ -189,7 +189,8 @@ def sites(seed_sites, hubs, cap):
         if not h or SKIP.search(h) or re.search(r'proxy|\blogin|ezp|\bjobs?\b|donate', u): return
         s = rel(a + ' ' + urllib.parse.unquote(u)) + (2 if HOLD.search(a) else 0) + (2 if lvl == 0 else 0)
         o = cand.get(h)
-        if s >= 2 and (not o or s > o[0]): cand[h] = (s, notrack(u), a, lvl)
+        if s >= 2 and (not o or s > o[0]): cand[h] = (s, notrack(u), cand_name(a), lvl)
+    cand_name = lambda a: re.sub(r'\s*This link opens in a new window.*', '', a)
     own = {net.host(u).removeprefix('www.') for u, _ in seed_sites}
     def hub(u):
         try: fu, _, h = net.get(u); return [(l, a) for l, a in net.links(h, fu) if net.host(l) != net.host(fu)]
@@ -200,6 +201,7 @@ def sites(seed_sites, hubs, cap):
     more = []
     def one(u, name, lvl):
         d = C.check_site(u, max_pages=6 if lvl == 0 else 5); sc = rel(d['text'][:30000]); holds = bool(HOLD.search(d['text'][:30000]))
+        name = re.sub(r'\s*This link opens in.*', '', name)
         r = put(rec('site:' + re.sub(r'^https?://(www\.)?|\?.*$', '', u).rstrip('/'), u, name or d['title'], d['title'], kind='website', format='web pages / scans', import_method='needs its own importer', rel=sc), d)
         if lvl and not d['pages'] and rel(name) < 2: return None
         if lvl and d['pages'] and (sc < 3 or not holds): return None

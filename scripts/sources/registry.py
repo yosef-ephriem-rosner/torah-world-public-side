@@ -7,7 +7,8 @@ TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat(); V = ('A
 def load(): return {r['id']: r for r in json.load(open(J, encoding='utf-8'))} if os.path.exists(J) else {}
 def verdict(r): return (r.get('manual') or {}).get('verdict') or r['verdict']
 def score(r):
-    n = r.get('size_open') or r.get('size') or 0; import math
+    m = r.get('manual') or {}; n = m.get('size') or r.get('size_open') or r.get('size') or 0; import math
+    if m.get('not_seforim'): return 1.0
     return round({'ALLOWED': 50, 'ASK': 20, 'NOT_ALLOWED': 0}[verdict(r)] + min(30, 8 * math.log10(n + 1)) + (0 if r.get('already_known') else 10) + min(10, r.get('rel', 4)) - (35 if r.get('research_data') else 0) - (0 if (r.get('manual') or {}).get('verdict') != 'ALLOWED' else -15), 1)
 def merge(reg, recs):
     new = 0
@@ -35,11 +36,11 @@ def save(reg):
         g = [r for r in rs if verdict(r) == v]; L += [f'## {v} ({len(g)})', '', '| Score | Source | Holds | Size | License | Checked by | Reason | Evidence |', '|---|---|---|---|---|---|---|---|']
         for r in g:
             m = r['manual'] or {}; q = m.get('quote') or r.get('quote')
-            L.append(f"| {r['score']} | [{c(r['name'], 70)}]({r['url'].replace(' ', '%20').replace(')', '%29')}){'' if r.get('already_known') else ' (new)'} | {c(r.get('holds'), 130)} | {r.get('size_open') or r.get('size') or c(r.get('size_note'))} | {c(m.get('license') or r.get('license'))} | {'hand' if m else 'auto'} | {c(m.get('reason') or r.get('reason'), 160)} | {chr(34) + c(q, 200) + chr(34) if q else ''} [link]({(m.get('evidence_url') or r.get('evidence_url') or r['url']).replace(' ', '%20').replace(')', '%29').replace('|', '%7C')}) |")
+            L.append(f"| {r['score']} | [{c(r['name'], 70)}]({r['url'].replace(' ', '%20').replace(')', '%29')}){'' if r.get('already_known') else ' (new)'} | {c(r.get('holds'), 130)} | {m.get('size') or r.get('size_open') or r.get('size') or c(r.get('size_note'))} | {c(m.get('license') or r.get('license'))} | {'hand' if m else 'auto'} | {c(m.get('reason') or r.get('reason'), 160)} | {chr(34) + c(q, 200) + chr(34) if q else ''} [link]({(m.get('evidence_url') or r.get('evidence_url') or r['url']).replace(' ', '%20').replace(')', '%29').replace('|', '%7C')}) |")
         L.append('')
     open(os.path.join(D, 'REGISTRY.md'), 'w', encoding='utf-8').write('\n'.join(L))
-def set_manual(reg, id, v, reason, lic='', quote='', url=''):
-    assert v in V and id in reg, (v, id); reg[id]['manual'] = {'verdict': v, 'reason': reason, 'license': lic, 'quote': quote, 'evidence_url': url, 'date': TODAY}; reg[id].pop('manual_needs_review', None)
+def set_manual(reg, id, v, reason, lic='', quote='', url='', **more):
+    assert v in V and id in reg, (v, id); reg[id]['manual'] = {'verdict': v, 'reason': reason, 'license': lic, 'quote': quote, 'evidence_url': url, 'date': TODAY, **more}; reg[id].pop('manual_needs_review', None)
 if __name__ == '__main__':
     reg = load()
     if sys.argv[1:2] == ['set']: set_manual(reg, *sys.argv[2:])
