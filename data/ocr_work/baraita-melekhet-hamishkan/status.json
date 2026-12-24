@@ -1,0 +1,19 @@
+{
+ "pages": {
+  "16": {
+   "state": "final",
+   "cost_usd": 0.2617,
+   "tokens": 47532,
+   "readA_cost": 0.114,
+   "readB_cost": 0.1156,
+   "disputes": 1,
+   "words": 517,
+   "dispute_rate": 0.002,
+   "decide_cost": 0.0321,
+   "unsure": 1,
+   "quality": 0.966
+  }
+ },
+ "archive_id": "baraitadimelekhe00frie",
+ "book": "ברייתא דמלאכת המשכן (Vienna 1908)"
+}
