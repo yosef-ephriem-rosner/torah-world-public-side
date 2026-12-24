@@ -310,11 +310,10 @@
 "rival": 0.762
 },
 "24a": {
-"leaf": null,
+"leaf": 336,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 336
+"status": "eye"
 },
 "24b": {
 "leaf": 337,

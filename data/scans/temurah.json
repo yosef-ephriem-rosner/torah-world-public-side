@@ -96,9 +96,8 @@
 "leaf": 293,
 "score": 0.267,
 "margin": -0.147,
-"status": "unconfirmed",
-"rival": 0.117,
-"guess": 293
+"status": "eye",
+"rival": 0.117
 },
 "9a": {
 "leaf": 294,
@@ -300,9 +299,8 @@
 "leaf": 322,
 "score": 0.56,
 "margin": -0.1,
-"status": "unconfirmed",
-"rival": 0.31,
-"guess": 322
+"status": "eye",
+"rival": 0.31
 },
 "23b": {
 "leaf": 323,

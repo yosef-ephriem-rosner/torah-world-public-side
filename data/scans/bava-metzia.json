@@ -13,11 +13,10 @@
 "rival": 0.781
 },
 "2b": {
-"leaf": null,
+"leaf": 11,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 11
+"status": "eye"
 },
 "3a": {
 "leaf": 12,
@@ -153,11 +152,10 @@
 "rival": 0.721
 },
 "12b": {
-"leaf": null,
+"leaf": 31,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 31
+"status": "eye"
 },
 "13a": {
 "leaf": 32,
@@ -170,9 +168,8 @@
 "leaf": 33,
 "score": 0.459,
 "margin": -0.078,
-"status": "unconfirmed",
-"rival": 0.275,
-"guess": 33
+"status": "eye",
+"rival": 0.275
 },
 "14a": {
 "leaf": 34,
@@ -206,9 +203,8 @@
 "leaf": 38,
 "score": 0.296,
 "margin": -0.194,
-"status": "unconfirmed",
-"rival": 0.121,
-"guess": 38
+"status": "eye",
+"rival": 0.121
 },
 "16b": {
 "leaf": 39,
@@ -219,9 +215,8 @@
 "leaf": 40,
 "score": 0.323,
 "margin": -0.161,
-"status": "unconfirmed",
-"rival": 0.142,
-"guess": 40
+"status": "eye",
+"rival": 0.142
 },
 "17b": {
 "leaf": 41,
@@ -252,11 +247,10 @@
 "rival": 0.628
 },
 "19b": {
-"leaf": null,
+"leaf": 45,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 45
+"status": "eye"
 },
 "20a": {
 "leaf": 46,
@@ -266,11 +260,10 @@
 "rival": 0.674
 },
 "20b": {
-"leaf": null,
+"leaf": 47,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 47
+"status": "eye"
 },
 "21a": {
 "leaf": 48,
@@ -287,18 +280,16 @@
 "rival": 0.616
 },
 "22a": {
-"leaf": null,
+"leaf": 50,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 50
+"status": "eye"
 },
 "22b": {
-"leaf": null,
+"leaf": 51,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 51
+"status": "eye"
 },
 "23a": {
 "leaf": 52,
@@ -409,9 +400,8 @@
 "leaf": 67,
 "score": 0.213,
 "margin": -0.004,
-"status": "unconfirmed",
-"rival": 0.164,
-"guess": 67
+"status": "eye",
+"rival": 0.164
 },
 "31a": {
 "leaf": 68,
@@ -508,16 +498,14 @@
 "leaf": 81,
 "score": 0.331,
 "margin": -0.101,
-"status": "unconfirmed",
-"rival": 0.203,
-"guess": 81
+"status": "eye",
+"rival": 0.203
 },
 "38a": {
-"leaf": null,
+"leaf": 82,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 82
+"status": "eye"
 },
 "38b": {
 "leaf": 83,
@@ -561,9 +549,8 @@
 "leaf": 89,
 "score": 0.33,
 "margin": -0.137,
-"status": "unconfirmed",
-"rival": 0.17,
-"guess": 89
+"status": "eye",
+"rival": 0.17
 },
 "42a": {
 "leaf": 90,
@@ -590,9 +577,8 @@
 "leaf": 93,
 "score": 0.346,
 "margin": -0.23,
-"status": "unconfirmed",
-"rival": 0.17,
-"guess": 93
+"status": "eye",
+"rival": 0.17
 },
 "44a": {
 "leaf": 94,
@@ -677,11 +663,10 @@
 "rival": 0.42
 },
 "50a": {
-"leaf": null,
+"leaf": 106,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 106
+"status": "eye"
 },
 "50b": {
 "leaf": 107,
@@ -705,11 +690,10 @@
 "rival": 0.726
 },
 "52a": {
-"leaf": null,
+"leaf": 110,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 110
+"status": "eye"
 },
 "52b": {
 "leaf": 111,
@@ -719,11 +703,10 @@
 "rival": 0.472
 },
 "53a": {
-"leaf": null,
+"leaf": 112,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 112
+"status": "eye"
 },
 "53b": {
 "leaf": 113,
@@ -775,11 +758,10 @@
 "rival": 0.403
 },
 "57a": {
-"leaf": null,
+"leaf": 120,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 120
+"status": "eye"
 },
 "57b": {
 "leaf": 121,
@@ -845,11 +827,10 @@
 "rival": 0.703
 },
 "62a": {
-"leaf": null,
+"leaf": 130,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 130
+"status": "eye"
 },
 "62b": {
 "leaf": 131,
@@ -866,11 +847,10 @@
 "rival": 0.604
 },
 "63b": {
-"leaf": null,
+"leaf": 133,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 133
+"status": "eye"
 },
 "64a": {
 "leaf": 134,
@@ -894,25 +874,22 @@
 "rival": 0.659
 },
 "65b": {
-"leaf": null,
+"leaf": 137,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 137
+"status": "eye"
 },
 "66a": {
-"leaf": null,
+"leaf": 138,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 138
+"status": "eye"
 },
 "66b": {
-"leaf": null,
+"leaf": 139,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 139
+"status": "eye"
 },
 "67a": {
 "leaf": 140,
@@ -934,11 +911,10 @@
 "rival": 0.807
 },
 "68b": {
-"leaf": null,
+"leaf": 143,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 143
+"status": "eye"
 },
 "69a": {
 "leaf": 144,
@@ -955,11 +931,10 @@
 "rival": 0.786
 },
 "70a": {
-"leaf": null,
+"leaf": 146,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 146
+"status": "eye"
 },
 "70b": {
 "leaf": 147,
@@ -986,9 +961,8 @@
 "leaf": 150,
 "score": 0.222,
 "margin": -0.005,
-"status": "unconfirmed",
-"rival": 0.136,
-"guess": 150
+"status": "eye",
+"rival": 0.136
 },
 "72b": {
 "leaf": 151,
@@ -1017,11 +991,10 @@
 "rival": 0.772
 },
 "74b": {
-"leaf": null,
+"leaf": 155,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 155
+"status": "eye"
 },
 "75a": {
 "leaf": 156,
@@ -1045,11 +1018,10 @@
 "rival": 0.698
 },
 "76b": {
-"leaf": null,
+"leaf": 159,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 159
+"status": "eye"
 },
 "77a": {
 "leaf": 160,
@@ -1087,11 +1059,10 @@
 "rival": 0.651
 },
 "79b": {
-"leaf": null,
+"leaf": 165,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 165
+"status": "eye"
 },
 "80a": {
 "leaf": 166,
@@ -1101,11 +1072,10 @@
 "rival": 0.86
 },
 "80b": {
-"leaf": null,
+"leaf": 167,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 167
+"status": "eye"
 },
 "81a": {
 "leaf": 168,
@@ -1122,11 +1092,10 @@
 "rival": 0.696
 },
 "82a": {
-"leaf": null,
+"leaf": 170,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 170
+"status": "eye"
 },
 "82b": {
 "leaf": 171,
@@ -1263,11 +1232,10 @@
 "rival": 0.507
 },
 "92b": {
-"leaf": null,
+"leaf": 191,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 191
+"status": "eye"
 },
 "93a": {
 "leaf": 192,
@@ -1361,18 +1329,16 @@
 "rival": 0.75
 },
 "99b": {
-"leaf": null,
+"leaf": 205,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 205
+"status": "eye"
 },
 "100a": {
-"leaf": null,
+"leaf": 206,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 206
+"status": "eye"
 },
 "100b": {
 "leaf": 207,
@@ -1382,18 +1348,16 @@
 "rival": 0.141
 },
 "101a": {
-"leaf": null,
+"leaf": 208,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 208
+"status": "eye"
 },
 "101b": {
-"leaf": null,
+"leaf": 209,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 209
+"status": "eye"
 },
 "102a": {
 "leaf": 210,
@@ -1403,18 +1367,16 @@
 "rival": 0.328
 },
 "102b": {
-"leaf": null,
+"leaf": 211,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 211
+"status": "eye"
 },
 "103a": {
-"leaf": null,
+"leaf": 212,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 212
+"status": "eye"
 },
 "103b": {
 "leaf": 213,
@@ -1424,11 +1386,10 @@
 "rival": 0.704
 },
 "104a": {
-"leaf": null,
+"leaf": 214,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 214
+"status": "eye"
 },
 "104b": {
 "leaf": 215,
@@ -1460,16 +1421,14 @@
 "leaf": 219,
 "score": 0.239,
 "margin": -0.198,
-"status": "unconfirmed",
-"rival": 0.117,
-"guess": 219
+"status": "eye",
+"rival": 0.117
 },
 "107a": {
-"leaf": null,
+"leaf": 220,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 220
+"status": "eye"
 },
 "107b": {
 "leaf": 221,
@@ -1507,11 +1466,10 @@
 "rival": 0.786
 },
 "110a": {
-"leaf": null,
+"leaf": 226,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 226
+"status": "eye"
 },
 "110b": {
 "leaf": 227,
@@ -1556,11 +1514,10 @@
 "rival": 0.666
 },
 "113b": {
-"leaf": null,
+"leaf": 233,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 233
+"status": "eye"
 },
 "114a": {
 "leaf": 234,
@@ -1570,11 +1527,10 @@
 "rival": 0.329
 },
 "114b": {
-"leaf": null,
+"leaf": 235,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 235
+"status": "eye"
 },
 "115a": {
 "leaf": 236,
@@ -1596,18 +1552,16 @@
 "status": "ocr"
 },
 "116b": {
-"leaf": null,
+"leaf": 239,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 239
+"status": "eye"
 },
 "117a": {
-"leaf": null,
+"leaf": 240,
 "score": null,
 "margin": null,
-"status": "unconfirmed",
-"guess": 240
+"status": "eye"
 },
 "117b": {
 "leaf": 241,
