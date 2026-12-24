@@ -24,6 +24,7 @@ import snippets as SN  # noqa: E402
 import dualread as DR  # noqa: E402
 
 MODELS = {'readA': ('opus', 'low'), 'readB': ('opus', 'medium'), 'decide': ('opus', 'medium'), 'escalate': ('opus', 'high')}
+MODELS_SEEN = set()
 ORDER = ['todo', 'prepped', 'readA', 'readB', 'merged', 'decided', 'final', 'published']
 
 
@@ -60,14 +61,15 @@ def pages_arg(s):
 
 
 def git_save(slug, msg):
-    att = ('\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n'
-           'Claude-Session: https://claude.ai/code/session_01HZLTohfF5XkfjJVBinA1oC')
+    att = os.environ.get('OCR_COMMIT_TRAILER', '\n\nCo-Authored-By: Claude <noreply@anthropic.com>')
     subprocess.run(['git', '-C', REPO, 'add', W(slug)], check=True)
     if subprocess.run(['git', '-C', REPO, 'diff', '--cached', '--quiet']).returncode == 0: return
     subprocess.run(['git', '-C', REPO, 'commit', '-q', '-m', msg + att], check=True)
+    # pushes the CURRENT branch (never main: a push to main redeploys the live site)
+    br = subprocess.run(['git', '-C', REPO, 'rev-parse', '--abbrev-ref', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    if br in ('main', 'HEAD', ''): print('WARNING: not on a work branch; commit is local'); return
     for i in range(4):
-        if subprocess.run(['git', '-C', REPO, 'pull', '-q', '--rebase', '--autostash', 'origin', 'main']).returncode == 0 and \
-           subprocess.run(['git', '-C', REPO, 'push', '-q', 'origin', 'HEAD:main']).returncode == 0: return
+        if subprocess.run(['git', '-C', REPO, 'push', '-q', '-u', 'origin', br]).returncode == 0: return
         time.sleep(2 ** (i + 1))
     print('WARNING: push failed; commit is local')
 
@@ -88,6 +90,7 @@ def call_cli(prompt, cwd, model, effort, max_turns=4):
     except Exception: raise RuntimeError(f'claude -p failed: {r.stdout[-500:]} {r.stderr[-500:]}')
     txt = j.get('result') or ''
     if j.get('is_error') and re.search(r'limit|429|quota', txt + str(j.get('subtype')), re.I): raise UsageLimit(txt)
+    MODELS_SEEN.update(m for m in (j.get('modelUsage') or {}) if 'opus' in m)   # 'opus' = the newest Opus; record which one really answered
     u = j.get('usage', {})
     tok = sum(u.get(x, 0) or 0 for x in ('input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens'))
     return txt, float(j.get('total_cost_usd') or 0), tok, j
@@ -205,7 +208,7 @@ def decide(slug, st, k, backend, escalate=False):
                                             'text': a.get('text', ''), 'sure': a.get('sure', True), 'escalated': True})
         rec = prior; rec['escalate_cost_usd'] = round(cost, 4); rec['escalate_tokens'] = tok
     else:
-        rec = {'page': k, 'model': f'{model}/{effort}', 'cost_usd': round(cost, 4), 'tokens': tok, 'decisions': []}
+        rec = {'page': k, 'model': f"{'+'.join(sorted(MODELS_SEEN)) or model}/{effort}", 'cost_usd': round(cost, 4), 'tokens': tok, 'decisions': []}
         for x in ds:
             a = ans.get(x['id'], {'choice': 'missing', 'text': '[?]', 'sure': False})
             text = a.get('text', '')

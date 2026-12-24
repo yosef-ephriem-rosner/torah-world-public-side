@@ -80,3 +80,9 @@ n28-n32 final (pages/) too; not yet assembled (section 0021 = n28-n30 pre, see s
 
 ## Next (when the user un-pauses)
 Build list in ocr/WORKFLOW.md section 9, in a FRESH session (this leader's context is ~450k tokens: too expensive to continue).
+
+## 2026-12-25 (user un-paused the OCR work)
+- Models: the runner asks for `opus`, which always means the newest Opus. Checked 2026-12-24: it answers as claude-opus-5-6. The table in
+  WORKFLOW.md section 7 was measured with 5.5, so pages n23-n27 (already checked) are re-read first as an accuracy test.
+- The runner now pushes its own work branch, never main (a push to main redeploys the live site). Decisions record the model that answered.
+- One checkout per book: status.json is not safe for two runners in the same checkout.
