@@ -140,8 +140,15 @@ def wikisource(todo):
             except Exception as e: out['log'].append(f'{h["title"]}: {e}'); break
             time.sleep(1)
     save('wikisource.json', out); print('wikisource hits', len(out['hits']), 'log', out['log'][-3:]); return out
+def bulk():
+    """all Hebrew-script texts on archive.org dated up to 1930 or marked not in copyright (about 16,000 records, 4 requests), matched locally: catches spellings that the title search misses"""
+    q = 'mediatype:texts AND language:(heb OR Hebrew OR yid OR arc) AND (date:[1400-01-01 TO 1930-12-31] OR possible-copyright-status:NOT_IN_COPYRIGHT)'; out, cur = [], None
+    while True:
+        p = {'q': q, 'fields': 'identifier,title,creator,date,possible-copyright-status,imagecount,licenseurl,publisher,language', 'count': 5000, **({'cursor': cur} if cur else {})}
+        r = get('https://archive.org/services/search/v1/scrape?' + urllib.parse.urlencode(p)); out += r['items']; cur = r.get('cursor')
+        if not cur: return out
 def archive(todo):
-    out = load('archive.json')
+    out = load('archive.json'); cached('ia_bulk.json', bulk)
     def one(w):
         cl = lambda s: re.sub(r"[^A-Za-z ]", '', re.sub(r'\b(Responsa( of( the)?)?|Commentary of)\b|\([^)]*\)', '', base(s))).strip()
         t = [x for x in dict.fromkeys(map(cl, latin(w))) if len(x) > 4][:3]; he = re.sub(r'[״׳"\']', '', re.sub(r'^שו״ת ', '', w['he'])).strip(); var = set(t)
@@ -157,30 +164,41 @@ def archive(todo):
             out[i] = r; n += 1
             if n % 25 == 0: save('archive.json', out)
     save('archive.json', out); print('archive queried', len(out), 'errors', sum('error' in x for x in out.values())); return out
+BULK = None; FIRST = None
 S1 = lambda x: x if isinstance(x, str) else ' / '.join(map(str, x or [])) if isinstance(x, list) else str(x or '')
 def scans(w, r):
     """public-domain scans of this work, best first. sure = title AND author agree in the catalogue data, and printed before 1900 or marked not in copyright"""
-    res = []
-    for d in r.get('docs', []):
+    global BULK, FIRST
+    if FIRST is None: FIRST = {skel(x) for x in 'Moses Abraham Avraham Isaac Jacob Yaakov Joseph Yosef Judah Yehudah Samuel Solomon David Meir Chaim Israel Yisrael Menachem Mendel Benjamin Eliezer Eleazar Elijah Aaron Simeon Nathan Naftali Ephraim Hirsch Leib Aryeh Rabbi with Shalom Mordechai'.split()}
+    if BULK is None: BULK = [(skel(S1(d.get('title'))), heb(S1(d.get('title'))), d) for d in load('ia_bulk.json') or []]
+    ks0 = [k for k in (skel(base(n)) for n in latin(w)) if len(k) >= 4 and k not in skel(w['author'] or '') and not n.startswith('Commentar')]; hk0 = strip_he(heb(w['he'])); docs = {d['identifier']: d for d in r.get('docs', [])}
+    docs.update({d['identifier']: d for s, h, d in BULK if any(k in s for k in ks0) or (len(hk0) >= 5 and hk0 in h)}); res = []
+    for d in docs.values():
         t, cr = S1(d.get('title')), S1(d.get('creator')); y = re.search(r'1[4-9]\d\d', S1(d.get('date'))); y = int(y.group()) if y else None; lang = S1(d.get('language')).lower(); st = S1(d.get('possible-copyright-status')); lic = S1(d.get('licenseurl'))
-        ev = f'printed {y}' if y and y < 1900 else 'NOT_IN_COPYRIGHT (archive.org status)' if 'NOT_IN' in st else f'public-domain mark by uploader' if 'publicdomain' in lic else None
+        ev = f'printed {y}' if y and y < 1900 else f'printed {y}, author died {w["author_died"]} (check any editor)' if y and y <= 1930 and w['author_died'] and w['author_died'] < 1955 else 'NOT_IN_COPYRIGHT (archive.org status)' if 'NOT_IN' in st else f'public-domain mark by uploader' if 'publicdomain' in lic else None
         if not ev or not (lang == '' or re.search('heb|yid|ara|mul', lang)): continue
-        ts, th = skel(t), heb(t); ks = [k for k in (skel(base(n)) for n in latin(w)) if len(k) >= 4]; hk = strip_he(heb(w['he']))
+        ts, th = skel(t), heb(t); ks = ks0; hk = hk0
         tm = any(ts.startswith(k) for k in ks) or (len(hk) >= 5 and strip_he(th).startswith(hk)); ti = any(k in ts for k in ks) or (len(hk) >= 5 and hk in th)
         if not ti: continue
-        aw = [skel(x) for x in re.findall(r'[A-Za-z]{4,}', re.sub(r'\b(Rabbi|the|HaKohen|HaLevi|Gaon|Moses|Abraham|Isaac|Jacob|Joseph|Judah|Samuel|Solomon|David|Meir|Chaim|Israel|Menachem|Rabbeinu)\b', '', w['author'] or ''))]; am = any(len(k) >= 3 and k in skel(cr + ' ' + t) for k in aw)
+        aw = [skel(x) for x in re.findall(r'[A-Za-z]{4,}', re.sub(r'\b(Rabbi|the|HaKohen|HaLevi|Gaon|Moses|Abraham|Isaac|Jacob|Joseph|Judah|Samuel|Solomon|David|Meir|Chaim|Israel|Menachem|Rabbeinu)\b', '', w['author'] or ''))]; aw = [k for k in aw if k not in FIRST] or aw; am = bool({k for k in aw if len(k) >= 3} & {skel(x) for x in re.findall(r'\w+', cr)})
+        if w['author'] and cr and not am and not re.search('[א-ת]', cr): continue      # another author: another book
         res.append({'id': d['identifier'], 'title': names.rewrite(t)[0][:140], 'creator': names.rewrite(cr)[0][:90], 'date': S1(d.get('date'))[:10], 'pages': d.get('imagecount'), 'evidence': ev, 'url': 'https://archive.org/details/' + d['identifier'], 'sure': bool(tm and am and not ev.startswith('public-domain mark')), 'author_match': am})
-    res.sort(key=lambda x: (not x['sure'], not x['author_match'], x['evidence'].startswith('public-domain mark'), -int(x['pages'] or 0))); return res[:5]
+    res = [x for x in res if x['author_match'] or tm_ok(w, x)]; res.sort(key=lambda x: (not x['sure'], not x['author_match'], x['evidence'].startswith('public-domain mark'), -int(x['pages'] or 0))); return res[:5]
+def tm_ok(w, x):   # without an author match keep only titles that begin with the whole name
+    ks = [k for k in (skel(base(n)) for n in latin(w)) if len(k) >= 5]; h = strip_he(heb(w['he'])); return any(skel(x['title']).startswith(k) for k in ks) or (len(h) >= 6 and strip_he(heb(x['title'])).startswith(h))
 def report():
     M, Sf, Wk, A = (load(f) for f in ('match.json', 'sefaria.json', 'wikisource.json', 'archive.json')); p = os.path.join(D, 'manual.json')
     manual = json.load(open(p)) if os.path.exists(p) else {}      # judged by hand: {"<work id>": {"state": "have|missing|uncertain", "note": "...", "not_scans": [ids]}}
-    rows, cls = [], collections.Counter()
+    rows, cls = [], collections.Counter(); qf = os.path.join(D, 'ocr_queue.json'); queue = collections.defaultdict(list)
+    for q in json.load(open(qf))['queue'] if os.path.exists(qf) else []:
+        for i in q.get('checklist_ids', []): queue[i].append(q)
     for w in W:
         m = {**M[w['id']], **manual.get(w['id'], {})}; x = {k: w[k] for k in ('id', 'he', 'en', 'author', 'author_died', 'subject', 'era', 'on', 'priority')}
         if m.get('note'): x['note'] = m['note']
         if m['state'] == 'have': cls['have'] += 1; x['class'] = 'have'; rows.append(x); continue
         if m['state'] == 'uncertain': x['possible_on_site'] = {k: m[k] for k in ('book', 'as') if k in m}
         sf = [v for v in Sf.get(w['id'], []) if v['allowed']]; wk = [h for h in Wk.get('hits', {}).get(w['id'], []) if h.get('subpages', 0) >= 5 or h['bytes'] > 30000]; ia = [i for i in scans(w, A.get(w['id'], {})) if i['id'] not in m.get('not_scans', [])]
+        ia = [{'id': q['archive_id'], 'title': q['en'], 'creator': q['author'], 'date': str(q['year']), 'pages': q['pages'], 'evidence': q['evidence'], 'url': q['url'], 'sure': True, 'author_match': True, 'scan_opened': True} for q in queue[w['id']]] + ia
         if sf: x['sefaria'] = sf
         if wk: x['wikisource'] = [{**h, 'license': 'CC-BY-SA (site licence)', 'uncertain': 'completeness, and that the page is this work, were not checked'} for h in wk]
         if ia: x['archive_org'] = ia

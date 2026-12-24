@@ -12,6 +12,9 @@
    "url": "https://archive.org/details/baraitadimelekhe00frie",
    "year": 1908,
    "pages": 114,
+   "checklist_ids": [
+    "midrash:baraita-on-the-tabernacle"
+   ],
    "evidence": "catalogue record: Vienna 1908, editor died 1908; running head and half title seen on the scan",
    "why": "A Tannaitic work itself; short; large clean modern print. Contains an editor's introduction and notes in smaller type."
   },
@@ -25,6 +28,9 @@
    "url": "https://archive.org/details/sefermishnatrabi00adle",
    "year": 1862,
    "pages": 92,
+   "checklist_ids": [
+    "mishnah:mishnat-rabbi-natan"
+   ],
    "evidence": "title page read on the scan: Frankfurt am Main 1862; author and editor died before 1900",
    "why": "Short; commentary on the Mishnah; clean two-column print, good resolution."
   },
@@ -38,6 +44,9 @@
    "url": "https://archive.org/details/sefereliyahrabae00elij",
    "year": 1801,
    "pages": 102,
+   "checklist_ids": [
+    "mishnah:eliyahu-rabbah-on-taharot"
+   ],
    "evidence": "title page read on the scan: Brünn (Brin), printer Joseph Rossmann, dated 5562 (1801-02)",
    "why": "Major commentary on the hardest order; not on the site (the Sefaria text has licence 'unknown'). Dense old Rashi-type print, readable, some show-through and one repaired leaf: harder than the others."
   },
@@ -51,6 +60,9 @@
    "url": "https://archive.org/details/beurimalmaamreaz01jeda",
    "year": 1891,
    "pages": 50,
+   "checklist_ids": [
+    "midrash:beurim-on-the-sayings-of-chazal-in-midrash-tehillim"
+   ],
    "evidence": "half title read on the scan; catalogue record: Krakow 1891",
    "why": "Very short; commentary of a Rishon on a midrash; clean print."
   },
@@ -64,6 +76,9 @@
    "url": "https://archive.org/details/liuimmimidrashel00unse",
    "year": 1884,
    "pages": 46,
+   "checklist_ids": [
+    "midrash:likkutim-from-midrash-eleh-hadevarim-rabbah-zuta"
+   ],
    "evidence": "foreword and text pages read on the scan; catalogue record: Vienna 1884 (the record names no editor; Buber is from general knowledge, check)",
    "why": "Shortest item; midrash text with notes; clean print."
   },
@@ -77,6 +92,10 @@
    "url": "https://archive.org/details/perushimalester00meirgoog",
    "year": 1855,
    "pages": 171,
+   "checklist_ids": [
+    "tanakh:commentaries-on-esther-ruth-and-eikhah-jellinek",
+    "tanakh:rashbam-on-song-of-songs"
+   ],
    "evidence": "archive.org status NOT_IN_COPYRIGHT; Leipzig 1855 title page of the Esther-Ruth-Eikhah part read on the second copy (00egoog)",
    "why": "Rishonim on the Megillot; large clear type. The volume is several Jellinek booklets bound together: the leaves run backwards, Esther-Ruth-Eikhah = n164 (title) down to n104, Kohelet and Shir HaShirim = n100 (title) down to about n23. Start with Esther-Ruth-Eikhah and Shir HaShirim: the site already has Rashbam on Ecclesiastes (Wikisource). Do not use copy 00egoog: its line edges are cut off on some pages. The attribution of the Kohelet and Shir HaShirim commentaries to Rashbam is Jellinek's."
   },
@@ -90,6 +109,9 @@
    "url": "https://archive.org/details/yalkuthamakhiria01mach",
    "year": 1894,
    "pages": 308,
+   "checklist_ids": [
+    "midrash:yalkut-hamakhiri"
+   ],
    "evidence": "dedication, running heads and text read on the scan; catalogue record: Berlin 1894. Editor's death year not found",
    "why": "Large midrash collection absent from the site; clean print; long."
   },
@@ -103,6 +125,9 @@
    "url": "https://archive.org/details/yalkuthamakhiria11mach",
    "year": 1899,
    "pages": 382,
+   "checklist_ids": [
+    "midrash:yalkut-hamakhiri"
+   ],
    "evidence": "dedication and running heads read on the scan; catalogue record: Berdichev 1899",
    "why": "Second half of the same work (part 2: yalkuthamakhiria21mach, 302 pages, not opened). Main text clean, notes very small; long."
   },
@@ -116,6 +141,9 @@
    "url": "https://archive.org/details/seferahavattsiyo01ratn",
    "year": 1901,
    "pages": 236,
+   "checklist_ids": [
+    "gemara:ahavat-tzion-viyerushalayim"
+   ],
    "evidence": "title page read on the scan: Vilna, Romm, 1901, Traktat Berachot",
    "why": "Variant readings and notes on the Yerushalmi from the Rishonim; very clean print. More volumes follow (seferahavattsiyo02ratn and on)."
   },
@@ -129,8 +157,43 @@
    "url": "https://archive.org/details/haisifradeverav00corc",
    "year": 1757,
    "pages": 308,
+   "checklist_ids": [
+    "halakhah:mahari-kurkus"
+   ],
    "evidence": "title page and text seen on the scan; catalogue record: Izmir 1757",
-   "why": "The site has Kurkus only on three Avodah treatises, not on Zeraim; old Rashi-type in two columns, readable but slow: do it last."
+   "why": "The site has Kurkus only on three Avodah treatises, not on Zeraim; old Rashi-type in two columns, readable but slow: slow."
+  },
+  {
+   "rank": 11,
+   "he": "מדרש הגדול על בראשית",
+   "en": "Midrash HaGadol on Genesis",
+   "author": "R. David ben Amram Adani; ed. S. Schechter (1847-1915)",
+   "on": "Midrash on the Torah",
+   "archive_id": "midrashhagadolal00sche",
+   "url": "https://archive.org/details/midrashhagadolal00sche",
+   "year": 1902,
+   "pages": 480,
+   "checklist_ids": [
+    "midrash:midrash-hagadol"
+   ],
+   "evidence": "running head and text seen on the scan; catalogue record: Cambridge University Press 1902; editor died 1915",
+   "why": "Major midrash collection absent from the site; very clean print, but long, two columns, small notes."
+  },
+  {
+   "rank": 12,
+   "he": "אהל יעקב על התורה",
+   "en": "Ohel Yaakov on the Torah (Dubno Maggid)",
+   "author": "R. Jacob Kranz (1740?-1804)",
+   "on": "Tanakh",
+   "archive_id": "seferohelyaakova008800",
+   "url": "https://archive.org/details/seferohelyaakova008800",
+   "year": 1909,
+   "pages": 616,
+   "checklist_ids": [
+    "tanakh:ohel-yaakov-dubno-maggid"
+   ],
+   "evidence": "running head, author's son's preface and text seen on the scan; catalogue record: 1909. Not checked for modern additions",
+   "why": "Well-loved commentary; brown paper, readable, but the longest: last."
   }
  ]
 }

@@ -299,7 +299,8 @@
    "priority": 1,
    "aliases": [
     "Abarbanel on Joshua",
-    "Abarbanel on Isaiah"
+    "Abarbanel on Isaiah",
+    "Abarbanel on Yeshayahu"
    ]
   },
   {
@@ -688,7 +689,8 @@
    "on": "Tanakh",
    "priority": 1,
    "aliases": [
-    "Alshich on Psalms"
+    "Alshich on Psalms",
+    "Romemot El on Psalms"
    ]
   },
   {
@@ -704,7 +706,8 @@
    "priority": 1,
    "aliases": [
     "Alshich on Proverbs",
-    "רב פנינים"
+    "רב פנינים",
+    "Rav Peninim on Proverbs"
    ]
   },
   {
@@ -1366,7 +1369,8 @@
    "on": "Tanakh",
    "priority": 1,
    "aliases": [
-    "Divrei David on Genesis"
+    "Divrei David on Genesis",
+    "Divrei David on Rashi"
    ]
   },
   {
@@ -1594,7 +1598,8 @@
    "on": "Mishnah",
    "priority": 1,
    "aliases": [
-    "Melechet Shlomo"
+    "Melechet Shlomo",
+    "Melekhet Shelomoh"
    ]
   },
   {
@@ -2378,7 +2383,8 @@
    "priority": 1,
    "aliases": [
     "Yehonatan of Lunel",
-    "Ri MiLunel"
+    "Ri MiLunel",
+    "Rabbeinu Yehonatan of Lunel"
    ]
   },
   {
@@ -2720,7 +2726,8 @@
    "priority": 1,
    "aliases": [
     "Maharatz Chajes",
-    "Maharatz Chayot"
+    "Maharatz Chayot",
+    "Annotations of Maharatz Chajes"
    ]
   },
   {
@@ -2735,7 +2742,8 @@
    "on": null,
    "priority": 2,
    "aliases": [
-    "Ya'arot Devash"
+    "Ya'arot Devash",
+    "Ya'arot Devash I"
    ]
   },
   {
@@ -4792,7 +4800,8 @@
    "on": "Shulchan Arukh",
    "priority": 1,
    "aliases": [
-    "דגול מרבבה"
+    "דגול מרבבה",
+    "Dagul MeRevava"
    ]
   },
   {
@@ -4824,7 +4833,8 @@
    "aliases": [
     "Levush HaTekhelet",
     "Levush Malkhut",
-    "לבוש התכלת"
+    "לבוש התכלת",
+    "Levush Malchut"
    ]
   },
   {
@@ -4867,7 +4877,9 @@
    "on": "Shulchan Arukh",
    "priority": 1,
    "aliases": [
-    "Kreti UPleti"
+    "Kreti UPleti",
+    "Kereti",
+    "Peleti"
    ]
   },
   {
@@ -5499,7 +5511,9 @@
    "era": "acharonim",
    "on": "Rambam (Mishneh Torah)",
    "priority": 1,
-   "aliases": []
+   "aliases": [
+    "Benei Ahuvah"
+   ]
   },
   {
    "id": "halakhah:arba-ah-turei-even",
@@ -5805,6 +5819,7 @@
    "on": null,
    "priority": 2,
    "aliases": [
+    "Teshuvot haRashba Meyuchas LehaRamban",
     "Teshuvot HaRashba HaMeyuchasot"
    ]
   },
@@ -6193,7 +6208,8 @@
    "priority": 2,
    "aliases": [
     "Teshuvot HaRema",
-    "Responsa of Remah"
+    "Responsa of Remah",
+    "Responsa of Rema"
    ]
   },
   {
@@ -6266,7 +6282,8 @@
    "on": null,
    "priority": 2,
    "aliases": [
-    "Teshuvot HaBach"
+    "Teshuvot HaBach",
+    "Teshuvot Bayit Chadash"
    ]
   },
   {
@@ -6327,7 +6344,8 @@
    "priority": 2,
    "aliases": [
     "Noda BiYhudah I",
-    "Noda BiYhudah II"
+    "Noda BiYhudah II",
+    "Noda BiYehudah I"
    ]
   },
   {
@@ -6609,7 +6627,8 @@
    "on": null,
    "priority": 2,
    "aliases": [
-    "Teshuva Me'Ahava"
+    "Teshuva Me'Ahava",
+    "Teshuva MeAhava Part I"
    ]
   },
   {
@@ -6807,7 +6826,8 @@
    "on": null,
    "priority": 2,
    "aliases": [
-    "Melamed Leho'il"
+    "Melamed Leho'il",
+    "Melammed Lehoil Part I"
    ]
   },
   {
@@ -7342,7 +7362,8 @@
    "on": "Midrash",
    "priority": 1,
    "aliases": [
-    "Mekhilta DeRashbi"
+    "Mekhilta DeRashbi",
+    "Mekhilta DeRabbi Shimon Ben Yochai"
    ]
   },
   {
@@ -7539,7 +7560,8 @@
    "on": "Midrash",
    "priority": 1,
    "aliases": [
-    "Maharzu"
+    "Maharzu",
+    "Perush Maharzu"
    ]
   },
   {
@@ -7554,7 +7576,8 @@
    "on": "Midrash",
    "priority": 1,
    "aliases": [
-    "Radal"
+    "Radal",
+    "Beur HaRadal"
    ]
   },
   {
@@ -8404,7 +8427,9 @@
    "era": null,
    "on": null,
    "priority": 2,
-   "aliases": []
+   "aliases": [
+    "Sha'ar HaGemul of the Ramban"
+   ]
   },
   {
    "id": "machshavah:vikuach-haramban",
@@ -8896,7 +8921,9 @@
    "era": null,
    "on": null,
    "priority": 2,
-   "aliases": []
+   "aliases": [
+    "Likkutei Torah"
+   ]
   },
   {
    "id": "chasidut:likutei-moharan",
@@ -9663,7 +9690,9 @@
    "era": null,
    "on": null,
    "priority": 2,
-   "aliases": []
+   "aliases": [
+    "Pardes Rimmonim"
+   ]
   },
   {
    "id": "kabbalah:or-neerav",
@@ -9847,7 +9876,9 @@
    "era": null,
    "on": null,
    "priority": 2,
-   "aliases": []
+   "aliases": [
+    "Megalleh Amukkot on Torah"
+   ]
   },
   {
    "id": "kabbalah:emek-hamelech",
@@ -9992,7 +10023,9 @@
    "era": null,
    "on": null,
    "priority": 2,
-   "aliases": []
+   "aliases": [
+    "Ohr HaChammah"
+   ]
   },
   {
    "id": "kabbalah:chesed-leavraham-azulai",
@@ -10020,7 +10053,9 @@
    "era": null,
    "on": null,
    "priority": 2,
-   "aliases": []
+   "aliases": [
+    "Mikdash Melekh on Zohar"
+   ]
   },
   {
    "id": "kabbalah:ketem-paz",
@@ -10660,7 +10695,9 @@
    "era": "commentaries",
    "on": "Midrash",
    "priority": 1,
-   "aliases": []
+   "aliases": [
+    "Kisse Rahamim"
+   ]
   },
   {
    "id": "midrash:binyan-yehoshua-on-avot-derabbi-natan",
@@ -10673,7 +10710,9 @@
    "era": "commentaries",
    "on": "Midrash",
    "priority": 1,
-   "aliases": []
+   "aliases": [
+    "Binyan Yehoshua on Avot D'Rabbi Natan"
+   ]
   },
   {
    "id": "midrash:nachalat-yaakov-on-the-minor-tractates",
@@ -10686,7 +10725,9 @@
    "era": "commentaries",
    "on": "Midrash",
    "priority": 1,
-   "aliases": []
+   "aliases": [
+    "Nachalat Ya'akov on Tractate Semachot"
+   ]
   },
   {
    "id": "gemara:sdeh-yehoshua-on-the-yerushalmi",
@@ -10840,6 +10881,84 @@
    "subject": "gemara",
    "era": "yerushalmi-tosefta",
    "on": "Tosefta",
+   "priority": 1,
+   "aliases": []
+  },
+  {
+   "id": "gemara:agadat-shir-hashirim-schechter",
+   "he": "אגדת שיר השירים",
+   "en": "Agadat Shir HaShirim (Schechter)",
+   "author": "S. Schechter (ed.)",
+   "author_died": 1915,
+   "first_print": "Cambridge 1896",
+   "subject": "gemara",
+   "era": "yerushalmi-tosefta",
+   "on": "Bavli",
+   "priority": 1,
+   "aliases": []
+  },
+  {
+   "id": "gemara:likkutim-from-midrash-eleh-hadevarim-rabbah-zuta",
+   "he": "ליקוטים ממדרש אלה הדברים רבה",
+   "en": "Likkutim from Midrash Eleh HaDevarim Rabbah (Zuta)",
+   "author": "S. Buber (ed.)",
+   "author_died": 1906,
+   "first_print": "Vienna 1884",
+   "subject": "gemara",
+   "era": "yerushalmi-tosefta",
+   "on": "Bavli",
+   "priority": 1,
+   "aliases": []
+  },
+  {
+   "id": "gemara:beurim-on-the-sayings-of-chazal-in-midrash-tehillim",
+   "he": "ביאורים על מאמרי חז״ל במדרש תהלים",
+   "en": "Beurim on the sayings of Chazal in Midrash Tehillim",
+   "author": "Yedaiah Bedersi",
+   "author_died": null,
+   "first_print": "Krakow 1891",
+   "subject": "gemara",
+   "era": "yerushalmi-tosefta",
+   "on": "Bavli",
+   "priority": 1,
+   "aliases": []
+  },
+  {
+   "id": "mishnah:mishnat-rabbi-natan",
+   "he": "משנת רבי נתן",
+   "en": "Mishnat Rabbi Natan",
+   "author": "Nathan Adler",
+   "author_died": 1800,
+   "first_print": "Frankfurt 1862",
+   "subject": "mishnah",
+   "era": "acharonim",
+   "on": "Mishnah",
+   "priority": 1,
+   "aliases": []
+  },
+  {
+   "id": "tanakh:commentaries-on-esther-ruth-and-eikhah-jellinek",
+   "he": "פירושים על אסתר רות ואיכה",
+   "en": "Commentaries on Esther, Ruth and Eikhah (Jellinek)",
+   "author": "Menachem ben Chelbo, Tuviah ben Eliezer, Joseph Kara, Samuel ben Meir",
+   "author_died": null,
+   "first_print": "Leipzig 1855",
+   "subject": "tanakh",
+   "era": "rishonim",
+   "on": "Tanakh",
+   "priority": 1,
+   "aliases": []
+  },
+  {
+   "id": "tanakh:rashbam-on-song-of-songs",
+   "he": "רשב״ם על שיר השירים",
+   "en": "Rashbam on Song of Songs",
+   "author": "Samuel ben Meir (attributed)",
+   "author_died": null,
+   "first_print": "Leipzig 1855",
+   "subject": "tanakh",
+   "era": "rishonim",
+   "on": "Tanakh",
    "priority": 1,
    "aliases": []
   }
