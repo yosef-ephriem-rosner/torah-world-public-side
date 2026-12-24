@@ -59,6 +59,10 @@ def clean_en(x):
     s = re.sub(r'^(?:<br/>\s*)+|(?:\s*<br/>)+$', '', s)
     return names_en.rewrite_en(s) if re.search(r'\w', re.sub('<[^>]*>', '', s)) else ''
 
+ENW = re.compile(r'(?i)\b(?:the|and|of|to|is|that|in|he|it|for|with|his)\b'); FRW = re.compile(r'(?i)\b(?:de|la|que|el|los|las|del|por|con|une|les|des|est|et|dans|pour|der|und|das|nicht|ist|não|uma|com|os)\b')
+def foreign(s):
+    t = re.sub('<[^>]*>', '', s); return len(FRW.findall(t)) > max(3, 1.5 * len(ENW.findall(t)))
+
 def flat(x):
     if isinstance(x, list):
         for y in x: yield from flat(y)
@@ -169,14 +173,18 @@ def build(job):
             vers.append(dict(title=names_en.rewrite_en(d.get('versionTitle') or name), license=lic, source=src, text=d['text']))
         if not vers: return finish('no usable English version')
         vn = lambda t: re.sub(r'[^\w]', '', t.lower())   # books.json drops punctuation from version titles
-        h = next((x for x in hebs if x['versionTitle'] == base['version']), None) or next((x for x in hebs if vn(x['versionTitle']) == vn(base['version'])), None)
-        if not h: return finish(f"base version not in export: {base['title']} / {base['version']}")
-        text = export(h['json_url'])['text']; want = b['secs']; best = None
-        for n, f in STRATS:
-            try: ss = f(text)
-            except Exception: continue
-            if [s[0] for s in ss] == want: best = (n, ss); break
-        if not best: return finish('our section ids could not be rebuilt from the base text')
+        cand = sorted(hebs, key=lambda x: (x['versionTitle'] != base['version'], vn(x['versionTitle']) != vn(base['version'])))
+        exact = cand and vn(cand[0]['versionTitle']) == vn(base['version'])
+        want = b['secs']; best = None
+        for h in cand[:1] if exact else cand[:8]:   # version gone from the export: any version whose text equals the live site will do
+            text = export(h['json_url'])['text']
+            for n, f in STRATS:
+                try: ss = f(text)
+                except Exception: continue
+                if [s[0] for s in ss] == want: best = (n, ss); break
+            if best: break
+        if not best: return finish('our section ids could not be rebuilt from the base text' + ('' if exact else f" (base version not in export: {base['version']})"))
+        if not exact: log.append(['base text', f"base version {base['version']!r} not in export; used {h['versionTitle']!r} after comparing with the live site"])
         rep['strategy'], secs = best
         def same(i):
             """is the rebuilt Hebrew section the one the site shows? (same count, same text per segment; small edits allowed)"""
@@ -185,7 +193,7 @@ def build(job):
             return all(x == y or difflib.SequenceMatcher(None, x[:300], y[:300], autojunk=False).ratio() > 0.75 for x, y in zip(mine, lt))
         pick = sorted({0, len(secs) // 4, len(secs) // 2, 3 * len(secs) // 4, len(secs) - 1})
         wrong = {secs[i][0] for i in pick if not same(i)}
-        if wrong:      # the export changed since our import: compare every section and keep only the identical ones
+        if wrong or not exact:      # the export changed since our import: compare every section and keep only the identical ones
             if len(secs) > 800: return finish(f'live sections {sorted(wrong)} differ from the rebuilt ones; book too long to compare fully')
             wrong = {secs[i][0] for i in range(len(secs)) if not same(i)}
             log.append(['base text', f'{len(wrong)} of {len(secs)} live sections differ from the current export, skipped: ' + ' '.join(sorted(wrong)[:40])])
@@ -212,6 +220,8 @@ def build(job):
                 full = len(x) == len(H)
                 if r0 is not None and r1 is not None and (r1 > 0.85 and r1 > r0 + 0.5 and len(H) >= 12 if full else r1 > 0.5 and r1 > r0 + 0.25): log.append([v['title'], sec, f'lengths fit shifted numbering better (r0={r0:.2f}, shifted={r1:.2f})']); continue
                 if len(x) < len(H) and complete and not (r0 is not None and r0 >= 0.6): log.append([v['title'], sec, f'complete version is short here ({len(x)}<{len(H)})']); continue
+                nf = sum(map(foreign, seg))
+                if nf: log.append([v['title'], sec, f'segments in another language left out ({nf})']); seg = ['' if foreign(y) else y for y in seg]
                 if any(y and not hh for y, hh in zip(seg, H)): log.append([v['title'], sec, 'English where the Hebrew segment is empty']); continue
                 if any(seg): v['s'][sec] = {str(i + 1): y for i, y in enumerate(seg) if y}
             v['r'] = round(statistics.median(rs), 2) if rs else None

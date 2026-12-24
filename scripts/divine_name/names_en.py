@@ -12,20 +12,21 @@ T = r'(?:<[^>]*>)*'                                  # tags between letters
 NB = r'(?<![A-Za-zÀ-ɏ])'; NE = r'(?![A-Za-zÀ-ɏ])'   # word borders that treat accented letters as letters
 def _w(w): return T.join(w)                           # literal word, tags allowed between letters
 def _g(w): return ''.join('(' + T + ')' + c if i else c for i, c in enumerate(w))
-SUF = r"(?:s|ly|lier|liest|liness|like|head|hood|ship|less|fearing|given|forsaken|send|ward|man|S|LY|LIKE|HEAD|FEARING|LINESS)?"
-GOD = re.compile(NB + '(Un|un|Non|non)?(G)(' + T + ')([oO])(' + T + ')([dD])(?=' + T + SUF + NE + ')')
-LORD = re.compile(NB + '(L)(' + T + ')([oO])(' + T + ')([rR])(' + T + ')([dD])(?=' + NE + ')')
+SUF = r"(?:s|ly|lier|liest|liness|like|head|hood|ship|less|fearing|given|forsaken|self|send|ward|man|S|LY|LIKE|HEAD|FEARING|LINESS)?"
+NB2 = '(?:' + NB + '|(?<=[ >]the)|(?<=The))'   # OCR: "theLord"
+GOD = re.compile(NB2 + '(Un|un|Non|non)?(G)(' + T + ')([oO])(' + T + ')([dD])(?=' + T + SUF + NE + ')')
+LORD = re.compile(NB2 + '(L)(' + T + ')([oO])(' + T + ')([rR])(' + T + ')([dD])(?=' + NE + ')')
 SEP = r'[\s\-‑–.·\'’"״]?'
 FOUR = re.compile(NB + '[YJ]' + T + SEP + T + '[Hh]' + T + SEP + T + '[VWvw]' + T + SEP + T + '[Hh]' + NE + '|' + NB + 'y' + SEP + 'h' + SEP + '[vw]' + SEP + 'h' + NE)
 JEH = re.compile('(?i)' + NB + r'(?:[yji][eə]?h?[oō]v[aā]h?|[yj]eh[oō]w[aā]h?|[yj]ah?[vw]eh?|[yj]ahu?[vw][aā]h)' + NE)
 JEHT = re.compile('(?i)' + NB + '(?:' + _w('jehovah') + '|' + _w('yahweh') + ')' + NE)
-ADON = re.compile(r"(?i)(?<![A-Za-z])((?:ha|la|ba|va|v|l|b)['’\-]?)?" + '[ʾʼ]?' + 'a' + T + 'd' + T + '[oō]' + T + '[\'’ʾʼ]?n' + T + r'(?:[aāá]' + T + '[iyï]|o' + T + '[iy])' + NE)
+ADON = re.compile(r"(?i)(?<![A-Za-z])((?:ha|la|ba|va|v|l|b)['’\-]?)?" + '[ʾʼ]?' + 'a' + T + 'd' + T + '[oō]' + T + '[\'’ʾʼ]?n' + T + r'(?:[aāá]' + T + '[iyï]|o' + T + '[iy]|(?<=n)y)' + NE)
 ELOH = re.compile(r'(?i)(el' + T + '[oōu]' + T + ")(h)(?=" + T + '[aeiāēīyo])')
-ELOAH = re.compile('(?i)' + NB + r'(elo)(?=ah' + NE + ')')
+ELOAH = re.compile('(?i)' + NB + r"(elo['’]?)(?=ah" + NE + ')')
 SHAD = re.compile(r"(?i)(?<![A-Za-z])((?:ha|b|v)['’\-])?(s)(h)" + '(' + T + ')([aā])(' + T + ')(d)(' + T + ')(d?)(' + T + ')([aā][iyï]|dai|day)' + NE)
 _after = r"(?=[\s\-‑–]+(?:Sha[dk]+a[iy]|Ely[oō]n|Olam|[‘'’ʿ]?Elyon|Elo[hk]|Roi|Ro[’']i|Chai\b|[CḤH]h?ai\b|Hay\b|R[ae][ck]?h[uo]m|Gadol|HaGadol|[KQ]ann?[ao]|Gibb?or|Emunah|Male[hi]?\b|Mele[ck]h|Adon\b|Ne[kq]amot|E[ck]?had|[CḤH]h?anun|[CḤH]h?annun|Mistater|Mistatter|Nora\b|De[iy]ot|De[’']ot|Barukh|Baruch|Berit|Brit\b|Na\b|Yisra|Israel\b))"
 EL = re.compile(NB + r'([Ee]l|EL)' + _after)
-ELNAME = re.compile(r"((?:\b[Nn]ames?|\b[Tt]itle|\bcalled|\bword|\b[Dd]ivine|\bnames? of|\b[Hh]oly)(?: of G-d)?(?: is| was)?[\s,:]+(?:<[^>]*>)*[“\"'‘(\[]?(?:<[^>]*>)*)(E)(?=l" + NE + ')')
+ELNAME = re.compile(r"((?:\b[Nn]ames?|\b[Tt]itle|\bcalled|\bword|\b[Dd]ivine|\bnames? of|\b[Hh]oly)(?: of G-d)?(?: is| was)?\]?[\s,:]+(?:<[^>]*>)*[“\"'‘(\[]?(?:<[^>]*>)*)(E)(?=l" + NE + ')')
 HAEL = re.compile(NB + r"([Hh]a[-‑'’]?)El" + NE + r"(?![-‑–'’])")
 YAH = re.compile(NB + r'(?:Y|J)(ah|AH)' + NE)
 HEB = re.compile('[\u05d0-\u05ea]')
@@ -51,8 +52,8 @@ def _tags(x):
     return ''.join(re.findall(r'<[^>]*>', x))
 
 BAD = [re.compile(p) for p in (
-    r'(?<![A-Za-z])(?:G[oO][dD]|GOD)(?:s|ly|liness|like|head|hood|less|S|LY|HEAD)?(?![A-Za-z])', r'(?<![A-Za-z])L(?:ord|ORD)(?![A-Za-z])',
-    r'(?i)jehov|yahw|yahve|jahve|yehovah', r'(?i)(?<![a-z])[yj][-.\s]?h[-.\s]?[vw][-.\s]?h(?![a-z])', r'(?i)(?<![a-z])adon(?:a[iy]|o[iy])(?![a-z])',
+    r'(?:(?<![A-Za-z])|(?<=[tT]he))(?:G[oO][dD]|GOD)(?:s|ly|liness|like|head|hood|less|S|LY|HEAD)?(?![A-Za-z])', r'(?:(?<![A-Za-z])|(?<=[tT]he))L(?:ord|ORD)(?![A-Za-z])',
+    r'(?i)jehov|yahw|yahve|jahve|yehovah', r'(?i)(?<![a-z])[yj][-.\s]?h[-.\s]?[vw][-.\s]?h(?![a-z])', r'(?i)(?<![a-z])adon(?:a[iy]|o[iy]|y)(?![a-z])',
     r'(?i)eloh[aeiy]|(?<![a-z])eloah', r'(?i)(?<![a-z])shadd?a[iy](?![a-z])', r'(?<![A-Za-z])El (?:Shad|Shak|Elyon|Elo)', r'(?<![A-Za-z])[YJ]ah(?![A-Za-z])')]
 def scan(s):
     p = INVIS.sub('', html.unescape(re.sub(r'<[^>]*>', '', s)))
@@ -68,6 +69,8 @@ TESTS = [
     ('Barukh atah Adonai Eloheinu', 'Barukh atah Hashem Elokeinu'), ('Adonoy, Adonoi', 'Hashem, Hashem'), ('Adonijah and Adoniram', 'Adonijah and Adoniram'),
     ('Elohim, ELOHIM, elohim', 'Elokim, ELOKIM, elokim'), ('Eloah', 'Elokah'), ('El Shaddai', 'Kel Shakkai'), ('Shaddai SHADDAI', 'Shakkai SHAKKAI'), ('Zurishaddai', 'Zurishaddai'),
     ('El Elyon; El-Elohe-Israel', 'Kel Elyon; Kel-Eloke-Israel'), ('Beth El, El Al, El-paran, Bethel', 'Beth El, El Al, El-paran, Bethel'), ('the name El', 'the name Kel'), ('Yah is my strength', 'Kah is my strength'),
+    ('command of Adony', 'command of Hashem'), ("[The name] El; [The name] Elo'ah", "[The name] Kel; [The name] Elo'kah"),
+    ('TheLORD and theLord', 'TheL-RD and theL-rd'),
     ('Hallelujah', 'Hallelujah'), ('Yohai, Yehovadah, Yahya', 'Yohai, Yehovadah, Yahya'), ('Mt. Ebal; Elohist', 'Mt. Ebal; Elokist'), ('<b>God</b> said', '<b>G-d</b> said'), ('G-d and L-rd', 'G-d and L-rd'),
     (''.join(map(chr, (0x5d9, 0x5d4, 0x5d5, 0x5d4))) + ' said', chr(0x5d3) + "' said"), ('Israel, Elijah, Eliezer', 'Israel, Elijah, Eliezer'),
 ]
