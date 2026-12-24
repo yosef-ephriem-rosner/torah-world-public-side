@@ -135,3 +135,10 @@ site https://hadran.org.il/ # Hadran
 site https://www.torahweb.org/ # TorahWeb
 site https://baalshemtovhouse.com/manuscripts # Baal Shem Tov House
 site https://www.toraland.org.il/ # Machon HaTorah VeHaaretz
+site https://www.sefaria.org/ # Sefaria
+site https://www.hebrewbooks.org/ # HebrewBooks
+site https://library.yctorah.org/ # YCT library
+site https://valleycommunitykollel.com/daf-yomi # Valley Community Kollel, Rav Michael Shaliach-Tzibur
+site https://www.dafyomiyicc.org/ # Young Israel of Century City Daf Yomi
+site https://www.halachabrura.org/ # Machon Halacha Berurah: virtual library
+site https://www.breslovtorah.com/ # Breslov Torah, Rabbi Nasan Maimon
