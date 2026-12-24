@@ -30,6 +30,36 @@
   }
  },
  {
+  "id": "site:digitale-sammlungen.de/en/hebrew-manuscripts",
+  "url": "https://www.digitale-sammlungen.de/en/hebrew-manuscripts",
+  "host": "www.digitale-sammlungen.de",
+  "name": "Bavarian State Library: Hebrew manuscripts",
+  "holds": "Collection 'Hebrew Manuscripts' | MDZ",
+  "research_data": false,
+  "already_known": false,
+  "kind": "website",
+  "format": "web pages / scans",
+  "import_method": "needs its own importer",
+  "rel": 6,
+  "verdict": "ASK",
+  "reason": "contradictory statements: IN-COPYRIGHT, PD",
+  "license": "",
+  "quote": "Digitalisate, die unter dem Rechtehinweis \" [creativecommons.org/publicdomain/mark/1.0/deed.de] Public Domain Mark 1.0 \" bereitgestellt werden, dürfen Sie kopieren, verändern, verbreiten und aufführen, auch zu kommerziellen Zwecken, ohne um Erlaubnis bitten zu müssen .",
+  "evidence_url": "https://www.digitale-sammlungen.de/de/faq",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "score": 107.3,
+  "manual": {
+   "verdict": "ALLOWED",
+   "reason": "per item: only copies marked Public Domain Mark. Copies marked \"No copyright - non-commercial use only\" (Google scans) need an owner decision; \"In Copyright\" ones are not allowed. Size = Hebrew printed editions with a copy here, counted in the Defus index",
+   "license": "PD",
+   "quote": "Digital copies provided under the rights statement 'Public Domain Mark 1.0' may be copied, modified, distributed and performed, including for commercial purposes, without having to ask for permission.",
+   "evidence_url": "https://www.digitale-sammlungen.de/en/faq",
+   "date": "2026-12-24",
+   "size": 1941
+  }
+ },
+ {
   "id": "openn.library.upenn.edu/judaica",
   "url": "https://openn.library.upenn.edu/Data/judaica_contents.csv",
   "host": "openn.library.upenn.edu",
@@ -138,7 +168,7 @@
   "score": 100.6,
   "manual": {
    "verdict": "ALLOWED",
-   "reason": "per item: works marked Public Domain Mark. robots.txt closes /oai/ and /download/ to bots, so ask the library before any bulk download",
+   "reason": "per item: works marked Public Domain Mark. robots.txt closes /oai/ and /download/ to bots, so ask the library before any bulk download. Size = Hebrew-language editions with a copy here, counted in the Defus index",
    "license": "PD",
    "quote": "Digitalisate gemeinfreier Werke sind als Public Domain Mark kenntlich gemacht. Die ... Digitalisate stehen der Öffentlichkeit uneingeschränkt für die Nutzung zur Verfügung.",
    "evidence_url": "https://sammlungen.ub.uni-frankfurt.de/wiki/digipolicy",
@@ -556,35 +586,6 @@
    "evidence_url": "https://zenodo.org/records/20179532",
    "date": "2026-12-24",
    "size": 1
-  }
- },
- {
-  "id": "site:digitale-sammlungen.de/en/hebrew-manuscripts",
-  "url": "https://www.digitale-sammlungen.de/en/hebrew-manuscripts",
-  "host": "www.digitale-sammlungen.de",
-  "name": "Bavarian State Library: Hebrew manuscripts",
-  "holds": "Collection 'Hebrew Manuscripts' | MDZ",
-  "research_data": false,
-  "already_known": false,
-  "kind": "website",
-  "format": "web pages / scans",
-  "import_method": "needs its own importer",
-  "rel": 6,
-  "verdict": "ASK",
-  "reason": "contradictory statements: IN-COPYRIGHT, PD",
-  "license": "",
-  "quote": "Digitalisate, die unter dem Rechtehinweis \" [creativecommons.org/publicdomain/mark/1.0/deed.de] Public Domain Mark 1.0 \" bereitgestellt werden, dürfen Sie kopieren, verändern, verbreiten und aufführen, auch zu kommerziellen Zwecken, ohne um Erlaubnis bitten zu müssen .",
-  "evidence_url": "https://www.digitale-sammlungen.de/de/faq",
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "score": 81.0,
-  "manual": {
-   "verdict": "ALLOWED",
-   "reason": "per item: only copies marked Public Domain Mark. Copies marked \"No copyright - non-commercial use only\" (Google scans) need an owner decision; \"In Copyright\" ones are not allowed",
-   "license": "PD",
-   "quote": "Digital copies provided under the rights statement 'Public Domain Mark 1.0' may be copied, modified, distributed and performed, including for commercial purposes, without having to ask for permission.",
-   "evidence_url": "https://www.digitale-sammlungen.de/en/faq",
-   "date": "2026-12-24"
   }
  },
  {
@@ -1507,28 +1508,6 @@
   "first_seen": "2026-12-24",
   "last_checked": "2026-12-24",
   "score": 64,
-  "manual": null
- },
- {
-  "id": "zenodo.org/22746619",
-  "url": "https://zenodo.org/records/22750210",
-  "host": "zenodo.org",
-  "name": "Recovered Tanakh v1.2 -- 13 lost books, 4 witnesses, 8 newly attested lost books",
-  "holds": "Recovery of the lost books cited in the Tanakh, with every claim graded and every claim reproducible. CONTENTS - restored/: the 13 books of the earlier release, with the Jasher scan de-OCR'd (395 page running-heads removed; 396 Chapter lines for 91 chapters -> 91). - restored/witnesses/: real text r",
-  "research_data": false,
-  "already_known": false,
-  "kind": "dataset",
-  "format": "download",
-  "size_note": "0 MB",
-  "import_method": "Zenodo files API",
-  "verdict": "ALLOWED",
-  "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)",
-  "license": "CC-BY",
-  "quote": "license field/file: cc-by-4.0",
-  "evidence_url": "https://zenodo.org/records/22750210",
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "score": 64.0,
   "manual": null
  },
  {
@@ -5541,7 +5520,14 @@
   "first_seen": "2026-12-24",
   "last_checked": "2026-12-24",
   "score": 20.0,
-  "manual": null
+  "manual": {
+   "verdict": "ASK",
+   "reason": "the terms allow copying the Hebrew text \"without restriction\" (read 2026-12-15), but robots.txt now closes the whole site to bots: download by hand or ask",
+   "license": "",
+   "quote": "All biblical Hebrew text, in any format, may be viewed or copied without restriction",
+   "evidence_url": "https://tanach.us/License.html",
+   "date": "2026-12-24"
+  }
  },
  {
   "id": "site:toratemetfreeware.com",
@@ -6150,6 +6136,36 @@
    "license": "CC-BY",
    "quote": "",
    "evidence_url": "https://zenodo.org/records/22539818",
+   "date": "2026-12-24",
+   "not_seforim": true
+  }
+ },
+ {
+  "id": "zenodo.org/22746619",
+  "url": "https://zenodo.org/records/22750210",
+  "host": "zenodo.org",
+  "name": "Recovered Tanakh v1.2 -- 13 lost books, 4 witnesses, 8 newly attested lost books",
+  "holds": "Recovery of the lost books cited in the Tanakh, with every claim graded and every claim reproducible. CONTENTS - restored/: the 13 books of the earlier release, with the Jasher scan de-OCR'd (395 page running-heads removed; 396 Chapter lines for 91 chapters -> 91). - restored/witnesses/: real text r",
+  "research_data": false,
+  "already_known": false,
+  "kind": "dataset",
+  "format": "download",
+  "size_note": "0 MB",
+  "import_method": "Zenodo files API",
+  "verdict": "ALLOWED",
+  "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)",
+  "license": "CC-BY",
+  "quote": "license field/file: cc-by-4.0",
+  "evidence_url": "https://zenodo.org/records/22750210",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "score": 1.0,
+  "manual": {
+   "verdict": "ASK",
+   "reason": "a private \"recovered lost books\" project, not a traditional text",
+   "license": "",
+   "quote": "",
+   "evidence_url": "",
    "date": "2026-12-24",
    "not_seforim": true
   }
