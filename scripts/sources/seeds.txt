@@ -108,13 +108,6 @@ site https://talmud-francais.com/a-propos # Talmud en francais
 site https://torahtree.com/terms # Torah Tree
 site https://uriel.org.il/credits # Lomdim Emunah
 site https://mikraot.net/terms/ # Mikraot
-site https://archive.org/search?query=creator%3A%22Dan+Be%27eri%22 # Rav Dan Be'eri: the whole Tanakh read aloud
-site https://archive.org/search?query=creator%3A%22Fellman%2C+Len%22 # Len Fellman: Torah and haftarah readings
-site https://archive.org/details/PockettorahAudioFiles # PocketTorah audio files
-site https://archive.org/search?query=creator%3A%22Rabbi+Breitowitz%22 # Rabbi Breitowitz on archive.org
-site https://archive.org/search?query=creator%3A%22Nuchem+Rosenberg%22 # Rabbi Nuchem Rosenberg on archive.org
-site https://archive.org/search?query=creator%3A%22Henoch+Dov+Hoffman%22 # Rabbi Henoch Dov Hoffman on archive.org
-site https://archive.org/search?query=creator%3AJCOR # JCOR (Jewish Community of Rhawnhurst)
 site https://breslov.info/ # Breslov.info
 site https://breslovbooks.com/ # Breslov Books
 site https://torahdownloads.org/ # TorahDownloads
@@ -142,3 +135,4 @@ site https://valleycommunitykollel.com/daf-yomi # Valley Community Kollel, Rav M
 site https://www.dafyomiyicc.org/ # Young Israel of Century City Daf Yomi
 site https://www.halachabrura.org/ # Machon Halacha Berurah: virtual library
 site https://www.breslovtorah.com/ # Breslov Torah, Rabbi Nasan Maimon
+site https://kolaliyah.app/sources # Kol Aliyah: Torah reading recordings

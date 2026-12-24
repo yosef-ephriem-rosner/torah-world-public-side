@@ -66,14 +66,15 @@ Counts are archive.org items whose own license field is open. "Allowed" = open l
 
 | Verdict | Speaker or source | Topic | Number | Language | License and evidence |
 |---|---|---|---|---|---|
-| Allowed | Rav Dan Be'eri | **All of Tanakh read aloud**, by book, verse and parsha; Torah with te'amim | 41 items | Hebrew | "creativecommons.org/licenses/by-sa/3.0/" [items](https://archive.org/search?query=creator%3A%22Dan+Be%27eri%22) |
+| Ask (likely fine) | Rav Dan Be'eri | **All of Tanakh read aloud**, by book, verse and parsha; Torah with te'amim | 41 items | Hebrew | "creativecommons.org/licenses/by-sa/3.0/" [items](https://archive.org/search?query=creator%3A%22Dan+Be%27eri%22); the uploader is not the reader but had his original files. Missing: his own written permission |
+| Ask (likely fine) | Kol Aliyah | Torah reading, Sephardi and Ashkenazi, with word timings | all parshiyot | Hebrew | "The changed recordings are shared under the same licence, CC BY-SA 3.0." [sources](https://kolaliyah.app/sources) |
 | Allowed | PocketTorah | The whole Torah chanted | 1 item, all parshiyot | Hebrew | "licenses/by-sa/3.0/" [item](https://archive.org/details/PockettorahAudioFiles) |
 | Allowed | Yeshivat Har Bracha (Rav Melamed) | Halacha, weekly articles | not counted | Hebrew, English | "Content on Yeshivat Har Bracha website is licensed under CC BY 4.0" [site](https://en.yhb.org.il/) |
 | Allowed | Mikraot | Te'amim lessons and recordings | small | Hebrew | "מותר להעתיק, לשתף ולעבד את השיעורים, התרגולים וההקלטות שבאתר" CC BY-NC-SA [terms](https://mikraot.net/terms/) |
 | Allowed | Len Fellman (Open Siddur) | Haftarot and parshiyot set to English | 57 | English | "licenses/by-sa/4.0/" [items](https://archive.org/search?query=creator%3A%22Fellman%2C+Len%22) |
-| Ask | Rabbi Breitowitz | **Gemara** Beitzah, Hallel in Pesachim | 45 | English | "licenses/by/2.5/" [items](https://archive.org/search?query=creator%3A%22Rabbi+Breitowitz%22); uploader not confirmed |
-| Ask | Rabbi Henoch Dov Hoffman | **Gemara** Berachos | 26 open of 278 | English | 26 public domain, the rest no-derivatives [items](https://archive.org/search?query=creator%3A%22Henoch+Dov+Hoffman%22) |
-| Ask | JCOR (a shul) | Parsha | about 105 | English | "publicdomain/zero/1.0/" [items](https://archive.org/search?query=creator%3AJCOR); uploader not confirmed |
+| Ask | Rabbi Breitowitz | **Gemara** Beitzah, Hallel in Pesachim | 45 | English | "licenses/by/2.5/" [items](https://archive.org/search?query=creator%3A%22Rabbi+Breitowitz%22); the uploader is not shown to be the speaker |
+| Ask | Rabbi Henoch Dov Hoffman | **Gemara** Berachos | 26 open of 278 | English | 26 public domain, the rest no-derivatives; the uploader is not the speaker [items](https://archive.org/search?query=creator%3A%22Henoch+Dov+Hoffman%22) |
+| Ask | JCOR (a shul) | Parsha | about 105 | English | "publicdomain/zero/1.0/" [items](https://archive.org/search?query=creator%3AJCOR); the uploader is not shown to be the speaker |
 | Ask | Rabbi Nuchem Rosenberg | Parsha, hilchos niddah | about 224 open of 1,259 | Yiddish | "licenses/by-nc-sa/3.0/" [items](https://archive.org/search?query=creator%3A%22Nuchem+Rosenberg%22); the owner should have a rav judge suitability |
 | Ask | Valley Community Kollel | **Daf Yomi** | 2,871 | English | no license seen [site](https://valleycommunitykollel.com/daf-yomi) |
 | Ask | Daily Gemara shiur, Crown Heights | **Daf Yomi** | more than a full cycle | English | no license, direct MP3 files [site](https://gemara.org/) |

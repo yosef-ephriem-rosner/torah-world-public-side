@@ -322,35 +322,6 @@
   "score": 93.1
  },
  {
-  "id": "site:archive.org/search?query=creator%3A%22Dan+Be%27eri%22",
-  "url": "https://archive.org/search?query=creator%3A%22Dan+Be%27eri%22",
-  "host": "archive.org",
-  "name": "Rav Dan Be'eri: the whole Tanakh read aloud",
-  "holds": "Tanakh narration by book, by verse and by parsha; Torah with cantillation",
-  "format": "MP3",
-  "import_method": "archive.org per item",
-  "kind": "shiurim",
-  "verdict": "ALLOWED",
-  "reason": "Hebrew audio of the whole Tanakh; license on every item",
-  "license": "CC-BY-SA",
-  "quote": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "evidence_url": "https://archive.org/details/Tanakh_Narration_09Kings",
-  "already_known": false,
-  "research_data": false,
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "manual": {
-   "verdict": "ALLOWED",
-   "reason": "Hebrew audio of the whole Tanakh; license on every item",
-   "license": "CC-BY-SA",
-   "quote": "http://creativecommons.org/licenses/by-sa/3.0/",
-   "evidence_url": "https://archive.org/details/Tanakh_Narration_09Kings",
-   "date": "2026-12-24",
-   "size": 41
-  },
-  "score": 92.0
- },
- {
   "id": "site:pninim.org",
   "url": "https://pninim.org/",
   "host": "pninim.org",
@@ -3173,6 +3144,35 @@
   "last_checked": "2026-12-24",
   "score": 47.0,
   "manual": null
+ },
+ {
+  "id": "site:archive.org/search?query=creator%3A%22Dan+Be%27eri%22",
+  "url": "https://archive.org/search?query=creator%3A%22Dan+Be%27eri%22",
+  "host": "archive.org",
+  "name": "Rav Dan Be'eri: the whole Tanakh read aloud",
+  "holds": "Tanakh narration by book, by verse and by parsha; most of Tanakh with cantillation",
+  "format": "MP3, WAV",
+  "import_method": "archive.org per item",
+  "kind": "shiurim",
+  "verdict": "ALLOWED",
+  "reason": "Hebrew audio of the whole Tanakh; license on every item",
+  "license": "CC-BY-SA",
+  "quote": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "evidence_url": "https://archive.org/details/Tanakh_Narration_09Kings",
+  "already_known": false,
+  "research_data": false,
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "manual": {
+   "verdict": "ASK",
+   "reason": "license on every item and other projects rely on it. The uploader is not the reader but had his original recordings; no written permission by the reader was seen. Find that one statement, then it can be used",
+   "license": "CC-BY-SA",
+   "quote": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "evidence_url": "https://archive.org/details/Tanakh_Narration_09Kings",
+   "date": "2026-12-24",
+   "size": 41
+  },
+  "score": 47.0
  },
  {
   "id": "commons/Category:Halakhah Yomit",
@@ -7205,6 +7205,35 @@
    "license": "software",
    "quote": "הפרויקט חינמי ונכתב בקוד פתוח לזיכוי הרבים",
    "evidence_url": "https://kleikodesh.github.io/",
+   "date": "2026-12-24"
+  },
+  "score": 34.0
+ },
+ {
+  "id": "site:kolaliyah.app/sources",
+  "url": "https://kolaliyah.app/sources",
+  "host": "kolaliyah.app",
+  "name": "Kol Aliyah: Torah reading recordings",
+  "holds": "Torah read aloud, Sephardi (Be'eri) and Ashkenazi (Asael, Hebrew Wikisource project)",
+  "format": "audio with word timings",
+  "import_method": "download on the site",
+  "kind": "shiurim",
+  "verdict": "ASK",
+  "reason": "read through a search engine copy; the Ashkenazi set is on Wikimedia Commons, whose file pages were not checked",
+  "license": "CC-BY-SA",
+  "quote": "The changed recordings are shared under the same licence, CC BY-SA 3.0.",
+  "evidence_url": "https://kolaliyah.app/sources",
+  "already_known": false,
+  "research_data": false,
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-24",
+  "size_note": "all parshiyot",
+  "manual": {
+   "verdict": "ASK",
+   "reason": "read through a search engine copy; the Ashkenazi set is on Wikimedia Commons, whose file pages were not checked",
+   "license": "CC-BY-SA",
+   "quote": "The changed recordings are shared under the same licence, CC BY-SA 3.0.",
+   "evidence_url": "https://kolaliyah.app/sources",
    "date": "2026-12-24"
   },
   "score": 34.0
