@@ -61,7 +61,7 @@ const TWX = (() => {
   const url = u => /^https?:\/\//i.test(u || '') ? u : '';
   function verLine(v) {
     const pickr = X.en.length > 1 ? `<select class="enver" aria-label="English version">${X.en.map((e, i) => `<option value="${i}" ${e === v ? 'selected' : ''}>${esc(e.title)}</option>`).join('')}</select>` : `<b>${esc(v.title)}</b>`;
-    return `<div class="mut enmeta" dir="ltr">${pickr} · ${esc(v.license)}${url(v.source) ? ` · <a href="${esc(url(v.source))}" target="_blank" rel="noopener">source</a>` : ''} · <span>Holy names are abbreviated</span></div>`;
+    return `<div class="mut enmeta" dir="ltr">${pickr} · ${esc(v.license)}${url(v.source) ? ` · <a href="${esc(url(v.source))}" target="_blank" rel="noopener">source</a>` : ''} · <span>Holy names are abbreviated, footnotes removed</span>${/community/i.test(v.title) ? ' · <span>Community translation: quality varies</span>' : ''}</div>`;
   }
   function mark(idx) {   // the selected line is marked in the English list too
     $$('#enpane [data-en]').forEach(p => p.classList.toggle('sel', +p.dataset.en === idx));

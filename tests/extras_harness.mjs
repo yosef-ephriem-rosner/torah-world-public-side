@@ -5,13 +5,14 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 import worker from '../worker/index.js';
 const port = +(process.argv[2] || 8798), LIVE = 'https://torah-world.yosefrosner39.workers.dev', DIR = process.env.EXTRAS_DIR || '';
 const auth = { authorization: 'Bearer ' + (process.env.CLOUDFLARE_API_TOKEN || 'dummy') }; let acct = process.env.CLOUDFLARE_ACCOUNT_ID;
-const R2 = { async get(k) {
+const R2 = { async get(k, o) {
   const f = DIR && path.join(DIR, k); let b;
   if (f && fs.existsSync(f)) b = fs.readFileSync(f);
   else {
     acct = acct || (await (await fetch('https://api.cloudflare.com/client/v4/accounts', { headers: auth })).json()).result[0].id;
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acct}/r2/buckets/torah-world-data/objects/${k.split('/').map(encodeURIComponent).join('/')}`, { headers: auth }); if (!r.ok) return null; b = Buffer.from(await r.arrayBuffer());
   }
+  if (o && o.range) b = b.subarray(o.range.offset, o.range.offset + o.range.length);
   return { body: b, httpEtag: '"x"', async json() { return JSON.parse(b.toString('utf8')); } };
 } };
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };

@@ -191,6 +191,15 @@ R('GET', '/api/links', async ({ url, env }) => {
   return json(out, 200, { 'cache-control': 'public, max-age=300' });
 });
 // English translation versions + photos of the original printed page for one section (both optional; written by scripts/import_en.py and scripts/scans/)
+const enIdx = new Map(); // work -> { at, idx }, per isolate, 10 min
+async function getEnglish(env, work, sec) { // one pack per book (scripts/pack_en.py), else one file per section
+  let c = enIdx.get(work);
+  if (!c || Date.now() - c.at > 600000) { const o = await r2get(env, 'enpacks/' + work + '/index.json'); c = { at: Date.now(), idx: o ? await o.json() : null }; if (enIdx.size > 60) enIdx.clear(); enIdx.set(work, c); }
+  const e = c.idx && c.idx.secs && c.idx.secs[sec];
+  if (e) { const o = await r2get(env, 'enpacks/' + work + '/' + c.idx.file, { range: { offset: e[0], length: e[1] } }); if (o) return await o.json(); }
+  if (c.idx) return null;
+  const o = await r2get(env, 'en/' + work + '/' + sec + '.json'); return o ? await o.json() : null;
+}
 const SCANS_CACHE = new Map(); // work -> { at, doc }, per isolate, 10 min
 R('GET', '/api/extras', async ({ url, env }) => {
   const work = url.searchParams.get('work'), sec = url.searchParams.get('sec');
@@ -200,7 +209,7 @@ R('GET', '/api/extras', async ({ url, env }) => {
     const o = await r2get(env, 'scans/' + work + '.json'), doc = o ? await o.json() : null;
     if (SCANS_CACHE.size > 40) SCANS_CACHE.clear(); SCANS_CACHE.set(work, { at: Date.now(), doc }); return doc;
   };
-  const [e, sc] = await Promise.all([r2get(env, 'en/' + work + '/' + sec + '.json').then(o => o ? o.json() : null).catch(() => null), scans().catch(() => null)]);
+  const [e, sc] = await Promise.all([getEnglish(env, work, sec).catch(() => null), scans().catch(() => null)]);
   const pages = ((sc && sc.pages && sc.pages[sec]) || []).filter(p => IMG_KEY.test(p.img || ''));
   return json({ en: (e && e.versions) || [], scans: pages, sources: pages.length ? sc.sources || [] : [] }, 200, { 'cache-control': 'public, max-age=300' });
 });
