@@ -1,0 +1,31 @@
+name: Source crawler (find new free seforim sites)
+# Looks for sites, repositories and datasets, checks license evidence, commits docs/sources only. It never imports a text and has no Cloudflare access.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'time limit for searching', default: '20' }
+      max_sites: { description: 'how many linked sites to check', default: '80' }
+  schedule:
+    - cron: '23 2 * * 2'
+permissions: { contents: write }
+concurrency: { group: source-crawler, cancel-in-progress: false }
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m unittest tests/test_source_license.py
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MINUTES: ${{ inputs.minutes || '20' }}
+          MAX_SITES: ${{ inputs.max_sites || '80' }}
+        run: python3 scripts/sources/discover.py --minutes "$MINUTES" --max-sites "$MAX_SITES"
+      - name: Commit the registry only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/sources
+          git diff --cached --quiet || { git commit -m 'Source crawler: update registry' && git pull --rebase && git push; }
