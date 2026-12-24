@@ -1,0 +1,80 @@
+{
+ "halakhah:mahari-kurkus": {
+  "state": "missing",
+  "note": "The site has the Kurkus-Radbaz commentary on three Avodah treatises only; the Zeraim part is missing"
+ },
+ "halakhah:radbaz-on-mishneh-torah": {
+  "state": "uncertain",
+  "note": "The site has a combined Kurkus-Radbaz commentary on three Avodah treatises only"
+ },
+ "halakhah:machaneh-ephraim": {
+  "state": "uncertain",
+  "book": "",
+  "as": "Chidushim of Machaneh Ephraim (inside Mishneh Torah)"
+ },
+ "tanakh:gra-on-proverbs": {
+  "state": "missing"
+ },
+ "tanakh:beurei-hagra-on-nach": {
+  "state": "missing"
+ },
+ "mishnah:nachalat-avot": {
+  "state": "missing"
+ },
+ "gemara:sfat-emet-on-the-talmud": {
+  "state": "missing"
+ },
+ "gemara:chatam-sofer-on-the-talmud": {
+  "state": "missing"
+ },
+ "gemara:gilyonei-hashas": {
+  "state": "missing"
+ },
+ "gemara:ridbaz-on-the-yerushalmi": {
+  "state": "have",
+  "book": "yerushalmi",
+  "as": "Chiddushei Ridbaz"
+ },
+ "halakhah:tosefet-shabbat": {
+  "state": "missing"
+ },
+ "halakhah:eshel-avraham-butchatch": {
+  "state": "missing"
+ },
+ "midrash:rash-mishantz-on-the-sifra": {
+  "state": "missing"
+ },
+ "tanakh:beer-mayim-chaim-on-rashi": {
+  "state": "missing"
+ },
+ "chasidut:divrei-chaim-on-the-torah": {
+  "state": "missing"
+ },
+ "responsa:divrei-chaim": {
+  "state": "missing"
+ },
+ "chasidut:torei-zahav-benjamin-of-zalozitz": {
+  "state": "missing"
+ },
+ "machshavah:maamar-techiyat-hametim": {
+  "state": "missing"
+ },
+ "responsa:lev-chaim": {
+  "state": "missing"
+ },
+ "siddur:commentary-on-the-siddur-rokeach": {
+  "state": "missing"
+ },
+ "chasidut:tzafnat-paneach-polonne": {
+  "state": "missing"
+ },
+ "responsa:responsa-pnei-yehoshua": {
+  "state": "missing"
+ },
+ "musar:menorat-hamaor-al-nakawa": {
+  "state": "missing"
+ },
+ "gemara:chiddushei-rabbeinu-chaim-halevi": {
+  "state": "missing"
+ }
+}

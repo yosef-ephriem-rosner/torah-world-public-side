@@ -1,0 +1,781 @@
+# tanakh geonic
+1|תרגום אונקלוס|Targum Onkelos||||Onkelos
+1|תרגום יונתן בן עוזיאל על התורה|Targum Jonathan on the Torah||||Targum Pseudo-Jonathan;Targum Jonathan on Genesis
+1|תרגום יונתן על הנביאים|Targum Jonathan on the Prophets||||Targum Jonathan on Joshua
+2|תרגום ירושלמי|Targum Jerusalem||||Targum Yerushalmi;Targum Neofiti
+3|תפסיר רב סעדיה גאון|Tafsir of Rav Saadia Gaon|Saadia Gaon|942||Tafsir Rasag;Saadia Gaon on Genesis;Rav Saadia Gaon
+# tanakh rishonim
+1|פירוש רש״י על התורה|Rashi on the Torah|Rashi|1105||Rashi;רש״י
+1|פירוש רש״י על נ״ך|Rashi on Nach|Rashi|1105||Rashi on Joshua;Rashi on Isaiah
+1|אבן עזרא|Ibn Ezra on the Torah|Abraham ibn Ezra|1167||Ibn Ezra
+1|רמב״ן על התורה|Ramban on the Torah|Nachmanides|1270||Ramban;Ramban on Genesis
+1|רשב״ם על התורה|Rashbam on the Torah|Samuel ben Meir|||Rashbam;Rashbam on Genesis
+1|ספורנו|Sforno|Ovadiah Sforno|1550|Venice 1567|Sforno on Genesis
+1|בעל הטורים|Baal HaTurim|Jacob ben Asher|||Ba'al HaTurim;Kitzur Baal HaTurim
+2|פירוש הטור הארוך|Tur HaAroch|Jacob ben Asher|||Tur HaArokh
+1|רבנו בחיי על התורה|Rabbeinu Bachya on the Torah|Bachya ben Asher||Naples 1492|Rabbeinu Bahya
+1|רד״ק|Radak|David Kimchi|1235||Radak on Genesis;Radak on Joshua
+1|רלב״ג על התורה|Ralbag on the Torah|Levi ben Gershon|1344||Ralbag on Torah;Ralbag
+2|רלב״ג על נביאים וכתובים|Ralbag on Nach|Levi ben Gershon|1344||Ralbag on Joshua;Ralbag on Judges;Ralbag on Proverbs
+1|אברבנאל על התורה|Abarbanel on the Torah|Isaac Abarbanel|1508|Venice 1579|Abarbanel;Abravanel
+2|אברבנאל על נביאים|Abarbanel on the Prophets|Isaac Abarbanel|1508||Abarbanel on Joshua;Abarbanel on Isaiah;Abarbanel on Yeshayahu
+1|חזקוני|Chizkuni|Hezekiah ben Manoah||Venice 1524|Hizkuni
+1|דעת זקנים מבעלי התוספות|Daat Zekenim|Tosafists||Livorno 1783|Da'at Zekenim
+2|מושב זקנים|Moshav Zekenim|Tosafists|||
+2|הדר זקנים|Hadar Zekenim|Tosafists||Livorno 1840|
+2|פענח רזא|Paaneach Raza|Isaac ben Judah HaLevi||Prague 1607|Paneach Raza
+2|מנחת יהודה|Minchat Yehudah|Judah ben Eliezer|||Riva on Torah;ריב״א על התורה
+2|פירוש רבנו חננאל על התורה|Rabbeinu Chananel on the Torah|Chananel ben Chushiel|||Rabbeinu Chananel on Genesis;Rabbeinu Chananel on Torah
+2|בכור שור|Bekhor Shor|Joseph Bekhor Shor|||Bechor Shor
+2|פירוש ר׳ יוסף קרא|Commentary of R. Yosef Kara|Joseph Kara|||Yosef Kara;Joseph Kara;R. Yosef Kara
+2|לקח טוב|Lekach Tov (Pesikta Zutrata)|Tobiah ben Eliezer||Venice 1546|Pesikta Zutarta;Midrash Lekach Tov
+2|שכל טוב|Sechel Tov|Menachem ben Solomon||Berlin 1900|Midrash Sekhel Tov;Sekhel Tov
+2|אבי עזר|Avi Ezer|Solomon HaKohen of Lissa|||
+2|פירוש רבי יונה על משלי|Rabbeinu Yonah on Proverbs|Jonah Gerondi|1264||Rabbeinu Yonah on Proverbs
+2|מאירי על משלי|Meiri on Proverbs|Menachem Meiri|||
+2|מאירי על תהלים|Meiri on Psalms|Menachem Meiri|||
+2|מצודת דוד|Metzudat David|David Altschuler|||Metzudat David on Joshua
+2|מצודת ציון|Metzudat Zion|David Altschuler|||Metzudat Zion on Joshua
+3|פירוש ר׳ אברהם בן הרמב״ם על התורה|Commentary of R. Avraham ben HaRambam|Abraham Maimonides|1237|London 1958|R Abraham ben HaRambam
+3|פירוש רבי ישעיה מטראני על נ״ך|R. Isaiah di Trani on Nach|Isaiah di Trani|||Isaiah Di Trani;R. Isaiah of Trani
+3|צרור המור|Tzror HaMor|Abraham Saba||Venice 1522|Tzeror HaMor on Torah
+3|פירוש רבינו אפרים על התורה|Rabbeinu Ephraim on the Torah|Ephraim ben Samson|||Rabbeinu Efrayim
+3|ספר הזכרון על רש״י|Sefer HaZikaron on Rashi|Abraham Bakrat||Livorno 1845|Sefer HaZikaron
+# tanakh acharonim
+1|אור החיים על התורה|Or HaChaim on the Torah|Chaim ibn Attar|1743|Venice 1742|Or HaChaim
+1|כלי יקר|Kli Yakar|Shlomo Ephraim Luntschitz|1619|Lublin 1602|Keli Yakar
+1|אלשיך תורת משה|Alshich Torat Moshe|Moses Alshich|||Alshich on Torah;Alshich;Torat Moshe
+2|אלשיך על תהלים|Romemot El (Alshich on Psalms)|Moses Alshich|||Alshich on Psalms;Romemot El on Psalms
+2|אלשיך על משלי|Rav Peninim (Alshich on Proverbs)|Moses Alshich|||Alshich on Proverbs;רב פנינים;Rav Peninim on Proverbs
+2|אלשיך על נביאים|Marot HaTzovot (Alshich on the Prophets)|Moses Alshich|||Marot HaTzoveot;Alshich on Joshua;מראות הצובאות
+1|מלבי״ם על התורה|Malbim on the Torah (HaTorah VeHaMitzvah)|Meir Leibush Malbim|1879||Malbim;Malbim on Genesis;התורה והמצוה
+1|מלבי״ם על נ״ך|Malbim on Nach|Meir Leibush Malbim|1879||Malbim on Joshua;Malbim on Isaiah
+1|העמק דבר|Haamek Davar|Naftali Zvi Yehuda Berlin|1893|Vilna 1879|Ha'amek Davar
+1|הכתב והקבלה|HaKtav VeHaKabalah|Jacob Zvi Mecklenburg|1865|Leipzig 1839|HaKtav VeHaKabbalah
+1|רש״ר הירש על התורה|Rav Hirsch on the Torah|Samson Raphael Hirsch|1888||Rav Hirsch on Torah;Hirsch
+1|משך חכמה|Meshech Chochmah|Meir Simcha of Dvinsk|1926|Riga 1927|Meshekh Chokhmah;Meshech Hochma
+1|תורה תמימה|Torah Temimah|Baruch Epstein||Vilna 1902|
+1|גור אריה|Gur Aryeh|Judah Loew (Maharal)|1609|Prague 1578|Gur Aryeh on Bereishit
+1|שפתי חכמים|Siftei Chakhamim|Shabbetai Bass|1718|Amsterdam 1680|Siftei Chachamim
+1|מזרחי|Mizrachi|Elijah Mizrachi||Venice 1527|Mizrachi on Genesis;Sefer HaMizrachi
+2|לבוש האורה|Levush HaOrah|Mordechai Jaffe|1612||
+2|משכיל לדוד|Maskil LeDavid|David Pardo||Venice 1761|Maskil LeDavid on Genesis
+2|נחלת יעקב על רש״י|Nachalat Yaakov on Rashi|Jacob Solnik|||Nachalat Yaakov
+2|באר יצחק על רש״י|Beer Yitzchak on Rashi|Isaac Horowitz|||Be'er Yitzchak on Genesis
+2|עקידת יצחק|Akeidat Yitzchak|Isaac Arama||Salonica 1522|Akeidat Yitzchak
+1|תולדות יצחק|Toldot Yitzchak|Isaac Karo||Constantinople 1518|Toledot Yitzchak;Toldot Yitzchak on Torah
+2|מעשי ה׳|Maaseh HaShem|Eliezer Ashkenazi|1585|Venice 1583|Ma'asei Hashem;מעשה ה׳;מעשי השם
+2|פנים יפות|Panim Yafot|Pinchas Horowitz|1805||Panim Yafot on Genesis
+2|חתם סופר על התורה|Chatam Sofer on the Torah|Moses Sofer|1839||Chatam Sofer on Torah;Torat Moshe;תורת משה חתם סופר
+2|אדרת אליהו|Aderet Eliyahu|Vilna Gaon|1797|Dubrovna 1804|Aderet Eliyahu
+2|ביאור הגר״א על משלי|Gra on Proverbs|Vilna Gaon|1797|Shklov 1798|Vilna Gaon on Proverbs;Gra on Mishlei
+2|הרחב דבר|Harchev Davar|Naftali Zvi Yehuda Berlin|1893||Harchev Davar
+2|רינה של תורה|Rinah Shel Torah (Song of Songs)|Naftali Zvi Yehuda Berlin|1893|Warsaw 1886|
+2|שדל על התורה|Shadal on the Torah|Samuel David Luzzatto|1865||Shadal;שד״ל
+2|ברכת אשר על התורה|Birkat Asher on the Torah|Asher Wasserteil|||Birkat Asher on Torah
+2|חומת אנך|Chomat Anakh|Chaim Yosef David Azulai|1806||Chomat Anakh on Torah;חידא חומת אנך
+2|נחל קדומים|Nachal Kedumim|Chaim Yosef David Azulai|1806||Nahal Kedumim
+2|פני דוד|Penei David|Chaim Yosef David Azulai|1806|Livorno 1792|Pnei David
+2|צוארי שלל|Tzavarei Shalal|Chaim Yosef David Azulai|1806||
+2|דבש לפי|Devash LeFi|Chaim Yosef David Azulai|1806||
+2|כתב סופר על התורה|Ktav Sofer on the Torah|Abraham Samuel Benjamin Sofer|1871||Ketav Sofer
+2|בית הלוי על התורה|Beit HaLevi on the Torah|Yosef Dov Soloveitchik|1892||Beit HaLevi on Torah
+2|אהל יעקב|Ohel Yaakov (Dubno Maggid)|Jacob Kranz|1804||Mishlei Yaakov
+2|אמרי שפר|Imrei Shefer|Shlomo Kluger|1869|||
+2|מנחה בלולה|Minchah Belulah|Abraham Menachem Rapa Porto||Verona 1594|
+2|יפה תואר על התורה|Yefeh Toar|Samuel Jaffe Ashkenazi|||Yefeh Toar
+2|כלי חמדה|Klei Chemdah|Meir Dan Plotzki|1928||Kli Chemdah
+2|מנחת שי|Minchat Shai|Yedidiah Norzi||Mantua 1742|Minchat Shai on Genesis
+2|ילקוט מעם לועז|Meam Loez|Jacob Culi|1732|Constantinople 1730|Me'am Lo'ez;MeAm Loez
+2|צאינה וראינה|Tze'enah URe'enah|Jacob ben Isaac Ashkenazi|||Tzeenah Ureenah;Tze'ena Ure'ena
+3|אם למקרא|Em LaMikra|Elijah Benamozegh|1900|Livorno 1862|
+3|באר מים חיים על רש״י|Beer Mayim Chaim on Rashi|Chaim ben Betzalel|||Be'er Mayim Chayim
+3|דברי דוד|Divrei David (Taz on Rashi)|David HaLevi Segal|1667||Divrei David on Genesis;Divrei David on Rashi
+3|יריעות שלמה|Yeriot Shlomo|Solomon Luria|||
+3|לב אריה|Lev Aryeh|Judah Aryeh Leib of Turbin|||
+3|מכלל יופי|Michlal Yofi|Solomon ibn Melech||Constantinople 1549|Mikhlal Yofi
+3|ביאור הגר״א על נ״ך|Beurei HaGra on Nach|Vilna Gaon|1797||Vilna Gaon on Joshua
+3|כתבי רד״צ הופמן ויקרא|Hoffmann on Leviticus|David Zvi Hoffmann|1921||Rav David Zvi Hoffmann on Leviticus;Hoffmann
+# mishnah rishonim
+1|פירוש המשניות לרמב״ם|Rambam on the Mishnah|Maimonides|1204|Naples 1492|Rambam;Rambam on Mishnah;Rambam on Mishnah Berakhot
+1|ברטנורא|Bartenura|Ovadiah of Bartenura||Venice 1548|Bartenura on Mishnah;Bartenura on Mishnah Berakhot
+1|פירוש הר״ש משאנץ|Rash MiShantz on the Mishnah|Samson of Sens|||Rash MiShantz
+2|פירוש הרא״ש על משניות|Rosh on the Mishnah|Asher ben Jehiel|1327||Rosh on Mishnah;Rosh on Mishnah Nedarim
+2|פירוש ריבמ״ץ|Rivmatz on the Mishnah|Isaac ben Melchizedek|||Ribmatz;RIVMATZ
+2|פירוש רבנו יונה על אבות|Rabbeinu Yonah on Avot|Jonah Gerondi|1264||Rabbeinu Yonah on Pirkei Avot;Rabbeinu Yonah
+3|פירוש הגאונים לסדר טהרות|Geonic Commentary on Taharot|||Berlin 1856|Hai Gaon on Mishnah
+2|מאירי על אבות|Meiri on Avot (Beit HaBechirah)|Menachem Meiri|||Meiri on Pirkei Avot
+# mishnah acharonim
+1|תוספות יום טוב|Tosafot Yom Tov|Yom Tov Lipmann Heller|1654|Prague 1614|Tosafot Yom Tov on Mishnah
+1|מלאכת שלמה|Melekhet Shlomo|Solomon Adeni|||Melechet Shlomo;Melekhet Shelomoh
+1|תפארת ישראל על משניות|Tiferet Yisrael on the Mishnah|Israel Lipschitz|1860|Hanover 1830|Yachin;Boaz;Tiferet Israel
+1|תוספות רבי עקיבא איגר|Tosafot R. Akiva Eiger|Akiva Eiger|1837||Tosafot Rabbi Akiva Eiger
+1|משנה ראשונה|Mishnah Rishonah|Ephraim Isaac of Przemysl|||Mishna Rishona
+2|משנה אחרונה|Mishnah Acharonah|Ephraim Isaac of Przemysl|||Mishnah Achronah
+2|שנות אליהו|Shnot Eliyahu|Vilna Gaon|1797|Lemberg 1799|Shenot Eliyahu
+2|אליהו רבא על טהרות|Eliyahu Rabbah on Taharot|Vilna Gaon|1797||Eliyahu Rabbah on Mishnah
+2|רש״ש על משניות|Rashash on the Mishnah|Samuel Strashun|1872||Rashash
+2|מגן אבות|Magen Avot (Tashbetz)|Simeon ben Zemach Duran|1444|Livorno 1763|מגן אבות
+2|מדרש שמואל על אבות|Midrash Shmuel on Avot|Samuel de Uceda||Venice 1579|
+2|דרך חיים|Derekh Chaim|Judah Loew (Maharal)|1609|Krakow 1589|Derekh Chayim
+2|נחלת אבות|Nachalat Avot|Isaac Abarbanel|1508||Abarbanel on Avot
+2|סדרי טהרות|Sidrei Taharot|Gershon Henoch Leiner|1890||Sidrei Tahorot
+3|קב ונקי|Kav VeNaki|||||
+3|שושנים לדוד|Shoshanim LeDavid|David Pardo||Venice 1752|
+3|קול הרמ״ז|Kol HaRemez|Moses Zacuto|1697|Amsterdam 1719|
+# gemara rishonim
+1|רש״י על הש״ס|Rashi on the Talmud|Rashi|1105||Rashi on Berakhot;Rashi
+1|תוספות|Tosafot|Tosafists|||Tosafot on Berakhot
+1|רבנו חננאל|Rabbeinu Chananel|Chananel ben Chushiel|||Rabbeinu Chananel on Berakhot
+1|רי״ף|Rif (Hilkhot HaRif)|Isaac Alfasi|1103|Constantinople 1509|Rif Berakhot;Hilchot HaRif;Rif
+1|רא״ש|Rosh (Piskei HaRosh)|Asher ben Jehiel|1327||Rosh on Berakhot;Rosh
+1|ר״ן על הרי״ף|Ran on the Rif|Nissim of Gerona|||Ran on Rif;Ran
+1|חידושי הרמב״ן|Chiddushei HaRamban|Nachmanides|1270||Chiddushei Ramban on Berakhot;Ramban on Bava Metzia;Chiddushei Ramban
+1|חידושי הרשב״א|Chiddushei HaRashba|Solomon ibn Aderet|1310||Rashba on Berakhot;Rashba
+1|חידושי הריטב״א|Chiddushei HaRitva|Yom Tov of Seville|||Ritva on Eruvin;Ritva
+1|חידושי הר״ן|Chiddushei HaRan|Nissim of Gerona|||Ran on Nedarim;Chiddushei HaRan
+1|בית הבחירה למאירי|Beit HaBechirah (Meiri)|Menachem Meiri|||Meiri on Berakhot;Meiri
+1|יד רמ״ה|Yad Ramah|Meir Abulafia|1244|Salonica 1791|Yad Ramah on Bava Batra
+1|נימוקי יוסף|Nimukei Yosef|Joseph Haviva|||Nimmukei Yosef
+1|מרדכי|Mordechai|Mordechai ben Hillel|1298||Mordekhai;Mordechai on Berakhot
+1|שיטה מקובצת|Shitah Mekubetzet|Bezalel Ashkenazi|||Shita Mekubetzet
+2|תוספות רי״ד|Tosafot Rid|Isaiah di Trani|||Tosafot Rid on Berakhot
+2|תוספות ישנים|Tosafot Yeshanim|Tosafists|||Tosafot Yeshanim on Yoma
+2|תוספות הרא״ש|Tosafot HaRosh|Asher ben Jehiel|1327||Tosafot HaRosh on Berakhot
+2|תוספות רבנו פרץ|Tosafot Rabbeinu Peretz|Peretz of Corbeil|||Tosafot Rabbeinu Peretz
+2|פירוש רבנו גרשום|Rabbeinu Gershom|Gershom ben Judah|||Rabbeinu Gershom on Bava Batra
+2|תלמידי רבנו יונה על ברכות|Talmidei Rabbeinu Yonah on Berakhot|Students of Jonah Gerondi|||Rabbeinu Yonah on Rif Berakhot
+2|עליות דרבנו יונה|Aliyot DeRabbeinu Yonah|Jonah Gerondi|1264||Aliyot DeRabbeinu Yonah on Bava Batra
+2|המאור|HaMaor (Baal HaMaor)|Zerachiah HaLevi|||HaMaor;Baal HaMaor;HaMaor HaKatan;המאור הקטן
+2|מלחמות ה׳|Milchemet Hashem|Nachmanides|1270||Milchamot Hashem;Milhemet Hashem;מלחמת ה׳
+2|השגות הראב״ד על הרי״ף|Raavad on the Rif|Abraham ben David|1198||Hasagot HaRaavad;Raavad on Rif
+2|שלטי הגיבורים|Shiltei HaGiborim|Joshua Boaz||Venice 1552|Shiltei HaGibborim
+2|מהר״ם חלאווה|Maharam Chalavah on Pesachim|Moses Halawa||Jerusalem 1873|Maharam Halawa
+2|פסקי הרי״ד|Piskei HaRid|Isaiah di Trani|||Piskei Rid
+2|ספר המפתח|Sefer HaMafteach|Nissim Gaon||Vienna 1847|Rav Nissim Gaon;Rav Nissim Gaon on Berakhot
+2|קיצור פסקי הרא״ש|Kitzur Piskei HaRosh|Jacob ben Asher|||
+2|רבנו דוד בונפיל|Rabbeinu David on Pesachim|David Bonfil|||Rabbeinu David
+3|פסקי תוספות|Piskei Tosafot|||||
+3|אוצר הגאונים|Otzar HaGeonim|B. M. Lewin (ed.)|1944|Haifa 1928|
+3|מהר״ם מרוטנבורג על יומא|Tosafot of Maharam on Yoma|Meir of Rothenburg|1293||
+3|פירוש רש״י המיוחס לתענית|Commentary attributed to Rashi on Taanit|||||
+2|תוספות שאנץ|Tosafot Shantz|Samson of Sens|||Tosafot Shantz on Sotah
+2|פירוש ר״י מלוניל|R. Yehonatan of Lunel on the Rif|Jonathan of Lunel|||Yehonatan of Lunel;Ri MiLunel;Rabbeinu Yehonatan of Lunel
+# gemara acharonim
+1|מהרש״א|Maharsha|Samuel Eidels|1631||Maharsha Chidushei Halachot;Chidushei Halachot;Chidushei Agadot
+1|מהרש״ל חכמת שלמה|Chokhmat Shlomo (Maharshal)|Solomon Luria||Krakow 1582|Chokhmat Shlomo;Maharshal
+1|מהר״ם מלובלין|Meir Einei Chakhamim (Maharam Lublin)|Meir of Lublin|1616|Venice 1619|Maharam;Maharam on Berakhot;Meir Einei Chachamim
+1|פני יהושע|Pnei Yehoshua|Jacob Joshua Falk|1756||Penei Yehoshua on Berakhot;Penei Yehoshua
+1|צל״ח|Tziyun LeNefesh Chayah (Tzlach)|Ezekiel Landau|1793||Tzelach;Tziyyun LeNefesh Chayyah;ציון לנפש חיה
+1|קצות החושן|Ketzot HaChoshen|Aryeh Leib Heller|1812|Lemberg 1788|Ketzot HaChoshen on Shulchan Arukh
+1|נתיבות המשפט|Netivot HaMishpat|Jacob Lorberbaum|1832||Netivot HaMishpat, Beurim
+1|שב שמעתתא|Shev Shmateta|Aryeh Leib Heller|1812|Lemberg 1804|Shev Shema'tata;Shav Shmateta
+1|חידושי רבי עקיבא איגר|Chiddushei R. Akiva Eiger|Akiva Eiger|1837||Rabbi Akiva Eiger on Berakhot;Chiddushei Rabbi Akiva Eiger
+1|גליון הש״ס|Gilyon HaShas|Akiva Eiger|1837||Gilyon HaShas on Berakhot
+1|חתם סופר על הש״ס|Chatam Sofer on the Talmud|Moses Sofer|1839||Chatam Sofer on Shabbat;Chiddushei Chatam Sofer
+1|טורי אבן|Turei Even|Aryeh Leib Gunzberg|1785|Metz 1781|Turei Even on Megillah
+1|הפלאה|Haflaah|Pinchas Horowitz|1805|Offenbach 1787|Haflaah on Ketubot
+1|אבני מילואים|Avnei Miluim|Aryeh Leib Heller|1812|Lemberg 1816|
+1|הגהות הב״ח|Hagahot HaBach|Joel Sirkis|1640||Haggahot HaBach;Bach on Talmud
+1|הגהות הגר״א|Hagahot HaGra|Vilna Gaon|1797||Haggahot HaGra
+1|חידושי רבנו חיים הלוי|Chiddushei Rabbeinu Chaim HaLevi|Chaim Soloveitchik|1918|Brisk 1936|Chidushei Rabbeinu Chaim
+1|אור שמח|Or Sameach|Meir Simcha of Dvinsk|1926|Warsaw 1902|Ohr Sameach
+1|הגהות הרש״ש על הש״ס|Rashash on the Talmud|Samuel Strashun|1872||Rashash on Berakhot;Rashash
+1|מסורת הש״ס|Masoret HaShas|Joshua Boaz|||Mesorat HaShas
+1|עין משפט נר מצוה|Ein Mishpat Ner Mitzvah|Joshua Boaz|||Ein Mishpat
+2|מהר״ץ חיות|Maharatz Chayot on the Talmud|Zvi Hirsch Chajes|1855||Maharatz Chajes;Maharatz Chayot;Annotations of Maharatz Chajes
+2|יערות דבש|Yaarot Devash|Jonathan Eybeschutz|1764|Karlsruhe 1779|Ya'arot Devash;Ya'arot Devash I
+2|דרוש וחידוש רעק״א|Derush VeChiddush|Akiva Eiger|1837|Warsaw 1839|
+2|מגיני שלמה|Maginei Shlomo|Joshua Heschel of Krakow|1648|Amsterdam 1715|Magginei Shlomo
+2|חידושי הרי״ם|Chiddushei HaRim|Yitzchak Meir Alter|1866||Chidushei HaRim
+2|שפת אמת על הש״ס|Sfat Emet on the Talmud|Yehudah Aryeh Leib Alter|1905||Sefat Emet on Shabbat;Sfat Emet on Shas
+2|ערוך לנר|Arukh LaNer|Jacob Ettlinger|1871|Altona 1850|Aruch LaNer
+2|בית יעקב על כתובות|Beit Yaakov on Ketubot|Jacob Lorberbaum|1832||Beit Yaakov
+2|תפארת יעקב|Tiferet Yaakov|Jacob Gesundheit|1878||Tiferet Yaakov on Gittin
+2|תורת גיטין|Torat Gittin|Jacob Lorberbaum|1832||
+2|קהלת יעקב|Kehillat Yaakov (Lorberbaum)|Jacob Lorberbaum|1832|||
+2|עמודי אור|Amudei Or|Yechiel Heller|||
+2|אתוון דאורייתא|Atvan DeOraita|Joseph Engel|1919|Lemberg 1891|Atvan D'Oraita
+2|לקח טוב לר״י ענגיל|Lekach Tov (Engel)|Joseph Engel|1919|||
+2|בית האוצר|Beit HaOtzar|Joseph Engel|1919|||
+2|גליוני הש״ס|Gilyonei HaShas|Joseph Engel|1919||Gilyonei HaShas
+2|צפנת פענח|Tzafnat Paneach|Joseph Rosen|1936|Warsaw 1903|Tzofnat Paneach;Tzafnat Pa'neach
+2|שיטה מקובצת לקדשים|Shitah Mekubetzet on Kodashim|Bezalel Ashkenazi|||Shita Mekubetzet on Menachot
+2|קרן אורה|Keren Orah|Isaac Minkowski|||Keren Ora
+2|יד דוד|Yad David|David Sinzheim|1812||
+2|יד מלאכי|Yad Malachi|Malachi HaKohen||Livorno 1767|Yad Malakhi
+2|שערי יושר|Shaarei Yosher|Shimon Shkop|1939|Warsaw 1928|Sha'arei Yosher
+2|חידושי בית הלוי|Beit HaLevi (Responsa and Novellae)|Yosef Dov Soloveitchik|1892||Beit HaLevi
+2|פני משה על הירושלמי|Penei Moshe on the Yerushalmi|Moses Margolies||Amsterdam 1754|Penei Moshe
+2|קרבן העדה|Korban HaEdah|David Frankel|1762|Dessau 1742|Korban HaEidah
+2|שיירי קרבן|Sheyarei Korban|David Frankel|1762||Shiyarei Korban
+2|מראה הפנים|Mareh HaPanim|Moses Margolies|||Mareh haPanim
+2|רידב״ז על הירושלמי|Ridbaz on the Yerushalmi|Jacob David Willowski|1913||Ridbaz
+2|ספר ניר|Sefer Nir on the Yerushalmi|Meir Marim of Kobrin|1873||Nir
+2|יפה עינים|Yefeh Einayim|Aryeh Leib Yellin|1886||Yefeh Einayim on Berakhot
+2|דקדוקי סופרים|Dikdukei Soferim|Raphael Nathan Nata Rabbinovicz|1888|Munich 1867|
+2|חסדי דוד|Chasdei David on the Tosefta|David Pardo||Livorno 1776|Hasdei David
+2|מנחת ביכורים|Minchat Bikkurim on the Tosefta|Samuel Avigdor||||Minchat Bikurim
+2|עין יעקב|Ein Yaakov|Jacob ibn Habib||Salonica 1516|Ein Yaakov (Glick)
+2|עץ יוסף ענף יוסף|Etz Yosef and Anaf Yosef|Enoch Zundel ben Joseph|1867||Etz Yosef;Anaf Yosef
+2|בן יהוידע|Ben Yehoyada|Yosef Chaim of Baghdad|1909|Jerusalem 1898|Benayahu
+2|פתח עינים|Petach Einayim|Chaim Yosef David Azulai|1806|Livorno 1790|Petah Einayim
+2|מראית העין|Marit HaAyin|Chaim Yosef David Azulai|1806||
+2|חידושי מהרי״ט|Chiddushei Maharit|Joseph Trani|1639||Maharit on Kiddushin
+2|עצמות יוסף|Atzmot Yosef|Joseph ibn Ezra||Salonica 1601|
+2|אסיפת זקנים|Asifat Zekenim|Bezalel Ashkenazi|||
+2|שיח יצחק|Siach Yitzchak|Isaac Nunez Vaez|||Siach Yitzchak
+2|גבורת ארי|Gevurat Ari|Aryeh Leib Gunzberg|1785|||Gevurot Ari
+2|ספר יוחסין|Sefer Yuchasin|Abraham Zacuto||Constantinople 1566|Sefer HaYuchasin
+2|סדר הדורות|Seder HaDorot|Jehiel Heilprin||Karlsruhe 1769|
+2|אגרת רב שרירא גאון|Iggeret Rav Sherira Gaon|Sherira Gaon||Constantinople 1566|Iggeret of Rabbi Sherira Gaon;Iggeret Rav Sherira
+2|ספר הקבלה לראב״ד|Sefer HaKabbalah|Abraham ibn Daud|||Sefer HaKabbalah
+2|סדר עולם רבה|Seder Olam Rabbah||||Seder Olam Rabbah
+2|שם הגדולים|Shem HaGedolim|Chaim Yosef David Azulai|1806|Livorno 1774|
+3|הלכות גדולות|Halakhot Gedolot|Simeon Kayyara|||Halachot Gedolot
+# halakhah rishonim
+1|שאילתות דרב אחאי גאון|Sheiltot|Achai Gaon||Venice 1546|Sheiltot d'Rav Achai Gaon;She'iltot
+1|משנה תורה|Mishneh Torah|Maimonides|1204||Mishneh Torah, Repentance;Mishneh Torah
+1|ספר המצוות לרמב״ם|Sefer HaMitzvot|Maimonides|1204||Sefer HaMitzvot
+1|השגות הרמב״ן לספר המצוות|Hasagot HaRamban on Sefer HaMitzvot|Nachmanides|1270||
+1|טור|Arbaah Turim|Jacob ben Asher||Piove di Sacco 1475|Tur;Tur, Orach Chaim
+1|ספר החינוך|Sefer HaChinukh|||Venice 1523|Sefer HaChinuch
+1|סמ״ג|Sefer Mitzvot Gadol (Semag)|Moses of Coucy|||Sefer Mitzvot Gadol;ספר מצוות גדול
+1|סמ״ק|Sefer Mitzvot Katan (Semak)|Isaac of Corbeil||Constantinople 1509|Sefer Mitzvot Katan;ספר מצוות קטן
+1|ראבי״ה|Sefer Raaviah|Eliezer ben Joel HaLevi|||Ravyah;Sefer HaRaaviah;ספר ראבי״ה
+1|ספר התרומה|Sefer HaTerumah|Baruch ben Isaac||Venice 1523|Sefer HaTerumah
+1|ספר יראים|Sefer Yereim|Eliezer of Metz|||Sefer Yereim
+1|אור זרוע|Or Zarua|Isaac ben Moses of Vienna||Zhitomir 1862|Ohr Zarua
+1|ראב״ן אבן העזר|Even HaEzer (Raavan)|Eliezer ben Nathan||Prague 1610|Raavan;ספר ראב״ן
+1|תורת הבית|Torat HaBayit|Solomon ibn Aderet|1310||Torat HaBayit HaAroch;Torat HaBayit HaKatzar;תורת הבית הארוך
+1|אבודרהם|Sefer Abudarham|David Abudarham||Lisbon 1489|Abudarham
+1|כל בו|Kol Bo||||
+1|ארחות חיים|Orchot Chaim (Lunel)|Aaron of Lunel||Florence 1750|ארחות חיים לרבנו אהרן הכהן
+1|ספר המנהיג|Sefer HaManhig|Abraham ben Nathan HaYarchi||Constantinople 1519|
+1|שבלי הלקט|Shibbolei HaLeket|Zedekiah ben Abraham HaRofe||Venice 1546|Shibolei HaLeket
+1|תשב״ץ קטן|Tashbetz Katan|Samson ben Zadok|||
+1|הגהות מיימוניות|Hagahot Maimoniyot|Meir HaKohen|||Haggahot Maimoniyot
+1|מגיד משנה|Maggid Mishneh|Vidal of Tolosa|||Maggid Mishneh on Mishneh Torah
+1|השגות הראב״ד על משנה תורה|Raavad on Mishneh Torah|Abraham ben David|1198||Hasagot HaRaavad on Mishneh Torah;Raavad
+2|מגדל עוז|Migdal Oz|Shem Tov ibn Gaon|||Migdal Oz on Mishneh Torah
+2|העיטור|Sefer HaIttur|Isaac ben Abba Mari|||Sefer HaItur
+2|האשכול|Sefer HaEshkol|Abraham ben Isaac of Narbonne||Halberstadt 1868|
+2|ספר הפרדס|Sefer HaPardes|School of Rashi||Constantinople 1802|
+2|ספר האורה|Sefer HaOrah|School of Rashi||Lemberg 1905|
+2|סידור רש״י|Siddur Rashi|School of Rashi||Berlin 1911|
+2|איסור והיתר לרש״י|Issur VeHeter of Rashi|School of Rashi|||
+2|מחזור ויטרי|Machzor Vitry|Simcha of Vitry||Berlin 1889|
+2|ספר הרוקח|Sefer HaRokeach|Eleazar of Worms||Fano 1505|Sefer Rokeach;Rokeach
+2|ספר הישר לרבנו תם|Sefer HaYashar (Rabbeinu Tam)|Jacob Tam|1171|Vienna 1811|
+2|ספר העיתים|Sefer HaIttim|Judah of Barcelona||Krakow 1903|
+2|ספר השטרות|Sefer HaShtarot|Judah of Barcelona||Berlin 1898|
+2|בעלי הנפש|Baalei HaNefesh|Abraham ben David|1198|Venice 1602|Ba'alei HaNefesh
+2|איסור והיתר הארוך|Issur VeHeter HeAroch|||Ferrara 1555|
+2|האגור|Sefer HaAgur|Jacob Landau||Naples 1490|Agur
+2|האגודה|Sefer HaAgudah|Alexander Suslin HaKohen|1349|Krakow 1571|
+2|תניא רבתי|Tanya Rabbati|||Mantua 1514|
+2|הלכות שמחות מהר״ם|Hilkhot Semachot of Maharam|Meir of Rothenburg|1293|||
+2|תורת האדם|Torat HaAdam|Nachmanides|1270|Constantinople 1519|
+2|תולדות אדם וחוה|Toldot Adam VeChavah|Jeruham ben Meshullam||Constantinople 1516|Rabbeinu Yerucham;רבנו ירוחם
+2|ספר התרומות|Sefer HaTerumot|Samuel HaSardi||Salonica 1596|
+2|צידה לדרך|Tzeidah LaDerech|Menachem ibn Zerach||Ferrara 1554|
+2|מהרי״ל|Maharil (Minhagim)|Jacob Moelin|1427|Sabbioneta 1556|Sefer Maharil;ספר מהרי״ל
+2|לקט יושר|Leket Yosher|Joseph ben Moses||Berlin 1903|ליקוט יושר
+2|מנהגי מהרי״ק טירנא|Sefer HaMinhagim (Tyrnau)|Isaac Tyrnau||Venice 1566|
+2|שערי דורא|Shaarei Dura|Isaac of Duren||Krakow 1534|Sha'arei Dura
+2|כפתור ופרח|Kaftor VaFerach|Ishtori HaParchi||Venice 1549|Kaftor VaPherach
+2|ספר המאורות|Sefer HaMeorot|Meir of Narbonne|||
+2|ספר ההשלמה|Sefer HaHashlamah|Meshullam ben Moses|||
+2|ספר המכתם|Sefer HaMichtam|David ben Levi of Narbonne|||
+2|שולחן של ארבע|Shulchan Shel Arba|Bachya ben Asher||Mantua 1514|Shulchan Shel Arba
+3|ספר הנייר|Sefer HaNeyar|||||
+3|ספר הלכות פסוקות|Halakhot Pesukot|Yehudai Gaon||Versailles 1886|Halachot Pesukot
+2|זוהר הרקיע|Zohar HaRakia|Simeon ben Zemach Duran|1444|Constantinople 1515|
+2|יבין שמועה|Yavin Shemuah|Simeon ben Zemach Duran|1444|Livorno 1744|
+2|ספר הבתים|Sefer HaBattim|David ben Samuel Kokhavi|||
+# halakhah acharonim
+1|בית יוסף|Beit Yosef|Joseph Karo|1575|Venice 1550|Beit Yosef, Orach Chaim
+1|שולחן ערוך|Shulchan Arukh|Joseph Karo|1575|Venice 1565|Shulchan Arukh, Orach Chayim
+1|הגהות הרמ״א|Rema (HaMapah)|Moses Isserles|1572|Krakow 1570|Rema;Moses Isserles;HaMapah;המפה
+1|דרכי משה|Darkhei Moshe|Moses Isserles|1572||Darkhei Moshe;Darchei Moshe
+1|ב״ח|Bayit Chadash (Bach)|Joel Sirkis|1640|Krakow 1631|Bach;Bayit Chadash
+1|פרישה ודרישה|Perishah and Derishah|Joshua Falk|1614||Prisha;Drisha;Perishah;Derishah
+1|כסף משנה|Kesef Mishneh|Joseph Karo|1575|Venice 1574|Kessef Mishneh
+1|לחם משנה|Lechem Mishneh|Abraham de Boton|||Lechem Mishneh on Mishneh Torah
+1|משנה למלך|Mishneh LaMelech|Judah Rosanes|1727|Constantinople 1731|Mishneh LaMelekh
+1|מגן אברהם|Magen Avraham|Abraham Gombiner||Dyhernfurth 1692|
+1|ט״ז|Turei Zahav (Taz)|David HaLevi Segal|1667|Lublin 1646|Turei Zahav;Taz
+1|ש״ך|Siftei Kohen (Shach)|Shabbetai HaKohen|1662|Krakow 1646|Siftei Kohen;Shach
+1|סמ״ע|Sefer Meirat Einayim (Sma)|Joshua Falk|1614|Prague 1606|Me'irat Einayim;Sefer Me'irat Einayim;מאירת עינים
+1|בית שמואל|Beit Shmuel|Samuel ben Uri Shraga Phoebus||Dyhernfurth 1689|
+1|חלקת מחוקק|Chelkat Mechokek|Moses Lima||Krakow 1670|
+1|ביאור הגר״א לשולחן ערוך|Biur HaGra on Shulchan Arukh|Vilna Gaon|1797||Beur HaGra;Biur HaGra
+1|פרי מגדים|Pri Megadim|Joseph Teomim|1792||Pri Megadim on Orach Chayim;Eshel Avraham;Mishbetzot Zahav
+1|מחצית השקל|Machatzit HaShekel|Samuel Kolin|1806||
+1|פרי חדש|Pri Chadash|Hezekiah da Silva||Amsterdam 1692|Peri Chadash
+1|באר היטב|Baer Hetev|Judah Ashkenazi|||Ba'er Hetev
+1|שערי תשובה על שולחן ערוך|Shaarei Teshuvah (Orach Chaim)|Chaim Mordechai Margolioth|||Sha'arei Teshuvah;Sha'arei Teshuvah on Shulchan Arukh
+1|פתחי תשובה|Pitchei Teshuva|Abraham Zvi Hirsch Eisenstadt|1868||Pithei Teshuva;Pitchei Teshuvah
+1|חיי אדם|Chayei Adam|Abraham Danzig|1820|Vilna 1810|Chayyei Adam
+1|חכמת אדם|Chochmat Adam|Abraham Danzig|1820|Vilna 1815|Chokhmat Adam
+1|קיצור שולחן ערוך|Kitzur Shulchan Arukh|Solomon Ganzfried|1886|Ungvar 1864|
+1|שולחן ערוך הרב|Shulchan Arukh HaRav|Shneur Zalman of Liadi|1812||
+1|ערוך השולחן|Arukh HaShulchan|Yechiel Michel Epstein|1908||Aruch HaShulchan
+1|משנה ברורה|Mishnah Berurah|Yisrael Meir Kagan|1933||Mishna Berura
+1|ביאור הלכה|Biur Halakhah|Yisrael Meir Kagan|1933||Beur Halacha;Biur Halacha
+1|שער הציון|Shaar HaTziyun|Yisrael Meir Kagan|1933||Sha'ar HaTziyun
+1|בן איש חי|Ben Ish Chai|Yosef Chaim of Baghdad|1909|Jerusalem 1898|Ben Ish Hai
+1|כף החיים|Kaf HaChaim (Sofer)|Yaakov Chaim Sofer|1939||Kaf HaChayim
+1|מנחת חינוך|Minchat Chinukh|Joseph Babad|1874|Lemberg 1869|Minchat Chinuch
+1|דגול מרבבה|Dagul MeRevavah|Ezekiel Landau|1793|Prague 1794|דגול מרבבה;Dagul MeRevava
+1|ים של שלמה|Yam Shel Shlomo|Solomon Luria|||Yam Shel Shelomoh
+1|לבוש|Levush|Mordechai Jaffe|1612||Levush HaTekhelet;Levush Malkhut;לבוש התכלת;Levush Malchut
+1|אליה רבה|Eliyah Rabbah|Elijah Spira|1712|Sulzbach 1757|Eliyah Rabbah on Orach Chaim
+2|אליה זוטא|Eliyah Zuta|Elijah Spira|1712|Prague 1689|
+1|כרתי ופלתי|Kereti UFeleti|Jonathan Eybeschutz|1764|Altona 1763|Kreti UPleti;Kereti;Peleti
+1|אורים ותומים|Urim VeTumim|Jonathan Eybeschutz|1764|Karlsruhe 1775|Urim veTummim
+1|חוות דעת|Chavat Daat|Jacob Lorberbaum|1832|Lemberg 1799|Chavvat Da'at
+2|מקור חיים|Mekor Chaim (Lorberbaum)|Jacob Lorberbaum|1832|||Mekor Chaim
+2|יד אפרים|Yad Ephraim|Ephraim Zalman Margolioth|1828||Yad Ephraim on Shulchan Arukh
+2|בית אפרים|Beit Ephraim|Ephraim Zalman Margolioth|1828||
+2|מטה אפרים|Mateh Ephraim|Ephraim Zalman Margolioth|1828|Zolkiew 1835|Matteh Efraim
+2|ברכי יוסף|Birkei Yosef|Chaim Yosef David Azulai|1806|Livorno 1774|
+2|מחזיק ברכה|Machzik Berachah|Chaim Yosef David Azulai|1806|Livorno 1785|
+2|מורה באצבע|Moreh BaEtzba|Chaim Yosef David Azulai|1806||Moreh Baetzba
+2|עבודת הקודש לחיד״א|Avodat HaKodesh (Chida)|Chaim Yosef David Azulai|1806||
+2|קשר גודל|Kesher Gudal|Chaim Yosef David Azulai|1806|||
+2|יוסף אומץ|Yosef Ometz (Hahn)|Joseph Yuspa Hahn|1637|Frankfurt 1723|
+2|כנסת הגדולה|Knesset HaGedolah|Chaim Benveniste|1673||Kenesset HaGedolah
+2|שיירי כנסת הגדולה|Shiyarei Knesset HaGedolah|Chaim Benveniste|1673||
+2|מור וקציעה|Mor UKetziah|Jacob Emden|1776|Altona 1761|Mor uKetziah
+2|סדרי טהרה|Sidrei Taharah|Elchanan Ashkenazi|||
+2|תורת חטאת|Torat Chatat|Moses Isserles|1572|Krakow 1569|Torat HaChatat
+2|מנחת יעקב|Minchat Yaakov|Jacob Reischer|1733|Prague 1689|
+2|חק יעקב|Chok Yaakov|Jacob Reischer|1733|Dessau 1696|Chok Yaakov
+2|עיון יעקב|Iyun Yaakov|Jacob Reischer|1733||
+2|תבואות שור|Tevuot Shor|Alexander Sender Schor|1737|Zolkiew 1733|
+2|שמלה חדשה|Simlah Chadashah|Alexander Sender Schor|1737|Zolkiew 1733|
+2|בית לחם יהודה|Beit Lechem Yehudah|Zvi Hirsch ben Azriel|||
+2|באר הגולה|Beer HaGolah (Rivkes)|Moses Rivkes||Amsterdam 1661|Be'er HaGolah;Beer HaGolah on Shulchan Arukh
+2|מגן גיבורים|Magen Gibborim|Joseph Saul Nathanson|1875|||
+2|דרך החיים|Derech HaChaim|Jacob Lorberbaum|1832||
+2|נשמת אדם|Nishmat Adam|Abraham Danzig|1820||
+2|קיצור של״ה|Kitzur Shelah|Jehiel Michel Epstein|1706||Kitzur Shenei Luchot HaBerit
+2|פלא יועץ|Pele Yoetz|Eliezer Papo|1827|Constantinople 1824|Pele Yo'etz
+2|חסד לאלפים|Chesed LaAlafim|Eliezer Papo|1827|Salonica 1836|
+2|יסוד ושורש העבודה|Yesod VeShoresh HaAvodah|Alexander Ziskind of Horodna|1794|Novy Dvor 1782|Yesod Veshoresh Haavodah
+2|שדי חמד|Sdei Chemed|Chaim Hezekiah Medini|1904||Sedei Chemed
+2|דרכי תשובה|Darkei Teshuvah|Zvi Hirsch Shapira|1913||Darchei Teshuvah
+2|שיורי ברכה|Shiyurei Berachah|Chaim Yosef David Azulai|1806||
+2|בית מאיר|Beit Meir|Meir Posner|1807||
+2|תוספות שבת|Tosefet Shabbat|Raphael Meisels|||
+2|הלכות קטנות|Halachot Ketanot|Jacob Hagiz|1674|Venice 1704|Halakhot Ketanot
+2|פחד יצחק|Pachad Yitzchak (Lampronti)|Isaac Lampronti|1756|Venice 1750|
+2|שער המלך|Shaar HaMelech|Isaac Nunez Belmonte|||Sha'ar HaMelekh
+2|מרכבת המשנה|Merkevet HaMishneh|Solomon of Chelm|1781|Frankfurt an der Oder 1751|Merkevet HaMishnah
+2|מעשה רקח|Maaseh Rokeach|Masud Hai Rakkah|1768|Venice 1742|Ma'aseh Rokeach on Mishneh Torah
+2|מחנה אפרים|Machaneh Ephraim|Ephraim Navon|1735|Constantinople 1738|
+2|יד החזקה פירוש הר״י קורקוס|Mahari Kurkus|Joseph Corcos|||Ri Korkos;Mahari Korkos
+2|רדב״ז על הרמב״ם|Radbaz on Mishneh Torah|David ibn Zimra|1573||Radbaz
+2|בני אהובה|Bnei Ahuvah|Jonathan Eybeschutz|1764|Prague 1819|Benei Ahuvah
+2|ארבעה טורי אבן|Arba'ah Turei Even|Eleazar Rokeach|1741|Lemberg 1789|
+2|לחם ושמלה|Lechem VeSimlah|Solomon Ganzfried|1886||
+2|קסת הסופר|Keset HaSofer|Solomon Ganzfried|1886|Ofen 1835|Keset HaSofer
+2|חפץ חיים|Chafetz Chaim|Yisrael Meir Kagan|1933|Vilna 1873|Chofetz Chaim
+2|אהבת חסד|Ahavat Chesed|Yisrael Meir Kagan|1933|Warsaw 1888|
+2|ליקוטי הלכות|Likutei Halachot (Chafetz Chaim)|Yisrael Meir Kagan|1933||Likutei Halachot on Zevachim
+2|פאת השולחן|Peat HaShulchan|Israel of Shklov|1839|Safed 1836|
+2|תקלין חדתין|Taklin Chadatin|Israel of Shklov|1839|Minsk 1812|
+2|מעשה רב|Maaseh Rav|Vilna Gaon|1797|Zolkiew 1808|Ma'aseh Rav
+2|חכמת מנוח|Chokhmat Manoach|Manoach Hendel|||
+2|זבחי צדק|Zivchei Tzedek|Abdallah Somekh|1889|Baghdad 1899|
+2|מטה משה|Mateh Moshe|Moses Mat|1606|Krakow 1591|
+2|סדר היום|Seder HaYom|Moses ibn Machir||Venice 1599|
+3|עולת תמיד|Olat Tamid|Samuel ben Joseph||Amsterdam 1681|
+3|יד שאול|Yad Shaul|Joseph Saul Nathanson|1875|||
+3|אשל אברהם (בוטשאטש)|Eshel Avraham (Butchatch)|Abraham David of Buczacz|1840||Eshel Avraham Mahadura Tanina
+3|דעת קדושים|Daat Kedoshim|Abraham David of Buczacz|1840|||
+3|אמרי בינה|Imrei Binah|Meir Auerbach|1878|||
+# responsa rishonim
+1|תשובות רש״י|Teshuvot Rashi|Rashi|1105||Teshuvot Rashi;Responsa of Rashi
+1|תשובות הרמב״ם|Teshuvot HaRambam|Maimonides|1204||Teshuvot HaRambam;פאר הדור
+1|שו״ת הרשב״א|Responsa of the Rashba|Solomon ibn Aderet|1310||Teshuvot HaRashba;תשובות הרשב״א
+1|תשובות הרשב״א המיוחסות לרמב״ן|Teshuvot HaRashba attributed to the Ramban|Solomon ibn Aderet|1310||Teshuvot haRashba Meyuchas LehaRamban;Teshuvot HaRashba HaMeyuchasot
+1|שו״ת הרא״ש|Responsa of the Rosh|Asher ben Jehiel|1327|Constantinople 1517|Teshuvot HaRosh;תשובות הרא״ש
+1|שו״ת הריב״ש|Responsa of the Rivash|Isaac ben Sheshet|1408|Constantinople 1546|Teshuvot HaRivash;Sheilot uTeshuvot HaRivash
+1|שו״ת הר״ן|Responsa of the Ran|Nissim of Gerona||Rome 1545|Teshuvot HaRan;תשובות הר״ן
+1|שו״ת התשב״ץ|Tashbetz|Simeon ben Zemach Duran|1444|Amsterdam 1738|Sefer HaTashbetz;ספר תשב״ץ
+1|שו״ת מהר״ם מרוטנבורג|Responsa of Maharam of Rothenburg|Meir of Rothenburg|1293|Cremona 1557|Teshuvot Maharam;Maharam MeRothenburg
+1|תרומת הדשן|Terumat HaDeshen|Israel Isserlein|1460|Venice 1519|
+1|שו״ת מהרי״ק|Responsa of Maharik|Joseph Colon|1480|Venice 1519|Teshuvot Maharik
+2|שו״ת מהרי״ל|Responsa of Maharil|Jacob Moelin|1427|Venice 1549|Teshuvot Maharil
+2|שו״ת מהרי״ו|Responsa of Mahariv|Jacob Weil||Venice 1523|Teshuvot Mahari Weil
+2|שו״ת הריטב״א|Responsa of the Ritva|Yom Tov of Seville|||Teshuvot HaRitva
+2|שו״ת מהר״ח אור זרוע|Responsa of Maharach Or Zarua|Chaim ben Isaac||Leipzig 1860|Maharach Or Zarua
+2|שו״ת מן השמים|Teshuvot Min HaShamayim|Jacob of Marvege|||She'elot uTeshuvot min HaShamayim
+2|שו״ת יכין ובועז|Yachin UVoaz|Duran family||Livorno 1782|
+2|תשובות הרי״ף|Responsa of the Rif|Isaac Alfasi|1103|Livorno 1781|Teshuvot HaRif
+2|תשובות הר״י מיגאש|Responsa of the Ri Migash|Joseph ibn Migash|1141|Salonica 1786|Teshuvot HaRi Migash;Ri Migash
+2|שערי צדק תשובות הגאונים|Shaarei Tzedek (Geonic responsa)|||Salonica 1792|Teshuvot HaGeonim, Shaarei Tzedek
+2|שערי תשובה תשובות הגאונים|Shaarei Teshuvah (Geonic responsa)||||Teshuvot HaGeonim Shaarei Teshuvah
+2|תשובות הגאונים הרכבי|Teshuvot HaGeonim (Harkavy)|A. Harkavy (ed.)|1919|Berlin 1887|Teshuvot HaGeonim
+2|חמדה גנוזה|Chemdah Genuzah|||Jerusalem 1863|
+2|תשובות גאונים קדמונים|Teshuvot Geonim Kadmonim|||Berlin 1848|
+2|קובץ תשובות הרמב״ם|Kovetz Teshuvot HaRambam|Maimonides|1204|Leipzig 1859|
+3|תשובות הראב״ד|Responsa of the Raavad|Abraham ben David|1198||Temim Deim;תמים דעים
+# responsa acharonim
+1|שו״ת רדב״ז|Responsa of the Radbaz|David ibn Zimra|1573||Teshuvot HaRadbaz
+1|אבקת רוכל|Avkat Rochel|Joseph Karo|1575|Salonica 1791|Avkat Rokhel
+1|שו״ת בית יוסף|Responsa Beit Yosef|Joseph Karo|1575|Salonica 1598|She'elot uTeshuvot Beit Yosef
+1|שו״ת הרמ״א|Responsa of the Rema|Moses Isserles|1572|Krakow 1640|Teshuvot HaRema;Responsa of Remah;Responsa of Rema
+1|שו״ת מהרש״ל|Responsa of Maharshal|Solomon Luria||Lublin 1574|Teshuvot Maharshal
+1|שו״ת מהר״ם לובלין|Responsa of Maharam Lublin|Meir of Lublin|1616|Venice 1618|Manhir Einei Chakhamim
+1|שו״ת מהרשד״ם|Responsa of Maharashdam|Samuel de Medina|1589|Salonica 1594|Maharashdam
+1|שו״ת מהרלב״ח|Responsa of Maharalbach|Levi ibn Habib||Venice 1565|
+1|שו״ת הב״ח|Responsa of the Bach|Joel Sirkis|1640|Frankfurt 1697|Teshuvot HaBach;Teshuvot Bayit Chadash
+1|חוות יאיר|Chavot Yair|Yair Chaim Bacharach|1702|Frankfurt 1699|Havot Yair
+1|חכם צבי|Chacham Tzvi|Zvi Ashkenazi|1718|Amsterdam 1712|Chakham Tzvi
+1|שאילת יעבץ|Sheilat Yaavetz|Jacob Emden|1776|Altona 1739|She'elat Ya'avetz
+1|שו״ת נודע ביהודה|Noda BiYehudah|Ezekiel Landau|1793|Prague 1776|Noda BiYhudah I;Noda BiYhudah II;Noda BiYehudah I
+1|שו״ת רבי עקיבא איגר|Responsa of R. Akiva Eiger|Akiva Eiger|1837|Warsaw 1835|Teshuvot Rabbi Akiva Eiger;Rabbi Akiva Eiger
+1|שו״ת חתם סופר|Responsa Chatam Sofer|Moses Sofer|1839||Chatam Sofer;Teshuvot Chatam Sofer
+1|שו״ת שבות יעקב|Shvut Yaakov|Jacob Reischer|1733|Halle 1710|Shevut Yaakov
+1|פני יהושע תשובות|Responsa Pnei Yehoshua|Joshua Heschel of Krakow|1648||
+1|שאגת אריה|Shaagat Aryeh|Aryeh Leib Gunzberg|1785|Frankfurt an der Oder 1755|Sha'agat Aryeh
+1|שו״ת עבודת הגרשוני|Avodat HaGershuni|Gershon Ashkenazi|1693|Frankfurt 1699|
+1|שו״ת צמח צדק הקדמון|Tzemach Tzedek (Krochmal)|Menachem Mendel Krochmal|1661|Amsterdam 1675|
+1|שו״ת צמח צדק|Tzemach Tzedek (Lubavitch)|Menachem Mendel Schneersohn|1866||Tzemach Tzedek
+2|שו״ת מהריט״ץ|Responsa of Maharitatz|Yom Tov Tzahalon||Venice 1694|Maharitatz
+2|שו״ת מהרי״ט|Responsa of Maharit|Joseph Trani|1639|Constantinople 1641|Maharit
+2|שו״ת המבי״ט|Responsa of the Mabit|Moses di Trani|1580|Venice 1629|Mabit
+2|בנימין זאב|Binyamin Zeev|Benjamin Zeev of Arta||Venice 1539|
+2|שו״ת הרא״ם|Responsa of Re'em (Mizrachi)|Elijah Mizrachi||Constantinople 1560|
+2|שו״ת מהר״י בן לב|Responsa of Mahari ibn Lev|Joseph ibn Lev||Constantinople 1561|
+2|גינת ורדים|Ginat Veradim|Abraham ben Mordecai HaLevi||Constantinople 1716|
+2|שו״ת חיים שאל|Chaim Shaal|Chaim Yosef David Azulai|1806|Livorno 1792|Chaim She'al
+2|שו״ת יוסף אומץ|Yosef Ometz (Chida)|Chaim Yosef David Azulai|1806|Livorno 1798|
+2|כנסת יחזקאל|Knesset Yechezkel|Ezekiel Katzenellenbogen|1749|Altona 1732|
+2|שו״ת זכרון יוסף|Zichron Yosef|Joseph Steinhardt|1776|Furth 1773|
+2|תשובה מאהבה|Teshuvah MeAhavah|Eleazar Fleckeles|1826|Prague 1809|Teshuva Me'Ahava;Teshuva MeAhava Part I
+2|שו״ת בשמים ראש|Besamim Rosh|Saul Berlin|1794|Berlin 1793|
+2|שו״ת כתב סופר|Responsa Ktav Sofer|Abraham Samuel Benjamin Sofer|1871||Ketav Sofer
+2|שו״ת שואל ומשיב|Shoel UMeshiv|Joseph Saul Nathanson|1875|Lemberg 1865|Shoel uMeshiv Mahadura I
+2|שו״ת דברי חיים|Divrei Chaim|Chaim Halberstam|1876|Lemberg 1875|
+2|שו״ת מהר״ם שיק|Responsa of Maharam Schick|Moses Schick|1879|Munkacs 1881|Maharam Schick
+2|שו״ת אבני נזר|Avnei Nezer|Avraham Borenstein|1910|Piotrkow 1912|
+2|שו״ת מהרש״ם|Responsa of Maharsham|Shalom Mordechai Schwadron|1911|Warsaw 1902|Maharsham
+2|שו״ת בית הלוי|Responsa Beit HaLevi|Yosef Dov Soloveitchik|1892||Beit HaLevi
+2|שו״ת משיב דבר|Meshiv Davar|Naftali Zvi Yehuda Berlin|1893|Warsaw 1894|
+2|שו״ת עין יצחק|Ein Yitzchak|Isaac Elchanan Spektor|1896|Vilna 1889|
+2|שו״ת באר יצחק|Beer Yitzchak|Isaac Elchanan Spektor|1896|Konigsberg 1858|Be'er Yitzchak
+2|נחל יצחק|Nachal Yitzchak|Isaac Elchanan Spektor|1896|Vilna 1872|
+2|שו״ת בנין ציון|Binyan Tzion|Jacob Ettlinger|1871|Altona 1868|Binyan Tziyon
+2|שו״ת מלמד להועיל|Melamed LeHoil|David Zvi Hoffmann|1921|Frankfurt 1926|Melamed Leho'il;Melammed Lehoil Part I
+2|שו״ת רב פעלים|Rav Pealim|Yosef Chaim of Baghdad|1909|Jerusalem 1901|Rav Pe'alim
+2|תורה לשמה|Torah Lishmah|Yosef Chaim of Baghdad|1909||
+2|שו״ת אחיעזר|Achiezer|Chaim Ozer Grodzinski|1940|Vilna 1922|Achi'ezer
+2|שו״ת חלקת יואב|Chelkat Yoav|Yoav Yehoshua Weingarten|1922||
+2|שו״ת מהר״י אסאד|Responsa of Mahari Assad (Yehudah Yaaleh)|Judah Aszod|1866||Yehudah Ya'aleh
+2|שו״ת טוב טעם ודעת|Tuv Taam VaDaat|Shlomo Kluger|1869||
+2|האלף לך שלמה|HaElef Lecha Shlomo|Shlomo Kluger|1869|||
+2|שו״ת חסד לאברהם|Chesed LeAvraham (Teomim)|Abraham Teomim|1868|||
+2|שו״ת אמרי אש|Imrei Esh|Meir Eisenstadter|1852||
+2|פנים מאירות|Panim Meirot|Meir Eisenstadt|1744|Amsterdam 1715|
+2|שו״ת ישועות מלכו|Yeshuot Malko|Israel Joshua Trunk|1893||
+2|עונג יום טוב|Oneg Yom Tov|Raphael Yom Tov Lipman Halpern|1879|Vilna 1880|
+2|זכרון יהודה|Zichron Yehudah|Judah ben Asher|1349|Berlin 1846|Zikhron Yehudah
+2|יד הלוי|Yad HaLevi|Isaac Dov Bamberger|1878||Yad HaLevi
+2|לב חיים|Lev Chaim|Chaim Palachi|1868|||
+2|חקרי לב|Chikrei Lev|Raphael Joseph Hazan|1820|||
+2|שו״ת חיים ביד|Chaim BeYad|Chaim Palachi|1868|Izmir 1873|
+3|שרידי אש|Seridei Esh|Yechiel Yaakov Weinberg|1966||שרידי אש
+3|אגרות משה|Igrot Moshe|Moshe Feinstein|1986|New York 1959|Iggerot Moshe
+3|יביע אומר|Yabia Omer|Ovadia Yosef|2013||
+3|ציץ אליעזר|Tzitz Eliezer|Eliezer Waldenberg|2006||
+3|חזון איש|Chazon Ish|Avraham Yeshaya Karelitz|1953|Vilna 1911|
+# midrash
+1|מכילתא דרבי ישמעאל|Mekhilta DeRabbi Yishmael|||Constantinople 1515|Mekhilta;Mekhilta d'Rabbi Yishmael
+1|ספרא|Sifra|||Venice 1545|Torat Kohanim
+1|ספרי|Sifrei|||Venice 1545|Sifrei Bamidbar;Sifrei Devarim
+1|מדרש רבה|Midrash Rabbah|||Constantinople 1512|Bereishit Rabbah;Bereshit Rabbah
+1|מדרש תנחומא|Midrash Tanchuma|||Constantinople 1520|
+2|מדרש תנחומא בובר|Midrash Tanchuma Buber|S. Buber (ed.)|1906|Vilna 1885|
+1|ילקוט שמעוני|Yalkut Shimoni|||Salonica 1521|Yalkut Shimoni on Torah
+1|פרקי דרבי אליעזר|Pirkei DeRabbi Eliezer|||Constantinople 1514|
+1|אבות דרבי נתן|Avot DeRabbi Natan||||Avot D'Rabbi Natan
+1|מדרש תהלים|Midrash Tehillim (Shocher Tov)||||Midrash Tehillim
+2|מדרש משלי|Midrash Mishlei||||Midrash Mishlei
+2|מדרש שמואל|Midrash Shmuel||||Midrash Shmuel
+2|פסיקתא דרב כהנא|Pesikta DeRav Kahana|||Lyck 1868|Pesikta D'Rav Kahanna
+2|פסיקתא רבתי|Pesikta Rabbati|||Prague 1653|
+2|תנא דבי אליהו|Tanna DeVei Eliyahu|||Venice 1598|Tanna debei Eliyahu Rabbah
+2|מכילתא דרבי שמעון בר יוחאי|Mekhilta DeRabbi Shimon bar Yochai|D. Z. Hoffmann (ed.)||Frankfurt 1905|Mekhilta DeRashbi;Mekhilta DeRabbi Shimon Ben Yochai
+2|ספרי זוטא|Sifrei Zuta|||Breslau 1910|
+2|מדרש תנאים|Midrash Tannaim on Deuteronomy|D. Z. Hoffmann (ed.)|1921|Berlin 1908|
+2|אגדת בראשית|Aggadat Bereshit|||Venice 1618|Aggadat Bereishit
+2|אגדת אסתר|Aggadat Esther|S. Buber (ed.)|1906|Krakow 1897|
+2|מדרש אגדה|Midrash Aggadah (Buber)|S. Buber (ed.)|1906|Vienna 1894|
+2|ילקוט המכירי|Yalkut HaMakhiri|Machir ben Abba Mari||||Yalkut Machiri
+2|מדרש הגדול|Midrash HaGadol|David Adani|||
+2|בית המדרש (ילינק)|Bet ha-Midrasch (Jellinek)|A. Jellinek (ed.)|1893|Leipzig 1853|Beit HaMidrash;Otzar Midrashim
+2|אוצר המדרשים|Otzar Midrashim|J. D. Eisenstein (ed.)|1956|New York 1915|
+2|בתי מדרשות|Batei Midrashot|S. A. Wertheimer (ed.)|1935|Jerusalem 1893|
+2|ספר הישר|Sefer HaYashar (Midrash)|||Venice 1625|Sefer HaYashar
+2|יוסיפון|Josippon||||Yosippon
+2|מתנות כהונה|Matnot Kehunah|Issachar Ber HaKohen||Krakow 1587|Matnot Kehunah on Bereishit Rabbah
+2|פירוש מהרז״ו|Maharzu on Midrash Rabbah|Zev Wolf Einhorn|1862|Vilna 1855|Maharzu;Perush Maharzu
+2|רד״ל על פרקי דרבי אליעזר|Radal on Pirkei DeRabbi Eliezer|David Luria|1855|Warsaw 1852|Radal;Beur HaRadal
+2|זית רענן|Zayit Raanan|Abraham Gombiner|||
+2|יפה מראה|Yefeh Mareh|Samuel Jaffe Ashkenazi||Constantinople 1587|
+2|מדרש זוטא|Midrash Zuta|S. Buber (ed.)|1906|Berlin 1894|
+2|ברייתא דמלאכת המשכן|Baraita on the Tabernacle||||Baraita D'Melekhet HaMishkan
+# musar
+1|חובות הלבבות|Chovot HaLevavot|Bachya ibn Pakuda||Naples 1489|Duties of the Heart
+1|שערי תשובה לרבנו יונה|Shaarei Teshuvah (Rabbeinu Yonah)|Jonah Gerondi|1264||Shaarei Teshuvah;Sha'arei Teshuvah
+1|מסילת ישרים|Mesillat Yesharim|Moshe Chaim Luzzatto||Amsterdam 1740|
+1|ארחות צדיקים|Orchot Tzadikim|||Prague 1581|Orchot Tzaddikim
+1|ספר חסידים|Sefer Chasidim|Judah HeChasid|1217|Bologna 1538|Sefer Hasidim
+1|ראשית חכמה|Reishit Chokhmah|Elijah de Vidas||Venice 1579|Reshit Chokhmah
+1|שני לוחות הברית|Shnei Luchot HaBerit (Shelah)|Isaiah Horowitz||Amsterdam 1649|Shenei Luchot HaBerit;של״ה
+1|תומר דבורה|Tomer Devorah|Moses Cordovero|1570|Venice 1589|
+1|מנורת המאור|Menorat HaMaor (Aboab)|Isaac Aboab||Constantinople 1514|Menorat HaMaor
+2|מנורת המאור אלנקאוה|Menorat HaMaor (Al-Nakawa)|Israel Al-Nakawa|1391||
+1|נפש החיים|Nefesh HaChayim|Chaim of Volozhin|1821|Vilna 1824|Nefesh HaChaim
+1|חשבון הנפש|Cheshbon HaNefesh|Menachem Mendel Lefin|1826|Lemberg 1808|
+2|מעלות המידות|Maalot HaMiddot|Jehiel ben Jekuthiel||Constantinople 1512|Ma'alot HaMidot
+2|ספר היראה|Sefer HaYirah|Jonah Gerondi|1264||Sefer HaYirah
+2|אגרת הרמב״ן|Iggeret HaRamban|Nachmanides|1270||Iggeret HaRamban
+2|אגרת הגר״א|Iggeret HaGra|Vilna Gaon|1797||Iggeret HaGra;עלים לתרופה
+2|אבן שלמה|Even Shlomo|Samuel Maltzan||Vilna 1873|Even Shleimah
+2|אור ישראל|Or Yisrael (Salanter)|Israel Salanter|1883|Vilna 1900|Ohr Yisrael
+2|חכמה ומוסר|Chochmah UMussar|Simcha Zissel Ziv|1898||
+2|מבחר הפנינים|Mivchar HaPeninim|Solomon ibn Gabirol||Soncino 1484|Mivchar HaPninim
+2|תיקון מידות הנפש|Tikkun Middot HaNefesh|Solomon ibn Gabirol||Constantinople 1550|
+2|קב הישר|Kav HaYashar|Zvi Hirsch Kaidanover|1712|Frankfurt 1705|
+2|שבט מוסר|Shevet Mussar|Elijah HaKohen of Izmir|1729|Constantinople 1712|Shevet Musar
+2|מדרש תלפיות|Midrash Talpiot|Elijah HaKohen of Izmir|1729||
+2|ספר חרדים|Sefer Charedim|Eleazar Azikri||Venice 1601|Sefer Chareidim
+2|ספר הברית|Sefer HaBrit|Pinchas Hurwitz|1821|Brunn 1797|Sefer HaBerit
+2|שמירת הלשון|Shemirat HaLashon|Yisrael Meir Kagan|1933|Vilna 1876|
+2|מדרגת האדם|Madregat HaAdam|Yosef Yozel Horwitz|1919||
+2|דרך ה׳|Derekh Hashem|Moshe Chaim Luzzatto|||Derech Hashem
+2|אגרת התשובה|Iggeret HaTeshuvah (Rabbeinu Yonah)|Jonah Gerondi|1264|||
+2|טוב הלבנון|Tov HaLevanon|||||Tov HaLevanon
+2|צוואת רבי יהודה החסיד|Tzavaat Rabbi Yehudah HaChasid|Judah HeChasid|1217||
+2|יסוד התשובה|Yesod HaTeshuvah|Jonah Gerondi|1264||Yesod HaTeshuva
+2|ספר המוסר|Sefer HaMusar (Kalatz)|Judah Kalatz|||
+2|מוסר השכל|Musar HaSechel|Hai Gaon||||Mussar Haskel
+2|בחינת עולם|Bechinat Olam|Yedaiah Bedersi||Mantua 1476|Bechinat HaOlam
+2|צמח צדיק|Tzemach Tzaddik|Leon of Modena|1648|Venice 1600|
+# machshavah
+1|מורה נבוכים|Guide for the Perplexed|Maimonides|1204||
+1|כוזרי|Kuzari|Judah HaLevi|1141|Fano 1506|
+1|אמונות ודעות|Emunot VeDeot|Saadia Gaon|942|Constantinople 1562|HaEmunot veHaDeot
+1|ספר העיקרים|Sefer HaIkkarim|Joseph Albo||Soncino 1485|Sefer HaIkarim
+1|אור ה׳|Or Hashem|Hasdai Crescas||Ferrara 1555|Ohr Hashem
+1|מלחמות ה׳ לרלב״ג|Milchamot Hashem (Ralbag)|Levi ben Gershon|1344|Riva di Trento 1560|The Wars of the Lord
+1|דרשות הר״ן|Derashot HaRan|Nissim of Gerona||Constantinople 1533|
+1|נצח ישראל|Netzach Yisrael|Judah Loew (Maharal)|1609|Prague 1599|
+1|נתיבות עולם|Netivot Olam|Judah Loew (Maharal)|1609|Prague 1595|
+1|גבורות ה׳|Gevurot Hashem|Judah Loew (Maharal)|1609|Krakow 1582|
+1|תפארת ישראל למהר״ל|Tiferet Yisrael (Maharal)|Judah Loew (Maharal)|1609|Venice 1599|Tiferet Yisrael
+1|באר הגולה למהר״ל|Beer HaGolah (Maharal)|Judah Loew (Maharal)|1609|Prague 1598|Be'er HaGolah
+2|חידושי אגדות למהר״ל|Chiddushei Aggadot (Maharal)|Judah Loew (Maharal)|1609||Chiddushei Aggadot
+2|אור חדש|Or Chadash|Judah Loew (Maharal)|1609|Prague 1600|Ohr Chadash
+2|נר מצוה|Ner Mitzvah|Judah Loew (Maharal)|1609|Prague 1600|
+2|אמונה רמה|Emunah Ramah|Abraham ibn Daud||Frankfurt 1852|HaEmunah HaRamah
+2|אמונה ובטחון|HaEmunah VeHaBitachon|Nachmanides (attributed)|||
+2|ספר הגאולה|Sefer HaGeulah|Nachmanides|1270||
+2|שער הגמול|Shaar HaGemul|Nachmanides|1270|Naples 1490|Sha'ar HaGemul of the Ramban
+2|ויכוח הרמב״ן|Vikuach HaRamban|Nachmanides|1270||Disputation of Nachmanides
+2|אגרת תימן|Iggeret Teiman|Maimonides|1204||Epistle to Yemen
+2|שמונה פרקים|Shemonah Perakim|Maimonides|1204||Eight Chapters
+2|מאמר תחיית המתים|Maamar Techiyat HaMetim|Maimonides|1204||Treatise on Resurrection
+2|ראש אמנה|Rosh Amanah|Isaac Abarbanel|1508|Constantinople 1505|
+2|מעייני הישועה|Maayanei HaYeshuah|Isaac Abarbanel|1508|Ferrara 1551|
+2|ישועות משיחו|Yeshuot Meshicho|Isaac Abarbanel|1508|Karlsruhe 1828|
+2|זבח פסח|Zevach Pesach|Isaac Abarbanel|1508|Constantinople 1505|
+2|אבן בוחן|Even Bochan|Kalonymus ben Kalonymus||Naples 1489|
+2|אגרות צפון|Nineteen Letters|Samson Raphael Hirsch|1888|Altona 1836|Nineteen Letters
+2|חורב|Horeb|Samson Raphael Hirsch|1888|Altona 1837|
+2|תורת הנבואה|Torat HaNeviim (Maharatz Chajes)|Zvi Hirsch Chajes|1855||
+2|מבוא התלמוד|Mevo HaTalmud|Samuel HaNagid|||Introduction to the Talmud
+2|מבוא התלמוד מהר״ץ חיות|Mevo HaTalmud (Chajes)|Zvi Hirsch Chajes|1855|Zolkiew 1845|
+2|בית אלקים|Beit Elokim|Moses di Trani|1580|Venice 1576|
+2|עולת ראי״ה|Olat Raiyah|Abraham Isaac Kook|1935||
+2|אורות|Orot|Abraham Isaac Kook|1935|Jerusalem 1920|
+2|מטה דן|Mateh Dan (Kuzari Sheni)|David Nieto|1728|London 1714|
+2|דעת תבונות|Daat Tevunot|Moshe Chaim Luzzatto|||Da'at Tevunot
+2|הגיון הנפש|Hegyon HaNefesh|Abraham bar Hiyya||Leipzig 1860|
+2|צמח דוד|Tzemach David|David Gans|1613|Prague 1592|
+# chasidut
+1|תולדות יעקב יוסף|Toldot Yaakov Yosef|Jacob Joseph of Polonne||Koretz 1780|Toledot Yaakov Yosef
+2|בן פורת יוסף|Ben Porat Yosef|Jacob Joseph of Polonne||Koretz 1781|
+2|צפנת פענח לבעל התולדות|Tzafnat Paneach (Polonne)|Jacob Joseph of Polonne||Koretz 1782|
+2|כתונת פסים|Ketonet Passim|Jacob Joseph of Polonne||Lemberg 1866|
+1|מגיד דבריו ליעקב|Maggid Devarav LeYaakov|Dov Ber of Mezeritch|1772|Koretz 1781|
+2|אור תורה למגיד|Or Torah|Dov Ber of Mezeritch|1772|Koretz 1804|Ohr Torah
+1|כתר שם טוב|Keter Shem Tov|Israel Baal Shem Tov|1760|Zolkiew 1794|
+1|צוואת הריב״ש|Tzavaat HaRivash|Israel Baal Shem Tov|1760||Tzava'at HaRivash
+2|בעל שם טוב על התורה|Baal Shem Tov on the Torah|Israel Baal Shem Tov|1760|Lodz 1938|Ba'al Shem Tov
+1|נועם אלימלך|Noam Elimelech|Elimelech of Lizhensk||Lemberg 1788|
+1|קדושת לוי|Kedushat Levi|Levi Yitzchak of Berditchev||Slavuta 1798|
+1|מאור עינים|Meor Einayim|Menachem Nachum of Chernobyl||Slavuta 1798|Me'or Einayim
+1|תניא|Tanya|Shneur Zalman of Liadi|1812|Slavuta 1796|
+1|תורה אור|Torah Or|Shneur Zalman of Liadi|1812|Kopust 1837|
+1|ליקוטי תורה|Likutei Torah|Shneur Zalman of Liadi|1812|Zhitomir 1848|Likkutei Torah
+1|ליקוטי מוהר״ן|Likutei Moharan|Nachman of Breslov|1810|Ostroh 1808|
+1|סיפורי מעשיות|Sippurei Maasiyot|Nachman of Breslov|1810||Sippurei Maasiyot
+2|ליקוטי הלכות ברסלב|Likutei Halakhot (Breslov)|Nathan of Breslov|1844||Likutei Halakhot
+2|ליקוטי תפילות|Likutei Tefilot|Nathan of Breslov|1844||Likutei Tefilot
+2|ספר המידות ברסלב|Sefer HaMiddot|Nachman of Breslov|1810||Sefer HaMiddot
+1|שפת אמת|Sefat Emet|Yehudah Aryeh Leib Alter|1905||Sfat Emet
+1|מי השילוח|Mei HaShiloach|Mordechai Yosef Leiner||Vienna 1860|
+2|בית יעקב איזביצא|Beit Yaakov (Izbica)|Jacob Leiner|1878||Beit Yaakov on Torah
+1|בני יששכר|Bnei Yissaschar|Zvi Elimelech of Dinov|1841|Zolkiew 1850|B'nei Yissaschar
+2|אגרא דכלה|Igra DeKallah|Zvi Elimelech of Dinov|1841||
+2|אגרא דפרקא|Igra DePirka|Zvi Elimelech of Dinov|1841||
+2|דרך פיקודיך|Derech Pikudecha|Zvi Elimelech of Dinov|1841||
+1|מאור ושמש|Maor VaShemesh|Kalonymus Kalman Epstein||Breslau 1842|
+1|דגל מחנה אפרים|Degel Machaneh Ephraim|Moshe Chaim Ephraim of Sudilkov||Koretz 1810|Degel Machaneh Efraim
+1|אוהב ישראל|Ohev Yisrael|Abraham Joshua Heschel of Apt|1825|Zhitomir 1863|
+1|באר מים חיים|Beer Mayim Chaim (Chernowitz)|Chaim Tyrer of Chernowitz|||Be'er Mayim Chaim
+2|סידורו של שבת|Sidduro Shel Shabbat|Chaim Tyrer of Chernowitz|||
+2|פרי הארץ|Pri HaAretz|Menachem Mendel of Vitebsk|1788|Kopust 1814|Peri HaAretz
+2|תפארת שלמה|Tiferet Shlomo|Solomon Rabinowicz of Radomsk|1866|Warsaw 1867|
+2|ערבי נחל|Arvei Nachal|David Solomon Eibenschutz|1813||
+2|זרע קודש|Zera Kodesh|Naftali Zvi of Ropshitz|1827|Lemberg 1868|
+2|אור המאיר|Or HaMeir|Zeev Wolf of Zhitomir||Koretz 1798|Ohr HaMeir
+2|תפארת עוזיאל|Tiferet Uziel|Uziel Meisels|1785||
+2|זכרון זאת|Zichron Zot|Jacob Isaac of Lublin|1815||
+2|דברי אמת|Divrei Emet|Jacob Isaac of Lublin|1815||
+2|זאת זכרון|Zot Zikaron|Jacob Isaac of Lublin|1815||
+2|עבודת ישראל|Avodat Yisrael|Israel Hopstein of Kozhnitz||Jozefow 1842|
+2|אמרי אמת|Imrei Emet|Abraham Mordechai Alter|1948||
+2|שם משמואל|Shem MiShmuel|Samuel Borenstein|1926||
+2|פרי צדיק|Pri Tzadik|Zadok HaKohen of Lublin|1900||Peri Tzadik;Pri Tzaddik
+2|צדקת הצדיק|Tzidkat HaTzadik|Zadok HaKohen of Lublin|1900|Lublin 1902|Tzidkat HaTzadik
+2|רסיסי לילה|Resisei Laylah|Zadok HaKohen of Lublin|1900|Lublin 1903|Resisei Layla
+2|אור לשמים|Or LaShamayim|Meir of Apt|1831||Ohr LaShamayim
+2|תשואות חן|Teshuot Chen|Gedaliah of Linitz||||
+2|ישמח ישראל|Yismach Yisrael|Jerachmiel Israel Isaac Danziger|1910||
+2|ישמח משה|Yismach Moshe|Moses Teitelbaum|1841|Lemberg 1849|
+2|ייטב לב|Yetev Lev|Yekutiel Yehudah Teitelbaum|1883|Sighet 1875|
+2|קדושת יום טוב|Kedushat Yom Tov|Chananiah Yom Tov Lipa Teitelbaum|1904||
+2|דברי חיים על התורה|Divrei Chaim on the Torah|Chaim Halberstam|1876||
+2|אש קודש|Esh Kodesh|Kalonymus Kalman Shapira|1943||Aish Kodesh
+2|חובת התלמידים|Chovat HaTalmidim|Kalonymus Kalman Shapira|1943|Warsaw 1932|
+2|יושר דברי אמת|Yosher Divrei Emet|Meshullam Feivush Heller||||
+2|דרך מצותיך|Derech Mitzvotecha|Menachem Mendel Schneersohn|1866||Derekh Mitzvotekha
+2|שערי אורה חב״ד|Shaarei Orah (Chabad)|Dov Ber Schneuri|1827||
+2|תורי זהב|Torei Zahav (Benjamin of Zalozitz)|Benjamin of Zalozitz|||
+2|חסד לאברהם המלאך|Chesed LeAvraham (HaMalach)|Abraham the Angel|1776||
+2|שבחי הבעש״ט|Shivchei HaBesht|Dov Ber of Linitz||Kopust 1814|שבחי הבעש״ט
+# kabbalah
+1|זוהר|Zohar|||Mantua 1558|
+1|תיקוני זוהר|Tikkunei Zohar|||Mantua 1557|
+1|זוהר חדש|Zohar Chadash|||Salonica 1597|
+1|ספר יצירה|Sefer Yetzirah|||Mantua 1562|
+1|ספר הבהיר|Sefer HaBahir|||Amsterdam 1651|
+1|שערי אורה|Shaarei Orah|Joseph Gikatilla||Mantua 1561|Sha'arei Orah
+2|שערי צדק לגיקטיליה|Shaarei Tzedek (Gikatilla)|Joseph Gikatilla|||
+2|גינת אגוז|Ginnat Egoz|Joseph Gikatilla||Hanau 1615|
+1|פרדס רימונים|Pardes Rimonim|Moses Cordovero|1570|Krakow 1591|Pardes Rimmonim
+2|אור נערב|Or Neerav|Moses Cordovero|1570|Venice 1587|Ohr Ne'erav;Or Ne'erav
+2|אלימה|Elimah Rabbati|Moses Cordovero|1570|Lemberg 1881|
+1|עץ חיים|Etz Chaim|Chaim Vital|1620|Koretz 1782|
+2|פרי עץ חיים|Pri Etz Chaim|Chaim Vital|1620|Koretz 1785|
+2|שער הגלגולים|Shaar HaGilgulim|Chaim Vital|1620||Sha'ar HaGilgulim
+2|שער הכוונות|Shaar HaKavanot|Chaim Vital|1620||Sha'ar HaKavanot
+2|שערי קדושה|Shaarei Kedushah|Chaim Vital|1620|Constantinople 1734|Sha'arei Kedusha
+2|שער המצוות|Shaar HaMitzvot|Chaim Vital|1620||Sha'ar HaMitzvot
+2|עבודת הקודש|Avodat HaKodesh (ibn Gabbai)|Meir ibn Gabbai||Mantua 1566|Avodat HaKodesh
+2|תולעת יעקב|Tolaat Yaakov|Meir ibn Gabbai||Constantinople 1560|
+2|מערכת האלקות|Maarekhet HaElokut|||Ferrara 1558|
+2|רקנטי על התורה|Recanati on the Torah|Menachem Recanati||Venice 1523|Recanati
+2|מגלה עמוקות|Megaleh Amukot|Nathan Nata Spira|1633|Krakow 1637|Megalleh Amukkot on Torah
+2|עמק המלך|Emek HaMelech|Naftali Bacharach||Amsterdam 1648|
+2|ויקהל משה|VaYakhel Moshe|Moses Graf|||
+2|קל״ח פתחי חכמה|Kalach Pitchei Chochmah|Moshe Chaim Luzzatto||Koretz 1785|Kalach Pitchei Chokhmah
+2|אדיר במרום|Adir BaMarom|Moshe Chaim Luzzatto|||
+2|משנת חסידים|Mishnat Chasidim|Immanuel Chai Ricchi|1743|Amsterdam 1727|
+2|יושר לבב|Yosher Levav|Immanuel Chai Ricchi|1743|Amsterdam 1737|
+2|שומר אמונים הקדמון|Shomer Emunim (Ergas)|Joseph Ergas|1730|Amsterdam 1736|
+2|לשם שבו ואחלמה|Leshem Shevo VeAchlamah|Shlomo Elyashiv|1926||
+2|נהר שלום|Nahar Shalom|Shalom Sharabi|1777||
+2|ספרא דצניעותא ביאור הגר״א|Gra on Sifra DiTzniuta|Vilna Gaon|1797|Vilna 1820|
+2|אור החמה|Or HaChamah|Abraham Azulai|1643||Ohr HaChammah
+2|חסד לאברהם|Chesed LeAvraham (Azulai)|Abraham Azulai|1643|Amsterdam 1685|Chesed LeAvraham
+2|מקדש מלך|Mikdash Melech|Shalom Buzaglo||Amsterdam 1750|Mikdash Melekh on Zohar
+2|כתם פז|Ketem Paz|Simeon Lavi||Livorno 1795|
+2|כסא מלך|Kisse Melech|Shalom Buzaglo|||
+2|ספר התמונה|Sefer HaTemunah|||Koretz 1784|
+2|סודי רזיא|Sodei Razaya|Eleazar of Worms|||
+2|מעבר יבק|Maavar Yabbok|Aaron Berechiah of Modena|1639|Mantua 1626|
+# siddur
+1|סדר רב עמרם גאון|Seder Rav Amram Gaon|Amram Gaon||Warsaw 1865|Seder Rav Amram
+1|סידור רב סעדיה גאון|Siddur Rav Saadia Gaon|Saadia Gaon|942|Jerusalem 1941|
+1|סידור אשכנז|Siddur Ashkenaz||||Siddur Ashkenaz;Weekday Siddur Ashkenaz
+1|סידור ספרד|Siddur Sefard||||Weekday Siddur Sefard Linear;Siddur Sefard
+1|סידור עדות המזרח|Siddur Edot HaMizrach||||
+2|סידור עבודת ישראל|Siddur Avodat Yisrael (Baer)|Seligman Baer|1897|Rodelheim 1868|
+2|סידור יעב״ץ|Siddur Yaavetz|Jacob Emden|1776|Altona 1745|Siddur Beit Yaakov
+2|סידור הגר״א|Siddur HaGra|Vilna Gaon|1797||
+2|סידור עם דא״ח|Siddur Im Dach|Shneur Zalman of Liadi|1812||
+2|סידור הרוקח|Commentary on the Siddur (Rokeach)|Eleazar of Worms|||
+2|אוצר התפילות|Otzar HaTefillot|||Vilna 1915|
+1|הגדה של פסח|Pesach Haggadah||||Pesach Haggadah
+2|מחזור לראש השנה ויום כיפור|High Holiday Machzor||||Machzor Rosh Hashanah Ashkenaz;Machzor Yom Kippur Ashkenaz
+2|קינות לתשעה באב|Kinnot for Tisha BeAv||||Kinnot;Kinnot for Tisha B'Av (Ashkenaz)
+2|סליחות|Selichot||||Selichot Nusach Ashkenaz Lita;Selichot Nusach Polin
+2|הושענות|Hoshanot||||
+2|פרק שירה|Perek Shirah||||Perek Shira
+2|זמירות|Zemirot||||
+2|תיקון חצות|Tikkun Chatzot||||
+2|חמדת ימים|Chemdat Yamim|||Izmir 1731|
+2|שערי ציון|Shaarei Tzion|Nathan Nata Hannover|1683|Prague 1662|
+2|כתר מלכות|Keter Malkhut|Solomon ibn Gabirol|||
+# language
+1|ערוך|Sefer HeArukh|Nathan ben Jehiel|1106|Rome 1469|Sefer HeArukh;Aruch
+2|ספר השרשים|Sefer HaShorashim|David Kimchi|1235||Sefer HaShorashim
+2|מכלול|Sefer Mikhlol|David Kimchi|1235||Mikhlol
+2|מחברת מנחם|Machberet Menachem|Menachem ben Saruk|||
+2|תשבי|Sefer HaTishbi|Elijah Levita|1549|Isny 1541|
+2|מסורת המסורת|Masoret HaMasoret|Elijah Levita|1549|Venice 1538|
+2|ערוך השלם|Arukh HaShalem (Kohut)|Alexander Kohut|1894|Vienna 1878|
+# midrash commentaries
+1|קרבן אהרן|Korban Aharon on the Sifra|Aaron ibn Chaim||Venice 1609|Korban Aharon
+1|פירוש רבנו הלל על הספרא|Rabbeinu Hillel on the Sifra|Hillel ben Eliakim|||Rabbenu Hillel on Sifra
+1|פירוש הראב״ד על הספרא|Raavad on the Sifra|Abraham ben David|1198|Vienna 1862|Raavad on Sifra
+1|פירוש הר״ש משאנץ על הספרא|Rash MiShantz on the Sifra|Samson of Sens|||Rash MiShantz on Sifra
+1|עמק הנציב|Emek HaNetziv on the Sifrei|Naftali Zvi Yehuda Berlin|1893||Emek HaNetziv
+1|ברכת הנציב|Birkat HaNetziv on the Mekhilta|Naftali Zvi Yehuda Berlin|1893||Birkat HaNetziv
+1|שבות יהודה|Shevut Yehudah on the Mekhilta|Judah Najar||Livorno 1801|
+1|מרכבת המשנה על המכילתא|Merkevet HaMishneh on the Mekhilta|David Moses Abraham Treves Ashkenazi|1734|Lemberg 1895|
+1|תולדות אדם על הספרי|Toldot Adam on the Sifrei|David Moses Abraham Treves Ashkenazi|1734||
+1|מדות סופרים|Middot Soferim on the Mekhilta|Isaac Hirsch Weiss|1905|Vienna 1865|
+1|נזר הקודש|Nezer HaKodesh on Bereishit Rabbah|Jehiel Michel ben Uzziel||Jessnitz 1719|
+1|כסא רחמים|Kisse Rachamim on the Minor Tractates|Chaim Yosef David Azulai|1806|Livorno 1803|Kisse Rahamim
+1|בנין יהושע|Binyan Yehoshua on Avot DeRabbi Natan|Joshua Falk of Lissa||Dyhernfurth 1788|Binyan Yehoshua on Avot D'Rabbi Natan
+1|נחלת יעקב על מסכתות קטנות|Nachalat Yaakov on the Minor Tractates|Jacob Naumburg||Furth 1793|Nachalat Ya'akov on Tractate Semachot
+# gemara yerushalmi-tosefta
+1|שדה יהושע|Sdeh Yehoshua on the Yerushalmi|Joshua Benveniste|||Sedeh Yehoshua
+1|פירוש מהר״א פולדא|Mahara Fulda on the Yerushalmi|Elijah of Fulda||Amsterdam 1710|Mahara Fulda
+1|ספר חרדים על הירושלמי|Sefer Charedim on Yerushalmi Berakhot|Eleazar Azikri|||Sefer Charedim on Jerusalem Talmud Berakhot
+1|אהבת ציון וירושלים|Ahavat Tzion ViYerushalayim|Dov Ber Ratner|1917|Vilna 1901|
+1|עמודי ירושלים|Amudei Yerushalayim|Israel Eisenstein|||Amudei Yerushalayim
+1|נועם ירושלמי|Noam Yerushalmi|Joshua Isaac Shapira|1873|Vilna 1863|
+1|מבוא הירושלמי|Mevo HaYerushalmi|Zacharias Frankel|1875|Breslau 1870|
+1|תוספת ירושלים|Tosefet Yerushalayim|||Vilna 1871|
+1|תוספתא|Tosefta||||Tosefta Berakhot
+1|תלמוד ירושלמי|Jerusalem Talmud||||Jerusalem Talmud Berakhot
+1|ביאור הגר״א על התוספתא|Gra on the Tosefta|Vilna Gaon|1797||
+# midrash editions
+1|אגדת שיר השירים|Agadat Shir HaShirim (Schechter)|S. Schechter (ed.)|1915|Cambridge 1896|
+1|ליקוטים ממדרש אלה הדברים רבה|Likkutim from Midrash Eleh HaDevarim Rabbah (Zuta)|S. Buber (ed.)|1906|Vienna 1884|
+1|ביאורים על מאמרי חז״ל במדרש תהלים|Beurim on the sayings of Chazal in Midrash Tehillim|Yedaiah Bedersi||Krakow 1891|
+# mishnah acharonim
+1|משנת רבי נתן|Mishnat Rabbi Natan|Nathan Adler|1800|Frankfurt 1862|
+# tanakh rishonim
+1|פירושים על אסתר רות ואיכה|Commentaries on Esther, Ruth and Eikhah (Jellinek)|Menachem ben Chelbo, Tuviah ben Eliezer, Joseph Kara, Samuel ben Meir||Leipzig 1855|
+1|רשב״ם על שיר השירים|Rashbam on Song of Songs|Samuel ben Meir (attributed)||Leipzig 1855|
