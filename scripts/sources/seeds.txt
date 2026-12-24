@@ -104,3 +104,34 @@ site https://www.torahanytime.com/ # TorahAnytime
 site https://torah.kby.org/terms # Torat HaKerem (Kerem BeYavneh)
 site https://www.steinsaltz-center.org/ # Steinsaltz Center
 site https://www.otzar.org/ # Otzar HaChochma
+site https://talmud-francais.com/a-propos # Talmud en francais
+site https://torahtree.com/terms # Torah Tree
+site https://uriel.org.il/credits # Lomdim Emunah
+site https://mikraot.net/terms/ # Mikraot
+site https://archive.org/search?query=creator%3A%22Dan+Be%27eri%22 # Rav Dan Be'eri: the whole Tanakh read aloud
+site https://archive.org/search?query=creator%3A%22Fellman%2C+Len%22 # Len Fellman: Torah and haftarah readings
+site https://archive.org/details/PockettorahAudioFiles # PocketTorah audio files
+site https://archive.org/search?query=creator%3A%22Rabbi+Breitowitz%22 # Rabbi Breitowitz on archive.org
+site https://archive.org/search?query=creator%3A%22Nuchem+Rosenberg%22 # Rabbi Nuchem Rosenberg on archive.org
+site https://archive.org/search?query=creator%3A%22Henoch+Dov+Hoffman%22 # Rabbi Henoch Dov Hoffman on archive.org
+site https://archive.org/search?query=creator%3AJCOR # JCOR (Jewish Community of Rhawnhurst)
+site https://breslov.info/ # Breslov.info
+site https://breslovbooks.com/ # Breslov Books
+site https://torahdownloads.org/ # TorahDownloads
+site https://kleikodesh.github.io/ # Klei Kodesh
+site https://tashma.co.il/ # Ta Shma
+site https://koltorah.org/ # Kol Torah
+site https://ohr.edu/ # Ohr Somayach
+site https://www.chassidus.com/ # Chassidus.com
+site https://gemara.org/ # Daily Gemara shiur, Crown Heights
+site https://www.dailyhalacha.com/ # Daily Halacha, Rabbi Eli Mansour
+site https://www.hadar.org/torah-tefillah # Hadar Institute
+site https://shiurindex.org/ # ShiurIndex
+site https://www.kolhalashon.com/ # Kol HaLashon
+site https://machon.co.il/ # Machon Beit Aharon VeYisrael
+site https://kodesh.snunit.k12.il/ # Snunit Kodesh
+site https://net-sah.org/ # Machon Mishnat HaRambam
+site https://hadran.org.il/ # Hadran
+site https://www.torahweb.org/ # TorahWeb
+site https://baalshemtovhouse.com/manuscripts # Baal Shem Tov House
+site https://www.toraland.org.il/ # Machon HaTorah VeHaaretz
