@@ -1,0 +1,23 @@
+name: Vilna Shas page scans (render and upload)
+# Manual. Puts page images (img/bavli-*/) and page lists (scans/bavli-*.json) in R2 from the committed map data/scans/*.json.
+# Pages already online are skipped, so it can be run again at any time.
+on:
+  workflow_dispatch:
+    inputs:
+      what: { description: 'all, volumes (A05 A06) or tractates (yoma sukkah), separated by spaces', default: all }
+permissions: { contents: read }
+concurrency: { group: scans, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pip install -q pillow numpy
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WHAT: ${{ inputs.what }}
+        run: python3 scripts/scans/build.py --work "$RUNNER_TEMP/scans" $WHAT
