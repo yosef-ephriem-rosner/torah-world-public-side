@@ -12,6 +12,17 @@
    "decide_cost": 0.0321,
    "unsure": 1,
    "quality": 0.966
+  },
+  "17": {
+   "state": "final",
+   "cost_usd": 0.2948,
+   "tokens": 41781,
+   "readA_cost": 0.1451,
+   "readB_cost": 0.1497,
+   "disputes": 0,
+   "words": 719,
+   "dispute_rate": 0.0,
+   "quality": 0.97
   }
  },
  "archive_id": "baraitadimelekhe00frie",
