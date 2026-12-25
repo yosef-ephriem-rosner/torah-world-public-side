@@ -50,3 +50,6 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "נותבין", "b": "נותנין", "final": "נותבין", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "בעומק׳", "b": "בעומק", "final": "בעומק׳", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "o", "b": "ס", "final": "o", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 16, "a": "טומאת", "b": "טומאה", "final": "טומאה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 16, "a": "והקרן", "b": "והקרץ", "final": "והקרץ", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 16, "a": "רמ״א", "b": "רע״א", "final": "רע״א", "choice": "B", "sure": false, "escalated": false}
