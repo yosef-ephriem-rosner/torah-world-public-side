@@ -47,6 +47,11 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 
 OCR stops by itself on Friday 15:00 and does NOT start again by itself. To go on: in the worktree run `python3 ocr/run.py <slug> auto <pages> --push`; pages already done are skipped. Loop script: scripts/ocr_threads/chain.sh (change its deadline line first). If the machine was replaced: clone the branch; the page pictures are fetched again by themselves.
 
+### Open with the owner (25 December, 05:00)
+- Ask the rav whether page photos that show the explicit Name may stay behind the warning? (A rav answered him on 18 December about files with the Name: not to use them. The photos were not asked about.)
+- Friedberg (1,423 texts) and On Your Way (239): stay up until they answer; the letters promise to take them down on a no.
+- Hizma: the first walkable section is ready (its own session); two conflicts in the main model wait for him.
+
 ### Outreach (his word of 25 December: yes, send)
 - Sent on 25 December 04:46 Israel time from his Gmail: permission letters to Friedberg and to On Your Way; a reminder to the office of the rav who had agreed on 16 December to send his writings. Look for the answers in Gmail.
 - Mechabrim researcher: session_01HZLToiQhk5FaEd99CEZw1p looks for widely liked mechabrim, machonim and shiurim sites with public contact details. THIS REPOSITORY IS PUBLIC: contacts go only into a private Google Sheet, never here. He asked for the emails to be sent; the first ones go out one by one from Sunday morning 27 December (not on erev Shabbat), in his name, wording shown to him on 25 December.
