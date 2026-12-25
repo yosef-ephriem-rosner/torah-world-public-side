@@ -1,0 +1,51 @@
+# Torah World: what we want to achieve
+
+For every new session: read this first, then docs/HANDOFF.md (the state of the work today). This page holds the owner's goals. Change it when the owner adds or changes a goal, and write the date.
+"Decided" = the owner's own word. "Idea" = he wants it, nothing is built yet.
+
+## The aim
+**A free library of Torah for everybody: all seforim and shiurim that may legally be given, easy to find and good to learn from, online and without internet.** No ads, no payment, a spread of Torah and not a business.
+
+## Order of importance (decided 25 December 2026)
+1. More seforim and shiurim, above all base seforim with their mefarshim: Tanakh, Mishnah, Gemara, Yerushalmi, Tosefta, Midrashim, Rif, Rambam, Tur, Shulchan Aruch.
+2. More mussar, also of the mashgichim of this generation.
+3. Searchers and importers are much more important than reading photos (OCR).
+4. Better search.
+
+## Goals
+| Goal | Decided or idea | State on 25 December 2026 |
+|---|---|---|
+| Every important sefer complete, with its mefarshim on the page | decided | 2,521 seforim live. Several live seforim still lack parts: scripts/gaps/coverage.py, docs/gaps/coverage/ |
+| At least two searchers that always look for new legal material, one that remembers and one that starts fresh | decided | running, Sunday to Thursday |
+| Permission from living mechabrim, families, machonim and shiurim sites, each with a letter made for them | decided | first letters written; contacts and status only in the owner's private sheet |
+| Shiurim on all of Torah, beside the daf, perek or siman | decided | Gemara: one English series on 35 masechtos |
+| Many shiurim in one download: from daf X to Y, all shiurim on Nach, all of one speaker on Shmuel | decided | page `#/shiurim-download`, works for the Gemara series; every new series must be added there |
+| Self-hosting: our own copies of the recordings, not only links | decided, later | links for now; tell the owner the monthly cost first |
+| Voice to text for shiurim, so that they can be searched | decided, later | not started; needs a license or permission that allows transcripts |
+| A version without internet that is copied from a memory card and passed on from person to person; also for rabbanim who do not want the internet | decided | built in two sizes on branch claude/offline-version, being tested; docs/offline/ |
+| Search that finds a sefer, a place or a sentence as people really type it | decided | docs/SEARCH_DESIGN.md; keep testing with real questions |
+| The page looks like the printed page (Vilna style), with a simple layout for phones | decided | live |
+| Photos of the original print beside the text | decided | live, behind a warning |
+| Typed text from printed seforim that exist nowhere as text (OCR) | decided, only with usage that is left over | one thread; look for typed text first |
+| Our own free OCR model, also for handwritten chiddushei Torah | idea | no training on Claude's readings without Anthropic's written permission (docs/OCR_TRAINING.md) |
+| Chavrusa: find a partner now or by appointment and learn on the same page | decided | live |
+| AI chavrusa inside the site: explains hard places, knows the library, keeps to learning | idea | not started |
+| Finding on which shelf a sefer stands, by camera, for a beis midrash | idea | not started |
+| Versions for different publics (General, Haredi, Haredi strict, Lean, without Steinsaltz) | decided | live; a rav should still check docs/VERSIONS.md |
+
+## Rules that stand above every goal
+1. **Legal only.** Read the license on the source's own page, save the words and the link in the ledger (docs/LICENSE_GUIDE.md, docs/ledger). Unclear = ask or hold. On a "no", the text comes down.
+2. **Holy names** are never written out, in Hebrew or English: always through scripts/divine_name. Look also for letters parted by bold signs or line breaks.
+3. **No work on Shabbat or Yom Tov.** Everything stops on Friday at 15:00 Israel time.
+4. **The owner's standing word:** publish all good seforim without asking. Good = clear license, no holy names left, no duplicate, nothing missing, samples read. Computer-read text gets a warning line.
+5. Leave out Mendelssohn, Frankel, (I.H.) Weiss and missionary material.
+6. If the site ever takes money or shows ads, all texts with a non-commercial license must come off first.
+7. **This repository is public:** no contacts, phone numbers, private mail or secrets in it.
+8. Spend no money without the owner's yes, and warn before very heavy use of the AI allowance.
+9. Tell the truth in letters, on the site and to the owner: what is not ready is "in preparation"; what was not tested is "not tested".
+
+## What good work looks like
+* A sefer goes live complete: text, headings, author, license, search, mefarshim tied to the page.
+* Before new work on a sefer: look whether it is live already under another name or in another edition.
+* Never lose live text: keep section ids and notes, keep the old files, write how to undo.
+* Test on the live site after every change, on a computer and at phone width.

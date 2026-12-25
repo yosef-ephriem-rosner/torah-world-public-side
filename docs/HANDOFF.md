@@ -1,5 +1,7 @@
 # Handoff: read this first (updated 2026-12-25, 03:35 Israel time)
 
+**Goals and rules of the owner: docs/GOALS.md.** This page holds the state of the work.
+
 One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new session can continue from this page alone.
 
 ## The owner's decisions
