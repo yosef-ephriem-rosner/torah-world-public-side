@@ -33,3 +33,5 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 57, "a": "עבים", "b": "עצים", "final": "עבים", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 58, "a": "אליקוס", "b": "אליקום", "final": "אליקום", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 58, "a": "מתוקס", "b": "מתוקם", "final": "מתוקם", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 65, "a": "שלפנינו", "b": "שלפניני", "final": "שלפניני", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 65, "a": "כ״ג.", "b": "כ״ג", "final": "כ״ג", "choice": "B", "sure": false, "escalated": false}
