@@ -1,33 +1,33 @@
 book_id,title,version,reason,manifest_sha256
-tanakh-genesis,Genesis,Judeo-Italian Pentateuch transcribed by Robbie Kramm [itk],license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Genesis,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Genesis,"Tanakh in Yiddish. Translated by Ch. Neuhausen, A. Hyman Charlap; NY 1914 [yi]",license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Genesis,Yiddish Translation [YI],license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Genesis,benjamin derhambakhsh 2022 [fa],license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Ba'al HaTurim on Genesis,Baal HaTurim 44Ñ18,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Ba'al HaTurim on Genesis,Baal Haturim Gen 168,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Ba'al HaTurim on Genesis,Unknown,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Ba'al HaTurim on Genesis,bal haturim ber 168,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Ba'al HaTurim on Genesis,בעל הטורים,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Cassuto on Genesis,"Jerusalem, 1953",license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Kitzur Ba'al HaTurim on Genesis,Kitzur Baal HaTurim,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Or HaChaim on Genesis,On Your Way,license not allowed: None,e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Or HaChaim on Genesis,On Your Way ,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Radak on Genesis,Radak on Genesis,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Rashi on Genesis,test,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-genesis,Shadal on Genesis,Shadal on Torah,license not allowed: 'unknown',e0e43e13667bb6087549cbe8cfb1b71f27cce67de87de0e35e2005af96c3f330
-tanakh-exodus,Exodus,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',871fed00fdccb1fa63ca7fde49795f21ae077c624373e38b6df502a176617fce
-tanakh-exodus,Cassuto on Exodus,"Jerusalem, 1951",license not allowed: 'unknown',871fed00fdccb1fa63ca7fde49795f21ae077c624373e38b6df502a176617fce
-tanakh-exodus,David Zvi Hoffmann on Exodus,"Mossad Harav Kook, Jerusalem, 2010",license not allowed: 'unknown',871fed00fdccb1fa63ca7fde49795f21ae077c624373e38b6df502a176617fce
-tanakh-exodus,Ramban on Exodus,On Your Way,license not allowed: 'unknown',871fed00fdccb1fa63ca7fde49795f21ae077c624373e38b6df502a176617fce
-tanakh-exodus,Ramban on Exodus,Sefaria Vocalized Edition,license not allowed: 'unknown',871fed00fdccb1fa63ca7fde49795f21ae077c624373e38b6df502a176617fce
-tanakh-leviticus,Leviticus,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',7407c5bbe8b4ad554c551d8828c5aa9e7039082f6b3c4a6f182645a7e7186291
-tanakh-leviticus,David Zvi Hoffmann on Leviticus,"Mossad Harav Kook, Jerusalem, 2022",license not allowed: 'unknown',7407c5bbe8b4ad554c551d8828c5aa9e7039082f6b3c4a6f182645a7e7186291
-tanakh-numbers,Numbers,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',9a28576e3ae7f26deba2761a85e66c839cd00291bec9714f969d5abc18e27f2d
-tanakh-numbers,Ramban on Numbers,On Your Way New,license not allowed: 'unknown',9a28576e3ae7f26deba2761a85e66c839cd00291bec9714f969d5abc18e27f2d
-tanakh-deuteronomy,Deuteronomy,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',71e9637f166ba59ffd39ad2fafa5071c568d0e877ad2bec951812c239db6d0bd
-tanakh-deuteronomy,Deuteronomy,Wikisource -- Lower Accents,license not allowed: None,71e9637f166ba59ffd39ad2fafa5071c568d0e877ad2bec951812c239db6d0bd
-tanakh-deuteronomy,Deuteronomy,Wikisource -- Upper Accents,license not allowed: None,71e9637f166ba59ffd39ad2fafa5071c568d0e877ad2bec951812c239db6d0bd
+tanakh-genesis,Genesis,Judeo-Italian Pentateuch transcribed by Robbie Kramm [itk],license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Genesis,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Genesis,"Tanakh in Yiddish. Translated by Ch. Neuhausen, A. Hyman Charlap; NY 1914 [yi]",license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Genesis,Yiddish Translation [YI],license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Genesis,benjamin derhambakhsh 2022 [fa],license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Ba'al HaTurim on Genesis,Baal HaTurim 44Ñ18,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Ba'al HaTurim on Genesis,Baal Haturim Gen 168,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Ba'al HaTurim on Genesis,Unknown,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Ba'al HaTurim on Genesis,bal haturim ber 168,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Ba'al HaTurim on Genesis,בעל הטורים,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Cassuto on Genesis,"Jerusalem, 1953",license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Kitzur Ba'al HaTurim on Genesis,Kitzur Baal HaTurim,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Or HaChaim on Genesis,On Your Way,license not allowed: None,54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Or HaChaim on Genesis,On Your Way ,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Radak on Genesis,Radak on Genesis,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Rashi on Genesis,test,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-genesis,Shadal on Genesis,Shadal on Torah,license not allowed: 'unknown',54abef2fbc136b7938df6d5b244a75253e95aacda75f2c9c3f860a6c2c90c8d7
+tanakh-exodus,Exodus,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',fd8f0ff3655a8f68fb2c390005fd71f1a8fa23ad6ea6db60cc6941c0e7ba0e6d
+tanakh-exodus,Cassuto on Exodus,"Jerusalem, 1951",license not allowed: 'unknown',fd8f0ff3655a8f68fb2c390005fd71f1a8fa23ad6ea6db60cc6941c0e7ba0e6d
+tanakh-exodus,David Zvi Hoffmann on Exodus,"Mossad Harav Kook, Jerusalem, 2010",license not allowed: 'unknown',fd8f0ff3655a8f68fb2c390005fd71f1a8fa23ad6ea6db60cc6941c0e7ba0e6d
+tanakh-exodus,Ramban on Exodus,On Your Way,license not allowed: 'unknown',fd8f0ff3655a8f68fb2c390005fd71f1a8fa23ad6ea6db60cc6941c0e7ba0e6d
+tanakh-exodus,Ramban on Exodus,Sefaria Vocalized Edition,license not allowed: 'unknown',fd8f0ff3655a8f68fb2c390005fd71f1a8fa23ad6ea6db60cc6941c0e7ba0e6d
+tanakh-leviticus,Leviticus,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',fefb51781f8741935cb5967b72793e9590ddf0469d48b86e316f98c65e82fb83
+tanakh-leviticus,David Zvi Hoffmann on Leviticus,"Mossad Harav Kook, Jerusalem, 2022",license not allowed: 'unknown',fefb51781f8741935cb5967b72793e9590ddf0469d48b86e316f98c65e82fb83
+tanakh-numbers,Numbers,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',37be679564d95eedeafc34fdd49efdb4c4a0333c4311a9965eac3f6aad687ec4
+tanakh-numbers,Ramban on Numbers,On Your Way New,license not allowed: 'unknown',37be679564d95eedeafc34fdd49efdb4c4a0333c4311a9965eac3f6aad687ec4
+tanakh-deuteronomy,Deuteronomy,"Persian translation by Mashallah Rahman Pour Davud and Hakham Musa Zargari, Otzar haTorah, 1985 [fa]",license not allowed: 'unknown',a6323ea7c2e512733496c847e6c0362decbe4802e911f0af6ae080c0c591154d
+tanakh-deuteronomy,Deuteronomy,Wikisource -- Lower Accents,license not allowed: None,a6323ea7c2e512733496c847e6c0362decbe4802e911f0af6ae080c0c591154d
+tanakh-deuteronomy,Deuteronomy,Wikisource -- Upper Accents,license not allowed: None,a6323ea7c2e512733496c847e6c0362decbe4802e911f0af6ae080c0c591154d
 tanakh-joshua,Abarbanel on Joshua,"Abarbanel, Tel Aviv 1960",license not allowed: 'unknown',cc9028050cc9b18b5a1c0c51683f6c952a3f050df4ddf5cae4054e43e6fb68db
 tanakh-joshua,Chomat Anakh on Joshua,"Chomat Anakh, Jerusalem 1965",license not allowed: 'unknown',cc9028050cc9b18b5a1c0c51683f6c952a3f050df4ddf5cae4054e43e6fb68db
 tanakh-joshua,Marot HaTzoveot on Joshua,"Warsaw, 1862",license not allowed: 'unknown',cc9028050cc9b18b5a1c0c51683f6c952a3f050df4ddf5cae4054e43e6fb68db
@@ -669,38 +669,6 @@ halakhah-hilkhot-talmud-torah,Hilkhot Talmud Torah,Wikisource (with changes),all
 halakhah-sefer-hamitzvot,Ein Yosef on Sefer HaMitzvot,"Ein Yosef, Jerusalem, 1974",license not allowed: 'unknown',abd90da23891d6fe36a57ee73e80c9651c03d9d33f9c27c076b27148fca95be8
 halakhah-sefer-hamitzvot,Kinaat Sofrim on Sefer HaMitzvot,"Sefer HaMitzvot, Warsaw 1883",license not allowed: 'unknown',abd90da23891d6fe36a57ee73e80c9651c03d9d33f9c27c076b27148fca95be8
 halakhah-sefer-hamitzvot-of-rasag,Sefer Hamitzvot of Rasag,"Sefer Hamitzvot L'Rasag, Warsaw, 1914",allowed but not chosen as base (fewer commentaries align / smaller),d5cb0f969119400dbc98cce87410a04518604cb701c1c176632030accc73959d
-halakhah-tur-choshen-mishpat,Tur,"Tur Orach Chaim, Vilna, 1923",license not allowed: 'unknown',8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-choshen-mishpat,Tur,Tur temp,license not allowed: 'unknown',8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-choshen-mishpat,Tur,rp,license not allowed: 'unknown',8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-choshen-mishpat,"Tur, Choshen Mishpat","Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-choshen-mishpat,"Tur, Choshen Mishpat",OnYourWay,allowed but not chosen as base (fewer commentaries align / smaller),8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-choshen-mishpat,"Tur, Choshen Mishpat","Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-choshen-mishpat,"Tur, Choshen Mishpat",Warsaw 1861,allowed but not chosen as base (fewer commentaries align / smaller),8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-choshen-mishpat,"Tur, Choshen Mishpat","Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),8bab27454b5ac9be3f51817de31243e6f8f7ff30e0a6a1a6dde2d4df3bc38cf0
-halakhah-tur-even-haezer,Tur,"Tur Orach Chaim, Vilna, 1923",license not allowed: 'unknown',e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-even-haezer,Tur,Tur temp,license not allowed: 'unknown',e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-even-haezer,Tur,rp,license not allowed: 'unknown',e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-even-haezer,"Tur, Even HaEzer","Choshen Mishpat, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-even-haezer,"Tur, Even HaEzer","Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-even-haezer,"Tur, Even HaEzer",OnYourWay,allowed but not chosen as base (fewer commentaries align / smaller),e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-even-haezer,"Tur, Even HaEzer","Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-even-haezer,"Tur, Even HaEzer","Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),e1dba234bbddf3fdf5fde20c3cb0cc6fd63e2a70b1efd4e70e277a529e18f949
-halakhah-tur-orach-chayim,Tur,"Tur Orach Chaim, Vilna, 1923",license not allowed: 'unknown',35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-orach-chayim,Tur,Tur temp,license not allowed: 'unknown',35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-orach-chayim,Tur,rp,license not allowed: 'unknown',35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-orach-chayim,"Tur, Orach Chayim","Choshen Mishpat, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-orach-chayim,"Tur, Orach Chayim","Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-orach-chayim,"Tur, Orach Chayim",OnYourWay,allowed but not chosen as base (fewer commentaries align / smaller),35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-orach-chayim,"Tur, Orach Chayim","Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-orach-chayim,"Tur, Orach Chayim","Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),35bf5486b859b25acf01283aaa9d34cc61c5454361d136fbd98d7ff0440cdc9f
-halakhah-tur-yoreh-de-ah,Tur,"Tur Orach Chaim, Vilna, 1923",license not allowed: 'unknown',ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
-halakhah-tur-yoreh-de-ah,Tur,Tur temp,license not allowed: 'unknown',ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
-halakhah-tur-yoreh-de-ah,Tur,rp,license not allowed: 'unknown',ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
-halakhah-tur-yoreh-de-ah,"Tur, Yoreh De'ah","Choshen Mishpat, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
-halakhah-tur-yoreh-de-ah,"Tur, Yoreh De'ah","Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
-halakhah-tur-yoreh-de-ah,"Tur, Yoreh De'ah",OnYourWay,allowed but not chosen as base (fewer commentaries align / smaller),ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
-halakhah-tur-yoreh-de-ah,"Tur, Yoreh De'ah","Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
-halakhah-tur-yoreh-de-ah,"Tur, Yoreh De'ah",Warsaw 1861,allowed but not chosen as base (fewer commentaries align / smaller),ef7df2dac68a7de55e6980762eca202fec2be109b6582d3da558b97016d43cc8
 halakhah-tur,Tur,"Tur Orach Chaim, Vilna, 1923",license not allowed: 'unknown',49cb364f4989ce3d2a7a1434b9107bc65635551f50dee142797fa79c9d44a936
 halakhah-tur,Tur,Tur temp,license not allowed: 'unknown',49cb364f4989ce3d2a7a1434b9107bc65635551f50dee142797fa79c9d44a936
 halakhah-tur,Tur,rp,license not allowed: 'unknown',49cb364f4989ce3d2a7a1434b9107bc65635551f50dee142797fa79c9d44a936
@@ -709,24 +677,6 @@ halakhah-tur,Tur,"Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewe
 halakhah-tur,Tur,OnYourWay,allowed but not chosen as base (fewer commentaries align / smaller),49cb364f4989ce3d2a7a1434b9107bc65635551f50dee142797fa79c9d44a936
 halakhah-tur,Tur,"Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),49cb364f4989ce3d2a7a1434b9107bc65635551f50dee142797fa79c9d44a936
 halakhah-tur,Tur,"Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),49cb364f4989ce3d2a7a1434b9107bc65635551f50dee142797fa79c9d44a936
-halakhah-bach,Bach,"Tur Choshen Mishpat: Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),093b3a78031a3d44491e233868d2c2d319dbde352c90a9da5fd2bd05c091ecdc
-halakhah-bach,Bach,"Tur Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),093b3a78031a3d44491e233868d2c2d319dbde352c90a9da5fd2bd05c091ecdc
-halakhah-bach,Bach,"Tur Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),093b3a78031a3d44491e233868d2c2d319dbde352c90a9da5fd2bd05c091ecdc
-halakhah-beit-yosef,Beit Yosef,hi,license not allowed: 'unknown',aee822aca352581da5690f2501cb8dffba446f113ce6a982ea890380b6d96086
-halakhah-beit-yosef,Beit Yosef,"Tur Choshen Mishpat: Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),aee822aca352581da5690f2501cb8dffba446f113ce6a982ea890380b6d96086
-halakhah-beit-yosef,Beit Yosef,"Tur Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),aee822aca352581da5690f2501cb8dffba446f113ce6a982ea890380b6d96086
-halakhah-beit-yosef,Beit Yosef,"Tur Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),aee822aca352581da5690f2501cb8dffba446f113ce6a982ea890380b6d96086
-halakhah-beit-yosef,Beit Yosef,"בית יוסף, אורח חיים, נה, יג",allowed but not chosen as base (fewer commentaries align / smaller),aee822aca352581da5690f2501cb8dffba446f113ce6a982ea890380b6d96086
-halakhah-darkhei-moshe,Darkhei Moshe,"Darchei Moshe, Fürth 1760",license not allowed: 'unknown',7bf21f6c50887214d7df64d4134c512bdc88d223386e49d1029a40a98e7d2c00
-halakhah-darkhei-moshe,Darkhei Moshe,"Tur Choshen Mishpat: Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),7bf21f6c50887214d7df64d4134c512bdc88d223386e49d1029a40a98e7d2c00
-halakhah-darkhei-moshe,Darkhei Moshe,"Tur Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),7bf21f6c50887214d7df64d4134c512bdc88d223386e49d1029a40a98e7d2c00
-halakhah-darkhei-moshe,Darkhei Moshe,"Tur Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),7bf21f6c50887214d7df64d4134c512bdc88d223386e49d1029a40a98e7d2c00
-halakhah-drisha,Drisha,"Tur Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),16cbefeb67dd5c600117095ab9dc71f20a02a35f885a0e1a6757ed70582287e4
-halakhah-drisha,Drisha,"Tur Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),16cbefeb67dd5c600117095ab9dc71f20a02a35f885a0e1a6757ed70582287e4
-halakhah-drisha,Drisha,"Tur Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),16cbefeb67dd5c600117095ab9dc71f20a02a35f885a0e1a6757ed70582287e4
-halakhah-prisha,Prisha,"Tur Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),58797c45893a65542479f4d5b2735ca568f7011a6e05fe8d1db8a006dfe81556
-halakhah-prisha,Prisha,"Tur Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),58797c45893a65542479f4d5b2735ca568f7011a6e05fe8d1db8a006dfe81556
-halakhah-prisha,Prisha,"Tur Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),58797c45893a65542479f4d5b2735ca568f7011a6e05fe8d1db8a006dfe81556
 jewishthought-guide-for-the-perplexed,Guide for the Perplexed,Guide for the Perplexed temp,license not allowed: 'unknown',83b1471c336dbc6dcbf4e584fc111d59dc31483d8432d3a0f0b57b1e4a8fb598
 jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Judeo Arabic, Paris, 1856 [jrb]",license not allowed: 'unknown',83b1471c336dbc6dcbf4e584fc111d59dc31483d8432d3a0f0b57b1e4a8fb598
 jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Makbili Edition, Mif'al Mishneh Torah, 2024",license not allowed: 'unknown',83b1471c336dbc6dcbf4e584fc111d59dc31483d8432d3a0f0b57b1e4a8fb598
@@ -765,13 +715,9 @@ liturgy-perek-shirah,Perek Shirah, Perek Shirah,license not allowed: 'unknown',8
 midrash-avot-derabbi-natan,Sha'arei Torat Bavel on Avot DeRabbi Natan,"Jerusalem, 1961",license not allowed: 'unknown',d5a09d0d3312778acb79b467ead6fc8f8711e222c50aafb461cc981aefaef4e1
 midrash-avot-derabbi-natan,Avot DeRabbi Natan,"Schechter edition, Recension A, Vienna, 1887",allowed but not chosen as base (fewer commentaries align / smaller),d5a09d0d3312778acb79b467ead6fc8f8711e222c50aafb461cc981aefaef4e1
 midrash-ein-yaakov,Ein Yaakov,Ein Yaakov temp,license not allowed: 'unknown',0557bf41cf7fdcdfc5e70e307d5ac4c7552f88c2553517e61434ab2da80e626c
-midrash-midrash-tanchuma,Midrash Tanchuma,Tsel Midrash Tanchuma,license not allowed: 'unknown',04ac7fccde629c2522428505c3e65a2f4310f6735e2dc94417da0b3a66e9160f
 midrash-otzar-midrashim,Otzar Midrashim,Zohar Ruth - Midrash HaNe'elam,license not allowed: 'unknown',748a3dde8b5040afd2e77a012e09cdda2daaa6752e33c9883c7173f2d7d63a93
 midrash-pirkei-derabbi-eliezer,Pirkei DeRabbi Eliezer,Pirkei Derabi Eliezer,license not allowed: 'unknown',5554f852efa5ab50d59a12d186b710ae913cb1808ff541651e70c6744443c5a8
 midrash-seder-olam-zutta,Seder Olam Zutta,Seder Olam Zutta -- Wikisource,allowed but not chosen as base (fewer commentaries align / smaller),961a4e7aaffe9d154c3c5a3b9b41117504cff72e6cbe938b67645361542b4aee
-midrash-sifrei-bamidbar,Sifrei Bamidbar,ספרי במדבר ט:ו,allowed but not chosen as base (fewer commentaries align / smaller),cb8292bacb4479e4990ea42d123dbb07778b3a39e5bb10ef23c7bdb7d27944d4
-midrash-sifrei-devarim,Sifrei Devarim,"Sifre on Deuteronomy, ed. Dr. Louis Finkelstein. JTS, 1969",allowed but not chosen as base (fewer commentaries align / smaller),fb2ee76cd87e3c28b70a6b148b507ac203bb56b8ad26047c21f0c8210405d060
-midrash-sifrei-devarim,Sifrei Devarim,"Sifrei Devarim, Hebrew",allowed but not chosen as base (fewer commentaries align / smaller),fb2ee76cd87e3c28b70a6b148b507ac203bb56b8ad26047c21f0c8210405d060
 midrash-bereshit-rabbah,Bereshit Rabbah,"Bereishit Rabbah 33,5",license not allowed: 'unknown',d3e8ce62d051c3fa6e88510c7186a8003b11f8cffb5545f762cbe967768542d0
 midrash-bereshit-rabbah,Bereshit Rabbah,Midrash Rabbah -- TE,license not allowed: 'unknown',d3e8ce62d051c3fa6e88510c7186a8003b11f8cffb5545f762cbe967768542d0
 midrash-bereshit-rabbah,Chidushei HaRadal on Bereshit Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',d3e8ce62d051c3fa6e88510c7186a8003b11f8cffb5545f762cbe967768542d0
@@ -781,10 +727,7 @@ midrash-shemot-rabbah,Chidushei HaRadal on Shemot Rabbah,"Midrash Rabbah, Vilna,
 midrash-vayikra-rabbah,Chiddushei HaRadal on Vayikra Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',97878b969862dad16c51da7107852a6a46a8664bf35fdc5c0f5a38dc59a8224e
 midrash-bamidbar-rabbah,Chiddushei HaRadal on Bamidbar Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',b164c8ee29fbf34db2d1f77719b555246ffa6edf427d516b562a658c535f7657
 midrash-devarim-rabbah,Chiddushei HaRadal on Devarim Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',319b9d71b4d34ad3b6226efb724b20bd48b32e7e85c387831cce817050bd8e71
-midrash-shir-hashirim-rabbah,Chiddushei HaRadal on Shir HaShirim Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',f53a4bb7e3b8e6d8a146d804aba1c10dfd8edc05169aa2e14a9d728343be8859
 midrash-ruth-rabbah,Chiddushei HaRadal on Ruth Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',7ae9c46800d5785fac6bfc19c929098793b7890743f0fde51a43e421100a6b42
-midrash-esther-rabbah,Chiddushei HaRadal on Esther Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',5461107c2b95060ed579692e0ee81b6eae13b70957a5da1b5629b40539e90497
-midrash-kohelet-rabbah,Chiddushei HaRadal on Kohelet Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',2417ea4ddb63159868b9b252a512ef47559f1bcbf1e03b2816f54ca8a3b37eb9
 midrash-eikhah-rabbah,Eikhah Rabbah,מדרש רבה  מדרש ארץ ישראלי לפי פרשיות השבוע,license not allowed: 'unknown',24044a1c1e880589a636ca7902355eb01a73ac5715a313628a45b903501b6c48
 midrash-eikhah-rabbah,Chiddushei HaRadal on Eikhah Rabbah,"Midrash Rabbah, Vilna, 1878",license not allowed: 'unknown',24044a1c1e880589a636ca7902355eb01a73ac5715a313628a45b903501b6c48
 musar-sha-arei-teshuvah,Sha'arei Teshuvah,Wikisource Edition,license not allowed: 'unknown',05520b4d5612c87ecadd74fd17f9098c747c9439abe974713827d772b5ab726c
