@@ -122,3 +122,48 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 40, "a": "ואין", "b": "גאין", "final": "גאין", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 40, "a": "בפ״ט", "b": "בפ׳ט", "final": "בפ׳ט", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 40, "a": "ו", "b": "י", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "כדאמריכן", "b": "כדאמרינן", "final": "כדאמרינן", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דכצלת", "b": "דנצלת", "final": "דנצלת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "איכו", "b": "אינו", "final": "אינו", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דפכות", "b": "דפנות", "final": "דפנות", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "איכה כוגעת", "b": "אינה נוגעת", "final": "אינה נוגעת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "כגיעה", "b": "נגיעה", "final": "נגיעה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "איכה", "b": "אינה", "final": "אינה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דפכות", "b": "דפנות", "final": "דפנות", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "איכו", "b": "אינו", "final": "אינו", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "כתוכה", "b": "נתונה", "final": "נתונה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "בדופכה", "b": "בדופנה", "final": "בדופנה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "ממכה", "b": "ממנה", "final": "ממנה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "וכמשך", "b": "ונמשך", "final": "ונמשך", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "בדופכה", "b": "בדופנה", "final": "בדופנה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "כגיעה", "b": "נגיעה", "final": "נגיעה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דפכות", "b": "דפנות", "final": "דפנות", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "וכדתכיא בתוקפתא", "b": "וכדתניא בתוספתא", "final": "וכדתניא בתוספתא", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "כתוכה", "b": "נתונה", "final": "נתונה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "איכו", "b": "אינו", "final": "אינו", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "ודופכה כוגעת", "b": "ודופנה נוגעת", "final": "ודופנה נוגעת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "מפכי שכצלת", "b": "מפני שנצלת", "final": "מפני שנצלת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דפכה", "b": "דפנה", "final": "דפנה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "ודופכ׳ כוגעת", "b": "ודופנ׳ נוגעת", "final": "ודופנ׳ נוגעת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "בדופכו", "b": "בדופנו", "final": "בדופנו", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "בדופכה", "b": "בדופנה", "final": "בדופנה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "מפכי שכצלת", "b": "מפני שנצלת", "final": "מפני שנצלת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דופכה", "b": "דופנה", "final": "דופנה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "תכיא", "b": "תניא", "final": "תניא", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "הזה", "b": "הוה", "final": "הזה", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "אכי", "b": "אני", "final": "אני", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "מבפכי׳", "b": "מבפני׳", "final": "מבפני׳", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "ולעכין", "b": "ולענין", "final": "ולענין", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דאמריכן", "b": "דאמרינן", "final": "דאמרינן", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "שכסדק", "b": "שנסדק", "final": "שנסדק", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "מבפכים", "b": "מבפנים", "final": "מבפנים", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "תכיא", "b": "תניא", "final": "תניא", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "בחצר ·", "b": "בחצר·", "final": "בחצר ·", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "לפכי", "b": "לפני", "final": "לפני", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "וכשעכת", "b": "ונשענת", "final": "ונשענת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "לפכי", "b": "לפני", "final": "לפני", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דמטמיכן", "b": "דמטמינן", "final": "דמטמינן", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "מטמיכן", "b": "מטמינן", "final": "מטמינן", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "דמטמיכן", "b": "דמטמינן", "final": "דמטמינן", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "מטמיכן", "b": "מטמינן", "final": "מטמינן", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 41, "a": "מטמיכן", "b": "מטמינן", "final": "מטמינן", "choice": "B", "sure": true, "escalated": false}
