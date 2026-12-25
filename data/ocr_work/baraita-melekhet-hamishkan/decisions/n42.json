@@ -1,0 +1,38 @@
+{
+ "page": 42,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0393,
+ "tokens": 12531,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 23,
+   "a": "וגורס",
+   "b": "וגורם",
+   "choice": "A",
+   "text": "וגורס",
+   "sure": true,
+   "box": [
+    0,
+    1864,
+    921,
+    2125
+   ]
+  },
+  {
+   "id": 2,
+   "line": 35,
+   "a": "נ״ל",
+   "b": "כ״ל",
+   "choice": "A",
+   "text": "נ״ל",
+   "sure": false,
+   "box": [
+    895,
+    2767,
+    1817,
+    3027
+   ]
+  }
+ ]
+}

@@ -13,3 +13,5 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 38, "a": "בדייתא", "b": "ברייתא", "final": "בדייתא", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 38, "a": "ביניייהו", "b": "ביניהו", "final": "בינייהו", "choice": "other", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 39, "a": "טפחים.", "b": "טפהים.", "final": "טפהים.", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 42, "a": "וגורס", "b": "וגורם", "final": "וגורס", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 42, "a": "נ״ל", "b": "כ״ל", "final": "נ״ל", "choice": "A", "sure": false, "escalated": false}
