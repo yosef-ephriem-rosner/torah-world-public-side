@@ -17,7 +17,8 @@ _M = names.M; _c = lambda *x: _M.join(map(chr, x))
 MAYBE = re.compile('|'.join([names.FOUR.pattern, _c(0x5d0, 0x5dc, 0x5d4, 0x5d9), _c(0x5d0, 0x5dc, 0x5d5, 0x5d4), '\u05d0' + _M + '\u05dc' + _M + '(?![\u05d0-\u05ea])', _c(0x5e9, 0x5d3, 0x5d9)]))
 def rewrite(s):
     """names.rewrite, but only where a quick look finds something that could be a holy Name (the full rewrite is slow)"""
-    return names.rewrite(s)[0] if MAYBE.search(TAG.sub('', s) if '<' in s else s) else s
+    if not MAYBE.search(TAG.sub('', s) if '<' in s else s): return s
+    return re.sub(r'\S+', lambda m: names.rewrite(m[0])[0] if MAYBE.search(TAG.sub('', m[0])) else m[0], s)
 KEEP = {'b', 'i', 'small', 'big', 'br', 'strong', 'em', 'sup', 'sub', 'u'}
 def clean(s):
     """only plain layout tags, no attributes (so no pictures, links or scripts can hide in a text)"""
@@ -91,7 +92,7 @@ def one_book_(a):
     chunks = {'t': [], 'c': [], 'e': []}; cur = {'t': {}, 'c': {}, 'e': {}}; size = {'t': 0, 'c': 0, 'e': 0}; bounds = {'t': [], 'c': [], 'e': []}; secs = []; whos = collections.Counter(); heb = {}
     def flush(k):
         if not cur[k]: return
-        n = len(chunks[k]); raw = J(cur[k]).encode(); z = zlib.compressobj(9, zlib.DEFLATED, -15); d = z.compress(raw) + z.flush()
+        n = len(chunks[k]); raw = J(cur[k]).encode(); z = zlib.compressobj(7, zlib.DEFLATED, -15); d = z.compress(raw) + z.flush()
         d_ = os.path.join(out, 'english', i.split('-')[0]) if k == 'e' else folder; os.makedirs(d_, exist_ok=True)
         with open(os.path.join(d_, f'{i}.{k}{n}.js'), 'w', newline='\n') as f: f.write(f'TWD("{i}","{k}{n}","{base64.b64encode(d).decode()}")')
         chunks[k].append(len(raw)); bounds[k].append(len(secs)); cur[k] = {}; size[k] = 0
@@ -126,9 +127,9 @@ def one_book_(a):
         if ebin and sec in eix['secs']:
             e = eix['secs'][sec]; vs = [v for v in json.loads(ebin[e[0]:e[0] + e[1]]).get('versions', []) if not (stre and stre.search(v.get('title') or ''))]
             if vs:
-                v = vs[0]; es = [names_en.rewrite_en(clean(x or '')) for x in v['segments']]; bad = [y for x in es for y in names_en.scan(x)]
+                v = vs[0]; es = {k: names_en.rewrite_en(clean(x)) for k, x in v['seg'].items() if x}; bad = [y for x in es.values() for y in names_en.scan(x)]
                 if bad: raise SystemExit(f'{i} {sec}: holy name in the English: {bad[:3]}')
-                n = sum(map(len, es)); credit('English', {'version': v.get('title'), 'license': v.get('license'), 'source': v.get('source')})
+                n = sum(map(len, es.values())); credit('English', {'version': v.get('title'), 'license': v.get('license'), 'source': v.get('source')})
                 if size['e'] and size['e'] + n > T_MAX: flush('e')
                 cur['e'][sec] = es; size['e'] += n
         secs.append(sec)
@@ -136,6 +137,10 @@ def one_book_(a):
     if not secs: return i, None, st, fix, [], []
     lab = {s: names.rewrite(str(b['secLabels'][s]).strip())[0] for s in secs if b.get('secLabels') and b['secLabels'].get(s) is not None}
     m = {'secs': secs, 'lab': lab, 'word': b.get('secWord'), 'wordEn': b.get('secWordEn'), 'tb': bounds['t'], 'cb': bounds['c'], 'eb': bounds['e'], 'who': [w for w, _ in whos.most_common()], 'src': [json.loads(k) for k in src]}
+    tie = None if private else r.json(f'tie/{i}.json')
+    if tie:      # machine-read mefarshim placed on the page (scripts/tie): only those that are in this folder
+        keep = set(opts['ids']); L = {s_: [x for x in l if tie['books'][x[0]] in keep] for s_, l in tie['secs'].items() if s_ in set(secs)}; L = {k: v for k, v in L.items() if v}
+        if L: m['tie'] = {'books': tie['books'], 'secs': L}
     with open(os.path.join(folder, f'{i}.m.js'), 'w', encoding='utf-8', newline='\n') as f: f.write(f'TWM("{i}",{J(m)})')
     return i, {'n': len(secs), 'first': secs[0], 'en': len(chunks['e'])}, st, fix, m['src'], heb
 
@@ -164,7 +169,7 @@ def main():
         if not os.path.exists(os.path.join(a.out, 'app', 'catalog.js')) and os.listdir(a.out): sys.exit(a.out + ' is not an offline library: choose an empty folder')
         shutil.rmtree(a.out)
     os.makedirs(os.path.join(a.out, 'app')); open(os.path.join(a.out, 'app', 'catalog.js'), 'w').close()   # marks the folder as ours, so that a new build may replace it
-    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private, 'partial': a.partial}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; W = {}
+    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private, 'partial': a.partial, 'ids': ids}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; W = {}
     with ProcessPoolExecutor() as ex:
         for i, info, s, fix, src, whos in ex.map(one_book, jobs):
             st += s; fixes += fix; b = cat[i]

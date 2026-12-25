@@ -8,17 +8,20 @@ from r2 import R2
 import books
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('cache'); ap.add_argument('--size', default='basic'); ap.add_argument('--rate', type=float, default=2.5); ap.add_argument('--threads', type=int, default=6)
+    ap = argparse.ArgumentParser(); ap.add_argument('cache'); ap.add_argument('--size', default='basic'); ap.add_argument('--rate', type=float, default=2.5); ap.add_argument('--english', action='store_true'); ap.add_argument('--threads', type=int, default=6)
     a = ap.parse_args(); r = R2(a.cache, a.rate); cat = books.catalog(r); ids = books.choose(cat, a.size)
     t0 = time.time(); n = 0; packed, single = books.where(r)
-    r.list('altbase/'); place = {k.split('/')[1] for k, _ in r.list('linkpacks/') if k.endswith('/placement.index.json')}
+    alt = {k for k, _ in r.list('altbase/')}; place = {k.split('/')[1] for k, _ in r.list('linkpacks/') if k.endswith('/placement.index.json')}
+    tie = {k[4:-5] for k, _ in r.list('tie/')}; en = {k.split('/')[1] for k, _ in r.list('enpacks/') if k.endswith('/index.json')}
     def one(i):
         try:
             r.get(f'manifest/{i}.json')
             if i in place:
                 ix = r.json(f'linkpacks/{i}/placement.index.json')
                 for f in ix['files']: r.get(f'linkpacks/{i}/{f}')
-            if cat[i]['type'] == 'daf': r.get(f'altbase/{i}.json')
+            if i in tie: r.get(f'tie/{i}.json')
+            if a.english and i in en: ex_ = r.json(f'enpacks/{i}/index.json'); r.get(f'enpacks/{i}/{ex_["file"]}')
+            if f'altbase/{i}.json' in alt: r.get(f'altbase/{i}.json')
             if i in packed:
                 ix = r.json(f'packs/{i}/index.json')
                 for f in sorted({ix['files'][e[0]] for e in ix['secs'].values()}): r.get(f'packs/{i}/{f}')
