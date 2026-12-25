@@ -8,6 +8,8 @@
   python3 scripts/gaps/import_gaps.py guraryeh  --out hold  Gur Aryeh: marked Public Domain, but typed from a 1989-95 edition, so keep it apart until the owner decides
   python3 scripts/gaps/import_gaps.py hameshiv  --out hold --src <checkout of github.com/Otzaria/otzaria-library, folder hameshivToOtzaria>   (license of each book to be settled first: docs/gaps/REPORT.md)
   python3 scripts/gaps/import_gaps.py wikisource --out out --src <hewikisource-latest-pages-articles.xml.bz2>
+  python3 scripts/gaps/import_gaps.py wikisource2 --out out --src <the same dump>     Da'at Tevunot, Tikkun Middot HaNefesh
+  python3 scripts/gaps/import_gaps.py unknown --set new --out out     works whose license Sefaria does not state (docs/gaps/unknown_license.json); sets: new, overlap (work is on the site by printed page), hold
 Book files hold the WHOLE book (old + new sections), because upload_pack.py replaces a book's index. Section ids already on the site never change.
 Each run writes <out>/report-<mode>.json: sections added, license, source, holy names left (must be 0), and live sections compared."""
 import argparse, bz2, collections, datetime, json, os, re, sys, urllib.parse, urllib.request
@@ -245,12 +247,16 @@ WS = {'midrash-mishlei-buber': ('Midrash Mishlei', 'מדרש משלי', 'Midrash
       'kabbalah-avodat-hakodesh-ibn-gabbai': ('Avodat HaKodesh (Ibn Gabbai)', 'עבודת הקודש (אבן גבאי)', 'Kabbalah', 'Other Kabbalah Works', 'Meir ibn Gabbai', r'עבודת הקדש \(אבן גבאי\)/((?:הקדמה|חלק .+/.+))$', ('פרק', 'Chapter'))}
 for he, en, cat in [('ברכות', 'Berakhot', 'Talmud'), ('עירובין', 'Eruvin', 'Talmud'), ('שבועות', 'Shevuot', 'Talmud'), ('מכות', 'Makkot', 'Talmud'), ('אבות', 'Avot', 'Mishnah'), ('משנה מקוואות', 'Mikvaot', 'Mishnah'), ('משנה שקלים', 'Shekalim', 'Mishnah'), ('משנה חלה', 'Challah', 'Mishnah'), ('משנה מידות', 'Middot', 'Mishnah')]:
     WS[('bavli' if cat == 'Talmud' else 'mishnah') + '-meiri-beit-habechirah-' + slug(en)] = ('Meiri (Beit HaBechirah) on ' + en, 'מאירי (בית הבחירה) על ' + he.replace('משנה ', ''), cat, 'Rishonim' if cat == 'Talmud' else 'Mefarshim', 'Menachem HaMeiri', re.escape(M + he) + '/(.+)$', ('פרק', 'Chapter'))
+WS2 = {'jewishthought-daat-tevunot': ("Da'at Tevunot", 'דעת תבונות', 'Jewish Thought', 'Acharonim', 'Moshe Chaim Luzzatto (Ramchal)', r'דעת תבונות ((?!שלם)[א-ת]{1,3})$', ('סימן', 'Siman')),
+       'musar-tikkun-middot-hanefesh': ('Tikkun Middot HaNefesh', 'תיקון מידות הנפש', 'Musar', 'Rishonim', 'Shlomo ibn Gabirol, translated by Yehudah ibn Tibbon', r'תיקון מידות הנפש/(הקדמה|חלק (?:ראשון|שני|שלישי|רביעי|חמישי))$', ('חלק', 'Part'))}
+WS2_ORDER = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי']
 def unwrap(w, pages, depth=0):
     """wiki templates: keep the text and the source references, drop navigation; a {{:page}} is replaced by that page"""
     def one(m):
         a = [x.strip() for x in m.group(1).split('|')]; n = a[0]; v = [x for x in a[1:] if not re.match(r'[^ ]{0,8}=', x)]
         if n.startswith(':'): return '\n' + (unwrap(pages.get(n[1:].replace('_', ' '), ''), pages, depth + 1) if depth < 3 else '') + '\n'
         if n in ('ממ', 'מצ', 'הפניה-גמ', 'ממ משנה', 'שם'): v = v[1:] if n == 'מצ' and len(v) > 4 else v; return ' (' + ('שם ' if n == 'שם' and not v else '') + ' '.join(x for x in v[:3] if x) + ') '
+        if n == 'עיצוב גופן': return v[-1] if v else ''
         if n == 'מקור': return f' ({v[0]}) ' if v else ''
         if n in ('צ', 'צפ', 'קטן', 'כו', 'דה מפרש', 'צמ', 'צמד', 'פסוק'): return (v[0] if v else '') + (f" ({' '.join(v[1:2] if n != 'פסוק' else v[1:4])})" if len(v) > 1 and n in ('צמ', 'צמד', 'פסוק') else '')
         if n == 'כצמד' and len(v) > 1: return f'{v[1]} ({v[0]})'
@@ -258,10 +264,10 @@ def unwrap(w, pages, depth=0):
     w = re.sub(r'<!--.*?-->', '', w, flags=re.S)
     for _ in range(8): w = re.sub(r'\{\{([^{}]*)\}\}', one, w)
     return w
-def dump_pages(src, cache):
+def dump_pages(src, cache, pre=('מדרש משלי (בובר)', 'דרשות הר"ן', 'עבודת הקדש (אבן גבאי)', 'מאירי על הש"ס')):
     """all pages of the works in WS (and their subpages); one pass over the dump, kept in a small cache file"""
     if os.path.exists(cache): return json.load(open(cache, encoding='utf-8'))
-    import html; pre = tuple({'מדרש משלי (בובר)', 'דרשות הר"ן', 'עבודת הקדש (אבן גבאי)', 'מאירי על הש"ס'}); out, t, ns, buf = {}, '', '', None
+    import html; out, t, ns, buf = {}, '', '', None
     with bz2.open(src, 'rt', encoding='utf-8') as fh:
         for l in fh:
             if '<title>' in l: t = html.unescape(l.strip()[7:-8]); buf = None
@@ -281,23 +287,119 @@ def tidy(x, top=3000, want=1200):
         else: cur = (cur + ' ' + s).strip()
     out = out + [cur] if cur else out
     return out if all(len(re.findall(r'<(?!/)', q)) == q.count('</') for q in out) else [x]
-def wikisource(o, a):
+def wikisource2(o, a): wikisource(o, a, WS2, ('דעת תבונות ', 'תיקון מידות הנפש'), 1)
+def wikisource(o, a, table=None, pre=None, least=60):
     from import_ws import clean as wclean, natkey
-    P = dump_pages(a.src, a.cache or os.path.join(a.out, 'wikisource-pages.json'))
-    first = lambda t: (0 if re.search('הקדמה|פתיחה', t) else 1, natkey(t))
-    for bid, (en, he, cat, group, author, rx, sw) in WS.items():
+    P = dump_pages(a.src, a.cache or os.path.join(a.out, 'wikisource-pages.json'), *([pre] if pre else []))
+    first = lambda t: (0 if re.search('הקדמה|פתיחה', t) else 1, next((i for i, x in enumerate(WS2_ORDER) if t.endswith('חלק ' + x)), 0), natkey(t))
+    for bid, (en, he, cat, group, author, rx, sw) in (table or WS).items():
         secs, gaps = [], []; hit = sorted((t for t in P if re.match(rx, t) and not re.match(r'\s*#', P[t])), key=first)
         for t in hit:
             if '{{להשלים' in P[t]: gaps.append(t)
             segs = [bare(clean(x)) for x in wclean(unwrap(P[t], P))]; segs = [q for x in segs for q in tidy(re.sub(r' +([,.:;])', r'\1', x))]
-            if sum(len(letters(x)) for x in segs) < 60: continue
+            if sum(len(letters(x)) for x in segs) < least: continue
             lab = re.match(rx, t).group(1).replace('/', ' · ')
             for i, part in enumerate(chunks(segs, 200, 6000)): secs.append(dict(id='%04d' % (len(secs) + 1), label=re.sub('^פרק ', '', lab) + (f' ({i + 1})' if i else ''), segs=part, version=f'Hebrew Wikisource contributors ({t})', license='CC-BY-SA', source='https://he.wikisource.org/wiki/' + urllib.parse.quote(t.replace(' ', '_'))))
         assert bid not in o.live, bid
         if secs: o.book(bid, en, he, cat, group, 9300, sw, secs, 'Text from Hebrew Wikisource (https://he.wikisource.org), CC BY-SA 4.0. Adapted copies must keep this license.', author, extra=dict(marked_unfinished=gaps, labels=[s['label'] for s in secs][:60]))
 
+# ---------- Sefaria versions without a stated license ----------
+UNK_NOTE = "license unknown at the source; Sefaria's written answer of 16 December 2026: treat as CC-BY-NC. Text from Sefaria (https://www.sefaria.org); print: "
+def place(cat):
+    """Sefaria category -> (category, group) of the site"""
+    c = cat + ['', '']
+    if c[0] == 'Tanakh': return 'Tanakh', 'Mefarshim'
+    if c[0] == 'Mishnah': return 'Mishnah', 'Mefarshim'
+    if c[0] == 'Talmud': return ('Yerushalmi', 'Mefarshim') if c[1] == 'Yerushalmi' else ('Talmud', 'Rishonim' if 'Rishonim' in c[2] else 'Commentaries')
+    if c[0] == 'Midrash': return 'Midrash', 'Midrash commentary'
+    if c[0] == 'Halakhah': return 'Halakhah', {'Shulchan Arukh': 'Shulchan Arukh Commentaries', 'Sifrei Mitzvot': 'Sifrei Mitzvot', 'Acharonim': 'Halakhah Acharonim', 'Commentary': 'Halakhah Commentaries'}.get(c[1], 'Halakhah Rishonim')
+    return c[0], ' / '.join(x for x in cat[1:3] if x) or 'Other'
+def gem(n):
+    out = ''
+    for v, l in [(400, 'ת'), (300, 'ש'), (200, 'ר'), (100, 'ק'), (90, 'צ'), (80, 'פ'), (70, 'ע'), (60, 'ס'), (50, 'נ'), (40, 'מ'), (30, 'ל'), (20, 'כ'), (10, 'י'), (9, 'ט'), (8, 'ח'), (7, 'ז'), (6, 'ו'), (5, 'ה'), (4, 'ד'), (3, 'ג'), (2, 'ב'), (1, 'א')]:
+        if n == 15: return out + 'טו'
+        if n == 16: return out + 'טז'
+        while n >= v: out += l; n -= v
+    return out
+SW = {'Daf': ('דף', 'Daf'), 'Siman': ('סימן', 'Siman'), 'Teshuva': ('סימן', 'Siman'), 'Seif': ('סימן', 'Siman')}
+def depth(x): return 1 + max((depth(y) for y in x), default=0) if isinstance(x, list) else 0
+def pairs(x):
+    """[(line of the base sefer or None, text)] of one section; the line is known only when the section holds verses / lines and comments under them"""
+    if isinstance(x, str): x = [x]
+    deep = depth(x) >= 2; out = []
+    for i, y in enumerate(x, 1):
+        for c in flat(y if isinstance(y, list) else [y]):
+            c = bare(clean(c))
+            if letters(c): out.append((i if deep else None, c))
+    return out
+def cut(ps, words=6000):
+    out, n = [[]], 0
+    for p in ps:
+        w = len(p[1].split())
+        if out[-1] and n + w > words: out.append([]); n = 0
+        out[-1].append(p); n += w
+    return out
+def unknown(o, a):
+    """Works of docs/gaps/unknown_license.json, one set at a time (--set new | overlap | hold): the print, author and year of death of each stand there.
+    A simple book keeps its own numbers as section ids (perek, daf, siman; Yerushalmi perek.halakhah), so it can be tied to the page of its base sefer; `at` = verse, line or se'if of each comment."""
+    S = Sefaria(); L = [e for e in json.load(open(os.path.join(ROOT, '..', 'docs', 'gaps', 'unknown_license.json'), encoding='utf-8')) if e['set'] == a.set]
+    def rd(e):
+        ds = [getj(b['json_url']) for b in S.by[e['title']] if b['versionTitle'] in e['versions']]
+        return e, max(ds, key=lambda d: len(json.dumps(d['text'], ensure_ascii=False)))
+    with ThreadPoolExecutor(6) as ex: D = list(ex.map(rd, L))
+    for e, d in D:
+        if norm_license(d.get('license'))[0]: print('has a license now:', e['title'])
+        names_ = d.get('sectionNames') or []; text = d['text']; secs = []; he = d.get('heTitle') or e['title']; tops = [0, 0]
+        base = dict(version=d['versionTitle'], license=e.get('license', 'CC-BY-NC'), source=d.get('versionSource'))
+        def add(sid, label, ps):
+            for i, part in enumerate(cut(ps)):
+                s = dict(id=sid if not i else f'{sid}-{i + 1}', label=(label or sid) + f' ({i + 1})' if i else label, segs=[x[1] for x in part], **base)
+                if part[0][0] is not None: s['at'] = [x[0] for x in part]
+                secs.append(s)
+        if isinstance(text, dict) and list(text) == ['']: text = text['']
+        simple = isinstance(text, list) and depth(text) >= 2; sw = ('חלק', 'Part')
+        if simple:
+            dp = names_[0] if names_ else 'Chapter'; sw = SW.get(dp, ('פרק', 'Chapter')); tops[0] = len(text)
+            if e['category'][0] == 'Midrash': sw = ('פרשה', 'Parasha')
+            for i, x in enumerate(text):
+                if dp != 'Daf' and depth(x) >= 3:                       # perek, halakhah, segment, comment
+                    sw = ('הלכה', 'Halakhah')
+                    for j, y in enumerate(x):
+                        ps = pairs(y); tops[1] += bool(ps)
+                        if ps: add(f'{i + 1}.{j + 1}', f'פרק {gem(i + 1)} הלכה {gem(j + 1)}', ps)
+                else:
+                    ps = pairs(x); tops[1] += bool(ps)
+                    if ps: add(f"{i // 2 + 1}{'a' if i % 2 == 0 else 'b'}" if dp == 'Daf' else str(i + 1), None, ps)
+        else:
+            def walk(x, node, path):
+                if isinstance(x, dict):
+                    ch = {c.get('enTitle', ''): c for c in (node or {}).get('nodes', [])}
+                    for k, v in x.items(): c = ch.get(k); walk(v, c, path + [((c or {}).get('heTitle') or '').strip() or (k if k and not re.search('[א-ת]', k) else '')])
+                    return
+                p = ' · '.join(q for q in path if q)
+                def put(label, ps):
+                    if ps: add('%04d' % (len(secs) + 1), label or he, ps)
+                tops[0] += len(x) if isinstance(x, list) else 1
+                if depth(x) >= 2:
+                    P = [(i, pairs(y)) for i, y in enumerate(x, 1)]; tops[1] += sum(bool(q) for _, q in P); P = [q for q in P if q[1]]
+                    lab = lambda i, j: ' '.join(q for q in (p, gem(i) + (f'-{gem(j)}' if j != i else '')) if q)
+                    if P and sum(len(c.split()) for _, q in P for _, c in q) / len(P) < 150:  # short items: up to 25 items or about 800 words to a section
+                        g, n = [], 0
+                        for q in P + [None]:
+                            w = sum(len(c.split()) for _, c in q[1]) if q else 0
+                            if g and (q is None or len(g) == 25 or n + w > 800): put(lab(g[0][0], g[-1][0]), [(None, c) for _, z in g for _, c in z]); g, n = [], 0
+                            if q: g.append(q); n += w
+                    else:
+                        for i, q in P: put(lab(i, i), q)
+                else: ps = pairs(x); tops[1] += len(ps); put(p, ps)
+            walk(text, d.get('schema'), [])
+        cat, group = place(e['category']); bid = {'Jewish Thought': 'jewishthought', 'Talmud': 'bavli'}.get(cat, cat.lower()) + '-' + slug(e['title'])
+        if not secs or bid in o.live: print('SKIPPED', e['title'], 'no text' if not secs else 'id is live'); continue
+        note = {'CC-BY-NC-SA': TE_NOTE, 'CC-BY-SA': 'Text from Hebrew Wikisource (https://he.wikisource.org), CC BY-SA 4.0, through Sefaria. Adapted copies must keep this license.'}.get(base['license'], UNK_NOTE + d['versionTitle'])
+        o.book(bid, e['title'], he, cat, group, 9400, sw, secs, note, e['author'], extra=dict(title=e['title'], author_died=e['died'], print=d['versionTitle'], units_with_text=f'{tops[1]} of {tops[0]}'))
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['tur', 'reference', 'reference2', 'toratemet', 'guraryeh', 'hameshiv', 'wikisource']); ap.add_argument('--out', required=True); ap.add_argument('--src'); ap.add_argument('--cache')
+    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['tur', 'reference', 'reference2', 'toratemet', 'guraryeh', 'hameshiv', 'wikisource', 'wikisource2', 'unknown']); ap.add_argument('--out', required=True); ap.add_argument('--src'); ap.add_argument('--cache'); ap.add_argument('--set', default='new', choices=['new', 'overlap', 'hold'])
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); o = Out(a.out, a.mode, {b['id']: b for b in getj(SITE + 'catalog')['books']})
     globals()[a.mode](o, a); o.close()
 if __name__ == '__main__': main()
