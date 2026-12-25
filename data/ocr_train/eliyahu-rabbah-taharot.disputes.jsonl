@@ -86,3 +86,5 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "ב״מ", "b": "ב״ע", "final": "ב״ע", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "כגמר", "b": "נגמר", "final": "נגמר", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "י׳", "b": "י ·", "final": "י ·", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 26, "a": "מיניה", "b": "מינייה", "final": "מיניה", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 26, "a": "2", "b": "פ", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
