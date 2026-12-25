@@ -224,20 +224,47 @@ async function read(id, sec, at) {
   if (m.tie) COMPANIONS.tie(id, sec);
 }
 
+// ---------- search over everything: a word list says in which chapters a word stands (made by scripts/offline/allindex.py); the chapters are then read and checked
+// two lists: t = the texts, c = the mefarshim that stand inside them
+const XHS = {}, XF = new Map(), xwait = {}, TWXH = (kd, h) => { XHS[kd] = h; h.kd = kd; h.com = new Set(h.common); h.at = []; let n = 0; for (const id of h.ids) { h.at.push(n); n += WORKS[id].n; } }, TWX = (k, d) => { xwait[k] = d; };
+async function inflate(b64) {
+  const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  if (window.DecompressionStream && !window.TW_PLAIN) try { return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (e) { }
+  return INFLATE(u);
+}
+async function xfile(k) {
+  if (!XF.has(k)) { XF.set(k, (async () => { await script('search/' + k + '.js'); const u = await inflate(xwait[k]); delete xwait[k]; const n = new DataView(u.buffer, u.byteOffset).getUint32(0, true), [w, z] = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + n))), m = new Map(); let p = 4 + n; w.forEach((x, i) => { m.set(x, [p, z[i]]); p += z[i]; }); return { u, m }; })()); if (XF.size > 12) XF.delete(XF.keys().next().value); }
+  return XF.get(k);
+}
+const PREF = new Set('ובהלכמש'), stem = w => { let i = 0; while (w.length - i > 3 && PREF.has(w[i])) i++; w = w.slice(i); return w[0] + w.slice(1).replace(/[וי]/g, ''); };
+async function places(XH, term) { // the numbers of the chapters, smallest first
+  const f = XH.fam[term.includes(' ') ? '+' : term.slice(-2)]; if (!f) return new Uint32Array(0);
+  let h = 0; for (let i = 0; i < term.length; i++) h = (h * 31 + term.charCodeAt(i)) >>> 0; const { u, m } = await xfile(XH.kd + (f[0] + (f[1] > 1 ? h % f[1] : 0))), e = m.get(term); if (!e) return new Uint32Array(0);
+  const out = []; let v = 0, k = 0, x = 0; for (let p = e[0], q = e[0] + e[1]; p < q; p++) { const b = u[p]; x |= (b & 127) << k; if (b & 128) k += 7; else { v += x; out.push(v); x = 0; k = 0; } } return Uint32Array.from(out);
+}
+const meet = (a, b) => { const o = []; let i = 0, j = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { o.push(a[i]); i++; j++; } else if (a[i] < b[j]) i++; else j++; } return Uint32Array.from(o); };
+const joinAll = l => Uint32Array.from([...new Set(l.flatMap(x => [...x]))].sort((a, b) => a - b));
+async function chapters(XH, q, pairs) { // null: only common words, nothing to go by
+  const raw = q.split(' ').filter(w => /^[א-ת]{2,}$/.test(w)), st = raw.map(stem), get = [];
+  raw.forEach((w, i) => { const t = st[i]; if (XH.com.has(t)) return; get.push(w.length === 2 ? Promise.all(['', ...PREF].map(p => stem(p + w)).map(x => places(XH, x))).then(joinAll) : places(XH, t)); });
+  if (pairs) st.forEach((t, i) => { if (i && XH.com.has(t) && XH.com.has(st[i - 1])) get.push(places(XH, st[i - 1] + ' ' + t)); });
+  if (!get.length) return null; const l = (await Promise.all(get)).sort((a, b) => a.length - b.length); return l.reduce(meet);
+}
+
 // ---------- search for words: in one sefer, on one shelf or everywhere
 const FO = { text: true, com: false };
 async function find(id) {
   const old = history.state && FOUND[history.state.found];
   if (id) await meta(id); const w = id && WORKS[id], q0 = get('q', ''); title(L('Search', 'חיפוש'));
   show(`<h1>${w ? L('Search in ', 'חיפוש ב') + esc(bname(w)) : L('Search in the seforim', 'חיפוש בתוך הספרים')}</h1><form id="ff"><input type="search" id="fq" value="${esc(q0)}" aria-label="${L('Words', 'מילים')}" placeholder="${L('Hebrew words, without nikkud', 'מילים לחיפוש')}"><div class="bar" style="margin-top:8px"><button class="go">${L('Search', 'חיפוש')}</button>
-    ${w ? '' : `<select id="fc" aria-label="${L('Where', 'היכן')}">${CATS.map(c => `<option value="${esc(c)}">${esc(catName(c))} (${count(tree(c))})</option>`).join('')}${LIB().length > 600 ? "" : `<option value="*">${L("The whole library", "כל הספרייה")} (${LIB().length})</option>`}</select>`}
+    ${w ? '' : `<select id="fc" aria-label="${L('Where', 'היכן')}">${CATS.map(c => `<option value="${esc(c)}">${esc(catName(c))} (${count(tree(c))})</option>`).join('')}<option value="*">${L('The whole library', 'כל הספרייה')} (${LIB().length})</option></select>`}
     <label><input type="checkbox" id="fm" style="min-height:0" ${FO.com ? 'checked' : ''}> ${L('also in the mefarshim', 'גם במפרשים')}</label>${w ? `<a href="#/find">${L('Search in other seforim', 'חיפוש בספרים אחרים')}</a>` : ''}</div></form><p id="fs" class="mut" role="status"></p><div class="res" id="fr"></div>`);
   if (!w) { $('#fc').value = get('fcat', CATS[0]); if (!$('#fc').value) $('#fc').value = CATS[0]; } $('#fq').focus();
   $('#ff').onsubmit = async e => {
-    e.preventDefault(); const me = ++run, raw = $('#fq').value; set('q', raw); FO.com = $('#fm').checked; const exact = /^\s*["“”״].*["“”״]\s*$/.test(raw), q = nameForm(snorm(raw.slice(0, 200))); const st = $('#fs'), box = $('#fr'); box.innerHTML = '';
+    e.preventDefault(); const me = ++run, raw = $('#fq').value; set('q', raw); FO.com = $('#fm').checked; const exact = /^\s*["“”״].*["“”״]\s*$/.test(raw), q = nameForm(snorm(raw.slice(0, 200))); const st = $('#fs'), box = $('#fr'); if (box.dataset.for !== raw) delete box.dataset.all; box.dataset.for = raw; box.innerHTML = '';
     if (q.replace(/ /g, '').length < 2) { st.textContent = L('Write at least two letters.', 'נא לכתוב לפחות שתי אותיות.'); return; }
     const c = w ? null : $('#fc').value; if (c) set('fcat', c); const ids = w ? [id] : LIB().filter(([, x]) => c === '*' || x.cat === c).map(x => x[0]), ws = q.split(' '), hits = [[], []]; let tot = 0, bk = 0, t0 = performance.now();
-    let loose = false, lq = q; const lean = x => x.split(' ').map(z => z && z[0] + z.slice(1).replace(/[וי]/g, '')).join(' ');
+    let tick = performance.now(), loose = false, lq = q; const lean = x => x.split(' ').map(z => z && z[0] + z.slice(1).replace(/[וי]/g, '')).join(' ');
     const test = (he, b, s, idx, who) => {
       const n0 = ' ' + snorm(he) + ' ', n = loose ? lean(n0) : n0, q = lq, ws = q.split(' '), p = n.indexOf(' ' + q + ' '), p1 = p >= 0 ? p + 1 : n.indexOf(q); let k = -1, at = p1; if (p1 >= 0) k = 0; else if (!exact && ws.length > 1 && ws.every(x => n.includes(' ' + x) || n.includes(x + ' '))) { k = 1; at = n.indexOf(ws[0]); }
       if (k < 0) return; tot++; if (hits[k].length < 300) hits[k].push([b, s, idx, who, n.slice(Math.max(0, at - 70), at) + '\u0001' + n.slice(at, at + (k ? ws[0] : q).length) + '\u0002' + n.slice(at + (k ? ws[0] : q).length, at + 130)]);
@@ -248,7 +275,27 @@ async function find(id) {
       if (done || l.length !== box.childElementCount) box.innerHTML = l.map(([b, s, x, who, t]) => `<a href="${href(b, s, x)}" ${who ? `data-w="${esc(who)}" data-b="${b}"` : ''}><b>${esc(w ? label(b, s) : bname(WORKS[b]) + ', ' + label(b, s))}</b>${who ? ' · ' + esc(whoName(who)) : ''}<br><span class="he">…${esc(t).replace('\u0001', '<mark>').replace('\u0002', '</mark>')}…</span></a>`).join('');
       $$('[data-w]', box).forEach(a => a.onclick = () => { const x = WORKS[a.dataset.b], k = 'who.' + x.cat + (x.cat === 'Halakhah' ? '.' + (/^halakhah-(mishneh-torah|tur|shulchan-arukh)/.exec(a.dataset.b) || [''])[0] : ''), v = get(k, []); if (!v.includes(a.dataset.w)) set(k, [...v, a.dataset.w]); if (get('mode', '') === 'none') set('mode', 'under'); });
     };
-    let tick = performance.now();
+    if (c === '*' && TWI.all) { // whole library, by the word list
+      const kinds = FO.com ? ['t', 'c'] : ['t']; for (const kd of kinds) if (!XHS[kd]) await script('search/' + kd + 'head.js'); if (me !== run) return; const seen = new Set(), late = () => !box.dataset.all && tot && performance.now() - t0 > 4200; let stop = false, read = 0, cand = 0, some = false;
+      for (const pass of exact ? [0] : [0, 1, 2]) { // 0: the words as a phrase · 1: the words in any order · 2: other spelling
+        if (pass && (tot >= 100 || stop)) break; if (pass === 2) { if (tot) break; loose = true; lq = lean(q); }
+        for (const kd of kinds) {
+          if (stop) break; const XH = XHS[kd]; st.textContent = L('Searching… ', 'מחפש… '); const l = await chapters(XH, q, pass === 0); if (me !== run) return; if (!l) continue; some = true;
+          const byBook = new Map(); let bi = 0; cand += l.length;
+          for (const x of l) { while (bi + 1 < XH.at.length && XH.at[bi + 1] <= x) bi++; const b = XH.ids[bi]; if (!byBook.has(b)) byBook.set(b, []); byBook.get(b).push(x - XH.at[bi]); }
+          const todo = [...byBook]; bk = 0;
+          for (let i = 0; i < todo.length && !stop; i += 4) { // four seforim at a time
+            const got = await Promise.all(todo.slice(i, i + 4).map(async ([b, ns]) => { const m = await meta(b), f = new Map(), bd = m[kd + 'b']; for (const n of ns) { const k = bd.findIndex(e => n < e); if (!f.has(k)) f.set(k, []); f.get(k).push(m.secs[n]); } const o = []; for (const [k, ss] of f) { if (late()) { stop = true; break; } const d = await chunk(b, kd + k, false); read++; for (const s of ss) if (d[s]) o.push([s, d[s]]); } return [b, o]; }));
+            if (me !== run) return; const one = (x, b, s, n, who, key) => { if (!x || seen.has(key)) return; const before = tot; test(x, b, s, n, who); if (tot > before) seen.add(key); };
+            for (const [b, o] of got) { bk++; for (const [s, d] of o) if (kd === 't') d.s.forEach((x, n) => one(x, b, s, n + 1, undefined, b + '/' + s + '/' + n)); else for (const wh in d) d[wh].forEach(([n, x], j) => one(x, b, s, n, wh, b + '/' + s + '/' + wh + '/' + j)); }
+            if ((tot >= 100 && !box.dataset.all) || late()) stop = true; if (performance.now() - tick > 300) { paint(false); tick = performance.now(); await new Promise(r => setTimeout(r)); }
+          }
+        }
+      }
+      if (!some) { st.textContent = L('These words stand almost everywhere. Add another word, or choose a shelf.', 'המילים האלה מופיעות כמעט בכל מקום. נא להוסיף מילה, או לבחור מדף.'); return; }
+      paint(true); if (stop) { const more = h(`<button type="button">${L('Search further', 'להמשיך לחפש')}</button>`); st.append(' · ', L('the first places', 'המקומות הראשונים'), ' ', more); more.onclick = () => { box.dataset.all = 1; $('#ff').requestSubmit(); }; } else if (loose && tot) st.textContent += ' · ' + L('found with another spelling (with or without yud and vav)', 'נמצא בכתיב אחר (מלא או חסר)');
+      st.dataset.read = read + ' files, ' + cand + ' chapters'; const k = FOUND.push({ raw, c, com: FO.com, st: st.textContent.replace(/ (Search further|להמשיך לחפש)$/, ''), box }) - 1; keep({ found: k }); if (k > 5) FOUND[k - 6] = null; return;
+    }
     for (const pass of [0, 1]) { if (pass) { if (tot || exact) break; loose = true; lq = lean(q); bk = 0; if (lq.replace(/ /g, '').length < 3) break; } for (const b of ids) {
       const m = await meta(b).catch(() => null); if (me !== run) return; bk++; if (!m) continue;
       const files = [...m.tb.map((_, n) => 't' + n), ...(FO.com ? m.cb.map((_, n) => 'c' + n) : [])];

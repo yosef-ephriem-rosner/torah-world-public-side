@@ -203,7 +203,7 @@ def main():
             h = X['HIER'].get(i); g = h if h else [[g, X['HEGROUP'].get(g, '')] for g in (b.get('group') or '').split(' / ') if g]; [W.setdefault(k, set()).update(v) for k, v in whos.items()]
             C.append([i, b['he'], en_name(b['title']), b['cat'], g, b.get('order') or 0, {'daf': 'd', 'chumash': 'c'}.get(b['type'], 'm'), info['n'], info['first'], b.get('author') or '', info['en']]); S.append([i, src])
     order = list(X['CAT']) + ['Responsa', 'Jewish Thought', 'Second Temple']; C.sort(key=lambda x: (order.index(x[3]) if x[3] in order else 99, x[5]))
-    day = datetime.date.today().isoformat(); info = {'size': a.size, 'version': version, 'versionHe': ver['he'], 'versionEn': ver['en'], 'date': day, 'seforim': len(C), 'english': int(a.english)}
+    day = datetime.date.today().isoformat(); info = {'size': a.size, 'version': version, 'versionHe': ver['he'], 'versionEn': ver['en'], 'date': day, 'seforim': len(C), 'english': int(a.english), 'all': 1}
     WHO = {k: X['HEWHO'].get(k) or rewrite(he_who(v)) for k, v in W.items()}; ON = {'Onkelos (Torat Emet)': 'אונקלוס (תורת אמת)', 'Onkelos (Targum Onkelos, vocalized according to t)': 'אונקלוס (מנוקד)', 'Onkelos (Sifsei Chachomim Chumash, Metsudah Publi)': 'אונקלוס (מצודה)'}
     WHO = {**X['HEWHO'], **{k: ON.get(k, v) for k, v in WHO.items() if v}}
     w = lambda p, s: open(os.path.join(a.out, p), 'w', encoding='utf-8', newline='\n').write(s)
@@ -221,9 +221,10 @@ def main():
     for i, src in S:
         L += ['', f'{cat[i]["he"]} | {cat[i]["title"]}'] + [f'  {who or "text"}: {v} | {li} | {so}' for who, v, li, so in src]
     w('licenses/SOURCES.txt', names.rewrite('\n'.join(L))[0]); shutil.copy(os.path.join(A, 'READ-ME.txt'), a.out)
+    import allindex; word_list = allindex.build(a.out)
     with ProcessPoolExecutor() as ex: n, bad = check_names(a.out, ex)
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(a.out) for f in fs)
-    rep = {**info, 'files': n, 'folder_mb': round(size / 1e6, 1), 'texts_changed_by_name_check': fixes, 'files_with_full_name': len(bad), 'changed_in': changed, 'counts': {k: v for k, v in st.items() if not k.startswith('miss:')}, 'missing_sections': {k[5:]: v for k, v in st.items() if k.startswith('miss:')}, 'seconds': round(time.time() - t0)}
+    rep = {**info, 'word_list': word_list, 'files': n, 'folder_mb': round(size / 1e6, 1), 'texts_changed_by_name_check': fixes, 'files_with_full_name': len(bad), 'changed_in': changed, 'counts': {k: v for k, v in st.items() if not k.startswith('miss:')}, 'missing_sections': {k[5:]: v for k, v in st.items() if k.startswith('miss:')}, 'seconds': round(time.time() - t0)}
     if bad: print(J(rep)); print('STOP, full Name in:', bad[:10]); sys.exit(2)
     if a.zip:
         z = a.out.rstrip('/') + '.zip'
