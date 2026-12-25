@@ -37,7 +37,7 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 
 ## Rules that stand above every goal
 1. **Legal only.** Read the license on the source's own page, save the words and the link in the ledger (docs/LICENSE_GUIDE.md, docs/ledger). Unclear = ask or hold. On a "no", the text comes down.
-2. **Holy names** are never written out, in Hebrew or English: always through scripts/divine_name. Look also for letters parted by bold signs or line breaks.
+2. **Holy names:** the exact way is in the next section. It stands above speed, neatness and every other rule here.
 3. **No work on Shabbat or Yom Tov.** Everything stops on Friday at 15:00 Israel time.
 4. **The owner's standing word:** publish all good seforim without asking. Good = clear license, no holy names left, no duplicate, nothing missing, samples read. Computer-read text gets a warning line.
 5. Leave out Mendelssohn, Frankel, (I.H.) Weiss and missionary material.
@@ -45,6 +45,32 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 7. **This repository is public:** no contacts, phone numbers, private mail or secrets in it.
 8. Spend no money without the owner's yes, and warn before very heavy use of the AI allowance.
 9. Tell the truth in letters, on the site and to the owner: what is not ready is "in preparation"; what was not tested is "not tested".
+
+## Holy names: exactly how (the owner's words of 22 December 2026)
+What he asked for: do not copy a file and then edit the original; **move the original by changing only its file location, and make a corrected copy from it, so that a name of G-d is never actually deleted.** Cover all the names, not only the four-letter one. Never spell the names out, so that they are not erased from a screen or from memory when the page changes.
+
+**1. Never erase.** A file that holds a full holy name is never edited in place, never overwritten and never deleted.
+   * Move it, unchanged, to a place that nobody uses (`sections/_dont-use/`, `sections/_dont-use-stage1/`, `before-names/`), and check that the moved file is whole.
+   * Only then write the corrected copy, as a new file. The tool that does this in the right order is `scripts/divine_name/convert_move.py`.
+   * The same for downloads, releases and backups: take them out of public view, do not delete them. The moved originals stay for good: no clean-up.
+
+**2. Every new text goes in with the changed form.** The importers do it by themselves (upload_r2.py, upload_pack.py). The accepted forms:
+
+| Name | Written on the site | In English |
+|---|---|---|
+| The four-letter Name | ד' (with its trope sign) | Hashem, or L-rd |
+| The family of "Elokim" | a kuf in place of the heh: אלקים, אלקינו, אלוק | Elokim, Elokeinu, G-d |
+| The short name | a kuf in place of the alef: קל | Kel |
+| The name with shin | a kuf in place of the dalet: שקי | Shakkai |
+| Adnus, Tzevakos, the two-letter name, "Ekyeh" | **not done yet** in Hebrew (found 25 December): the form is waiting for the owner's word | Hashem, Tzevakos, Kah |
+
+**3. Never write a name out**: not in a file, a commit, a test, a log, a chat or a screen. In code the letters stand as code points (`scripts/divine_name/names.py`, `names_en.py`). Tools print counts, not the words.
+
+**4. Do not change ordinary words** that look like a name ("asks", "throws", "to them"). A doubtful place stays as it is and goes on a list for a person.
+
+**5. Look again after every import**, also for letters that are parted by bold signs, vowels or a line break, and in headings, cross references and titles.
+
+**6. Photos of old prints** show the print unchanged, behind a warning, until the rav who was asked has answered.
 
 ## What good work looks like
 * A sefer goes live complete: text, headings, author, license, search, mefarshim tied to the page.
