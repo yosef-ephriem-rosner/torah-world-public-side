@@ -197,3 +197,7 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 54, "a": "והט טולין", "b": "והטיטולין", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 54, "a": "בתר", "b": "בחר", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 55, "a": "א״נ", "b": "א״כ", "final": "א״כ", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 56, "a": "וברישא", "b": "ובדישא", "final": "ובדישא", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 56, "a": "בכולו", "b": "בכילו", "final": "בכילו", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 56, "a": "", "b": "·", "final": "·", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 56, "a": "אז״כ", "b": "א״ז״כ", "final": "א.ז״כ", "choice": "other", "sure": false, "escalated": false}
