@@ -64,8 +64,8 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 | The name with shin | a kuf in place of the dalet: שקי | Shakkai |
 | Tzevakos | צבקות (decided 25 December 2026; still to be done in the texts) | Tzevakos |
 | The two-letter name | קה (decided 25 December 2026; still to be done) | Kah |
-| Adnus | **form not decided:** the owner did not accept alef, dash, dalet...; ask him | Hashem |
-| "Ekyeh" | form not asked yet | |
+| Adnus | **form not decided:** the owner refused both forms with a dash. Proposed to him: the word אדנות (used so in the short halachos from "Ganzei HaKodesh", files.yadmeir.co.il/horadot/geniza/1.pdf, beside the form הוי"ה for the four-letter Name). Not alef-dalet with a geresh: Rema, Yoreh Deah 276:10, brings an opinion that these two letters may not be erased | Hashem |
+| "Ekyeh" | proposed: אקיה (same source); not decided | |
 
 **3. Never write a name out**: not in a file, a commit, a test, a log, a chat or a screen. In code the letters stand as code points (`scripts/divine_name/names.py`, `names_en.py`). Tools print counts, not the words.
 
@@ -74,6 +74,8 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 **5. Look again after every import**, also for letters that are parted by bold signs, vowels or a line break, and in headings, cross references and titles.
 
 **6. Photos of old prints** show the print unchanged, behind a warning, until the rav who was asked has answered.
+
+**7. Text without vowels:** the short name and the name with shin look like ordinary words there. Since 25 December names.py changes the name with shin (and the short name before it) also without vowels when it stands right after the short name or after "the name", unless a place name follows. Other places without vowels stay and go on a list for a person; searcher A counted 6,360 of them in the books of rounds 3 and 4. So "0 names left" from the tool does not cover these.
 
 ## What good work looks like
 * A sefer goes live complete: text, headings, author, license, search, mefarshim tied to the page.

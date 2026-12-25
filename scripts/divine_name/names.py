@@ -5,7 +5,9 @@ Rules (see convert_move.py for how files are moved first):
   short God-name    -> ALEF becomes KUF                 (pointed text only: ALEF with tsere, then LAMED; not after a bare HE prefix: ambiguous)
   hosts-name        -> ALEF becomes KUF                 (only after another holy name; elsewhere it is the ordinary word)
   two-letter name   -> YOD becomes KUF                  (pointed text only: YOD with qamats, HE with mappiq, a word by itself or after a prefix)
-  Almighty-name     -> DALET becomes KUF                (pointed text only: SHIN with shin-dot, DALET, YOD)
+  Almighty-name     -> DALET becomes KUF                (pointed text: SHIN with shin-dot, DALET, YOD;
+                       without vowels only right after the short name or after "name" / "the name", and not before a place ("fields of ..."):
+                       elsewhere the same letters are ordinary words; the short name before it is changed as well)
 Everything else (every other letter, vowel, trope, tag) is kept. Tags inside words are skipped when matching."""
 import re
 L = lambda *c: ''.join(chr(x) for x in c)
@@ -23,6 +25,13 @@ ALLOWED = {(chr(HE), chr(KUF)), (chr(ALEF), chr(KUF)), (chr(DALET), chr(KUF)), (
 HOSTS = L(0x5e6, 0x5d1, ALEF, VAV, 0x5ea)
 BEFORE = re.compile('(?:^|[^\u05d0-\u05ea])(?:[' + L(0x5d5, 0x5d1, 0x5db, 0x5dc, 0x5de, 0x5e9) + ']{0,2}(?:[' + L(DALET, HE, KUF) + '][\'\u05f3\u2019]|' + L(YOD) + '["\u05f4\']{0,2}' + L(YOD) + '|' + L(HE, SHIN, 0x5de) + ')|[' + L(HE, 0x5d5, 0x5d1, 0x5db, 0x5dc, 0x5de, 0x5e9) + ']{0,2}' + L(ALEF, LAMED) + L(VAV) + '?' + L(KUF, YOD) + '(?:' + L(0x5dd) + '|' + L(0x5e0, VAV) + ')?)[\\s\u05be,]*$')
 
+ALMIGHTY = L(SHIN, DALET, YOD)
+SHEM = {p + L(SHIN, 0x5dd) for p in ('', chr(HE), chr(0x5d1))}
+SHORT = {p + a + chr(LAMED) for p in ('', chr(VAV), chr(0x5d1), chr(0x5db), chr(0x5de), chr(0x5dc), chr(SHIN), chr(HE), L(VAV, 0x5d1), chr(DALET)) for a in (chr(ALEF), chr(KUF))}
+FIELDS = {L(0x5de, 0x5d5, 0x5d0, 0x5d1), L(0x5d0, 0x5e8, 0x5dd), L(0x5d9, 0x5e2, 0x5e8), L(0x5d0, 0x5d7, 0x5e8), L(0x5d0, 0x5d7, 0x5e8, 0x5d9, 0x5dd), L(0x5e6, 0x5d5, 0x5e4, 0x5d9, 0x5dd)}   # Moab, Aram, forest, another, others, Tzofim
+VOWEL = re.compile('[\u05b0-\u05bb\u05c1\u05c2\u05c7]')
+BARE = lambda w: re.sub('[' + MARKS + ']', '', w)
+
 ASKS = re.compile(L(SHIN) + M + r'\(' + L(VAV) + M + r'\)$')
 
 def four(s): return FOUR.sub(lambda m: chr(DALET) + ''.join(TROPE.findall(m.group(0))) + "'", s)
@@ -37,7 +46,14 @@ def rewrite(s):
         if m.group(0)[0] == '<' and len(m.group(0)) > 1: continue
         plain.append(m.group(0)); pos.append(m.start())
     plain = ''.join(plain); out = list(s)
-    for t in TOK.finditer(plain):
+    toks = list(TOK.finditer(plain))
+    for i, t in enumerate(toks):   # the Almighty-name in text without vowels
+        if t.group(0) != ALMIGHTY or not i: continue
+        w = toks[i - 1]; gap = plain[w.end():t.start()]; b = BARE(w.group(0)); nx = BARE(toks[i + 1].group(0)) if i + 1 < len(toks) else ''
+        if len(gap) > 3 or re.search(r'[.,:;()\[\]]', gap) or nx in FIELDS or not (b in SHORT or b in SHEM): continue
+        out[pos[t.start() + 1]] = chr(KUF); cnt['almighty'] += 1
+        if b in SHORT and b[-2] == chr(ALEF) and not VOWEL.search(w.group(0)): out[pos[w.start() + w.group(0).rindex(chr(ALEF))]] = chr(KUF); cnt['short'] += 1
+    for t in toks:
         tok = t.group(0); letters = []   # (letter, marks, index in plain)
         for k, ch in enumerate(tok):
             if '\u05d0' <= ch <= '\u05ea': letters.append([ch, '', t.start() + k])
