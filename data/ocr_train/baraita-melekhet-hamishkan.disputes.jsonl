@@ -58,3 +58,6 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 88, "a": "י״ח)", "b": "י״ה)", "final": "י״ה)", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 80, "a": "גובחו", "b": "גובהו", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 90, "a": "6*", "b": "*6", "final": "*6", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 91, "a": "פתח", "b": "פתה", "final": "פתה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 91, "a": "ומרחיצים", "b": "ומרחיבים", "final": "ומרחיבים", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 91, "a": "בן", "b": "בז", "final": "בז", "choice": "B", "sure": true, "escalated": false}
