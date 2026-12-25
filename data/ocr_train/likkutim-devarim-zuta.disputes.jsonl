@@ -64,3 +64,6 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 35, "a": "מפיך :", "b": "מפיך:", "final": "מפיך :", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 35, "a": "נפלאת :", "b": "נפלאת:", "final": "נפלאת :", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 35, "a": "ואהר", "b": "ואחר", "final": "ואהר", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 36, "a": "הדבר", "b": "הרבר", "final": "הדבר", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 36, "a": "ובלבבך.", "b": "ובלבבך,", "final": "ובלבבך,", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 36, "a": "כ׳).", "b": "כ׳),", "final": "כ׳),", "choice": "B", "sure": true, "escalated": false}
