@@ -1,4 +1,4 @@
-# Handoff: read this first (updated 2026-12-25, 02:15 Israel time)
+# Handoff: read this first (updated 2026-12-25, 02:45 Israel time)
 
 One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new session can continue from this page alone.
 
@@ -21,7 +21,7 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 | Photos of the printed page | scripts/scans/, workflow scans.yml | img/, scans/ |
 | Vilna-style page, separate mefarshim joined to their base sefer | public/app.js (TZ_BOOKS, TZ_DEFAULT), public/companions.js | none |
 | Versions | public/versions.js, docs/VERSIONS.md, tests/versions.mjs | altbase/ (Gemara text without Steinsaltz) |
-| 375 Dicta seforim | scripts/dicta/import_dicta.py | packs/*-dicta-*, manifest/, catalog/dicta.json |
+| 391 Dicta seforim (16 of them printed after 1929, but by authors who died before 1926: Beit Yaakov and Torat Gittin of the Netivot, Chefetz Hashem, Chidushei Rabbeinu Chaim HaLevi, Mahari Asad, Gevurot Shmonim, Minchat Netanel, Merkevet HaMishneh 1-2, Nachalat David 1-3, Panim Yafot, Torat Chaim 1-2, Vayizra Yitzchak) | scripts/dicta/import_dicta.py | packs/*-dicta-*, manifest/, catalog/dicta.json |
 | Search: topic box, near-complete matches, Kabbalah switch | worker/search.js, topicInSearch in public/app.js, tests/search_questions.py, tests/search_compare.py | search/, topics/ |
 | Chavrusa: match now, weekly times, scheduling, invite link, call inside the site with the same page on both screens | worker/chavrusa.js, public/chavrusa.js, tests/chavrusa_* | D1 tables chav_* (made on first use) |
 | 216 Dicta mefarshim placed on the daf / siman / perek ("More mefarshim on this page") | scripts/tie/, public/companions.js, docs/tie/report.json | tie/ |
@@ -29,7 +29,7 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 
 ## Undo
 * The whole site: redeploy commit 27aebdf (before this session).
-* Mefarshim placed on the page: delete the R2 `tie/` keys. * Dicta: delete R2 `catalog/dicta.json`. * Search index: copy `backups/search-manifest-before-dicta.json` over `search/manifest.json`. * Steinsaltz English: re-run pack_en.py without the Davidson version.
+* The 16 later volumes: put the earlier list back (R2 `catalog/dicta.json`, without them) and `backups/search-manifest-1637-books.json` over `search/manifest.json`. * Mefarshim placed on the page: delete the R2 `tie/` keys. * Dicta: delete R2 `catalog/dicta.json`. * Search index: copy `backups/search-manifest-before-dicta.json` over `search/manifest.json`. * Steinsaltz English: re-run pack_en.py without the Davidson version.
 
 ## Running when this was written
 * GitHub: Shas photos (run 51686915603; it can be run again, finished pages are skipped).
@@ -39,7 +39,7 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 1. Fill the gaps: Tur Orach Chayim has only 227 simanim; Beit Yosef and Bach only Orach Chayim, Darkhei Moshe only Yoreh De'ah (the finder session is on it).
 2. 159 Dicta seforim are not placed on a page, because their places could not be trusted (list in docs/tie/report.json). Most quote little of the base text; matching them also against Shach, Taz, Rosh and Rif text would help.
 3. Chavrusa: about one call in ten may not connect directly, because of strict networks (estimate, not measured); then the page offers an outside room (meet.ffmuc.net, no login). A relay (Cloudflare TURN, free up to a limit) would fix it, but needs a key made by the owner.
-4. 67 Dicta volumes printed in 1930 or later: rights not checked, held back. The other ~690 Dicta volumes (responsa, halakhah, chasidut) are not imported.
+4. 51 Dicta volumes printed in 1930 or later stay held back: the author died after 1925, is not surely identified (Birkat Avraham, Tiferet Banim, Chidud Halacha), or the edition itself is newer work (Tosafot HaRosh Kiddushin, 1952). Rav Hillman (d. 1953), Rav Elchonon Wasserman (d. 1941), Rav M. M. Epstein (d. 1933) and Rav Walkin (d. 1942) are probably free in Israel (70 years), but American law counts 95 years from printing for many of them, and the site is hosted by an American company: ask a lawyer before adding. The other ~690 Dicta volumes (responsa, halakhah, chasidut) are not imported.
 5. More pages checked by eye; only a few of each kind were.
 6. Permission letters (docs/sources/BEST_NEW.md table B): drafts only, he sends them himself.
 

@@ -82,6 +82,7 @@ def cut(text):
     w = t.split(); return ' '.join(w[:12]), ' '.join(w[12:45])
 def mark(B, text, kind):
     """(number, second number or 0) printed at the start of the comment, or None"""
+    if kind == 'none': return None
     if kind == 'daf':
         m = M_DAF.match(text)
         if m and gem(m.group(1)) and gem(m.group(1)) <= 176: return gem(m.group(1)), {'א': 1, 'ב': 2}.get(m.group(2) or m.group(3), 0)
@@ -135,12 +136,12 @@ def align(B, segs, kind, blind):
     return path[::-1], marks
 
 def line(B, u, text):
-    """line of the unit that the opening words quote; 0 = no clear line"""
+    """line of the unit that the opening words quote, and how surely (3 per shared run of three words); (0, 0) = no clear line"""
     a = words(cut(text)[0]); q = set(B.feats(a)); sc = collections.Counter()
     for k, t in B.lines[u]:
         c = q & B.cache.setdefault((u, k, id(t)), set(B.feats(words(t))))
         sc[k] = max(sc[k], sum(3 if f >> 42 else 1.5 if f >> 21 else .2 for f in c))
-    top = sc.most_common(2); return top[0][0] if top and top[0][1] >= 3 and (len(top) < 2 or top[0][1] > top[1][1]) else 0
+    top = sc.most_common(2); return (top[0][0], round(top[0][1], 1)) if top and top[0][1] >= 3 and (len(top) < 2 or top[0][1] > top[1][1]) else (0, 0)
 
 TR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'names.json'), encoding='utf-8'))
 def choose(e, C):
@@ -154,7 +155,7 @@ def fam_of(b):
     if '-dicta-' in i: return None
     if b['cat'] in ('Talmud', 'Mishnah', 'Yerushalmi') and g.startswith('Seder'): return i.split('-')[0]
     return {'Mishneh Torah': 'rambam', 'Shulchan Arukh': 'sa', 'Torah': 'tanakh', 'Prophets': 'tanakh', 'Writings': 'tanakh'}.get(g)
-KIND = {'bavli': 'daf', 'sa': 'siman'}
+KIND = {'bavli': 'daf', 'sa': 'siman', 'tanakh': 'none'}   # in Tanakh seforim 'perek' is often the author's own chapter, so marks there say nothing
 _B = {}; TITLES = {}
 def run(job):
     e, fam, ids, a, order = job; key = tuple(ids)
@@ -170,11 +171,12 @@ def run(job):
     r['marks'] = len(T); r['ok'] = sum(1 for m, p in T if B.num[p[0]] == m[0]); r['near'] = sum(1 for m, p in T if abs(int(B.num[p[0]]) - m[0]) <= 1)
     A = [(m, p) for m, p in T if m[1]]; r['marks2'] = len(A); r['ok2'] = sum(1 for m, p in A if B.num[p[0]] == m[0] and B.am[p[0]] == m[1])
     r['works'] = collections.Counter(B.W[B.work[p[0]]] for p in path if p[0] is not None).most_common(8)
-    if not a.blind:
-        B.cache.clear(); out = [[s, i, None if u is None else B.W[B.work[u]], None if u is None else B.sec[u], line(B, u, t) if k == 2 else 0, k] for (s, i, t), (u, k) in zip(segs, path)]
+    if True:
+        B.cache.clear(); LN = [line(B, u, t) if k == 2 else (0, 0) for (s, i, t), (u, k) in zip(segs, path)]
+        out = [[s, i, None if u is None else B.W[B.work[u]], None if u is None else B.sec[u], l[0], k, l[1], *([m[0], m[1]] if m and m[0] and a.blind else [])] for (s, i, t), (u, k), l, m in zip(segs, path, LN, marks)]
         nxt = {}   # headings take the place of the comment they open
         for i in reversed(sorted(H)): nxt[i] = nxt.get(i + 1, i + 1)
-        pos = {q: n for n, q in enumerate(keep)}; out += [[full[i][0], full[i][1], *out[pos[j]][2:5], 1] for i, j in nxt.items() if j in pos]; o2 = {s: n for n, s in enumerate(e['secs'])}; out.sort(key=lambda x: (o2[x[0]], x[1]))
+        pos = {q: n for n, q in enumerate(keep)}; out += [[full[i][0], full[i][1], *out[pos[j]][2:5], 1, 0] for i, j in nxt.items() if j in pos]; o2 = {s: n for n, s in enumerate(e['secs'])}; out.sort(key=lambda x: (o2[x[0]], x[1]))
         json.dump(out, open(os.path.join(a.out, e['id'] + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     return r
 def main():
