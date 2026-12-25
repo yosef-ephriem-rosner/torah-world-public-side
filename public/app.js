@@ -201,7 +201,7 @@ async function loadCatalog() {
     for (const b of cat.books) {
       if (PROFILE.bookOut(b.id)) continue;
       const daf = b.type === 'daf';
-      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, photo: b.photo, he: (daf ? 'גמרא ' : '') + b.he + (b.photo ? ' (צילום)' : ''), en: (daf ? 'Gemara ' : '') + b.title + (b.photo ? ' (photos)' : ''), type: b.type, secs: b.secs,
+      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, photo: b.photo, orig: b.orig, he: (daf ? 'גמרא ' : '') + b.he + (b.photo ? ' (צילום)' : ''), en: (daf ? 'Gemara ' : '') + b.title + (b.photo ? ' (photos)' : ''), type: b.type, secs: b.secs,
         label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels, hid: !PROFILE.inLean(b) };
     }
   } catch { /* keep the built-in books */ }

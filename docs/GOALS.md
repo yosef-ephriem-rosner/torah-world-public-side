@@ -24,6 +24,8 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 | Voice to text for shiurim, so that they can be searched | decided, later | not started; needs a license or permission that allows transcripts |
 | A version without internet that is copied from a memory card and passed on from person to person; also for rabbanim who do not want the internet | decided | built in two sizes on branch claude/offline-version, being tested; docs/offline/ |
 | Search that finds a sefer, a place or a sentence as people really type it | decided | docs/SEARCH_DESIGN.md; keep testing with real questions |
+| Search by author, and the other ways that large seforim and shiurim companies offer: author, century, land, subject, sefer it explains, place (daf, siman, pasuk), kind (peshat, halacha, mussar), language, printed or computer-read text; for shiurim: speaker, sefer, daf or perek, subject, language, length; lists by author and by subject; filters beside the results; exact phrase, words near each other, without a word | decided 25 December 2026 | not started. 1,235 of 2,521 seforim have an author in the catalog; Sefaria's index gives authors, dates and places for most of the others |
+| Gilyonos (weekly leaflets) with the original pages as the first view and the text behind them for search | decided | first: Azamra LeShimcha of Rav Amram Fried, by written permission (scripts/gilyonos/) |
 | The page looks like the printed page (Vilna style), with a simple layout for phones | decided | live |
 | Photos of the original print beside the text | decided | live, behind a warning |
 | Typed text from printed seforim that exist nowhere as text (OCR) | decided, only with usage that is left over | one thread; look for typed text first |
