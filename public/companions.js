@@ -7,7 +7,7 @@ const COMPANIONS = (() => {
   const SA = p => '-on-shulchan-arukh-' + p;
   // who, Hebrew name, book id, and part (only for books that hold several parts in one)
   const T = {
-    'halakhah-tur-': { oc: [['Beit Yosef', 'בית יוסף', 'halakhah-beit-yosef', 1], ['Bach', 'ב״ח', 'halakhah-bach', 1]], yd: [['Darkhei Moshe', 'דרכי משה', 'halakhah-darkhei-moshe', 1]] },
+    'halakhah-tur-': Object.fromEntries(['oc', 'yd', 'eh', 'cm'].map(p => [p, [['Beit Yosef', 'בית יוסף', 'halakhah-beit-yosef', 1], ['Bach', 'ב״ח', 'halakhah-bach', 1], ['Darkhei Moshe', 'דרכי משה', 'halakhah-darkhei-moshe', 1], ['Drisha', 'דרישה', 'halakhah-drisha', 1], ['Prisha', 'פרישה', 'halakhah-prisha', 1]]])),
     'halakhah-shulchan-arukh-': {
       oc: [['Magen Avraham', 'מגן אברהם', 'halakhah-magen-avraham'], ['Mishnah Berurah', 'משנה ברורה', 'halakhah-mishnah-berurah'], ['Machatzit HaShekel', 'מחצית השקל', 'halakhah-machatzit-hashekel-on-orach-chayim'], ['Netiv Chayim', 'נתיב חיים', 'halakhah-netiv-chayim' + SA('orach-chayim')]],
       yd: [['Siftei Kohen', 'ש״ך', 'halakhah-siftei-kohen' + SA('yoreh-de-ah')], ['Kereti', 'כרתי', 'halakhah-kereti' + SA('yoreh-de-ah')], ['Yad Avraham', 'יד אברהם', 'halakhah-yad-avraham' + SA('yoreh-deah')]],
