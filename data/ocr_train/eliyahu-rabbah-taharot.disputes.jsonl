@@ -65,3 +65,10 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 19, "a": "דבגוייהו", "b": "דבגווייהו", "final": "דבגוייהו", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 19, "a": "(פייל", "b": "(פייז", "final": "(פייל", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 21, "a": "נפה", "b": "נפת", "final": "נפת", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 22, "a": "יתידות", "b": "יחידות", "final": "יחידות", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 22, "a": "פטילי״", "b": "פטיליי׳", "final": "פטיליי׳", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 22, "a": "קסי״ה", "b": "קסייה", "final": "קסייה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 22, "a": "והמוץ", "b": "והמוך", "final": "והמוך", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 22, "a": "כר׳", "b": "נר׳", "final": "נר׳", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 22, "a": "ואותן יהיה", "b": "ואוחן ד׳", "final": "ואוחן", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 22, "a": "ע״ג׳", "b": "ע״ג", "final": "ע״ג׳", "choice": "A", "sure": true, "escalated": false}
