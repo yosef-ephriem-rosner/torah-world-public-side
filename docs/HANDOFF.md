@@ -89,3 +89,5 @@ Searcher B now lives in session_01HZLTognSQ5L6pP4CHhCwfE (has the repository, st
 - First estimate, with the holiday offer (use counts half until 3 January 2027, 16:00 Pacific): a full 5-hour window is about $86 at list price, a week about 7 full windows. Improve it with more measurements.
 - The question about page photos went to another rav on 25 December; until he answers the photos stay behind the warning. Ask no one else about it without his word.
 - Mechabrim researcher, round 1 done: 38 entries are in his private Google Sheet "Torah World: whom to ask for seforim and shiurim (private)". 8 letters wait as Gmail drafts; they go out from Sunday 27 December, one by one, only after his yes. Mark each one in the sheet (status, date, answer). For the other entries with an address, write drafts the same way.
+- OCR queue: Eliyahu Rabbah was taken out on 25 December (typed text is live). Before starting any OCR book, check docs/gaps/unknown_license.json and Sefaria for typed text.
+- Waiting for his decision: 108 held books (docs/gaps/REPORT.md, round 3, section 3).

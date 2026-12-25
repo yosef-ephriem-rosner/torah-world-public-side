@@ -22,7 +22,7 @@ Each session writes ITS OWN catalog file `catalog/<group>.json` (e.g. `catalog/y
 Cloudflare's API allows only about 1200 requests per 5 minutes for ALL tokens of the account together, and several workflows run at once. Use `scripts/upload_r2.py <dir> --threads 2` (REST with backoff), keep matrix `max-parallel` at 2 or lower per workflow, never start many wrangler processes. If you see HTTP 429, back off. (An R2 S3-style credential may be added later for speed; the main session will announce it.)
 
 ## Legal rules (all sessions)
-Only Sefaria's official export (public GCS bucket, index books.json, per-version `license` field). Use only Public Domain / CC0 / CC-BY / CC-BY-SA / CC-BY-NC(-SA) versions; skip and log everything else (unknown/None/copyrighted). Non-commercial, keep attribution (the site shows it per page from the section file). No scraping of sefaria.org, no ArtScroll/Oz Vehadar/Steinsaltz prints. Never commit data files or secrets.
+Only Sefaria's official export (public GCS bucket, index books.json, per-version `license` field). Use only Public Domain / CC0 / CC-BY / CC-BY-SA / CC-BY-NC(-SA) versions; skip and log everything else (unknown/None/copyrighted). Since 25 December 2026 some "unknown" versions of old authors are allowed as CC-BY-NC, under the conditions in docs/LICENSE_GUIDE.md. Non-commercial, keep attribution (the site shows it per page from the section file). No scraping of sefaria.org, no ArtScroll/Oz Vehadar/Steinsaltz prints. Never commit data files or secrets.
 
 ## Working rules
 - Branch `<topic>-work`; never push to `main`. Message the main session (`send_message` to the parent) when something is ready to merge or you need help; keep messages short (the user is usage-limited).
