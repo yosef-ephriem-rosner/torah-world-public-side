@@ -1,0 +1,23 @@
+{
+ "page": 26,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0282,
+ "tokens": 11497,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 7,
+   "a": "העון",
+   "b": "העין",
+   "choice": "A",
+   "text": "העון",
+   "sure": true,
+   "box": [
+    1154,
+    705,
+    2460,
+    966
+   ]
+  }
+ ]
+}
