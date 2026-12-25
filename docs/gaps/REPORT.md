@@ -65,7 +65,24 @@ HaMeshiv's [terms](https://hameshiv.com/terms), read 2026-12-25, allow copying o
 ## Where it stands
 | Ready, only the owner's yes is missing | Held for a decision |
 |---|---|
-| 9 Tur books (5,513 new sections), 4 reference books (599 sections) | 75 HaMeshiv books (6,214 sections), 5 Gur Aryeh books (186 sections) |
+| Published on 25 December by the main session: 9 Tur books, 4 reference books. Waiting: the 35 books of the second round, below | 75 HaMeshiv books (6,214 sections), 5 Gur Aryeh books (186 sections) |
 
 ## Checks done
 Files match the catalog lists; old ids, labels and order unchanged; 18 live sections of the Tur books compared with the prepared copy, all equal; one page per Tur mefaresh and one per other group read, not whole books.
+
+# Second round, 2026-12-25: 35 more books prepared, not published
+Holy names left: 0. No title or id is already in the live catalog (1,660 books). Same script; the Wikisource part needs the monthly dump.
+
+| Group | Books | Sections | Words | License |
+|---|---|---|---|---|
+| Hebrew Wikisource | 12 | 268 | 796,330 | CC BY-SA 4.0 |
+| Mefarshim of the Rambam, Torat Emet | 16 | 202 | 218,892 | CC BY-NC-SA 2.5 (site must stay without income) |
+| Reference works, Sefaria | 7 | 250 | 392,967 | Public Domain |
+
+* **Wikisource:** midrash-mishlei-buber, jewishthought-derashot-haran, kabbalah-avodat-hakodesh-ibn-gabbai, bavli-meiri-beit-habechirah-berakhot, bavli-meiri-beit-habechirah-eruvin, bavli-meiri-beit-habechirah-shevuot, bavli-meiri-beit-habechirah-makkot, mishnah-meiri-beit-habechirah-avot, mishnah-meiri-beit-habechirah-mikvaot, mishnah-meiri-beit-habechirah-shekalim, mishnah-meiri-beit-habechirah-challah, mishnah-meiri-beit-habechirah-middot. One page of ten of these was read. The Wikisource pages of the Meiri do not say which print they were typed from, and some were machine-read first. No prepared chapter carries Wikisource's "to be completed" mark; the unfinished tractates (Shabbat, Ketubot, Avodah Zarah and others) were left out. Midrash Mishlei has no perek 3 and 18 there. Avodat HaKodesh is Kabbalah.
+* **Rambam:** hasagot-hara-avad / agents-and-partners, hasagot-hara-avad / divorce, hasagot-hara-avad / neighbors, hasagot-hara-avad / ownerless-property-and-gifts, hasagot-hara-avad / sales, hasagot-hara-avad / slaves, kessef-mishneh / sabbath, lechem-mishneh / divorce, lechem-mishneh / levirate-marriage-and-release, maggid-mishneh / divorce, maggid-mishneh / levirate-marriage-and-release, maggid-mishneh / neighbors, maggid-mishneh / ownerless-property-and-gifts, maggid-mishneh / sales, peirush / foundations-of-the-torah, peirush / repentance. Sefaria names Torat Emet as the source of these but leaves the license "unknown". [Torat Emet's page](https://www.toratemetfreeware.com/contents/copyrights2.html), read 2026-12-25: "כל שאר הספרים במאגר - אפילו אם לא כתוב למעלה ... הזכויות עליהם שמורות בכפוף לתנאי רשיון CC BY-NC-SA 2.5 לשימוש לא מסחרי", and "אין צורך לבקש רשות מאיתנו". Condition: the license notice at the head of every book (it is in each manifest note, and must be shown on the page). `attach/*.json` ties every comment to its perek and halakhah, so that they can stand beside the Rambam.
+* **Reference:** reference-hafla-ah-shebaarakhin, reference-midbar-kedemot, reference-ayin-zokher, reference-sefat-yeter, reference-hagahot-menachem-tzion, reference-hagahot-she-erit-tzion, reference-kuntres-peleitat-sefarim.
+
+**Checklist corrections.** `docs/checklist/missing.json` says "no source found" for many works that Sefaria does hold, with the license field "unknown": Noam Yerushalmi, Tziyun LeNefesh Chayah, Arukh LaNer (2 tractates), Chomat Anakh, Paaneach Raza, Nachalat Avot, Eliyahu Rabbah and others. They stay out until a license is shown. All 11,764 versions were read: of 6,220 Hebrew titles, only 13 with an open license were missing on the site (8 reference works, one of them only 180 words, and the 5 Gur Aryeh books).
+
+**HaMeshiv.** Its public pages show the license of each book, but its own machine-read books are not in the public sitemap, and its robots file closes the lookup address. So the 44 cannot be named without a login; the 75 books stay held. Its Sefer HaMeorot, Sefer HaHashlamah and Sefer HaMikhtam are "by permission of the rights holder" (Rav Blau): not free to copy.
