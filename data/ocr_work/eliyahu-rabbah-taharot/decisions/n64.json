@@ -1,0 +1,23 @@
+{
+ "page": 64,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0345,
+ "tokens": 11965,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 6,
+   "a": ".",
+   "b": "·",
+   "choice": "B",
+   "text": "·",
+   "sure": true,
+   "box": [
+    1485,
+    561,
+    2655,
+    874
+   ]
+  }
+ ]
+}
