@@ -10,7 +10,8 @@ BID, WORK = 'halakhah-azamra-lishmecha', 'halakhah/azamra-lishmecha'
 LIC = dict(version='Gilyonos "Azamra LeShimcha", text taken from the original PDF files', license="By written permission of the beis hora'ah (25 December 2026)", source='https://groups.google.com/g/azamera717')
 BIDI = re.compile('[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]')
 def text(p):
-    t = BIDI.sub('', subprocess.run(['pdftotext', p, '-'], capture_output=True, text=True).stdout); out = []
+    t = subprocess.run(['pdftotext', p, '-'], capture_output=True, text=True).stdout; out = []
+    t = re.sub('\u202a([^\u202c\n]*)\u202c', lambda m: ' '.join(reversed(m[1].split(' '))), t); t = BIDI.sub('', t)      # points and numbers stand in their own left-to-right runs, spaces reversed
     for page in t.split('\f'):
         for par in re.split(r'\n\s*\n', page):
             cur = ''
@@ -38,7 +39,7 @@ def main():
     with ProcessPoolExecutor(4) as ex: D = {i: (im, t) for i, im, t in ex.map(one, [(a.work, i, a.out) for i in I], chunksize=2)}
     secs, lab, pages, pend, used, seen = [], {}, {}, [], set(), set()
     for g in G:
-        ids = [i for i in g['ids'] if i not in seen]
+        ids = [i for i in dict.fromkeys(g['ids']) if i not in seen]
         if not ids: continue
         seen.update(ids); base = re.sub(r'\s', '', g['n'] or '') or 'm%02d' % (len(secs) + 1); s = base; k = 2
         while s in used: s = f'{base}-{k}'; k += 1
