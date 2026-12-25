@@ -183,7 +183,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--base', required=True); ap.add_argument('--pages', required=True); ap.add_argument('--catalog', required=True); ap.add_argument('--out', required=True); ap.add_argument('--only', default=''); ap.add_argument('--blind', action='store_true'); ap.add_argument('--jobs', type=int, default=4); a = ap.parse_args()
     C = json.load(open(a.catalog))['books']; order = {b['id']: b['secs'] for b in C}; TITLES.update({b['id']: b['he'] for b in C}); os.makedirs(a.out, exist_ok=True); J = []
     for e in C:
-        if '-dicta-' in e['id'] and (not a.only or e['id'] in a.only.split(',')): fam, ids = choose(e, C); J.append((e, fam, ids, a, order))
+        if (e['id'] in a.only.split(',')) if a.only else '-dicta-' in e['id']: fam, ids = choose(e, C); J.append((e, fam, ids, a, order))
     J.sort(key=lambda j: (j[1], j[2])); G = [list(g) for _, g in __import__('itertools').groupby(J, key=lambda j: (j[1], j[2]))]; R = []
     chunks = []
     for g in G:

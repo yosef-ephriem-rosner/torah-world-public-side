@@ -270,6 +270,17 @@ def dump_pages(src, cache):
             elif buf is not None: buf.append(l)
             if buf is not None and '</text>' in l: out[t] = html.unescape(''.join(buf).split('</text>')[0]); buf = None
     json.dump(out, open(cache, 'w', encoding='utf-8'), ensure_ascii=False); return out
+def tidy(x, top=3000, want=1200):
+    """left-over wiki marks out ([[target|shown]], [[shown]], __WORD__); a very long paragraph is cut at full stops only"""
+    x = re.sub(r'\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]', r'\1', re.sub(r'__[^_\s]+__', '', x)).strip()
+    if not letters(x): return []
+    if len(x) <= top or '<' in x and x.count('<') != x.count('>'): return [x]
+    out, cur = [], ''
+    for s in re.split(r'(?<=[.:]) +', x):
+        if cur and len(cur) + len(s) > want: out.append(cur); cur = s
+        else: cur = (cur + ' ' + s).strip()
+    out = out + [cur] if cur else out
+    return out if all(len(re.findall(r'<(?!/)', q)) == q.count('</') for q in out) else [x]
 def wikisource(o, a):
     from import_ws import clean as wclean, natkey
     P = dump_pages(a.src, a.cache or os.path.join(a.out, 'wikisource-pages.json'))
@@ -278,7 +289,7 @@ def wikisource(o, a):
         secs, gaps = [], []; hit = sorted((t for t in P if re.match(rx, t) and not re.match(r'\s*#', P[t])), key=first)
         for t in hit:
             if '{{להשלים' in P[t]: gaps.append(t)
-            segs = [bare(clean(x)) for x in wclean(unwrap(P[t], P))]; segs = [re.sub(r' +([,.:;])', r'\1', x) for x in segs if letters(x)]
+            segs = [bare(clean(x)) for x in wclean(unwrap(P[t], P))]; segs = [q for x in segs for q in tidy(re.sub(r' +([,.:;])', r'\1', x))]
             if sum(len(letters(x)) for x in segs) < 60: continue
             lab = re.match(rx, t).group(1).replace('/', ' · ')
             for i, part in enumerate(chunks(segs, 200, 6000)): secs.append(dict(id='%04d' % (len(secs) + 1), label=re.sub('^פרק ', '', lab) + (f' ({i + 1})' if i else ''), segs=part, version=f'Hebrew Wikisource contributors ({t})', license='CC-BY-SA', source='https://he.wikisource.org/wiki/' + urllib.parse.quote(t.replace(' ', '_'))))
