@@ -159,7 +159,7 @@ def read(slug, st, k, which, backend):
     model, effort = MODELS[which]
     d, names = strips(slug, k, which != 'readA')
     prev = ''
-    pf = W(slug, 'pages', f'n{k - 1}.txt')
+    pf = W(slug, 'pages', f"n{k - st.get('step', 1)}.txt")      # step -1: a volume bound backwards
     if os.path.exists(pf): prev = '\n'.join([l for l in open(pf, encoding='utf-8').read().split('\n') if l.strip() and l != '|SPLIT|'][-2:])
     p = open(os.path.join(REPO, 'ocr', 'prompts', 'read.txt'), encoding='utf-8').read()
     p = p.replace('{BOOK}', st['book']).replace('{PAGE}', str(k)).replace('{STRIPS}', ', '.join(names)) \
