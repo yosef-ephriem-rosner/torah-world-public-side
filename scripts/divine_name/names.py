@@ -3,6 +3,8 @@ Rules (see convert_move.py for how files are moved first):
   four-letter name  -> DALET + trope + geresh          (any vowels; prefix letters kept)
   God-name family   -> HE becomes KUF                   (word starts, after up to 3 prefix letters, with ALEF LAMED HE YOD ... or ALEF LAMED VAV HE ...)
   short God-name    -> ALEF becomes KUF                 (pointed text only: ALEF with tsere, then LAMED; not after a bare HE prefix: ambiguous)
+  hosts-name        -> ALEF becomes KUF                 (only after another holy name; elsewhere it is the ordinary word)
+  two-letter name   -> YOD becomes KUF                  (pointed text only: YOD with qamats, HE with mappiq, a word by itself or after a prefix)
   Almighty-name     -> DALET becomes KUF                (pointed text only: SHIN with shin-dot, DALET, YOD)
 Everything else (every other letter, vowel, trope, tag) is kept. Tags inside words are skipped when matching."""
 import re
@@ -17,7 +19,9 @@ TOK = re.compile('[\u05d0-\u05ea' + MARKS + ']+')
 PRE = set(L(0x5d5, 0x5d1, 0x5d4, 0x5db, 0x5dc, 0x5de, 0x5e9))
 HOLAM, PATACH = '\u05b9', '\u05b7'
 TSERE, SHIN_DOT, SEGOL_LIKE = '\u05b5', '\u05c1', '\u05b6'
-ALLOWED = {(chr(HE), chr(KUF)), (chr(ALEF), chr(KUF)), (chr(DALET), chr(KUF))}
+ALLOWED = {(chr(HE), chr(KUF)), (chr(ALEF), chr(KUF)), (chr(DALET), chr(KUF)), (chr(YOD), chr(KUF))}
+HOSTS = L(0x5e6, 0x5d1, ALEF, VAV, 0x5ea)
+BEFORE = re.compile('(?:^|[^\u05d0-\u05ea])(?:[' + L(0x5d5, 0x5d1, 0x5db, 0x5dc, 0x5de, 0x5e9) + ']{0,2}(?:[' + L(DALET, HE, KUF) + '][\'\u05f3\u2019]|' + L(YOD) + '["\u05f4\']{0,2}' + L(YOD) + '|' + L(HE, SHIN, 0x5de) + ')|[' + L(HE, 0x5d5, 0x5d1, 0x5db, 0x5dc, 0x5de, 0x5e9) + ']{0,2}' + L(ALEF, LAMED) + L(VAV) + '?' + L(KUF, YOD) + '(?:' + L(0x5dd) + '|' + L(0x5e0, VAV) + ')?)[\\s\u05be,]*$')
 
 ASKS = re.compile(L(SHIN) + M + r'\(' + L(VAV) + M + r'\)$')
 
@@ -25,7 +29,7 @@ def four(s): return FOUR.sub(lambda m: chr(DALET) + ''.join(TROPE.findall(m.grou
 
 def rewrite(s):
     """-> (new string, {'four':n,'god':n,'short':n,'almighty':n})"""
-    cnt = {'four': len(FOUR.findall(s)), 'god': 0, 'short': 0, 'almighty': 0}
+    cnt = {'four': len(FOUR.findall(s)), 'god': 0, 'short': 0, 'almighty': 0, 'hosts': 0, 'yah': 0}
     s = four(s)
     plain, pos = [], []
     i = 0
@@ -39,6 +43,8 @@ def rewrite(s):
             if '\u05d0' <= ch <= '\u05ea': letters.append([ch, '', t.start() + k])
             elif letters: letters[-1][1] += ch
         sk = ''.join(x[0] for x in letters)
+        if sk == HOSTS and BEFORE.search(re.sub('[\u0591-\u05bd\u05bf-\u05c7]', '', ''.join(out[q] for q in pos[max(0, t.start() - 40):t.start()]))):
+            out[pos[letters[2][2]]] = chr(KUF); cnt['hosts'] += 1; continue
         if ASKS.search(plain[max(0, t.start() - 12):t.start()]): continue   # "asks" with its vav in brackets
         for p in range(0, min(4, len(sk) + 1)):
             if p and sk[p - 1] not in PRE: break
@@ -46,6 +52,7 @@ def rewrite(s):
             if core[:4] == L(ALEF, LAMED, HE, YOD) and len(core) >= 4: out[pos[letters[p + 2][2]]] = chr(KUF); cnt['god'] += 1; break
             if core[:4] == L(ALEF, LAMED, VAV, HE): out[pos[letters[p + 3][2]]] = chr(KUF); cnt['god'] += 1; break
             if p > 1 and sk[p - 1] == chr(VAV) and re.search('[' + HOLAM + '\u05bc]', letters[p - 1][1] + letters[p - 2][1].replace('\u05bc', '')): continue   # a vav with holam belongs to the word ("asks"), it is no prefix
+            if core == L(YOD, HE) and re.search('[\u05b8\u05c7]', letters[p][1]) and '\u05bc' in letters[p + 1][1]: out[pos[letters[p][2]]] = chr(KUF); cnt['yah'] += 1; break
             if core == L(ALEF, LAMED) and TSERE in letters[p][1] and not re.search('[\u05b0-\u05bb\u05c7]', letters[p + 1][1]) and L(HE) not in sk[:p]:
                 out[pos[letters[p][2]]] = chr(KUF); cnt['short'] += 1; break
             if core == L(SHIN, DALET, YOD) and SHIN_DOT in letters[p][1] and PATACH in letters[p][1] and re.search('[\u05b7\u05b8]', letters[p + 1][1]):   # other vowels: ordinary words ("throws")
@@ -60,7 +67,7 @@ def walk(x, c):
     if isinstance(x, list): return [walk(i, c) for i in x]
     if isinstance(x, dict): return {k: walk(v, c) for k, v in x.items()}
     return x
-NEW = lambda: {'four': 0, 'god': 0, 'short': 0, 'almighty': 0}
+NEW = lambda: {'four': 0, 'god': 0, 'short': 0, 'almighty': 0, 'hosts': 0, 'yah': 0}
 
 def verify(old, new):
     """same whitespace tokens; differing tokens differ only by allowed letter swaps or by the four-letter rewrite"""

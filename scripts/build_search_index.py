@@ -45,10 +45,12 @@ def canon(w):
         if c.startswith(_L(0x5d0, 0x5dc, 0x5e7, 0x5d9)): return w[:p + 2] + _HE + w[p + 3:]
         if c.startswith(_L(0x5d0, 0x5dc, 0x5d5, 0x5e7)): return w[:p + 3] + _HE + w[p + 4:]
         if c == _L(0x5e9, 0x5e7, 0x5d9): return w[:p + 1] + _DALET + w[p + 2:]
+        if c == _L(0x5e6, 0x5d1, 0x5e7, 0x5d5, 0x5ea): return w[:p + 2] + chr(0x5d0) + w[p + 3:]
     return w
 
+_YAH = re.compile(_KUF + '(?=[֑-ֽ]*ָ[֑-ֽ]*' + _HE + '[֑-ֻֽ]*ּ(?![א-ת]))')   # the two-letter name with its points
 def words(s, tanakh=False):
-    s = _SHORT.sub(chr(0x5d0), TAG.sub('', BR.sub(' ', s)))
+    s = _YAH.sub(chr(0x5d9), _SHORT.sub(chr(0x5d0), TAG.sub('', BR.sub(' ', s))))
     if tanakh: s = _FOUR.sub(_FOURW, s)
     return [canon(w) for w in TRT_translate(s).split()]
 def TRT_translate(s): return s.translate(TRT)
