@@ -174,3 +174,5 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 43, "a": "מציל)", "b": "מציל )", "final": "מציל)", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 43, "a": "חוצץ:", "b": "חוצץ :", "final": "חוצץ:", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 43, "a": "שא", "b": "אלא", "final": "שא", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 44, "a": "נמי", "b": "כמי", "final": "כמי", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 44, "a": "דצריכה", "b": "ד[?]ריכה", "final": "ד[?]ריכה", "choice": "B", "sure": false, "escalated": false}
