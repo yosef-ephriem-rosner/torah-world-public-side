@@ -40,7 +40,7 @@ ASKS = re.compile(L(SHIN) + M + r'\(' + L(VAV) + M + r'\)$')
 NUN, TAV = 0x5e0, 0x5ea
 ADN = L(ALEF, DALET, NUN, YOD); ADNUT = L(ALEF, DALET, NUN, VAV, TAV)
 _T = '(?:<[^>]*>)*'
-ADNUS = re.compile('(?<![\u05d0-\u05ea])((?:[' + ''.join(sorted(PRE | {chr(DALET)})) + ']' + M + '){0,3})' + chr(ALEF) + '(' + M + ')' + chr(DALET) + '(' + M + ')(' + chr(VAV) + M + ')?' + chr(NUN) + '(' + M + ')' + chr(YOD) + '(' + M + ')(?![\u05d0-\u05ea\'\u05f3"\u05f4])')
+ADNUS = re.compile('(?<![\u05d0-\u05ea])((?:[' + ''.join(sorted(PRE | {chr(DALET)})) + ']' + M + '){0,3})' + chr(ALEF) + '(' + M + ')' + chr(DALET) + '(' + M + ')(' + chr(VAV) + M + ')?' + chr(NUN) + '(' + M + ')' + chr(YOD) + '(' + M + ')(?![\u05d0-\u05ea]|[\'\u05f3"\u05f4][\u05d0-\u05ea])')
 def adnus(s):
     n = [0]
     def f(m):
