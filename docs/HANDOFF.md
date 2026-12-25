@@ -95,3 +95,24 @@ Searcher B now lives in session_01HZLTognSQ5L6pP4CHhCwfE (has the repository, st
 - Researcher round 2 is in the sheet. Five more letters are Gmail drafts and wait for his yes (Be'er HaParsha, Nefesh Shimshon, B'yam Darkecha, Tiv HaKehillah, Divrei Siach). The letters he approved go out by scheduled tasks on Motzei Shabbat 19:12 (Israel) and 02:14 (America). Bilvavi is on hold: the author's own notice is against using the internet even for Torah.
 - HIS STANDING WORD (25 December, 09:25): "no need to ask" before sending permission letters to mechabrim and sites. Each letter is made for its receiver and is true in every detail; not on Shabbat (also not where the receiver lives); offer the version without internet alone, or both, to rabbanim who are against the internet. Fifteen letters go out on Motzei Shabbat 19:12, two to America at 02:14.
 - Version without internet: did not exist; being built by session_01HZLToe7sbuCTphMx6bmeKU on claude/offline-version. Letters say "in preparation".
+
+## STATE FOR THE NEXT SESSION OR AFTER A COMPACTION (25 December 2026, 09:35 Israel time) - the newest part of this page wins over older parts
+**Site:** 1,898 books live. License ledger check passed. Search index run 51745979165 was still running: check it (`gh run list`). Undo of today's import: PROJECT_STATE.md, last entry.
+**His order now:** 1. more seforim and shiurim, base seforim with mefarshim first; 2. mussar, also of this generation's mashgichim; 3. searchers and importers before OCR.
+**His standing words:** publish all good seforim without asking; send permission letters to mechabrim without asking (each made for its receiver, true, never on Shabbat, also not where the receiver lives); the version without internet may be offered alone or together with the site; stop everything on Friday by 15:00.
+**OCR:** one thread, `scripts/ocr_threads/thread2.sh jobs3.txt` in the scratchpad (log t3b.log), Baraita at about page 103 of 105, then Mishnat Rabbi Natan, Rishonim on Megillos, R. Yedaiah, Mahari Kurkus. It waits while over 45% of the 5-hour allowance is used and stops at 13:00 UTC on Friday; the shell also ends after 2 hours (about 10:52 Israel time): start it again from the first page that is not final, with a new OCR_DEADLINE after Shabbat. Searcher A was asked whether typed text of these four exists: read its answer BEFORE reading more pages. When Baraita is done: `scripts/ocr_book/publish.sh`.
+**Usage meter:** `python3 /home/user/tools_usage/usage.py probe` (copy in scripts/usage). 09:30: 5-hour window 68%, week 28%. First estimate: a 5-hour window is about $86 at list price while the holiday offer runs (until 4 January 02:00 Israel time), about half after it; a week is about 7 windows. The user wants this estimate made more exact: use usage_log.jsonl together with the costs of the other sessions.
+**Sessions working for this one**
+| Session | Job | Next |
+|---|---|---|
+| session_01HZLToeQbh3RUZGR5FucBJN | searcher A: missing base seforim, mussar, OCR check, sofer-texts | reports today before 13:00; task Motzei Shabbat 18:00 |
+| session_01HZLTognSQ5L6pP4CHhCwfE | searcher B, fresh helper each round | Sunday 05:41 |
+| session_01HZLToiQhk5FaEd99CEZw1p | mechabrim researcher | round 4 Motzei Shabbat 20:07 (trig_01F9Aw81oGSE11t6fB1KfyKv; its stored text cannot be changed from here, so the new guide was sent as a message) |
+| session_01HZLTodgX7YVKEi3RJ8jEDw | slim researcher 2: base seforim, whole-Shas shiurim | reports today before 13:00 |
+| session_01HZLToe7sbuCTphMx6bmeKU | version without internet, branch claude/offline-version | stops 14:30, goes on Motzei Shabbat 18:30 |
+Guide for both researchers: docs/outreach/RESEARCH_GUIDE.md. Contacts and the status of every letter: his private Google Sheet "Torah World: whom to ask for seforim and shiurim (private)".
+**Letters (Gmail drafts, sent by scheduled tasks of this session):** 15 on Motzei Shabbat 19:12 (trig_01AYKnm1CPhZKWfm6NLd8Xr2), 3 at 19:14 (trig_01FncoCUtjzVEZWHtUZbCumc: Siach Emunah, Rav Efrati, Rav Vaye), 2 to America at 02:14 (trig_018XKFoLtDgywcFrjdVeGwxP). The draft ids stand in the tasks.
+**Sent already:** Friedberg, On Your Way (only an automatic answer so far), Rav Amram Fried's office (reminder), and on 25 December the two halacha questions (photos with the Name behind a warning; AI work on Shabbat) to the rav of his family. Until that rav answers: photos stay behind the warning, all work stops for Shabbat.
+**Other tasks:** Motzei Shabbat 18:20 check (trig_01XqPFGBU2TNqKkrEyjTTPMb; it still speaks of two OCR threads: one is right).
+**Waiting for his decision:** 108 held books (docs/gaps/REPORT.md, round 3, section 3); 75 HaMeshiv books and Gur Aryeh; whether to write the detail sheets for each Hizma area (asked twice, no answer; the walk page's slow tour is fixed).
+
