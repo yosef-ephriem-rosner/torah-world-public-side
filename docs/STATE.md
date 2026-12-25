@@ -2,7 +2,7 @@
 Read after a compaction, or as a new leading session, in this order: `docs/GOALS.md` (goals, rules, holy names), this page, then `docs/HANDOFF.md` only when a detail is missing. This repository is public: no contacts here; they stand in the owner's private sheet "Torah World: whom to ask for seforim and shiurim".
 
 ## 1. How to answer the owner
-* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#97** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
+* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#98** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
 * His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
 
@@ -58,7 +58,7 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 4. 107 held books (docs/gaps/REPORT.md, round 3), HaMeshiv 75, Gur Aryeh: publish or keep held?
 5. His own: 7 decisions in the NPO papers; Kaveret event in Lod, Sunday 27 December 09:30-14:00; extension 950 for the other seforim of Rav Fried; a rav for docs/VERSIONS.md.
 
-6. Address of the site: he thought it already has a newer domain. Only mishpachat-israel.online exists (the NPO site). Torah World: own domain, or a subdomain there?
+6. Address of the site: he buys a domain himself on Motzei Shabbat (reminder email 18:47, task trig_01Rcg35cYzxUxJFzf31FA2hn). Not registered on Friday 15:16 by RDAP: torahworld.org (best), torah-world.org, torahworld.net, olam-hatorah.org/.com. Taken: torahworld.com, torah-world.com, olamhatorah.org/.com. When he names it: connect it in Cloudflare; the old address stays. mishpachat-israel.online is the NPO site.
 
 ## 7. Mistakes not to repeat
 * Never overwrite a file that holds a full holy name (it happened today with 227 files, one of them with a name): convert_move.py with a new --stage folder.
