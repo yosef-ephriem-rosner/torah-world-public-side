@@ -1,0 +1,522 @@
+[
+{
+"id": "halakhah-arukh-hashulchan",
+"book": "Arukh HaShulchan",
+"version": "Aruch HaShulchan, Vilna 1923-29",
+"words": 1227603,
+"missing_words": 2318322,
+"missing_segments": 16223
+},
+{
+"id": "chasidut-likutei-halakhot",
+"book": "Likutei Halakhot",
+"version": "Likutey Halakhot, Breslov Research Institute. Jerusalem-New York, 2019",
+"words": 20580,
+"missing_words": 2123802,
+"missing_segments": 9995
+},
+{
+"id": "musar-shenei-luchot-haberit",
+"book": "Shenei Luchot HaBerit",
+"version": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
+"words": 544505,
+"missing_words": 688916,
+"missing_segments": 6171
+},
+{
+"id": "halakhah-urim-vetumim-tumim",
+"book": "Urim VeTumim, Tumim",
+"version": "Urim veTumim, Warsaw 1881, Vol 1",
+"words": 519084,
+"missing_words": 367989,
+"missing_segments": 739
+},
+{
+"id": "halakhah-tur",
+"book": "Tur",
+"version": "Warsaw 1861",
+"words": 576404,
+"missing_words": 353031,
+"missing_segments": 4633
+},
+{
+"id": "jewishthought-notes-by-rabbi-yehoshua-hartman-on-gevurot-hashem",
+"book": "Notes by Rabbi Yehoshua Hartman on Gevurot Hashem",
+"version": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020 Part I",
+"words": 1602584,
+"missing_words": 348730,
+"missing_segments": 2297
+},
+{
+"id": "responsa-teshuvot-maharam",
+"book": "Teshuvot Maharam",
+"version": "Teshuvot Maharam bar Barukh, Budapest, 1895",
+"words": 220003,
+"missing_words": 296343,
+"missing_segments": 2184
+},
+{
+"id": "chasidut-toldot-yaakov-yosef",
+"book": "Toldot Yaakov Yosef",
+"version": "Toldot Yaakov Yosef, Korets, 1780",
+"words": 420253,
+"missing_words": 265801,
+"missing_segments": 3852
+},
+{
+"id": "halakhah-mishnah-berurah",
+"book": "Mishnah Berurah",
+"version": "On Your Way",
+"words": 504345,
+"missing_words": 204599,
+"missing_segments": 4506
+},
+{
+"id": "responsa-teshuvot-bayit-chadash",
+"book": "Teshuvot Bayit Chadash",
+"version": "Ostroh, 1843",
+"words": 240872,
+"missing_words": 176008,
+"missing_segments": 334
+},
+{
+"id": "halakhah-ben-ish-hai",
+"book": "Ben Ish Hai",
+"version": "Ben Ish Hai -- Wikisource",
+"words": 259680,
+"missing_words": 153419,
+"missing_segments": 842
+},
+{
+"id": "jewishthought-tiferet-yisrael",
+"book": "Tiferet Yisrael",
+"version": "Tiferet Yisrael",
+"words": 128445,
+"missing_words": 112171,
+"missing_segments": 854
+},
+{
+"id": "liturgy-siddur-edot-hamizrach",
+"book": "Siddur Edot HaMizrach",
+"version": "Shaliehsaboo Edition",
+"words": 102,
+"missing_words": 110103,
+"missing_segments": 3369
+},
+{
+"id": "musar-kav-hayashar",
+"book": "Kav HaYashar",
+"version": "Kav Hayashar. Frankfurt a.m., 1705",
+"words": 774,
+"missing_words": 102498,
+"missing_segments": 1117
+},
+{
+"id": "musar-shevet-musar",
+"book": "Shevet Musar",
+"version": "Shevet Musar, Fiyorda, 1761",
+"words": 84577,
+"missing_words": 99425,
+"missing_segments": 485
+},
+{
+"id": "halakhah-shabbat-haaretz",
+"book": "Shabbat HaAretz",
+"version": "Rav Kook’s Introduction to Shabbat Ha’aretz, Hazon, NY 2014",
+"words": 3714,
+"missing_words": 90452,
+"missing_segments": 521
+},
+{
+"id": "chasidut-likutei-moharan",
+"book": "Likutei Moharan",
+"version": "Likutei Moharan - rabenubook.com",
+"words": 199638,
+"missing_words": 82412,
+"missing_segments": 1797
+},
+{
+"id": "tanakh-bekhor-shor",
+"book": "Bekhor Shor",
+"version": "Bekhor Shor, Leipzig, 1856",
+"words": 61188,
+"missing_words": 79698,
+"missing_segments": 2088
+},
+{
+"id": "reference-hafla-ah-shebaarakhin",
+"book": "Hafla'ah ShebaArakhin on Sefer HeArukh",
+"version": "Wien, 1859",
+"words": 108966,
+"missing_words": 75508,
+"missing_segments": 954
+},
+{
+"id": "halakhah-shulchan-arukh-harav",
+"book": "Shulchan Arukh HaRav",
+"version": "Vocalized Edition - Kehot Publication Society",
+"words": 706535,
+"missing_words": 72357,
+"missing_segments": 660
+},
+{
+"id": "jewishthought-netivot-olam",
+"book": "Netivot Olam",
+"version": "OYW",
+"words": 231499,
+"missing_words": 72030,
+"missing_segments": 584
+},
+{
+"id": "jewishthought-notes-by-rabbi-yehoshua-hartman-on-netivot-olam",
+"book": "Notes by Rabbi Yehoshua Hartman on Netivot Olam",
+"version": "Netivot Olam, Netiv Hatorah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+"words": 428097,
+"missing_words": 64216,
+"missing_segments": 970
+},
+{
+"id": "liturgy-zevach-pesach-on-pesach-haggadah",
+"book": "Zevach Pesach on Pesach Haggadah",
+"version": "L'viv, 1872",
+"words": 9435,
+"missing_words": 54012,
+"missing_segments": 435
+},
+{
+"id": "halakhah-haamek-sheilah-on-sheiltot-d-rav-achai-gaon",
+"book": "Haamek Sheilah on Sheiltot d'Rav Achai Gaon",
+"version": "Sheiltot d'Rav Achai Gaon; Vilna, 1861",
+"words": 687203,
+"missing_words": 33582,
+"missing_segments": 508
+},
+{
+"id": "liturgy-siddur-ashkenaz",
+"book": "Siddur Ashkenaz",
+"version": "Daat Siddur Ashkenaz",
+"words": 40638,
+"missing_words": 32547,
+"missing_segments": 1561
+},
+{
+"id": "midrash-bereshit-rabbah",
+"book": "Bereshit Rabbah",
+"version": "Daat Bereshit Rabbah",
+"words": 119730,
+"missing_words": 32054,
+"missing_segments": 199
+},
+{
+"id": "liturgy-siddur-sefard",
+"book": "Siddur Sefard",
+"version": "Torat Emet 357",
+"words": 168611,
+"missing_words": 27918,
+"missing_segments": 1184
+},
+{
+"id": "chasidut-peri-haaretz",
+"book": "Peri HaAretz",
+"version": "Pri Haaretz -- wikisource",
+"words": 25156,
+"missing_words": 25681,
+"missing_segments": 68
+},
+{
+"id": "tanakh-karati-bekhol-lev",
+"book": "Karati Bekhol Lev",
+"version": "Koren Edition 2022",
+"words": 149114,
+"missing_words": 17498,
+"missing_segments": 326
+},
+{
+"id": "bavli-ein-ayah",
+"book": "Ein Ayah",
+"version": "עין איה על ברכות ה ז",
+"words": 164,
+"missing_words": 16636,
+"missing_segments": 36
+},
+{
+"id": "chasidut-chiddushei-harim-on-torah",
+"book": "Chiddushei HaRim on Torah",
+"version": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
+"words": 24674,
+"missing_words": 15499,
+"missing_segments": 78
+},
+{
+"id": "secondtemple-the-antiquities-of-the-jews",
+"book": "The Antiquities of the Jews",
+"version": "Yemei am olam, trans. Kalman Schulman. Vilna, 1886",
+"words": 17555,
+"missing_words": 14404,
+"missing_segments": 61
+},
+{
+"id": "kabbalah-mitpachat-sefarim",
+"book": "Mitpachat Sefarim",
+"version": "מטפחת ספרים",
+"words": 5287,
+"missing_words": 13565,
+"missing_segments": 471
+},
+{
+"id": "secondtemple-ben-sira",
+"book": "Ben Sira",
+"version": "The Wisdom of Ben Sira, Cambridge University Press, 1899",
+"words": 16,
+"missing_words": 9564,
+"missing_segments": 1016
+},
+{
+"id": "tanakh-siftei-chakhamim",
+"book": "Siftei Chakhamim",
+"version": "Siftei Hakhamim",
+"words": 248515,
+"missing_words": 8036,
+"missing_segments": 154
+},
+{
+"id": "kabbalah-pardes-rimmonim",
+"book": "Pardes Rimmonim",
+"version": "Pardes Rimonim",
+"words": 393877,
+"missing_words": 6133,
+"missing_segments": 294
+},
+{
+"id": "midrash-otzar-midrashim",
+"book": "Otzar Midrashim",
+"version": "Otzar Midrashim, New York, 1915",
+"words": 484470,
+"missing_words": 4742,
+"missing_segments": 94
+},
+{
+"id": "halakhah-hilkhot-talmud-torah",
+"book": "Hilkhot Talmud Torah",
+"version": "Wikisource",
+"words": 5411,
+"missing_words": 4473,
+"missing_segments": 27
+},
+{
+"id": "jewishthought-kol-hator",
+"book": "Kol HaTor",
+"version": "Kol HaTor",
+"words": 11442,
+"missing_words": 3698,
+"missing_segments": 34
+},
+{
+"id": "musar-orchot-tzadikim",
+"book": "Orchot Tzadikim",
+"version": "Orchot Tzadikim -- Vocalized",
+"words": 63944,
+"missing_words": 3630,
+"missing_segments": 44
+},
+{
+"id": "liturgy-keter-malkhut",
+"book": "Keter Malkhut",
+"version": "Mahberet miShire Kodesh, I. Davidson. JPS, Philadelphia, 1923",
+"words": 3693,
+"missing_words": 3606,
+"missing_segments": 39
+},
+{
+"id": "halakhah-care-of-the-critically-ill",
+"book": "Care of the Critically Ill",
+"version": "Iggerot Moshe, New York, 1985",
+"words": 22572,
+"missing_words": 3033,
+"missing_segments": 62
+},
+{
+"id": "chasidut-yakar-mipaz",
+"book": "Yakar MiPaz",
+"version": "Yakar MiPaz, Lvov 1874",
+"words": 7990,
+"missing_words": 2304,
+"missing_segments": 18
+},
+{
+"id": "kabbalah-ohr-ne-erav",
+"book": "Ohr Ne'erav",
+"version": "Or Neerav -- grimoar",
+"words": 21685,
+"missing_words": 1721,
+"missing_segments": 64
+},
+{
+"id": "mishnah-rashi-on-avot",
+"book": "Rashi on Avot",
+"version": "Vilna Edition",
+"words": 11795,
+"missing_words": 1714,
+"missing_segments": 82
+},
+{
+"id": "jewishthought-guide-for-the-perplexed",
+"book": "Guide for the Perplexed",
+"version": "Moreh Nevuchim, translated by Ibn Tibon",
+"words": 143776,
+"missing_words": 1695,
+"missing_segments": 19
+},
+{
+"id": "liturgy-birkat-hamazon",
+"book": "Birkat Hamazon",
+"version": "Brit Mila Additions",
+"words": 133,
+"missing_words": 1486,
+"missing_segments": 58
+},
+{
+"id": "chasidut-sefer-hamiddot",
+"book": "Sefer HaMiddot",
+"version": "Sefer HaMidot -- rabenubook",
+"words": 31132,
+"missing_words": 1218,
+"missing_segments": 13
+},
+{
+"id": "responsa-teshuvot-harashba-part-i",
+"book": "Teshuvot haRashba part I",
+"version": "Teshuvot haRashba I, Wien 1812",
+"words": 144,
+"missing_words": 1162,
+"missing_segments": 9
+},
+{
+"id": "halakhah-magen-avraham",
+"book": "Magen Avraham",
+"version": "Magen Avraham",
+"words": 322364,
+"missing_words": 840,
+"missing_segments": 5
+},
+{
+"id": "tanakh-torah-temimah-on-torah",
+"book": "Torah Temimah on Torah",
+"version": "Torah Temimah, Vilna, 1904",
+"words": 1119342,
+"missing_words": 697,
+"missing_segments": 6
+},
+{
+"id": "halakhah-kitzur-shulchan-arukh",
+"book": "Kitzur Shulchan Arukh",
+"version": "On Your Way",
+"words": 159098,
+"missing_words": 635,
+"missing_segments": 8
+},
+{
+"id": "responsa-teshuvot-haradbaz-volume-3",
+"book": "Teshuvot HaRadbaz Volume 3",
+"version": "Teshuvot HaRadbaz, Warsaw 1882",
+"words": 169811,
+"missing_words": 593,
+"missing_segments": 15
+},
+{
+"id": "tanakh-judaism-s-life-changing-ideas-a-weekly-reading-of-the-jewish-bible",
+"book": "Judaism's Life Changing Ideas; A Weekly Reading of the Jewish Bible",
+"version": "Rayonot Meshnei Chaim, trans. by Tsur Ehrlich, Maggid Books, 2021",
+"words": 67114,
+"missing_words": 575,
+"missing_segments": 19
+},
+{
+"id": "tanakh-abarbanel-on-torah",
+"book": "Abarbanel on Torah",
+"version": "Torah Commentary of Yitzchak Abarbanel, Warsaw 1862",
+"words": 1073501,
+"missing_words": 532,
+"missing_segments": 2
+},
+{
+"id": "tanakh-rabbeinu-bahya",
+"book": "Rabbeinu Bahya",
+"version": "Midrash Rabbeinu Bachya [ben Asher]. Warsaw, 1878",
+"words": 534505,
+"missing_words": 511,
+"missing_segments": 2
+},
+{
+"id": "halakhah-chayyei-adam",
+"book": "Chayyei Adam",
+"version": "Chayei Adam, Vilna, 1844",
+"words": 258305,
+"missing_words": 489,
+"missing_segments": 6
+},
+{
+"id": "musar-ohr-yisrael",
+"book": "Ohr Yisrael",
+"version": "Ohr Yisrael, Vilna 1900",
+"words": 92540,
+"missing_words": 388,
+"missing_segments": 9
+},
+{
+"id": "halakhah-chokhmat-adam",
+"book": "Chokhmat Adam",
+"version": "Hokhmat Adam, Vilna, 1844",
+"words": 283502,
+"missing_words": 382,
+"missing_segments": 6
+},
+{
+"id": "yerushalmi-niddah",
+"book": "Jerusalem Talmud Niddah",
+"version": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
+"words": 7464,
+"missing_words": 241,
+"missing_segments": 6
+},
+{
+"id": "tanakh-tzror-hamor-on-torah",
+"book": "Tzror HaMor on Torah",
+"version": "Tzror HaMor on Torah - with citations",
+"words": 353509,
+"missing_words": 219,
+"missing_segments": 3
+},
+{
+"id": "liturgy-perek-shirah",
+"book": "Perek Shirah",
+"version": "Torat Emet 357",
+"words": 1778,
+"missing_words": 202,
+"missing_segments": 3
+},
+{
+"id": "mishnah-bikkurim",
+"book": "Mishnah Bikkurim",
+"version": "Torat Emet 357",
+"words": 1120,
+"missing_words": 197,
+"missing_segments": 5
+},
+{
+"id": "kabbalah-tikkunei-zohar",
+"book": "Tikkunei Zohar",
+"version": "Tikkunei Zohar - Vocalized",
+"words": 148282,
+"missing_words": 191,
+"missing_segments": 31
+},
+{
+"id": "liturgy-kinnot-for-tisha-b-av-ashkenaz",
+"book": "Kinnot for Tisha B'Av (Ashkenaz)",
+"version": "Kinnot for Tisha B'Av -- Wikisource",
+"words": 14411,
+"missing_words": 171,
+"missing_segments": 25
+}
+]

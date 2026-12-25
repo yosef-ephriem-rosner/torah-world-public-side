@@ -13,3 +13,10 @@
 * Rejected: Friedberg edition, On Your Way, edited and modern editions, texts copied from sites with unknown terms, works present only in part.
 * Used up: Sefaria's Hebrew titles and Wikisource by title. Search them again only for new versions.
 * Next leads: (1) Torat Emet's own files for works Sefaria lacks; (2) Pninim (GNU FDL): Yad David, Birkat HaZevach, Birkei Yosef, Chok Natan; (3) Dicta volumes still missing; (4) a reader for Radak's Mikhlol on Wikisource.
+
+## 2026-12-25, third round (Friday 09:22-10:10)
+* Searched: Pninim (gitlab, GNU FDL), all large Wikisource works against the live list, Dicta's current list, Otzaria's sources and licenses, Ben Yehuda, 3 web searches for mussar and mashgichim; typed text for the OCR queue.
+* Ready: 54 Pninim + 15 Wikisource + 560 Dicta volumes (mussar and derashot 52, halakhah, Chasidut and Kabbalah 163, responsa 345); typed Zecher Yehosef (11) for works live by page. Details: docs/gaps/REPORT.md, round 4.
+* Rejected: Otzaria's own files (written permission needed), Yam HaChochmah (all or nothing), Megilat Sefer (held).
+* Not checked: github.com/soferbooks/sofer-texts (this session may not open other repositories without the owner's yes).
+* Next leads: (1) sofer-texts; (2) Torat Emet's own files for works Sefaria lacks; (3) Dicta volumes printed after 1929 by authors who died before 1956; (4) a reader for Radak's Mikhlol on Wikisource.

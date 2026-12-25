@@ -195,12 +195,13 @@ let HIER = {};
 async function loadCatalog() {
   try { HIER = await (await fetch('/hier.json')).json(); } catch { HIER = {}; }
   try {
-    const cat = await (await fetch('/api/catalog')).json(); if (!cat.books || !cat.books.length) return;
+    let r; for (let i = 0; i < 4; i++) { r = await fetch('/api/catalog').catch(() => null); if (r && r.ok) break; await new Promise(z => setTimeout(z, 400 * (i + 1))); }
+    const cat = await r.json(); if (!cat.books || !cat.books.length) return;
     for (const k of Object.keys(WORKS)) delete WORKS[k];
     for (const b of cat.books) {
       if (PROFILE.bookOut(b.id)) continue;
       const daf = b.type === 'daf';
-      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, photo: b.photo, he: (daf ? 'גמרא ' : '') + b.he + (b.photo ? ' (צילום)' : ''), en: (daf ? 'Gemara ' : '') + b.title + (b.photo ? ' (photos)' : ''), type: b.type, secs: b.secs,
+      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, photo: b.photo, orig: b.orig, he: (daf ? 'גמרא ' : '') + b.he + (b.photo ? ' (צילום)' : ''), en: (daf ? 'Gemara ' : '') + b.title + (b.photo ? ' (photos)' : ''), type: b.type, secs: b.secs,
         label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels, hid: !PROFILE.inLean(b) };
     }
   } catch { /* keep the built-in books */ }
@@ -471,7 +472,7 @@ function route() {
   const hash = location.hash.replace(/^#\/?/, ''), [path, qs] = hash.split('?'), p = path.split('/');
   window.scrollTo(0, 0);
   { // default tab title per page (pages that know more, e.g. the reader, overwrite it)
-    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], requests: ['Request a sefer', 'בקשת ספר'], topics: ['Topics', 'נושאים'] };
+    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], 'shiurim-download': ['Download shiurim', 'הורדת שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], requests: ['Request a sefer', 'בקשת ספר'], topics: ['Topics', 'נושאים'] };
     if (T[p[0]]) document.title = T[p[0]][lang === 'he' ? 1 : 0] + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
   }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
@@ -480,6 +481,7 @@ function route() {
   if (p[0] === 'bookmarks') return bookmarksPage();
   if (p[0] === 'requests') return requestsPage();
   if (p[0] === 'handwriting') return window.handwritingPage(+p[1] || 0);
+  if (p[0] === 'shiurim-download') return window.shiurDownloadPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiurim') return window.shiurimPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiur') return window.shiurPage(+p[1]);
   if (p[0] === 'links') return window.linksPage(p[1]);
@@ -593,10 +595,11 @@ async function readPage(work, sec, sel) {
   await renderText();
   if (my !== navId) return;
   TWX.load(work, sec); COMPANIONS.tie(work, sec);
+  if (window.dafShiur) window.dafShiur(work, sec);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book
   if (data.sources) {
-    const s = data.sources, lic = x => `${esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
+    const s = data.sources, lic = x => `${/GNU FDL/.test(x.license || '') ? '<a href="/licenses/gfdl-1.3.txt" target="_blank">GNU FDL 1.3</a>' : esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
     $('#rmain').insertAdjacentHTML('beforeend', `<details class="card src" style="font-size:12px"><summary>Sources &amp; licenses</summary><div><b>Text:</b> ${esc(s.text.version)} — ${lic(s.text)}</div>${s.commentary.slice().sort((a, b) => whoSort(a.who, b.who)).map(c => `<div><b>${esc(c.who)}:</b> ${esc(c.version)} — ${lic(c)}</div>`).join('')}${(s.others || []).length ? `<div style="margin-top:6px"><b>${lang === 'he' ? 'מהדורות נוספות להשוואה' : 'Other versions to compare'}:</b> ${s.others.map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join(' · ')}</div>` : ''}<div class="mut" style="margin-top:6px">Texts come from <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a> and keep their own licenses. Non-commercial use; attribution required.</div></details>`);
   }
   await loadSectionNotes();
@@ -1026,7 +1029,7 @@ async function aboutPage() {
   const show = async () => {
     const id = $('#abook').value, box = $('#alic'); box.innerHTML = lang === 'he' ? 'טוען…' : 'Loading…';
     try {
-      const m = await api('/manifest?work=' + encodeURIComponent(id)), lic = x => `${esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
+      const m = await api('/manifest?work=' + encodeURIComponent(id)), lic = x => `${/GNU FDL/.test(x.license || '') ? '<a href="/licenses/gfdl-1.3.txt" target="_blank">GNU FDL 1.3</a>' : esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
       box.innerHTML = `<table class="lic"><thead><tr><th>${lang === 'he' ? 'טקסט' : 'Text'}</th><th>${lang === 'he' ? 'מהדורה' : 'Version'}</th><th>${lang === 'he' ? 'רישיון' : 'License'}</th></tr></thead><tbody><tr><td><b>${esc(m.book || id)}</b></td><td>${esc(m.base.version)}</td><td>${lic(m.base)}</td></tr>${m.commentaries.map(c => `<tr><td>${esc(c.who)}</td><td>${esc(c.version || '')}</td><td>${lic(c)}</td></tr>`).join('')}</tbody></table>${m.skipped.length ? `<p class="mut" style="font-size:13px">Not included (no allowed license): ${esc([...new Set(m.skipped.map(s => s.title))].join(', '))}</p>` : ''}`;
     } catch (e) { box.textContent = 'No license list is available for this book yet (' + e.message + ').'; }
   };
