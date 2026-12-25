@@ -31,3 +31,6 @@ one line each: `book | reading as printed | note`. Keep it short. Do not discuss
 - n23 | מריעוט, ויגן מח:, כראתנרין:, ריגוס, הרגונו, ה״ר פעוטל, תוס׳ טוך | printed so (looked odd, checked)
 - n25 | בעל״ט, צווירי״ל, נרגולי | printed so
 - n27 | תחכם המנוח | printed ת (not החכם)
+
+## eliyahu-rabbah-taharot
+- Brünn 1801, Rashi letters with square opening words. The full stop of this print is a raised dot between words: always type it as · with a space on both sides, never as ׳.
