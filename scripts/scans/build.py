@@ -74,15 +74,31 @@ def build(t, pdf, dry=None):
     def one(s):
         im = finish(raster(pdf, want[s])); b = encode(im); k = f'img/{bid}/{s}.webp'; r2('PUT', k, b, 'image/webp'); size[0] += len(b)
         return s, {'src': 0, 'img': k, 'w': im.width, 'h': im.height, 'page_url': page_url(stem, want[s])}
+    sources = [{'name': f'Vilna Shas, Romm {m["year"]}', 'license': 'Public Domain', 'url': f'https://archive.org/details/{ITEM}/{urllib.parse.quote(stem)}'}]
+    x = json.load(open(os.path.join(DATA, 'extra.json'), encoding='utf-8')).get(t)             # pages this scan lacks, from another print (data/scans/extra.json)
+    if x:
+        sources.append({'name': x['name'], 'license': x['license'], 'url': f'https://archive.org/details/{x["item"]}'}); xurl = lambda s: f'https://archive.org/details/{x["item"]}/page/n{x["pages"][s]}/mode/1up'
+        add = [s for s in x['pages'] if s not in want]; done.update({s: old[s][0] for s in add if s in old and old[s][0]['page_url'] == xurl(s)}); addtodo = [s for s in add if s not in done]
+    else: addtodo = []
+    def two(s):
+        q = urllib.request.Request(f'https://archive.org/download/{x["item"]}/page/n{x["pages"][s]}_w2100.jpg', headers={'User-Agent': UA})
+        for i in range(6):
+            try: im = Image.open(io.BytesIO(urllib.request.urlopen(q, timeout=120).read())).convert('RGB'); break
+            except OSError:
+                if i == 5: raise
+                time.sleep(3 * 2 ** i)
+        im = finish(im); b = encode(im); k = f'img/{bid}/{s}.webp'; r2('PUT', k, b, 'image/webp'); size[0] += len(b)
+        return s, {'src': 1, 'img': k, 'w': im.width, 'h': im.height, 'page_url': xurl(s)}
     def save():
-        doc = {'schema': 1, 'work': bid, 'sources': [{'name': f'Vilna Shas, Romm {m["year"]}', 'license': 'Public Domain', 'url': f'https://archive.org/details/{ITEM}/{urllib.parse.quote(stem)}'}],
+        doc = {'schema': 1, 'work': bid, 'sources': sources,
                'pages': {s: [done[s]] for s in m['pages'] if s in done}}
         r2('PUT', key, json.dumps(doc, ensure_ascii=False, separators=(',', ':')).encode(), 'application/json; charset=utf-8')
     with ThreadPoolExecutor(int(os.environ.get('SCANS_JOBS', '4'))) as ex:
-        for i, f in enumerate(as_completed([ex.submit(one, s) for s in todo])):
+        for i, f in enumerate(as_completed([ex.submit(one, s) for s in todo] + [ex.submit(two, s) for s in addtodo])):
             try: s, v = f.result(); done[s] = v
             except Exception as e: fails.append(repr(e)[:200])
             if i % 60 == 59: save()
+    todo += addtodo
     if todo or set(old) - set(done): save()
     print(f'{t}: {len(done)}/{len(m["pages"])} amudim online ({len(todo) - len(fails)} new, {size[0] / 1e6:.1f} MB, {len(fails)} failed) {fails[:2]}', flush=True); return not fails
 

@@ -32,7 +32,7 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 * The 16 later volumes: put the earlier list back (R2 `catalog/dicta.json`, without them) and `backups/search-manifest-1637-books.json` over `search/manifest.json`. * Mefarshim placed on the page: delete the R2 `tie/` keys. * Dicta: delete R2 `catalog/dicta.json`. * Search index: copy `backups/search-manifest-before-dicta.json` over `search/manifest.json`. * Steinsaltz English: re-run pack_en.py without the Davidson version.
 
 ## Running when this was written
-* GitHub: Shas photos (run 51686915603; it can be run again, finished pages are skipped).
+* Shas photos: all 37 tractates. The Vilna scan (all free copies come from one Duke volume) lacks Kiddushin 42b-82b; those 81 pages come from the Zhitomir 1857 print (data/scans/extra.json). Only Shevuot 3b and 4a have no photo.
 * Session "Torah World: seforim finder" (session_01HZLToeQbh3RUZGR5FucBJN) works on the Tur gaps and the missing titles until Friday 15:00, and again from Saturday 26 December 18:00. It does not publish. Never start its scheduled task by hand: that opens a new session without the repository.
 
 ## To do, in order

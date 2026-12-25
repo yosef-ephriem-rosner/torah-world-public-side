@@ -887,11 +887,10 @@
 "rival": 0.423
 },
 "66b": {
-"leaf": null,
+"leaf": 377,
 "score": 0.276,
 "margin": -0.093,
-"status": "unconfirmed",
-"rival": -0.205
+"status": "eye"
 }
 }
 }

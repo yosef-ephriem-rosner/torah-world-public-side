@@ -405,11 +405,10 @@
 "rival": 0.559
 },
 "31b": {
-"leaf": null,
+"leaf": 69,
 "score": 0.327,
 "margin": -0.094,
-"status": "unconfirmed",
-"rival": 0.232
+"status": "eye"
 },
 "32a": {
 "leaf": 70,
