@@ -152,6 +152,21 @@
    "words": 535,
    "dispute_rate": 0.0,
    "quality": 0.97
+  },
+  "19": {
+   "state": "final",
+   "cost_usd": 0.2787,
+   "tokens": 51360,
+   "readA_cost": 0.1271,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1152,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 2,
+   "words": 554,
+   "dispute_rate": 0.004,
+   "decide_cost": 0.0364,
+   "unsure": 0,
+   "quality": 0.97
   }
  },
  "archive_id": "liuimmimidrashel00unse",

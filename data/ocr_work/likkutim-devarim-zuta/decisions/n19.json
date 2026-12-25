@@ -1,0 +1,38 @@
+{
+ "page": 19,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0364,
+ "tokens": 12149,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 4,
+   "a": "כעם",
+   "b": "כעס",
+   "choice": "A",
+   "text": "כעם",
+   "sure": true,
+   "box": [
+    900,
+    421,
+    1976,
+    586
+   ]
+  },
+  {
+   "id": 2,
+   "line": 5,
+   "a": "מפיים",
+   "b": "מפייס",
+   "choice": "A",
+   "text": "מפיים",
+   "sure": true,
+   "box": [
+    741,
+    531,
+    1816,
+    698
+   ]
+  }
+ ]
+}
