@@ -4,16 +4,21 @@
   2. python3 scripts/offline/build.py <cache> <out folder> --size basic [--version haredi] [--english] [--zip]
 --version leaves out what that version of the site leaves out (public/versions.js): general, haredi (default for basic), strict.
 Every text goes through scripts/divine_name again; the build stops if a full holy Name is left anywhere."""
-import argparse, base64, collections, datetime, hashlib, html, json, os, re, shutil, subprocess, sys, time, zipfile, zlib
+import argparse, base64, collections, datetime, hashlib, html, json, os, re, shutil, subprocess, sys, time, urllib.parse, zipfile, zlib
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 sys.path[:0] = [HERE, os.path.join(ROOT, 'scripts', 'divine_name')]
 import books, names, names_en
-from r2 import R2
+from r2 import R2, API
 
 T_MAX, C_MAX = 700_000, 1_600_000          # characters in one text / mefarshim file before packing
-KEEP = {'b', 'i', 'small', 'big', 'br', 'strong', 'em', 'sup', 'sub', 'u'}
 TAG = re.compile(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)[^>]*?(/?)>')
+_M = names.M; _c = lambda *x: _M.join(map(chr, x))
+MAYBE = re.compile('|'.join([names.FOUR.pattern, _c(0x5d0, 0x5dc, 0x5d4, 0x5d9), _c(0x5d0, 0x5dc, 0x5d5, 0x5d4), '\u05d0' + _M + '\u05dc' + _M + '(?![\u05d0-\u05ea])', _c(0x5e9, 0x5d3, 0x5d9)]))
+def rewrite(s):
+    """names.rewrite, but only where a quick look finds something that could be a holy Name (the full rewrite is slow)"""
+    return names.rewrite(s)[0] if MAYBE.search(TAG.sub('', s) if '<' in s else s) else s
+KEEP = {'b', 'i', 'small', 'big', 'br', 'strong', 'em', 'sup', 'sub', 'u'}
 def clean(s):
     """only plain layout tags, no attributes (so no pictures, links or scripts can hide in a text)"""
     if '<' in s: s = TAG.sub(lambda m: f'<{m[1]}{m[2].lower()}>' if m[2].lower() in KEEP else (' ' if m[2].lower() in ('p', 'div', 'li', 'tr') else ''), s)
@@ -21,7 +26,12 @@ def clean(s):
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 
 class Cache(R2):                            # reads the cache only; never the network
-    def _call(self, url): raise FileNotFoundError(url)
+    known = None
+    def _call(self, url):
+        key = urllib.parse.unquote(url[len(API) + 1:])
+        if Cache.known is None: Cache.known = {k for p in ('packs/', 'linkpacks/', 'enpacks/', 'altbase/', 'tie/') for k, _ in self.list(p)}
+        if key.split('/')[0] in ('packs', 'linkpacks', 'enpacks', 'altbase', 'tie') and key not in Cache.known: return None
+        raise FileNotFoundError(key + ' is not downloaded yet: run fetch.py')
 
 def section(r, i, sec, ix, bins):
     e = ix and ix['secs'].get(sec)
@@ -31,11 +41,18 @@ def section(r, i, sec, ix, bins):
         return json.loads(bins[f][e[1]:e[1] + e[2]])
     return r.json(f'sections/{i.replace("-", "/", 1)}/{sec}.json')
 
+def en_name(s): return names_en.rewrite_en(s) if s and not s.startswith('http') else (s or '')
+def he_who(titles):
+    """Hebrew name of a mefaresh out of the titles of his seforim: what they share, without 'on <sefer>'"""
+    l = [re.split(r' על (?!ה?יד )|; ', t)[0].split() for t in titles if t]; k = 0
+    while l and all(len(x) > k and x[k] == l[0][k] for x in l): k += 1
+    return ' '.join(l[0][:k]).strip(' ,-') if l else ''
+
 def comments(doc, pl, drop, stre):
     """the same placing as worker/index.js /api/section: [who, [[line, html], ...]], line 0 = the whole page"""
     out = []
     for c in doc['commentary']:
-        w = c['who']
+        w = c['who']; c['who'] = en_name(w)
         if w in drop or (stre and stre.search(c.get('version') or '')): continue
         mv = ((pl or {}).get('moves') or {}).get(w) or {}; pg = set(((pl or {}).get('page') or {}).get(w) or []); l = []
         for seg, arr in c['seg'].items():
@@ -49,6 +66,12 @@ def comments(doc, pl, drop, stre):
     return out
 
 def one_book(a):
+    try: return one_book_(a)
+    except FileNotFoundError as e:
+        if not a[4]['partial']: raise
+        return a[2]['id'], None, collections.Counter(), 0, [], []
+
+def one_book_(a):
     cache, out, b, ver, opts = a
     i = b['id']; r = Cache(cache); st = collections.Counter(); T = names.NEW(); src = collections.OrderedDict(); fix = 0
     stre = re.compile(ver['src'], re.I) if ver['src'] else None
@@ -58,14 +81,14 @@ def one_book(a):
     alt = r.json(f'altbase/{i}.json') if stre and b['type'] == 'daf' else None
     def he(s):
         nonlocal fix
-        s2 = names.rewrite(clean(s))[0]
+        c = clean(s); s2 = rewrite(c)
         if re.search('[A-Za-z]', re.sub('<[^>]*>', '', s2)): s2 = names_en.rewrite_en(s2)
-        if s2 != clean(s): fix += 1
+        if s2 != c: fix += 1
         return s2
     def credit(who, x):
-        k = J([who, x.get('version') or '', x.get('license') or '', x.get('source') or '']); src[k] = src.get(k, 0) + 1
+        k = J([who, en_name(x.get('version')), x.get('license') or '', x.get('source') or '']); src[k] = src.get(k, 0) + 1
     folder = os.path.join(out, 'data', i.split('-')[0]); os.makedirs(folder, exist_ok=True)
-    chunks = {'t': [], 'c': [], 'e': []}; cur = {'t': {}, 'c': {}, 'e': {}}; size = {'t': 0, 'c': 0, 'e': 0}; bounds = {'t': [], 'c': [], 'e': []}; secs = []; whos = collections.Counter()
+    chunks = {'t': [], 'c': [], 'e': []}; cur = {'t': {}, 'c': {}, 'e': {}}; size = {'t': 0, 'c': 0, 'e': 0}; bounds = {'t': [], 'c': [], 'e': []}; secs = []; whos = collections.Counter(); heb = {}
     def flush(k):
         if not cur[k]: return
         n = len(chunks[k]); raw = J(cur[k]).encode(); z = zlib.compressobj(9, zlib.DEFLATED, -15); d = z.compress(raw) + z.flush()
@@ -90,7 +113,7 @@ def one_book(a):
         if isinstance(d.get('at'), list): o['at'] = d['at']
         cs = {}
         for c, l in comments(d, pl, set(ver['who']), stre):
-            cs.setdefault(c['who'], []).extend([a_, he(h)] for a_, h in l); whos[c['who']] += len(l); credit(c['who'], c)
+            cs.setdefault(c['who'], []).extend([a_, he(h)] for a_, h in l); whos[c['who']] += len(l); heb.setdefault(c['who'], set()).add(c.get('he_title') or ''); credit(c['who'], c)
         if not any(o['s']) and not cs: st['empty'] += 1; continue
         credit('', t); st['secs'] += 1; st['segs'] += len(o['s']); st['comments'] += sum(map(len, cs.values()))
         n = sum(map(len, o['s'])); st['chars'] += n
@@ -114,26 +137,25 @@ def one_book(a):
     lab = {s: names.rewrite(str(b['secLabels'][s]).strip())[0] for s in secs if b.get('secLabels') and b['secLabels'].get(s) is not None}
     m = {'secs': secs, 'lab': lab, 'word': b.get('secWord'), 'wordEn': b.get('secWordEn'), 'tb': bounds['t'], 'cb': bounds['c'], 'eb': bounds['e'], 'who': [w for w, _ in whos.most_common()], 'src': [json.loads(k) for k in src]}
     with open(os.path.join(folder, f'{i}.m.js'), 'w', encoding='utf-8', newline='\n') as f: f.write(f'TWM("{i}",{J(m)})')
-    return i, {'n': len(secs), 'first': secs[0], 'en': len(chunks['e'])}, st, fix, m['src'], sorted(whos)
+    return i, {'n': len(secs), 'first': secs[0], 'en': len(chunks['e'])}, st, fix, m['src'], heb
 
-BIG4 = names.FOUR
-def check_names(out):
+def check_file(p):
+    s = open(p, encoding='utf-8').read(); text = f'{os.sep}data{os.sep}' in p or f'{os.sep}english{os.sep}' in p; bad = []
+    if s.startswith('TWD('): s = zlib.decompress(base64.b64decode(s.split('","')[2][:-2]), -15).decode()
+    if names.FOUR.search(TAG.sub('', s)): bad.append((p, 'four letters'))
+    for x in re.findall(r'"((?:[^"\\]|\\.)*)"', s) if text else [s]:
+        if rewrite(x) != x: bad.append((p, x[:80])); break
+    if f'{os.sep}english{os.sep}' in p and names_en.scan(s): bad.append((p, 'English'))
+    return bad
+
+def check_names(out, ex):
     """opens every finished file again, unpacks it, and looks for a full holy Name (Hebrew, or Latin letters)"""
-    bad = []; n = 0
-    for root, _, fs in os.walk(out):
-        for f in fs:
-            p = os.path.join(root, f)
-            if not f.endswith(('.js', '.html', '.txt', '.css')): continue
-            s = open(p, encoding='utf-8').read(); n += 1
-            if s.startswith('TWD('): s = zlib.decompress(base64.b64decode(s.split('","')[2][:-2]), -15).decode()
-            plain = re.sub(r'<[^>]*>', '', s) if ('data' + os.sep in p or 'english' + os.sep in p) else s
-            if BIG4.search(plain) or names.rewrite(s)[0] != s: bad.append((p, 'he'))
-            if 'english' + os.sep in p and names_en.scan(s): bad.append((p, 'en'))
-    return n, bad
+    ps = [os.path.join(d, f) for d, _, fs in os.walk(out) for f in fs if f.endswith(('.js', '.html', '.txt', '.css'))]
+    return len(ps), [b for l in ex.map(check_file, ps, chunksize=8) for b in l]
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cache'); ap.add_argument('out'); ap.add_argument('--size', default='basic', choices=['basic', 'full']); ap.add_argument('--version', choices=['general', 'haredi', 'strict'])
-    ap.add_argument('--english', action='store_true'); ap.add_argument('--zip', action='store_true'); ap.add_argument('--private', default='.'); ap.add_argument('--only', default=''); a = ap.parse_args()
+    ap.add_argument('--english', action='store_true'); ap.add_argument('--zip', action='store_true'); ap.add_argument('--private', default='.'); ap.add_argument('--only', default=''); ap.add_argument('--partial', action='store_true', help='for tests: skip what is not downloaded'); a = ap.parse_args()
     version = a.version or ('haredi' if a.size == 'basic' else 'general'); t0 = time.time()
     X = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'extract.js')])); ver = X['VERSIONS'][version]; r = Cache(a.cache); cat = books.catalog(r)
     ids = [i for i in books.choose(cat, a.size) if not any(re.search(p, i) for p in ver['ids'])]
@@ -141,18 +163,20 @@ def main():
     if os.path.exists(a.out):
         if not os.path.exists(os.path.join(a.out, 'app', 'catalog.js')) and os.listdir(a.out): sys.exit(a.out + ' is not an offline library: choose an empty folder')
         shutil.rmtree(a.out)
-    os.makedirs(os.path.join(a.out, 'app'))
-    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; W = set()
+    os.makedirs(os.path.join(a.out, 'app')); open(os.path.join(a.out, 'app', 'catalog.js'), 'w').close()   # marks the folder as ours, so that a new build may replace it
+    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private, 'partial': a.partial}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; W = {}
     with ProcessPoolExecutor() as ex:
         for i, info, s, fix, src, whos in ex.map(one_book, jobs):
             st += s; fixes += fix; b = cat[i]
             if not info: print('left out (no text):', i); continue
-            h = X['HIER'].get(i); g = h if h else [[g, X['HEGROUP'].get(g, '')] for g in (b.get('group') or '').split(' / ') if g]; W.update(whos)
-            C.append([i, b['he'], b['title'], b['cat'], g, b.get('order') or 0, {'daf': 'd', 'chumash': 'c'}.get(b['type'], 'm'), info['n'], info['first'], b.get('author') or '', info['en']]); S.append([i, src])
+            h = X['HIER'].get(i); g = h if h else [[g, X['HEGROUP'].get(g, '')] for g in (b.get('group') or '').split(' / ') if g]; [W.setdefault(k, set()).update(v) for k, v in whos.items()]
+            C.append([i, b['he'], en_name(b['title']), b['cat'], g, b.get('order') or 0, {'daf': 'd', 'chumash': 'c'}.get(b['type'], 'm'), info['n'], info['first'], b.get('author') or '', info['en']]); S.append([i, src])
     order = list(X['CAT']) + ['Responsa', 'Jewish Thought', 'Second Temple']; C.sort(key=lambda x: (order.index(x[3]) if x[3] in order else 99, x[5]))
     day = datetime.date.today().isoformat(); info = {'size': a.size, 'version': version, 'versionHe': ver['he'], 'versionEn': ver['en'], 'date': day, 'seforim': len(C), 'english': int(a.english)}
+    WHO = {k: X['HEWHO'].get(k) or rewrite(he_who(v)) for k, v in W.items()}; ON = {'Onkelos (Torat Emet)': 'אונקלוס (תורת אמת)', 'Onkelos (Targum Onkelos, vocalized according to t)': 'אונקלוס (מנוקד)', 'Onkelos (Sifsei Chachomim Chumash, Metsudah Publi)': 'אונקלוס (מצודה)'}
+    WHO = {**X['HEWHO'], **{k: ON.get(k, v) for k, v in WHO.items() if v}}
     w = lambda p, s: open(os.path.join(a.out, p), 'w', encoding='utf-8', newline='\n').write(s)
-    w('app/catalog.js', f'var TWI={J(info)};\nvar TWC={names.rewrite(J(C))[0]};\nvar TWN={J({"who": X["HEWHO"], "cat": X["CAT"], "order": X["ORDER"]})};\n')
+    w('app/catalog.js', f'var TWI={J(info)};\nvar TWC={names.rewrite(J(C))[0]};\nvar TWN={J({"who": WHO, "cat": X["CAT"], "order": X["ORDER"]})};\n')
     w('app/sources.js', f'TWS({names.rewrite(J(S))[0]});\n')
     A = os.path.join(HERE, 'reader')
     for f in ('app.js', 'inflate.js', 'about.js'): shutil.copy(os.path.join(A, f), os.path.join(a.out, 'app', f))
@@ -166,7 +190,7 @@ def main():
     for i, src in S:
         L += ['', f'{cat[i]["he"]} | {cat[i]["title"]}'] + [f'  {who or "text"}: {v} | {li} | {so}' for who, v, li, so in src]
     w('licenses/SOURCES.txt', names.rewrite('\n'.join(L))[0]); shutil.copy(os.path.join(A, 'READ-ME.txt'), a.out)
-    n, bad = check_names(a.out)
+    with ProcessPoolExecutor() as ex: n, bad = check_names(a.out, ex)
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(a.out) for f in fs)
     rep = {**info, 'files': n, 'folder_mb': round(size / 1e6, 1), 'texts_changed_by_name_check': fixes, 'files_with_full_name': len(bad), 'counts': {k: v for k, v in st.items() if not k.startswith('miss:')}, 'missing_sections': {k[5:]: v for k, v in st.items() if k.startswith('miss:')}, 'seconds': round(time.time() - t0)}
     if bad: print(J(rep)); print('STOP, full Name in:', bad[:10]); sys.exit(2)

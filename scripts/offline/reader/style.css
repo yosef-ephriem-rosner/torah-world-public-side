@@ -39,5 +39,5 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 .doc{max-width:760px;font-size:17px}.doc li{margin:5px 0}
 #tie{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px 16px 12px;margin:16px 0}
 #toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px}
-@media(max-width:899px){main{padding:10px}.read.two{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}#top{padding:5px 8px;position:static}.txt{padding:12px}#top .brand{font-size:19px}.bar h1{flex-basis:100%}}
+@media(max-width:899px){main{padding:10px}.read.two{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}#top{padding:4px 6px;position:static;gap:0 2px;font-size:15px}#top a,#top button{padding:5px 7px;min-height:36px}#top .sp{display:none}#top a[href='#/']:not(.brand){display:none}.whos{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.whos button{white-space:nowrap;flex:none}.txt{padding:12px}#top .brand{font-size:19px}.bar h1{flex-basis:100%}}
 @media print{#top,.bar button,.bar select,.whos,.src{display:none}.panel{position:static;max-height:none;overflow:visible}}

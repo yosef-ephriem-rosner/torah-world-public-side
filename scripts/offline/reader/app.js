@@ -78,14 +78,14 @@ function label(id, s, he) {
 const href = (id, s, i) => `#/read/${id}/${encodeURIComponent(s)}${i ? '/' + i : ''}`;
 
 // ---------- top line
-function top() {
+function topbar() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; document.documentElement.dataset.theme = get('theme', window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
   document.documentElement.style.setProperty('--fs', get('fs', 21) + 'px');
   $('#top').innerHTML = `<a class="brand" href="#/">${L('Torah World', 'ספרייה תורנית')}</a><a href="#/">${L('Shelf', 'ספרים')}</a><a href="#/find">${L('Search', 'חיפוש')}</a><a href="#/copy">${L('Copy this on', 'להעתיק הלאה')}</a><a href="#/sources">${L('Sources', 'מקורות')}</a><span class="sp"></span>
     <button data-fs="-2" aria-label="${L('Smaller letters', 'אותיות קטנות יותר')}">${L('A−', 'א−')}</button><button data-fs="2" aria-label="${L('Bigger letters', 'אותיות גדולות יותר')}">${L('A+', 'א+')}</button><button id="th">${document.documentElement.dataset.theme === 'dark' ? L('Light', 'בהיר') : L('Dark', 'כהה')}</button><button id="lg" lang="${L('he', 'en')}">${L('עברית', 'English')}</button>`;
   $$('[data-fs]').forEach(b => b.onclick = () => { const n = Math.min(44, Math.max(13, get('fs', 21) + +b.dataset.fs)); set('fs', n); document.documentElement.style.setProperty('--fs', n + 'px'); });
-  $('#th').onclick = () => { set('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); top(); };
-  $('#lg').onclick = () => { lang = lang === 'he' ? 'en' : 'he'; set('lang', lang); top(); route(); };
+  $('#th').onclick = () => { set('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); topbar(); };
+  $('#lg').onclick = () => { lang = lang === 'he' ? 'en' : 'he'; set('lang', lang); topbar(); route(); };
 }
 const show = html => { const m = $('#main'); m.innerHTML = html; return m; };
 const title = t => { document.title = (t ? t + ' · ' : '') + 'Torah World'; };
@@ -241,4 +241,4 @@ async function route() {
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', e => { if (!S || e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (d) { const w = WORKS[S.work], s = w.secs[w.pos.get(S.sec) + d]; if (s) location.hash = href(S.work, s); } });
-function START() { top(); route(); }
+function START() { topbar(); route(); }

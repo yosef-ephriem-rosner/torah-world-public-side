@@ -39,7 +39,9 @@ class R2:
         if os.path.exists(p + ".none"): return None
         b = self._call(API + "/" + urllib.parse.quote(key, safe="/"))
         os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
-        if b is None: open(p + ".none", "w").close(); return None
+        if b is None:
+            if type(self) is R2: open(p + ".none", "w").close()
+            return None
         with open(p + ".part", "wb") as f: f.write(b)
         os.replace(p + ".part", p); return b
 
