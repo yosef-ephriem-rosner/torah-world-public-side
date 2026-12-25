@@ -1,5 +1,6 @@
-import { createRequire } from 'node:module'; const { chromium } = createRequire('/opt/')('playwright');
-const B='http://localhost:8797', S='/tmp/claude-0/s/578445011238/scratchpad/', ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+// Browser test of the chavrusa finder. First: node tests/chavrusa_harness.mjs 8797 . Then: node <this file> (needs playwright; SHOTS=<dir> for the pictures)
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+const B='http://localhost:8797', S=(process.env.SHOTS||'/tmp')+'/', ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
 const br=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--disable-features=WebRtcHideLocalIpsWithMdns']});
 const mk=async(name,o={})=>{const c=await br.newContext({viewport:{width:o.w||1200,height:o.h||900},permissions:['microphone','camera','clipboard-write','clipboard-read'],timezoneId:o.tz||'Asia/Jerusalem'}); if(o.he)await c.addInitScript(()=>localStorage.lang='he'); const p=await c.newPage(); p.on('pageerror',e=>console.log(name,'PAGEERROR',e.message)); p.on('console',m=>{if(m.type()==='error'&&!/Failed to load/.test(m.text()))console.log(name,'console',m.text().slice(0,200))}); p.on('dialog',d=>d.accept('test'));
  await p.goto(B+'/#/read/bavli-berakhot/2a'); await p.waitForSelector('#chbtn',{timeout:30000}); const r=await p.evaluate(async n=>{const r=await fetch('/api/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,pin:'secret12',level:'avreich'})});await loadMe();return r.status},name); ok('register '+name,r===200); return p;};

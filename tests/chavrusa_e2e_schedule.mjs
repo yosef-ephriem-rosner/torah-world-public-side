@@ -1,5 +1,6 @@
-import { createRequire } from 'node:module'; const { chromium } = createRequire('/opt/')('playwright');
-const B='http://localhost:8797', S='/tmp/claude-0/s/578445011238/scratchpad/', ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
+// Browser test of the chavrusa finder. First: node tests/chavrusa_harness.mjs 8797 . Then: node <this file> (needs playwright; SHOTS=<dir> for the pictures)
+import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
+const B='http://localhost:8797', S=(process.env.SHOTS||'/tmp')+'/', ok=(n,v)=>console.log(v?'ok  ':'FAIL',n);
 const br=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
 const R=Math.random().toString(36).slice(2,6);
 const mk=async(name,o={})=>{const c=await br.newContext({viewport:{width:o.w||1100,height:900},permissions:['microphone'],timezoneId:o.tz||'Asia/Jerusalem',acceptDownloads:true}); if(o.he)await c.addInitScript(()=>localStorage.lang='he'); const p=await c.newPage(); p.on('pageerror',e=>console.log(name,'PAGEERROR',e.message)); p.on('dialog',d=>d.accept('test'));await p.goto(B+'/'+(o.to||'#/chavrusa'));p.nm=name+R;return p;};
