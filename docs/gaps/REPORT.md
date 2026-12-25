@@ -340,3 +340,6 @@ The better set REPLACES live text: keep the old files first.
 
 Not taken: the English (made with AI; the owner left such versions out), Pinot HaMerkavah and Moreh Nevuchim (base text from On Your Way, terms not known), Tanach and Targumim (the site has them). Worth a later look: Shemot Rabbah, Ibn Ezra and Rashbam from Daat with typing errors corrected (public domain); Yerushalmi Shekalim with vowels after the Vilna Shas; the lines of the Vilna daf for all 37 masechtos; the labels of question and answer in the Gemara (made by computer).
 
+## Correction to the tests of rounds 1 to 4: "holy names left 0"
+
+That count comes from `scripts/divine_name/names.py`. By design it changes the short name and the name with shin only where the text has vowels, because without vowels the letters can be ordinary words. So "0 left" means "0 of the kind the tool looks for". Counted on 25 December 2026 in the files of rounds 3 and 4: the letters of the name with shin stand 6,360 times without being changed; in 627 of these places they come right after "Kel" or "the name", so there they are surely the Name. The short name without vowels was not counted. In round 5 the 37 places were read one by one, and `scripts/sofer/import_sofer.py` changes those that are the Name.

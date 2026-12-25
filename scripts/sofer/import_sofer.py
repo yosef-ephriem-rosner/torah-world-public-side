@@ -6,14 +6,21 @@
   python3 scripts/sofer/import_sofer.py --src sofer-texts --out out --set better    corrected and vowelled text for books that are live already: same book ids, section ids and labels
 
 Left out: the English (made with AI), Pinot HaMerkavah and Moreh Nevuchim (their base text comes from On Your Way, whose terms are not known)."""
-import argparse, collections, os, sys, urllib.parse, json
+import argparse, collections, os, re, sys, urllib.parse, json
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'gaps'))
 from import_gaps import Out, SITE, bare, clean, flat, getj, letters, cut, slug  # noqa: E402
 URL = 'https://github.com/soferbooks/sofer-texts'
 BETTER = {'halakhah-moreh-beetzba': 'moreh-beetzba', 'halakhah-tziporen-shamir': 'tziporen-shamir', 'halakhah-kesher-gudal': 'kesher-gudal', 'halakhah-kaf-achat': 'kaf-achat', 'halakhah-yosef-beseder': 'yosef-beseder', 'halakhah-sansan-leyair': 'sansan-leyair', 'jewishthought-sefer-hahiggayon': 'sefer-hahiggayon', 'jewishthought-nefesh-hachayim': 'nefesh-hachaim'}
 NACH = {'Joshua': 'יהושע', 'I Samuel': 'שמואל א', 'II Samuel': 'שמואל ב', 'I Kings': 'מלכים א', 'Ezekiel': 'יחזקאל', 'Hosea': 'הושע', 'Jonah': 'יונה', 'Nahum': 'נחום', 'Habakkuk': 'חבקוק', 'Job': 'איוב', 'I Chronicles': 'דברי הימים א', 'II Chronicles': 'דברי הימים ב'}
-par = lambda x: [q for q in (bare(clean(y)) for y in flat(x if isinstance(x, list) else [x])) if letters(q)]
+SHIN, DALET, YOD, KUF, V = 0x5e9, 0x5d3, 0x5d9, 0x5e7, '[\u0591-\u05c7]*'
+ALM = re.compile('(?<![\u05d0-\u05ea\u0591-\u05c7])([\u05d5\u05d1\u05dc\u05db\u05de\u05d4]?' + V + chr(SHIN) + V + ')' + chr(DALET) + '(' + V + chr(YOD) + V + ')(?![\u05d0-\u05ea])(?! \u05d0\u05de\u05d5)')
+def almighty(q, on):
+    """The Name with shin in text without vowels, which scripts/divine_name leaves alone because the letters can also be an ordinary word. All 37 places in these books were read:
+    every one is the Name except before the word "his mother" and in Sefer HaHiggayon ('that is enough'), so those stay."""
+    return ALM.sub(lambda m: m.group(1) + chr(KUF) + m.group(2), q) if on else q
+ON = [True]
+par = lambda x: [almighty(q.replace('**', ''), ON[0]) for q in (bare(clean(y)) for y in flat(x if isinstance(x, list) else [x])) if letters(q)]
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--src', required=True); ap.add_argument('--out', required=True); ap.add_argument('--set', required=True, choices=['new', 'better']); a = ap.parse_args()
     o = Out(a.out, 'sofer-' + a.set, {b['id']: b for b in getj(SITE + 'catalog')['books']}); rd = lambda d: json.load(open(os.path.join(a.src, d, 'hebrew.json'), encoding='utf-8'))
@@ -32,7 +39,7 @@ def main():
             o.book('tanakh-aderet-eliyahu-on-' + slug(en), 'Aderet Eliyahu on ' + en, 'אדרת אליהו על ' + he, 'Tanakh', 'Mefarshim', 9460, ('פרק', 'Chapter'), secs, 'Text from the Dicta library, arranged by Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.', 'Elijah of Vilna (Gra)')
     else:
         for bid, d in BETTER.items():
-            b, j = o.live[bid], rd(d); t = j['text']; t = t if isinstance(t, dict) else {'': t}
+            ON[0] = d != 'sefer-hahiggayon'; b, j = o.live[bid], rd(d); t = j['text']; t = t if isinstance(t, dict) else {'': t}
             with ThreadPoolExecutor(6) as ex: live = dict(zip(b['secs'], ex.map(lambda s: [x['he'] for x in getj(SITE + 'section?work=' + bid + '&sec=' + urllib.parse.quote(s))['segments']], b['secs'])))
             new = {}; group = collections.OrderedDict()
             if all('.' in s for s in b['secs']):
