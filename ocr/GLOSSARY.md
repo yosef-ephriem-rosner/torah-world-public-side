@@ -31,3 +31,6 @@ one line each: `book | reading as printed | note`. Keep it short. Do not discuss
 - n23 | מריעוט, ויגן מח:, כראתנרין:, ריגוס, הרגונו, ה״ר פעוטל, תוס׳ טוך | printed so (looked odd, checked)
 - n25 | בעל״ט, צווירי״ל, נרגולי | printed so
 - n27 | תחכם המנוח | printed ת (not החכם)
+
+## mahari-kurkus-zeraim
+- Two columns, Rashi letters. The large square word with a letter (ג מי, ד שני) opens the comment on that halakhah and stands in a gap of two or three lines: type it at the START of the first line it stands beside. Right column first, then left; page header first.
