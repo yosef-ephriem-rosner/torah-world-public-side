@@ -6,3 +6,7 @@
 
 The user (25 December): prefers self-hosting, and later voice to text so that shiurim are searchable. Copies are allowed by the license (unchanged, free, with credit).
 Publishing a transcript is an adaptation, and "ND" does not allow that: ask dafyomi.org / the family first.
+
+## Download many at once
+`public/shiurim-dl.js`, page `#/shiurim-download`: a range of dapim, masechtos, a seder or everything of a speaker; into a folder (Chrome, Edge on a computer; can go on after a stop) or as ZIP parts (other browsers). A new series (Nach, Shmuel, another speaker) = one more entry in SERIES with its sefarim, files and sizes; the host must allow other sites to fetch (CORS), otherwise the files must stand on our own storage.
+The user, 25 December: keep the links for now.

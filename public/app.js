@@ -472,7 +472,7 @@ function route() {
   const hash = location.hash.replace(/^#\/?/, ''), [path, qs] = hash.split('?'), p = path.split('/');
   window.scrollTo(0, 0);
   { // default tab title per page (pages that know more, e.g. the reader, overwrite it)
-    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], requests: ['Request a sefer', 'בקשת ספר'], topics: ['Topics', 'נושאים'] };
+    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], 'shiurim-download': ['Download shiurim', 'הורדת שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], requests: ['Request a sefer', 'בקשת ספר'], topics: ['Topics', 'נושאים'] };
     if (T[p[0]]) document.title = T[p[0]][lang === 'he' ? 1 : 0] + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
   }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
@@ -481,6 +481,7 @@ function route() {
   if (p[0] === 'bookmarks') return bookmarksPage();
   if (p[0] === 'requests') return requestsPage();
   if (p[0] === 'handwriting') return window.handwritingPage(+p[1] || 0);
+  if (p[0] === 'shiurim-download') return window.shiurDownloadPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiurim') return window.shiurimPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiur') return window.shiurPage(+p[1]);
   if (p[0] === 'links') return window.linksPage(p[1]);

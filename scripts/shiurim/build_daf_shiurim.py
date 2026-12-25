@@ -10,12 +10,14 @@ def files(item):
     r = {}
     for x in d['files']:
         m = re.fullmatch(r'([a-z_]+)_(\d{3})([ab])\.MP3', x['name'])
-        if m: pre = m[1]; r[str(int(m[2])) + m[3]] = 1
+        if m: pre = m[1]; r[str(int(m[2])) + m[3]] = round(int(x['size']) / 1024)
     return pre, r
 def add(work, item):
     pre, have = files(item); secs = cat[work]['secs']
-    miss = [s for s in secs if s not in have]
-    out[work] = {'he': cat[work]['he'], 'first': secs[0], 'item': 'DafYomi--' + item, 'pre': pre, 'n': len(secs) - len(miss), **({'miss': miss} if miss else {})}
+    row = [f'{n}{ab}' for n in range(int(secs[0][:-1]), int(secs[-1][:-1]) + 1) for ab in 'ab']; row = row[row.index(secs[0]):row.index(secs[-1]) + 1]
+    miss = [s for s in row if s not in have or s not in secs]   # also pages that the site does not have (Nazir 33b)
+    out[work] = {'he': cat[work]['he'], 'first': secs[0], 'last': secs[-1], 'kb': [have[s] for s in secs if s in have],   # sizes in reading order, for the download page
+         'item': 'DafYomi--' + item, 'pre': pre, 'n': sum(s in have for s in secs), **({'miss': miss} if miss else {})}
     extra = [s for s in have if s not in secs]
     print(work, len(secs) - len(miss), 'missing', miss[:12], 'not on the site', extra[:12], len(extra))
 for item, t in MAP.items(): add('bavli-' + t, item)

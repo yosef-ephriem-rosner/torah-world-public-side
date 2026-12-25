@@ -11,18 +11,20 @@
   let DAFS = null;
   const dafs = () => DAFS || (DAFS = fetch('/daf-shiurim.json').then(r => r.json()).catch(() => { DAFS = null; return {}; }));
   const credit = () => `${T('From', 'מתוך')} <a href="https://dafyomi.org" target="_blank" rel="noopener">Dafyomi.org</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener">CC BY-NC-ND 3.0</a>`;
+  window.dafShiurim = dafs;
   window.dafShiur = async function (work, sec) {
     if (!/^bavli-/.test(work)) return; const x = (await dafs())[work], box = document.getElementById('rmain');
     if (!x || !box || (x.miss || []).includes(sec) || !location.hash.includes(work + '/' + sec) || document.getElementById('dafsh')) return;
     const m = /^(\d+)([ab])$/.exec(sec); if (!m) return;
     const url = `https://archive.org/download/${x.item}/${x.pre}_${m[1].padStart(3, '0')}${m[2]}.MP3`;
-    box.insertAdjacentHTML('afterbegin', `<details class="card" id="dafsh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${T('Shiur on this page (English)', 'שיעור על העמוד (באנגלית)')} · ${T('Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל')}</summary><audio controls preload="none" src="${url}" style="width:100%;margin-top:8px"></audio><div class="mut" style="font-size:12px">${credit()}</div></details>`);
+    box.insertAdjacentHTML('afterbegin', `<details class="card" id="dafsh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${T('Shiur on this page (English)', 'שיעור על העמוד (באנגלית)')} · ${T('Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל')}</summary><audio controls preload="none" src="${url}" style="width:100%;margin-top:8px"></audio><div class="mut" style="font-size:12px">${credit()} · <a href="#/shiurim-download/${work}">${T('Download many at once', 'הורדת הרבה בבת אחת')}</a></div></details>`);
   };
   async function dafList() {
     const d = await dafs(), el = document.getElementById('shdaf'); if (!el) return; const ks = Object.keys(d); if (!ks.length) return;
     el.innerHTML = `<div class="card"><h3 style="margin:0 0 4px">🎧 ${T('Gemara shiurim, page by page: Rav Dovid Grossman zt"l', 'שיעורי גמרא על כל עמוד: הרב דוד גרוסמן זצ״ל')}</h3>
       <p class="mut" style="margin:0 0 8px">${T(`In English, on ${ks.length} masechtos. Choose a masechta: the shiur stands above every page.`, `באנגלית, על ${ks.length} מסכתות. בחרו מסכת: השיעור נמצא מעל כל עמוד.`)} ${credit()}</p>
-      <div class="row" style="flex-wrap:wrap">${ks.map(k => { const w = d[k]; return `<a class="btnlink ghost" style="padding:4px 10px" href="#/read/${k}/${w.first}">${esc(w.he)}</a>`; }).join('')}</div></div>`;
+      <div class="row" style="flex-wrap:wrap">${ks.map(k => { const w = d[k]; return `<a class="btnlink ghost" style="padding:4px 10px" href="#/read/${k}/${w.first}">${esc(w.he)}</a>`; }).join('')}</div>
+      <p style="margin:10px 0 0"><a class="btnlink" href="#/shiurim-download">⬇ ${T('Download many shiurim at once', 'הורדת הרבה שיעורים בבת אחת')}</a></p></div>`;
   }
   window.shiurimPage = async function (q) {
     const app = document.getElementById('app'); q = q || '';
