@@ -39,3 +39,7 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 70, "a": "פרקים:", "b": "פרקים.", "final": "פרקים:", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 71, "a": "נותן", "b": "נוחן", "final": "נוחן", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 71, "a": "חצוצרת", "b": "הצוצרת", "final": "חצוצרת", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 73, "a": "והוצא", "b": "והובא", "final": "והובא", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 73, "a": "הוצא", "b": "הובא", "final": "הובא", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 73, "a": "כ״ד", "b": "נ״ד", "final": "נ״ד", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 73, "a": "הבבבלי.", "b": "הבבלי.", "final": "הבבבלי.", "choice": "A", "sure": true, "escalated": false}
