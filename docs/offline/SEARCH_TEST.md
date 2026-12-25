@@ -86,7 +86,7 @@ ok   no errors
 
 ## 5. Not simple; proposals
 1. Search over everything: DONE, see part 6.
-2. The search on one shelf still reads all its texts (10 to 25 seconds in full). The word list can serve it too: small work, after Shabbat.
+2. The search on one shelf: DONE with the same list. Full size, 11 questions each: Tanakh 2.1 s on average (slowest 4.2), Halakhah 1.9 s (slowest 4.2); before 10 to 25 s. Very common words alone are still read from the whole shelf. The times in part 3 are from before this change.
 3. Results are in the order of the shelf, not by importance; only exact words come before scattered words.
 4. Words that run over the end of a line (pasuk, segment) are not found together.
 5. No search by meaning, by root, or from English words to Hebrew text; the site has the last one.
@@ -115,4 +115,4 @@ Not tested: a memory stick or an old computer, where reading is slower. The stop
 
 ## 7. After Shabbat
 * Rebuild with the newly filled and new seforim, and with the two newly decided forms of holy names (docs/GOALS.md): `names.py` does not know them yet, and `build.py` checks only what `names.py` knows.
-* Use the word list for the shelves as well; test on Windows.
+* Test on Windows and from a real memory stick.

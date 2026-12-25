@@ -39,12 +39,12 @@ python3 scripts/offline/compare_live.py <library> --seforim 10 --each 3     # wo
 | Seforim | 331 | 1,887 (with English translations) |
 | Folder / zip | 291 MB / 220 MB | 1,018 MB / 758 MB |
 | Version | Haredi | General |
-| Search in all seforim at once | yes, about 7 seconds | no; by shelf (Tanakh 13 s, Halakhah 30 s) and inside one sefer |
+| Search in all seforim at once (added in the afternoon, not in the zips above) | yes, under 5 seconds | yes, under 5 seconds |
 
 Tested on Linux only: Chromium and Firefox ESR, network off. NOT tested: Windows, Edge, Safari, a real memory stick, an old computer.
 * Left out of basic on purpose: `BASIC_WITHOUT` and the note in `scripts/offline/books.py`. Me'ilah 18b has no text in basic (only a Steinsaltz text exists), its mefarshim are there.
 * `scripts/offline/repairs.json`: ordinary words that the change of the holy Names had changed by mistake; the builder puts them back. When the site's data is corrected, the file does no harm.
-* Next: placing by daf as in the Vilna print, a fast index for searching everything in full, a test on Windows.
+* Next: placing by daf as in the Vilna print, a test on Windows.
 
 ### Saved copies of this build (not published)
 Handed to the owner as files in the builder's chat on 25 December 2026. GitHub releases are refused for this kind of session, and an upload to R2 was not permitted, so there is no copy in either place. Sizes and sums are of the files as sent.

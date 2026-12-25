@@ -263,7 +263,7 @@ async function find(id) {
   $('#ff').onsubmit = async e => {
     e.preventDefault(); const me = ++run, raw = $('#fq').value; set('q', raw); FO.com = $('#fm').checked; const exact = /^\s*["“”״].*["“”״]\s*$/.test(raw), q = nameForm(snorm(raw.slice(0, 200))); const st = $('#fs'), box = $('#fr'); if (box.dataset.for !== raw) delete box.dataset.all; box.dataset.for = raw; box.innerHTML = '';
     if (q.replace(/ /g, '').length < 2) { st.textContent = L('Write at least two letters.', 'נא לכתוב לפחות שתי אותיות.'); return; }
-    const c = w ? null : $('#fc').value; if (c) set('fcat', c); const ids = w ? [id] : LIB().filter(([, x]) => c === '*' || x.cat === c).map(x => x[0]), ws = q.split(' '), hits = [[], []]; let tot = 0, bk = 0, t0 = performance.now();
+    const c = w ? null : $('#fc').value; if (c) set('fcat', c); const ids = w ? [id] : LIB().filter(([, x]) => c === '*' || x.cat === c).map(x => x[0]), ws = q.split(' '), hits = [[], []]; let tot = 0, bk = 0, nb = 0, t0 = performance.now();
     let tick = performance.now(), loose = false, lq = q; const lean = x => x.split(' ').map(z => z && z[0] + z.slice(1).replace(/[וי]/g, '')).join(' ');
     const test = (he, b, s, idx, who) => {
       const n0 = ' ' + snorm(he) + ' ', n = loose ? lean(n0) : n0, q = lq, ws = q.split(' '), p = n.indexOf(' ' + q + ' '), p1 = p >= 0 ? p + 1 : n.indexOf(q); let k = -1, at = p1; if (p1 >= 0) k = 0; else if (!exact && ws.length > 1 && ws.every(x => n.includes(' ' + x) || n.includes(x + ' '))) { k = 1; at = n.indexOf(ws[0]); }
@@ -271,19 +271,20 @@ async function find(id) {
     };
     const paint = done => {
       if (me !== run) return; const l = [...hits[0], ...hits[1]].slice(0, 300);
-      st.textContent = (done ? '' : L('Searching… ', 'מחפש… ') + (ids.length > 1 ? bk + '/' + ids.length + ' · ' : '')) + tot + ' ' + L('places found', 'מקומות נמצאו') + (tot > l.length ? ', ' + L('showing', 'מוצגים') + ' ' + l.length : '') + (done ? ' · ' + ((performance.now() - t0) / 1000).toFixed(1) + ' ' + L('seconds', 'שניות') : '');
+      st.textContent = (done ? '' : L('Searching… ', 'מחפש… ') + (ids.length > 1 ? bk + '/' + (nb || ids.length) + ' · ' : '')) + tot + ' ' + L('places found', 'מקומות נמצאו') + (tot > l.length ? ', ' + L('showing', 'מוצגים') + ' ' + l.length : '') + (done ? ' · ' + ((performance.now() - t0) / 1000).toFixed(1) + ' ' + L('seconds', 'שניות') : '');
       if (done || l.length !== box.childElementCount) box.innerHTML = l.map(([b, s, x, who, t]) => `<a href="${href(b, s, x)}" ${who ? `data-w="${esc(who)}" data-b="${b}"` : ''}><b>${esc(w ? label(b, s) : bname(WORKS[b]) + ', ' + label(b, s))}</b>${who ? ' · ' + esc(whoName(who)) : ''}<br><span class="he">…${esc(t).replace('\u0001', '<mark>').replace('\u0002', '</mark>')}…</span></a>`).join('');
       $$('[data-w]', box).forEach(a => a.onclick = () => { const x = WORKS[a.dataset.b], k = 'who.' + x.cat + (x.cat === 'Halakhah' ? '.' + (/^halakhah-(mishneh-torah|tur|shulchan-arukh)/.exec(a.dataset.b) || [''])[0] : ''), v = get(k, []); if (!v.includes(a.dataset.w)) set(k, [...v, a.dataset.w]); if (get('mode', '') === 'none') set('mode', 'under'); });
     };
-    if (c === '*' && TWI.all) { // whole library, by the word list
+    quick: if (!w && TWI.all) { // the whole library or one shelf, by the word list
+      const on = c === '*' ? null : new Set(ids);
       const kinds = FO.com ? ['t', 'c'] : ['t']; for (const kd of kinds) if (!XHS[kd]) await script('search/' + kd + 'head.js'); if (me !== run) return; const seen = new Set(), late = () => !box.dataset.all && tot && performance.now() - t0 > 4200; let stop = false, read = 0, cand = 0, some = false;
       for (const pass of exact ? [0] : [0, 1, 2]) { // 0: the words as a phrase · 1: the words in any order · 2: other spelling
         if (pass && (tot >= 100 || stop)) break; if (pass === 2) { if (tot) break; loose = true; lq = lean(q); }
         for (const kd of kinds) {
           if (stop) break; const XH = XHS[kd]; st.textContent = L('Searching… ', 'מחפש… '); const l = await chapters(XH, q, pass === 0); if (me !== run) return; if (!l) continue; some = true;
-          const byBook = new Map(); let bi = 0; cand += l.length;
-          for (const x of l) { while (bi + 1 < XH.at.length && XH.at[bi + 1] <= x) bi++; const b = XH.ids[bi]; if (!byBook.has(b)) byBook.set(b, []); byBook.get(b).push(x - XH.at[bi]); }
-          const todo = [...byBook]; bk = 0;
+          const byBook = new Map(); let bi = 0;
+          for (const x of l) { while (bi + 1 < XH.at.length && XH.at[bi + 1] <= x) bi++; const b = XH.ids[bi]; if (on && !on.has(b)) continue; cand++; if (!byBook.has(b)) byBook.set(b, []); byBook.get(b).push(x - XH.at[bi]); }
+          const todo = [...byBook]; bk = 0; nb = todo.length;
           for (let i = 0; i < todo.length && !stop; i += 4) { // four seforim at a time
             const got = await Promise.all(todo.slice(i, i + 4).map(async ([b, ns]) => { const m = await meta(b), f = new Map(), bd = m[kd + 'b']; for (const n of ns) { const k = bd.findIndex(e => n < e); if (!f.has(k)) f.set(k, []); f.get(k).push(m.secs[n]); } const o = []; for (const [k, ss] of f) { if (late()) { stop = true; break; } const d = await chunk(b, kd + k, false); read++; for (const s of ss) if (d[s]) o.push([s, d[s]]); } return [b, o]; }));
             if (me !== run) return; const one = (x, b, s, n, who, key) => { if (!x || seen.has(key)) return; const before = tot; test(x, b, s, n, who); if (tot > before) seen.add(key); };
@@ -292,6 +293,7 @@ async function find(id) {
           }
         }
       }
+      if (!some && on) { bk = 0; nb = 0; loose = false; lq = q; break quick; } // very common words on one shelf: read the shelf itself
       if (!some) { st.textContent = L('These words stand almost everywhere. Add another word, or choose a shelf.', 'המילים האלה מופיעות כמעט בכל מקום. נא להוסיף מילה, או לבחור מדף.'); return; }
       paint(true); if (stop) { const more = h(`<button type="button">${L('Search further', 'להמשיך לחפש')}</button>`); st.append(' · ', L('the first places', 'המקומות הראשונים'), ' ', more); more.onclick = () => { box.dataset.all = 1; $('#ff').requestSubmit(); }; } else if (loose && tot) st.textContent += ' · ' + L('found with another spelling (with or without yud and vav)', 'נמצא בכתיב אחר (מלא או חסר)');
       st.dataset.read = read + ' files, ' + cand + ' chapters'; const k = FOUND.push({ raw, c, com: FO.com, st: st.textContent.replace(/ (Search further|להמשיך לחפש)$/, ''), box }) - 1; keep({ found: k }); if (k > 5) FOUND[k - 6] = null; return;
