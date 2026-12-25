@@ -1,0 +1,15 @@
+// node scripts/offline/test_words.js <library> [live]   25 word searches whose place is known. "live" also asks the site's own search (one request each).
+const { chromium } = require('playwright'), path = require('path');
+const T = [['מאימתי קורין את שמע', 'bavli-berakhot', '2a'], ['קורין מאימתי שמע', 'bavli-berakhot', '2a'], ['"מאימתי קורין את שמע"', 'bavli-berakhot', '2a'], ['שנים אוחזין בטלית', 'bavli-bava-metzia', '2a'], ['המפקיד אצל חבירו', 'bavli-bava-metzia', '33b'], ['לא בשמים היא', 'bavli-bava-metzia', '59b'], ['מאי חנוכה', 'bavli-shabbat', '21b'], ['דעלך סני לחברך', 'bavli-shabbat', '31a'], ['ארבעה אבות נזיקין', 'bavli-bava-kamma', '2a'], ['אור לארבעה עשר', 'bavli-pesachim', '2a'],
+  ['בראשית ברא', 'tanakh-genesis', '1'], ['בְּרֵאשִׁית בָּרָא', 'tanakh-genesis', '1'], ['אלקים את השמים', 'tanakh-genesis', '1'], ['שמע ישראל', 'tanakh-deuteronomy', '6'], ['ואהבת לרעך כמוך', 'tanakh-leviticus', '19'], ['כמוך לרעך', 'tanakh-leviticus', '19'], ['צדק צדק תרדוף', 'tanakh-deuteronomy', '16'], ['צדק צדק תרדף', 'tanakh-deuteronomy', '16'], ['אשרי האיש', 'tanakh-psalms', '1'], ['משה קבל תורה מסיני', 'mishnah-pirkei-avot', '1'], ['אם אין אני לי מי לי', 'mishnah-pirkei-avot', '1'], ['באמצע שואל מפני היראה', 'mishnah-berakhot', '2'],
+  ['יתגבר כארי', 'halakhah-shulchan-arukh-orach-chayim', '1'], ['איזו היא תשובה', 'halakhah-mishneh-torah-repentance', '2'], ['יסוד החסידות', 'musar-mesillat-yesharim', '2.1'], ['והחי יתן אל לבו', 'tanakh-ecclesiastes', '7'], ['קקקקק', 'tanakh-genesis', ''], ['ב', 'tanakh-genesis', '']];
+(async () => {
+  const b = await chromium.launch(), cx = await b.newContext(), p = await cx.newPage(), U = 'file://' + path.resolve(process.argv[2]) + '/index.html'; let good = 0;
+  for (const [q, id, sec] of T) {
+    await p.goto('about:blank'); await p.goto(U + '#/find/' + id); await p.waitForSelector('#fq'); await p.fill('#fq', q); await p.evaluate(() => { document.querySelector('#fs').textContent = ''; }); await p.click('#ff .go'); await p.waitForFunction(() => /שניות|לפחות/.test(document.querySelector('#fs').textContent), null, { timeout: 60000 });
+    const r = await p.evaluate(() => [[...document.querySelectorAll('#fr a')].map(a => decodeURIComponent(a.getAttribute('href'))), document.querySelector('#fs').textContent]), n = r[0].findIndex(x => x.startsWith(`#/read/${id}/${sec}/`) || x === `#/read/${id}/${sec}`), ok = sec ? n >= 0 && n < 10 : !r[0].length; good += ok; let live = '';
+    if (process.argv[3]) { try { const t = Date.now(), j = await (await fetch('https://torah-world.yosefrosner39.workers.dev/api/search?q=' + encodeURIComponent(q), { headers: { 'user-agent': 'Mozilla/5.0' } })).json(), k = (j.text || []).findIndex(x => x.work === id && x.sec === sec); live = ` | site: rank ${k < 0 ? '-' : k + 1} of ${(j.text || []).length}, ${((Date.now() - t) / 1000).toFixed(1)} s`; } catch (e) { live = ' | site: ' + e.message.slice(0, 40); } }
+    console.log((ok ? 'ok   ' : 'MISS ') + `${q} | ${id} ${sec || 'nothing'} | rank ${n < 0 ? '-' : n + 1} | ${r[1]}${live}`);
+  }
+  console.log(good + ' of ' + T.length); await b.close();
+})();

@@ -14,6 +14,7 @@ function gem(n) { let s = ''; while (n >= 400) { s += 'ת'; n -= 400; } if (n >=
 const hnorm = s => s.replace(/<[^>]+>/g, ' ').replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '').replace(/\u05be/g, ' ').replace(/[׳״'"“”‘’.,;:!?()\[\]{}–—-]/g, ' ').replace(/\s+/g, ' ').trim();
 const stripPre = w => w.replace(/^[ובהלכמש]{1,2}(?=.{3,})/, '');
 // words typed with a holy Name written out find the changed spelling that the library uses
+const snorm = s => hnorm(s.replace(/<(?!br)[^>]*>/g, '').replace(/([א-ת][\u0591-\u05c7]*)["״”׳'’]+(?=[א-ת])/g, '$1'));
 const nameForm = q => q.replace(/(^| )([ובהלכמש]{0,3})\u05d9\u05d4\u05d5\u05d4(?= |$)/g, '$1$2ד').replace(/(^| )([ובהלכמש]{0,3})\u05d0\u05dc\u05d4(?=\u05d9)/g, '$1$2אלק').replace(/(^| )([ובהלכמש]{0,3})\u05d0\u05dc\u05d5\u05d4/g, '$1$2אלוק');
 
 // ---------- shelf
@@ -99,34 +100,68 @@ function tree(cat) {
 const count = n => n.b.length + [...n.k.values()].reduce((a, x) => a + count(x), 0);
 const books = l => `<div class="bk">${l.map(id => `<a href="#/book/${id}">${esc(L(WORKS[id].en, WORKS[id].he))}</a>`).join('')}</div>`;
 const node = (n, one) => (n.b.length ? books(n.b) : '') + [...n.k.values()].map(x => `<details class="sh" ${one && n.k.size === 1 ? 'open' : ''}><summary>${esc(L(x.en, x.he || x.en))} <span class="mut">${count(x)}</span></summary>${node(x)}</details>`).join('');
-function match(q) { // names first, then "name + chapter or daf"
-  const n = hnorm(q).toLowerCase(); if (!n) return []; const ws = n.split(' '), out = [];
-  for (const [id, w] of LIB()) if (ws.every(x => w.key.includes(x))) out.push([(hnorm(w.he) === n || w.en.toLowerCase() === n ? 0 : w.key.startsWith(' ' + n) ? 1 : w.key.includes(' ' + n) ? 2 : 3) + (w.type === 'm' && !/^(mishnah|halakhah-mishneh)/.test(id) ? .5 : 0) + n.length / w.key.length * -.2, id]);
-  return out.sort((a, b) => a[0] - b[0]).map(x => x[1]);
+// Names as people write them: abbreviations, with or without yud and vav, Ashkenazi or Sephardi spelling in English
+const flat = s => s.replace(/<[^>]+>/g, ' ').replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '').replace(/\u05be/g, ' ').replace(/(?<=[א-תa-z])['"׳״’”“](?=[א-תa-z ]|$)/gi, '').replace(/[^א-תa-z0-9:.]+/gi, ' ').trim().toLowerCase();
+const bone = w => /[א-ת]/.test(w) ? w[0] + w.slice(1).replace(/[וי]/g, '') : w.replace(/tz|ts/g, 'z').replace(/sh/g, '6').replace(/ch|kh/g, 'x').replace(/c/g, 'k').replace(/ph/g, 'f').replace(/th|s/g, 't').replace(/w/g, 'v').replace(/h$/, '').replace(/(.)\1+/g, '$1').replace(/(?!^)[aeiouy]/g, '').replace(/(.)\1+/g, '$1');
+const ABBR = { משנב: 'משנה ברורה', מב: 'משנה ברורה', שוע: 'שולחן ערוך', אוח: 'אורח חיים', יוד: 'יורה דעה', יד: 0, אהע: 'אבן העזר', אבהע: 'אבן העזר', אהעז: 'אבן העזר', חומ: 'חושן משפט', רמבם: 'משנה תורה', בק: 'בבא קמא', במ: 'בבא מציעא', בב: 'בבא בתרא', רה: 'ראש השנה', עז: 'עבודה זרה', מק: 'מועד קטן', בי: 'בית יוסף', בש: 'בית שמואל', ביש: 'בית שמואל', מא: 'מגן אברהם', קשוע: 'קיצור שולחן ערוך', קצשוע: 'קיצור שולחן ערוך', קיצושוע: 'קיצור שולחן ערוך', rambam: 'mishneh torah', sa: 'shulchan arukh' };
+const SURE = ['משנב', 'שוע', 'אוח', 'רמבם', 'חומ', 'אהע', 'אבהע', 'קצשוע', 'rambam'];
+const ALSO = { 'halakhah-siftei-kohen-on-shulchan-arukh-yoreh-de-ah': 'שך', 'halakhah-siftei-kohen-on-shulchan-arukh-choshen-mishpat': 'שך', 'mishnah-pirkei-avot': 'פרקי אבות', 'tanakh-genesis': 'bereishis bereshit', 'tanakh-exodus': 'shemos shemot', 'tanakh-leviticus': 'vayikra', 'tanakh-numbers': 'bamidbar', 'tanakh-deuteronomy': 'devarim', 'tanakh-joshua': 'yehoshua', 'tanakh-judges': 'shoftim', 'tanakh-i-samuel': 'shmuel', 'tanakh-ii-samuel': 'shmuel', 'tanakh-i-kings': 'melachim', 'tanakh-ii-kings': 'melachim', 'tanakh-isaiah': 'yeshayahu', 'tanakh-jeremiah': 'yirmiyahu', 'tanakh-ezekiel': 'yechezkel', 'tanakh-psalms': 'tehillim', 'tanakh-proverbs': 'mishlei', 'tanakh-job': 'iyov', 'tanakh-song-of-songs': 'shir hashirim', 'tanakh-ruth': 'rus', 'tanakh-lamentations': 'eichah', 'tanakh-ecclesiastes': 'koheles', 'halakhah-mishneh-torah-sabbath': 'hilchos shabbos', 'halakhah-mishneh-torah-repentance': 'hilchos teshuvah', 'jewishthought-duties-of-the-heart': 'chovos halevavos' };
+const KIND = { גמרא: 'd', מסכת: 'd', בבלי: 'd', תלמוד: 'd', gemara: 'd', maseches: 'd', masechet: 'd', talmud: 'd', משנה: 'mishnah-', משניות: 'mishnah-', mishnah: 'mishnah-', mishna: 'mishnah-', ירושלמי: 'yerushalmi-', yerushalmi: 'yerushalmi-', תוספתא: 'tosefta-', רמבם: 'halakhah-mishneh-torah-', rambam: 'halakhah-mishneh-torah-' };
+for (const [id, w] of LIB()) { w.t = [flat(w.he), flat(w.en), flat(ALSO[id] || '')]; w.k = [...new Set((w.t.join(' ') + ' ' + flat(w.author)).split(' ').filter(Boolean))]; w.b = w.k.map(bone); w.main = /^(c|d)$/.test(w.type) || /^(mishnah|yerushalmi|tosefta)-[a-z-]+$/.test(id) && !/Mefarshim|Commentar/.test(JSON.stringify(w.path)) || /^halakhah-(mishneh-torah|tur|shulchan-arukh)-/.test(id); }
+function terms(q) { // words of the question, with abbreviations written out
+  const abbr = new Set((q.match(/[א-ת]+["״”׳']+[א-ת]/g) || []).map(x => flat(x))), out = [];
+  for (const w of flat(q.slice(0, 90)).split(' ')) { if (!w) continue; const f = ABBR[w]; out.push(...(f && (abbr.has(w) || SURE.includes(w)) ? f.split(' ') : [w])); }
+  return out;
 }
-const GV = {}; [...'אבגדהוזחטיכלמנסעפצקרשת'].forEach((c, i) => GV[c] = i < 9 ? i + 1 : i < 18 ? (i - 8) * 10 : (i - 17) * 100); Object.assign(GV, { ך: 20, ם: 40, ן: 50, ף: 80, ץ: 90 });
-const val = w => /^\d+$/.test(w) ? +w : /^[א-ת]+$/.test(w) ? [...w].reduce((a, c) => a + GV[c], 0) : 0;
-function place(q) { // "ברכות יד ב", "Shabbat 21b", "בראשית ג"
-  let t = q.trim().replace(/["״'׳]/g, '').replace(/(^| )(דף|פרק|סימן|עמוד|daf|chapter|siman)(?= )/gi, ' ').replace(/ע([אב])$/, '$1').replace(/:$/, ' ב').replace(/\.$/, ' א').replace(/(\d)([ab])$/i, '$1 $2').replace(/\s+/g, ' ').trim().split(' ');
-  for (const k of [2, 1]) if (t.length > k) {
-    const l = match(t.slice(0, -k).join(' ')).slice(0, 4), n = val(t[t.length - k]), side = k === 2 ? { א: 'a', ב: 'b', a: 'a', b: 'b' }[t[t.length - 1].toLowerCase()] : 'a'; if (!n || (k === 2 && !side)) continue;
-    const r = l.map(id => { const w = WORKS[id]; return w.type === 'd' ? [id, n + side, k === 2] : k === 1 && n <= w.n && w.first === '1' ? [id, String(n), true] : null; }).filter(Boolean); if (r.length) return r;
+function match(q) {
+  let ws = Array.isArray(q) ? q : terms(q), kind = null; if (!ws.length) return [];
+  const raw = ws, run = list => { const out = [], n = list.join(' '), nb = list.map(bone).join(' ');
+    for (const [id, w] of LIB()) {
+      if (kind && !(kind === 'd' ? w.type === 'd' : id.startsWith(kind))) continue; let sc = 0;
+      for (const [i, x] of list.entries()) { const y = nb.split(' ')[i], j = w.k.indexOf(x); if (j >= 0) continue; if (w.k.some(z => z.startsWith(x))) sc += x.length < 2 ? 3 : 1; else if (y.length > 1 && w.b.includes(y)) sc += .5; else if (x.length > 2 && w.k.some(z => z.includes(x))) sc += 2.5; else { sc = -1; break; } }
+      if (sc < 0) continue; const own = w.t.filter(Boolean).map(z => z.replace(/^(תלמוד ירושלמי|תוספתא|משנה תורה הלכות|משנה תורה|משנה) (?=.)/, '')); if (!own.includes(n) && !w.t.includes(n) && !own.some(z => z.split(' ').map(bone).join(' ') === nb)) sc += 1 + Math.min(...w.t.filter(Boolean).map(z => Math.abs(z.length - n.length))) / 20;
+      out.push([sc + (w.main ? 0 : 1.6) + (w.type === 'm' ? .3 : 0) + (/^(tanakh|bavli)/.test(id) ? 0 : .1) - (/^halakhah-shulchan-arukh-(yoreh-de-ah|even-haezer|choshen-mishpat)$/.test(id) ? 1.5 : id === 'halakhah-shulchan-arukh-orach-chayim' ? 1.6 : /^halakhah-tur-/.test(id) ? .7 : 0), w.order, id]); }
+    return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]); };
+  if (KIND[raw[0]] && raw.length > 1) { kind = KIND[raw[0]]; const r = run(raw.slice(1).filter(x => !/^(ברורה|תורה|מסכת)$/.test(x))); if (r.length && !(raw[0] === 'משנה' && /^(ברורה|תורה)$/.test(raw[1]))) return r; kind = null; }
+  return run(ws);
+}
+const GV = {}; [...'אבגדהוזחטיכלמנסעפצקרשת'].forEach((c, i) => GV[c] = i < 9 ? i + 1 : i < 18 ? (i - 8) * 10 : (i - 17) * 100);
+const val = w => { if (/^\d+$/.test(w)) return +w; if (!/^[א-ת]+$/.test(w)) return 0; const v = [...w].reduce((a, c) => a + (GV[c] || 1e6), 0); return v < 1000 && [...gem(v)].sort().join('') === [...w].sort().join('') ? v : 0; };
+async function place(q) { // sefer + daf, chapter, siman, halakhah or pasuk
+  let s = ' ' + q.slice(0, 90).replace(/ע["״”']+([אב])(?![א-ת])/g, ' $1 ').replace(/עמוד ([אב])(?![א-ת])/g, ' $1 ').replace(/([א-ת]|\d):\s*$/, '$1 ב').replace(/([א-ת]|\d)\.\s*$/, '$1 א').replace(/(\d+)\s*([ab])(?![a-z])/gi, '$1 $2').replace(/(\d)[:.,](\d)/g, '$1 $2').replace(/([א-ת]),? /g, '$1 ');
+  let t = terms(s); const first = t.shift(); if (!first) return []; t = [first, ...t.filter(x => !/^(דף|פרק|סימן|סעיף|פסוק|הלכה|daf|chapter|perek|siman|pasuk|verse|halacha)$/.test(x))];
+  if (LIB().some(([, w]) => w.t.includes(t.join(' ')))) return []; // the whole line is the name of a sefer
+  const num = x => val(x) || ({ a: 1, b: 2 })[x] || 0;
+  const head = t.slice(0, -1), ex = head.length > 1 && match(head)[0], one = ex && WORKS[ex].t.includes(head.join(' ')); // a name that itself ends with a number letter: first or second Shmuel
+  for (const k of one ? [1] : [2, 1]) {
+    if (t.length <= k) continue; const tail = t.slice(-k).map(num); if (tail.some(x => !x)) continue; const daf = /ע["״”']+[אב]|עמוד [אב]|דף |[א-ת\d][:.]\s*$|\d\s*[ab]\s*$|daf /i.test(q) && !/\d:\d/.test(q), l0 = match(t.slice(0, -k)), l1 = daf ? l0.filter(x => WORKS[x].type === 'd') : [], l = (l1.length ? l1 : l0).slice(0, 5), out = [];
+    for (const id of l) {
+      const w = WORKS[id], [a, b] = tail;
+      if (w.type === 'd') { if (b > 2) continue; const sec = a + (b === 2 ? 'b' : 'a'), i = (a - parseInt(w.first, 10)) * 2 + (b === 2 ? 1 : 0) - (w.first.endsWith('b') ? 1 : 0); if (i >= 0 && i < w.n + 2) out.push([id, sec, 0]); continue; }
+      const m = await meta(id).catch(() => null); if (!m) continue; const lab = x => String(m.lab[x] != null ? m.lab[x] : x), both = b && m.secs.find(x => x === a + '.' + b);
+      if (both) { out.push([id, both, 0]); continue; } const sec = m.secs.find(x => lab(x) === String(a)) || m.secs.find(x => x === String(a) && !m.lab[x]) || (!b && m.secs.find(x => x === '1.' + a || x === a + '.1')); if (sec) out.push([id, sec, b || 0]);
+    }
+    if (out.length) return out.slice(0, 4);
   }
   return [];
 }
+// what was typed or found stays with its entry in the browser's history, so the back button brings it back
+const FOUND = [], keep = o => { try { history.replaceState(o, ''); } catch (e) { } };
 function home() {
+  const old = history.state;
   title(''); const last = get('last', []).filter(x => WORKS[x[0]]), open = get('open', []);
   const m = show(`${last.length ? `<div class="last"><span class="mut" style="align-self:center">${L('Continue:', 'המשך לימוד:')}</span>${last.slice(0, 5).map(x => `<a href="${href(x[0], x[1], x[2])}">${esc(bname(WORKS[x[0]]))}, ${esc(L(x[4], x[3]))}</a>`).join('')}</div>` : ''}
     <input type="search" id="q" aria-label="${L('Find a sefer', 'חיפוש ספר')}" placeholder="${L('Find a sefer, for example: Berakhot 14b', 'חיפוש ספר, למשל: ברכות יד ב')}" autocomplete="off"><div class="hint mut sm" id="hint">${LIB().length} ${L('seforim, all inside this folder. No internet needed.', 'ספרים, כולם בתוך התיקייה הזאת. אין צורך באינטרנט.')} <a href="#/about">${L('About', 'אודות')}</a></div><div class="res" id="res"></div>
     <div id="cats">${CATS.map(c => { const t = tree(c); return `<details class="sh" data-c="${esc(c)}" ${open.includes(c) ? 'open' : ''}><summary>${esc(catName(c))} <span class="mut">${count(t)}</span></summary></details>`; }).join('')}</div>`);
   $$('#cats>details').forEach(d => { const fill = () => { if (d.open && !d.dataset.f) { d.dataset.f = 1; d.insertAdjacentHTML('beforeend', node(tree(d.dataset.c), 1)); } }; fill(); d.ontoggle = () => { fill(); set('open', $$('#cats>details[open]').map(x => x.dataset.c)); }; });
   const q = $('#q'); let hits = [];
-  q.oninput = () => {
-    const v = q.value.trim(); $('#cats').hidden = !!v; const p = v ? place(v) : [], l = v ? match(v) : [];
-    hits = [...p.map(x => href(x[0], x[1])), ...l.map(id => '#/book/' + id)];
-    $('#res').innerHTML = !v ? '' : p.map(([id, s]) => `<a href="${href(id, s)}"><b>${esc(bname(WORKS[id]))}, ${esc(label(id, s))}</b></a>`).join('') + l.slice(0, 60).map(id => { const w = WORKS[id]; return `<a href="#/book/${id}"><b>${esc(bname(w))}</b> <span class="mut sm">${esc(L(w.he, w.en))}${w.author ? ' · ' + esc(w.author) : ''} · ${esc(catName(w.cat))}</span></a>`; }).join('') + (l.length > 60 ? `<p class="mut">${L('and', 'ועוד')} ${l.length - 60}</p>` : '') + (!p.length && !l.length ? `<p>${L('No sefer with this name. To look for words inside the seforim use "Search" above.', 'לא נמצא ספר בשם הזה. לחיפוש מילים בתוך הספרים: "חיפוש", למעלה.')}</p>` : '');
+  let turn = 0; q.oninput = async () => {
+    const me = ++turn, v = q.value.trim(); keep({ name: v.slice(0, 200) }); $('#cats').hidden = !!v; const p = v ? await place(v) : [], l = v ? match(v) : []; if (me !== turn || !q.isConnected) return;
+    hits = [...p.map(x => href(x[0], x[1], x[2])), ...l.map(id => '#/book/' + id)];
+    $('#res').innerHTML = !v ? '' : p.map(([id, s, n]) => `<a href="${href(id, s, n)}"><b>${esc(bname(WORKS[id]))}, ${esc(label(id, s))}${n ? ', ' + (lang === 'he' ? gem(n) : n) : ''}</b></a>`).join('') + l.slice(0, 60).map(id => { const w = WORKS[id]; return `<a href="#/book/${id}"><b>${esc(bname(w))}</b> <span class="mut sm">${esc(L(w.he, w.en))}${w.author ? ' · ' + esc(w.author) : ''} · ${esc(catName(w.cat))}</span></a>`; }).join('') + (l.length > 60 ? `<p class="mut">${L('and', 'ועוד')} ${l.length - 60}</p>` : '') + (!p.length && !l.length ? `<p>${L('No sefer with this name. To look for words inside the seforim use "Search" above.', 'לא נמצא ספר בשם הזה. לחיפוש מילים בתוך הספרים: "חיפוש", למעלה.')}</p>` : '');
   };
-  q.onkeydown = e => { if (e.key === 'Enter' && hits[0]) location.hash = hits[0]; }; if (innerWidth > 899) q.focus();
+  q.onkeydown = async e => { if (e.key !== 'Enter') return; await q.oninput(); if (hits[0]) location.hash = hits[0]; };
+  if (old && old.name) { q.value = old.name; q.oninput(); } if (innerWidth > 899) q.focus();
 }
 async function book(id) {
   await meta(id); const w = WORKS[id], m = META[id]; title(bname(w)); const last = get('last', []).find(x => x[0] === id), wide = m.secs.some(s => label(id, s).length > 13);
@@ -192,17 +227,19 @@ async function read(id, sec, at) {
 // ---------- search for words: in one sefer, on one shelf or everywhere
 const FO = { text: true, com: false };
 async function find(id) {
+  const old = history.state && FOUND[history.state.found];
   if (id) await meta(id); const w = id && WORKS[id], q0 = get('q', ''); title(L('Search', 'חיפוש'));
   show(`<h1>${w ? L('Search in ', 'חיפוש ב') + esc(bname(w)) : L('Search in the seforim', 'חיפוש בתוך הספרים')}</h1><form id="ff"><input type="search" id="fq" value="${esc(q0)}" aria-label="${L('Words', 'מילים')}" placeholder="${L('Hebrew words, without nikkud', 'מילים לחיפוש')}"><div class="bar" style="margin-top:8px"><button class="go">${L('Search', 'חיפוש')}</button>
     ${w ? '' : `<select id="fc" aria-label="${L('Where', 'היכן')}">${CATS.map(c => `<option value="${esc(c)}">${esc(catName(c))} (${count(tree(c))})</option>`).join('')}${LIB().length > 600 ? "" : `<option value="*">${L("The whole library", "כל הספרייה")} (${LIB().length})</option>`}</select>`}
     <label><input type="checkbox" id="fm" style="min-height:0" ${FO.com ? 'checked' : ''}> ${L('also in the mefarshim', 'גם במפרשים')}</label>${w ? `<a href="#/find">${L('Search in other seforim', 'חיפוש בספרים אחרים')}</a>` : ''}</div></form><p id="fs" class="mut" role="status"></p><div class="res" id="fr"></div>`);
   if (!w) { $('#fc').value = get('fcat', CATS[0]); if (!$('#fc').value) $('#fc').value = CATS[0]; } $('#fq').focus();
   $('#ff').onsubmit = async e => {
-    e.preventDefault(); const me = ++run, raw = $('#fq').value; set('q', raw); FO.com = $('#fm').checked; const q = hnorm(nameForm(hnorm(raw))); const st = $('#fs'), box = $('#fr'); box.innerHTML = '';
+    e.preventDefault(); const me = ++run, raw = $('#fq').value; set('q', raw); FO.com = $('#fm').checked; const exact = /^\s*["“”״].*["“”״]\s*$/.test(raw), q = nameForm(snorm(raw.slice(0, 200))); const st = $('#fs'), box = $('#fr'); box.innerHTML = '';
     if (q.replace(/ /g, '').length < 2) { st.textContent = L('Write at least two letters.', 'נא לכתוב לפחות שתי אותיות.'); return; }
     const c = w ? null : $('#fc').value; if (c) set('fcat', c); const ids = w ? [id] : LIB().filter(([, x]) => c === '*' || x.cat === c).map(x => x[0]), ws = q.split(' '), hits = [[], []]; let tot = 0, bk = 0, t0 = performance.now();
+    let loose = false, lq = q; const lean = x => x.split(' ').map(z => z && z[0] + z.slice(1).replace(/[וי]/g, '')).join(' ');
     const test = (he, b, s, idx, who) => {
-      const n = ' ' + hnorm(he) + ' ', p = n.indexOf(' ' + q + ' '), p1 = p >= 0 ? p + 1 : n.indexOf(q); let k = -1, at = p1; if (p1 >= 0) k = 0; else if (ws.length > 1 && ws.every(x => n.includes(' ' + x) || n.includes(x + ' '))) { k = 1; at = n.indexOf(ws[0]); }
+      const n0 = ' ' + snorm(he) + ' ', n = loose ? lean(n0) : n0, q = lq, ws = q.split(' '), p = n.indexOf(' ' + q + ' '), p1 = p >= 0 ? p + 1 : n.indexOf(q); let k = -1, at = p1; if (p1 >= 0) k = 0; else if (!exact && ws.length > 1 && ws.every(x => n.includes(' ' + x) || n.includes(x + ' '))) { k = 1; at = n.indexOf(ws[0]); }
       if (k < 0) return; tot++; if (hits[k].length < 300) hits[k].push([b, s, idx, who, n.slice(Math.max(0, at - 70), at) + '\u0001' + n.slice(at, at + (k ? ws[0] : q).length) + '\u0002' + n.slice(at + (k ? ws[0] : q).length, at + 130)]);
     };
     const paint = done => {
@@ -212,7 +249,7 @@ async function find(id) {
       $$('[data-w]', box).forEach(a => a.onclick = () => { const x = WORKS[a.dataset.b], k = 'who.' + x.cat + (x.cat === 'Halakhah' ? '.' + (/^halakhah-(mishneh-torah|tur|shulchan-arukh)/.exec(a.dataset.b) || [''])[0] : ''), v = get(k, []); if (!v.includes(a.dataset.w)) set(k, [...v, a.dataset.w]); if (get('mode', '') === 'none') set('mode', 'under'); });
     };
     let tick = performance.now();
-    for (const b of ids) {
+    for (const pass of [0, 1]) { if (pass) { if (tot || exact) break; loose = true; lq = lean(q); bk = 0; if (lq.replace(/ /g, '').length < 3) break; } for (const b of ids) {
       const m = await meta(b).catch(() => null); if (me !== run) return; bk++; if (!m) continue;
       const files = [...m.tb.map((_, n) => 't' + n), ...(FO.com ? m.cb.map((_, n) => 'c' + n) : [])];
       for (const f of files) {
@@ -220,10 +257,13 @@ async function find(id) {
         for (const s of m.secs) { if (!(s in d)) continue; if (f[0] === 't') d[s].s.forEach((x, n) => x && test(x, b, s, n + 1)); else for (const wh in d[s]) for (const [x, t] of d[s][wh]) test(t, b, s, x, wh); }
         if (performance.now() - tick > 400) { paint(false); tick = performance.now(); await new Promise(r => setTimeout(r)); }
       }
-    }
-    paint(true);
+    } }
+    paint(true); if (me !== run) return; if (loose && tot) st.textContent += ' · ' + L('found with another spelling (with or without yud and vav)', 'נמצא בכתיב אחר (מלא או חסר)');
+    const k = FOUND.push({ raw, c, com: FO.com, st: st.textContent, box }) - 1; keep({ found: k }); if (k > 5) FOUND[k - 6] = null;
   };
-  if (q0 && w) $('#ff').requestSubmit ? $('#ff').requestSubmit() : 0;
+  if (old) { $('#fq').value = old.raw; $('#fm').checked = old.com; if (!w) $('#fc').value = old.c; $('#fs').textContent = old.st; $('#fr').replaceWith(old.box); if (old.at) { const a = $(`#fr a:nth-child(${old.at})`); if (a) { a.focus(); a.scrollIntoView({ block: 'center' }); } } }
+  else if (q0 && w && $('#ff').requestSubmit) $('#ff').requestSubmit();
+  $('#main').onclick = e => { const a = e.target.closest('#fr a'), o = history.state && FOUND[history.state.found]; if (a && o) o.at = [...a.parentElement.children].indexOf(a) + 1; };
 }
 
 // ---------- sources, copying, about
