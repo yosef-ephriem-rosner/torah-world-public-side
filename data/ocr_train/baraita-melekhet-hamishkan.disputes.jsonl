@@ -43,3 +43,5 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 73, "a": "הוצא", "b": "הובא", "final": "הובא", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 73, "a": "כ״ד", "b": "נ״ד", "final": "נ״ד", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 73, "a": "הבבבלי.", "b": "הבבלי.", "final": "הבבבלי.", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 77, "a": "על", "b": "טל", "final": "טל", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 77, "a": "וכה״א", "b": "ובה״א", "final": "וכה״א", "choice": "A", "sure": false, "escalated": false}
