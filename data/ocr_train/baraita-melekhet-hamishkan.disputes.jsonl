@@ -10,3 +10,5 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 37, "a": "וכ״ל", "b": "ונ״ל", "final": "ונ״ל", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 37, "a": "ובתוי״ט", "b": "ובתו״יט", "final": "ובתו״יט", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 37, "a": "לפנים", "b": "לפכים", "final": "לפנים", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 38, "a": "בדייתא", "b": "ברייתא", "final": "בדייתא", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 38, "a": "ביניייהו", "b": "ביניהו", "final": "בינייהו", "choice": "other", "sure": true, "escalated": false}
