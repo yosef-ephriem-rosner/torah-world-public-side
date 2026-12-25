@@ -294,6 +294,7 @@ def cmd_plan(a):
         for k in r2_list('catalog/'):
             if k.endswith('.json'):
                 for b in json.loads(r2_get(k)).get('books', []):
+                    if b.get('photo'): continue              # photos only: no text to search yet
                     if b['id'] not in core: items.append({'kind': 'r2', 'title': b['id'], 'id': b['id'], 'secs': b['secs']}); core.add(b['id'])
     items = [i for i in items if i['id'] not in have]
     if only: items = [i for i in items if i['id'] in only or i['title'] in only]

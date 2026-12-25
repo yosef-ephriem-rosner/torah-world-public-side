@@ -1,0 +1,163 @@
+{
+ "_": "Seforim shown as photos until their text is read (scripts/scans/photo_book.py). leaves = archive.org page numbers in reading order; covers, library slips and blank pages left out. Order of the owner, 25 December 2026: 1 and 5 now, then 3, 6, 2, 4, 10, then the long ones.",
+ "order": [
+  1,
+  5,
+  3,
+  6,
+  2,
+  4,
+  10,
+  9,
+  7,
+  8,
+  11,
+  12
+ ],
+ "books": [
+  {
+   "rank": 1,
+   "id": "midrash-baraita-melekhet-hamishkan",
+   "title": "Baraita DeMelekhet HaMishkan",
+   "he": "ברייתא דמלאכת המשכן",
+   "cat": "Midrash",
+   "group": "Midrash Halakhah",
+   "author": "R. Meir Ish Shalom (editor)",
+   "archive_id": "baraitadimelekhe00frie",
+   "leaves": "4,6,8-14,16-105",
+   "print": "Vienna 1908"
+  },
+  {
+   "rank": 2,
+   "id": "mishnah-mishnat-rabbi-natan-zeraim",
+   "title": "Mishnat Rabbi Natan",
+   "he": "משנת רבי נתן",
+   "cat": "Mishnah",
+   "group": "Mefarshim",
+   "author": "R. Nathan Adler",
+   "archive_id": "sefermishnatrabi00adle",
+   "leaves": "4,6-83",
+   "print": "Frankfurt 1862"
+  },
+  {
+   "rank": 3,
+   "id": "mishnah-eliyahu-rabbah-taharot",
+   "title": "Eliyahu Rabbah on Mishnah Taharot, part 1",
+   "he": "אליהו רבא על סדר טהרות",
+   "cat": "Mishnah",
+   "group": "Mefarshim",
+   "author": "Vilna Gaon",
+   "archive_id": "sefereliyahrabae00elij",
+   "leaves": "4-95",
+   "print": "Brünn 1801"
+  },
+  {
+   "rank": 4,
+   "id": "midrash-beurim-midrash-tehillim",
+   "title": "Beurim on the sayings of Chazal in Midrash Tehillim",
+   "he": "ביאורים על מאמרי חז״ל במדרש תהלים",
+   "cat": "Midrash",
+   "group": "Midrash commentary",
+   "author": "R. Yedaiah HaPenini",
+   "archive_id": "beurimalmaamreaz01jeda",
+   "leaves": "4,8-43",
+   "print": "Krakow 1891"
+  },
+  {
+   "rank": 5,
+   "id": "midrash-likkutim-devarim-zuta",
+   "title": "Likkutim from Midrash Eleh HaDevarim Rabbah",
+   "he": "ליקוטים ממדרש אלה הדברים רבה (זוטא)",
+   "cat": "Midrash",
+   "group": "Midrash Rabbah",
+   "author": "Midrash; ed. S. Buber",
+   "archive_id": "liuimmimidrashel00unse",
+   "leaves": "2-42",
+   "print": "Vienna 1884"
+  },
+  {
+   "rank": 6,
+   "id": "tanakh-rishonim-megillot-1855",
+   "title": "Rishonim on the Megillot (Rashbam, R. Yosef Kara, R. Tuviah)",
+   "he": "פירושי ראשונים על חמש מגילות (רשב״ם, ר׳ יוסף קרא, ר׳ טוביה ועוד)",
+   "cat": "Tanakh",
+   "group": "Mefarshim",
+   "author": "Rashbam, R. Yosef Kara, R. Tuviah b. Eliezer and others",
+   "archive_id": "perushimalester00meirgoog",
+   "leaves": "164,154-104,100,90-23",
+   "print": "Leipzig 1855"
+  },
+  {
+   "rank": 7,
+   "id": "midrash-yalkut-hamakhiri-yeshayahu",
+   "title": "Yalkut HaMakhiri on Isaiah",
+   "he": "ילקוט המכירי על ישעיהו",
+   "cat": "Midrash",
+   "group": "Midrash Aggadah",
+   "author": "R. Makhir b. Abba Mari",
+   "archive_id": "yalkuthamakhiria01mach",
+   "leaves": "4,6,8-297",
+   "print": "Berlin 1894"
+  },
+  {
+   "rank": 8,
+   "id": "midrash-yalkut-hamakhiri-tehillim-1",
+   "title": "Yalkut HaMakhiri on Psalms, part 1",
+   "he": "ילקוט המכירי על תהלים חלק א",
+   "cat": "Midrash",
+   "group": "Midrash Aggadah",
+   "author": "R. Makhir b. Abba Mari",
+   "archive_id": "yalkuthamakhiria11mach",
+   "leaves": "4,6,8,10-375",
+   "print": "Berdichev 1899"
+  },
+  {
+   "rank": 9,
+   "id": "yerushalmi-ahavat-tzion-berakhot",
+   "title": "Ahavat Tzion ViYerushalayim on Yerushalmi Berakhot",
+   "he": "אהבת ציון וירושלים על ירושלמי ברכות",
+   "cat": "Yerushalmi",
+   "group": "Mefarshim",
+   "author": "R. Dov Ber Ratner",
+   "archive_id": "seferahavattsiyo01ratn",
+   "leaves": "4,7-227",
+   "print": "Vilna 1901"
+  },
+  {
+   "rank": 10,
+   "id": "halakhah-mahari-kurkus-zeraim",
+   "title": "Mahari Kurkus on the Rambam, Zeraim laws",
+   "he": "פירוש מהר״י קורקוס על הרמב״ם (האי ספרא דבי רב)",
+   "cat": "Halakhah",
+   "group": "Mishneh Torah Commentaries",
+   "author": "R. Yosef Corcos",
+   "archive_id": "haisifradeverav00corc",
+   "leaves": "4,6-300",
+   "print": "Izmir 1757"
+  },
+  {
+   "rank": 11,
+   "id": "midrash-midrash-hagadol-bereshit",
+   "title": "Midrash HaGadol on Genesis",
+   "he": "מדרש הגדול על בראשית",
+   "cat": "Midrash",
+   "group": "Midrash Aggadah",
+   "author": "R. David Adani",
+   "archive_id": "midrashhagadolal00sche",
+   "leaves": "10,14-473",
+   "print": "Cambridge 1902"
+  },
+  {
+   "rank": 12,
+   "id": "tanakh-ohel-yaakov-maggid-dubno",
+   "title": "Ohel Yaakov on the Torah",
+   "he": "אהל יעקב על התורה",
+   "cat": "Tanakh",
+   "group": "Mefarshim",
+   "author": "R. Yaakov Kranz, the Maggid of Dubno",
+   "archive_id": "seferohelyaakova008800",
+   "leaves": "4,6-607",
+   "print": "Warsaw 1909"
+  }
+ ]
+}

@@ -16,7 +16,7 @@ const TWX = (() => {
   }
   const kindKey = k => k + ':' + (S.W.type === 'daf' ? 'daf' : 'text');
   const enOn = () => !!(X && X.en.length && pref.get(kindKey('en'), false));
-  const scOn = () => !!(X && X.scans.length && pref.get(kindKey('scan'), false));
+  const photoOnly = () => !!(S && S.W && S.W.photo), scOn = () => !!(X && X.scans.length && (photoOnly() || pref.get(kindKey('scan'), false)));
   const isPage = () => !!$('#text #daf');         // Vilna-style layouts have no room for a line under each segment
   const V = () => X.en[Math.min(ver, X.en.length - 1)];
 
@@ -25,9 +25,9 @@ const TWX = (() => {
     const r = await fetch(`/api/extras?work=${work}&sec=${encodeURIComponent(sec)}`).catch(() => null);
     const j = r && r.ok ? await r.json().catch(() => null) : null;
     if (!S || S.work !== work || S.sec !== sec) return;
-    X = { en: PROFILE.english((j && j.en) || []), scans: (j && j.scans) || [], sources: (j && j.sources) || [] };
+    X = { en: PROFILE.english((j && j.en) || []), scans: (j && j.scans) || [], sources: (j && j.sources) || [], clean: !!(j && j.clean) };
     const eb = $('#enbtn'), sb = $('#scbtn'); if (!eb || !sb) return;
-    eb.hidden = !X.en.length; sb.hidden = !X.scans.length;
+    eb.hidden = !X.en.length; sb.hidden = !X.scans.length || photoOnly(); const rd0 = $('#rd'); if (rd0) rd0.classList.toggle('photoonly', photoOnly());
     eb.onclick = () => { pref.set(kindKey('en'), !enOn()); sync(true); };
     sb.onclick = () => { pref.set(kindKey('scan'), !scOn()); sync(true); };
     sync(enOn() || scOn());
@@ -68,14 +68,22 @@ const TWX = (() => {
     const p = idx && $(`#enpane [data-en="${idx}"]`), l = p && p.closest('.enlist'); if (p && l) l.scrollTop = p.offsetTop - l.offsetTop - 8;
   }
   // ---- original page
+  const NAMES = { h: (en, he) => (lang === 'he' ? he : en), t() { return this.h('Before you open the photos', 'לפני פתיחת הצילומים'); },
+    long() { return this.h('These are photos of the original print. They may show G-d\'s holy names written out in full. Some forbid using such pages, on a screen or printed, because the holy names may not be erased. If you are not sure, ask your rav.', 'אלה צילומים של הדפוס המקורי. ייתכן שמופיעים בהם שמות הקודש בכתיבם המלא. יש האוסרים להשתמש בדפים כאלה, על מסך או בהדפסה, משום איסור מחיקת השם. אם אינכם בטוחים, שאלו רב.'); },
+    short() { return this.h('Photo of the original print: holy names may appear in full. Some forbid using such pages because the names may not be erased.', 'צילום הדפוס המקורי: ייתכן שמופיעים בו שמות הקודש בכתיבם המלא. יש האוסרים שימוש בדפים כאלה משום איסור מחיקת השם.'); },
+    yes() { return this.h('I understand, show the photos', 'הבנתי, להציג את הצילומים'); }, no() { return this.h('Do not show', 'לא להציג'); } };
   function drawScan(on) {
     const p = $('#scanpane'); if (!p) return; p.hidden = !on; if (!on) { p.innerHTML = ''; return; }
+    if (!X.clean && !pref.get('namesok:' + S.work, false)) {   // owner's rule: ask before a photo is shown, once for each sefer; a source checked to be free of written-out names carries "clean"
+      p.innerHTML = `<div class="nameswarn" role="alertdialog" aria-label="${NAMES.t()}"><h2>${NAMES.t()}</h2><p>${NAMES.long()}</p><div class="row"><button type="button" data-n="1">${NAMES.yes()}</button><button type="button" class="ghost" data-n="0">${NAMES.no()}</button></div></div>`;
+      p.onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; if (b.dataset.n === '1') { pref.set('namesok:' + S.work, true); drawScan(true); } else if (photoOnly()) location.hash = '#/'; else { pref.set(kindKey('scan'), false); sync(true); } }; return;
+    }
     const P = X.scans, c = P[Math.min(page, P.length - 1)], s = X.sources[c.src] || {};
     const label = `${S.W.he} ${S.W.label(S.sec)}`;
     p.innerHTML = `<div class="scbar"><b>Original page</b><span class="scnav" ${P.length > 1 ? '' : 'hidden'}><button class="ghost icon sm" data-s="prev" aria-label="Previous photo" ${page ? '' : 'disabled'}>◀</button><span dir="ltr">${page + 1} / ${P.length}</span><button class="ghost icon sm" data-s="next" aria-label="Next photo" ${page < P.length - 1 ? '' : 'disabled'}>▶</button></span>
       <span class="sczoom"><button class="ghost icon sm" data-s="out" aria-label="Zoom out">−</button><button class="ghost sm" data-s="fit">Fit</button><button class="ghost icon sm" data-s="in" aria-label="Zoom in">+</button></span><button class="ghost icon sm" data-s="close" aria-label="Close original page">✕</button></div>
       <div class="scview" tabindex="0" aria-label="Original page, scroll to move"><img src="/${esc(c.img)}" width="${+c.w || 1400}" height="${+c.h || 2100}" alt="${esc('Photo of the printed page: ' + label)}" draggable="false"></div>
-      <div class="mut scsrc">${esc(s.name || '')}${s.license ? ' · ' + esc(s.license) : ''}${url(c.page_url || s.url) ? ` · <a href="${esc(url(c.page_url || s.url))}" target="_blank" rel="noopener">source</a>` : ''}<br><span>Photo of the original print: holy names appear in full. Treat printouts with care.</span></div>`;
+      <div class="mut scsrc">${esc(s.name || '')}${s.license ? ' · ' + esc(s.license) : ''}${url(c.page_url || s.url) ? ` · <a href="${esc(url(c.page_url || s.url))}" target="_blank" rel="noopener">source</a>` : ''}<br>${X.clean ? '' : `<span>${NAMES.short()}</span>`}</div>`;
     const v = $('.scview', p), img = $('img', p);
     const setZ = (z, keep) => { const cx = (v.scrollLeft + v.clientWidth / 2) / (v.scrollWidth || 1), cy = (v.scrollTop + v.clientHeight / 2) / (v.scrollHeight || 1); zoom = Math.max(1, Math.min(5, z)); pref.set('scanzoom', zoom); img.style.width = zoom * 100 + '%'; if (keep) { v.scrollLeft = cx * v.scrollWidth - v.clientWidth / 2; v.scrollTop = cy * v.scrollHeight - v.clientHeight / 2; } };
     setZ(zoom);

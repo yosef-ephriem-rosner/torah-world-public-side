@@ -214,7 +214,7 @@ R('GET', '/api/extras', async ({ url, env }) => {
   };
   const [e, sc] = await Promise.all([getEnglish(env, work, sec).catch(() => null), scans().catch(() => null)]);
   const pages = ((sc && sc.pages && sc.pages[sec]) || []).filter(p => IMG_KEY.test(p.img || ''));
-  return json({ en: (e && e.versions) || [], scans: pages, sources: pages.length ? sc.sources || [] : [] }, 200, { 'cache-control': 'public, max-age=300' });
+  return json({ en: (e && e.versions) || [], scans: pages, sources: pages.length ? sc.sources || [] : [], ...(sc && sc.clean ? { clean: 1 } : {}) }, 200, { 'cache-control': 'public, max-age=300' });
 });
 // second Gemara text for versions without Steinsaltz material (scripts/altbase.py)
 const ALT = new Map();
