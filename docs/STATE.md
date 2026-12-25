@@ -43,6 +43,8 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 8. OCR with usage that is left over: one thread, jobs3.txt, with a new OCR_DEADLINE.
 9. A better estimate of his 5-hour and weekly limits from /home/user/tools_usage/usage_log.jsonl. The weekly limit resets Monday 04:00 by the official figure.
 
+10. **Finds of Friday 14:55 (not in the sheet yet):** Rabbi Bechhofer is living (his blog, 24 December 2026) and his Yerushalmi series is complete, 747 files. Shlomo Shulman, daily Yerushalmi shiur (theyerushalmi.org, contact page there): write and ask; no title without checking. Machon Daat LeYisrael (Shulchan Aruch HaMevuar), Maaliyot (Yad Peshutah): small chance. Free scans: Mishnah Tohorot with the Rambam (Derenbourg, archive.org), Leiden Yerushalmi manuscript part 1 (docs/sources/fresh/2026-12-25-1254.md on branch claude/seforim-fresh).
+
 ## 6. Questions that wait for the owner
 1. Adnus: ד' or אדנ-י? (He refused alef-dash.)
 2. Hizma walk-through (session_01HZLToeRMLF7urWruwZQbqn): go on to the next section? And: write the sheet of missing details for each area?
