@@ -1,0 +1,38 @@
+{
+ "page": 35,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0409,
+ "tokens": 12661,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 18,
+   "a": "בפ׳",
+   "b": "בס׳",
+   "choice": "A",
+   "text": "בפ׳",
+   "sure": false,
+   "box": [
+    793,
+    1598,
+    2060,
+    1905
+   ]
+  },
+  {
+   "id": 2,
+   "line": 41,
+   "a": "טומאה",
+   "b": "טומאת",
+   "choice": "A",
+   "text": "טומאה",
+   "sure": false,
+   "box": [
+    0,
+    3557,
+    1266,
+    3866
+   ]
+  }
+ ]
+}
