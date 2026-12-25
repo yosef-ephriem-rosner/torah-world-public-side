@@ -68,3 +68,6 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 36, "a": "ובלבבך.", "b": "ובלבבך,", "final": "ובלבבך,", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 36, "a": "כ׳).", "b": "כ׳),", "final": "כ׳),", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 37, "a": "תשגשני", "b": "תשגשגני", "final": "תשגשני", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 38, "a": "נכנס", "b": "נכנם", "final": "נכנם", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 38, "a": "ליכנס", "b": "ליכנם", "final": "ליכנם", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 38, "a": "תכנס", "b": "תכנם", "final": "תכנם", "choice": "B", "sure": false, "escalated": false}
