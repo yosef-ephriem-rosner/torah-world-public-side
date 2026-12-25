@@ -16,3 +16,4 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 42, "a": "וגורס", "b": "וגורם", "final": "וגורס", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 42, "a": "נ״ל", "b": "כ״ל", "final": "נ״ל", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 44, "a": "צ״ל", "b": "נ״ל", "final": "צ״ל", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 45, "a": "כמ״ל", "b": "כנ״ל", "final": "כנ״ל", "choice": "B", "sure": true, "escalated": false}
