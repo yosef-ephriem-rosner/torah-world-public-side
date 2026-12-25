@@ -21,3 +21,8 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 46, "a": "דק״ילן", "b": "דקי״לן", "final": "דק״ילן", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 47, "a": "ידועת", "b": "ידועה", "final": "ידועה", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 51, "a": "תנם", "b": "תנס", "final": "תנם", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "הדברום", "b": "הדברוס", "final": "הדברוס", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "ח׳", "b": "ה׳", "final": "ה׳", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "ויהלק", "b": "ויחלק", "final": "ויהלק", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "ובדהי״ב", "b": "וברהי״ב", "final": "וברהי״ב", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "ח׳", "b": "ה׳", "final": "ח׳", "choice": "A", "sure": false, "escalated": false}
