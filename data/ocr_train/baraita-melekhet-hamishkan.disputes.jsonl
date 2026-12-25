@@ -68,3 +68,6 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 94, "a": "היז", "b": "היו", "final": "היז", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 95, "a": "זה", "b": "זד", "final": "זד", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 96, "a": "המאמר", "b": "המאמד", "final": "המאמד", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 97, "a": "כאשר", "b": "כאשד", "final": "כאשד", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 97, "a": "ה׳", "b": "ח׳", "final": "ה׳", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 97, "a": "פנויך.", "b": "פנוין.", "final": "פנוין.", "choice": "B", "sure": true, "escalated": false}
