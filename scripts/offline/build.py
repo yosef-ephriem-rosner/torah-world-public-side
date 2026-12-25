@@ -15,10 +15,15 @@ T_MAX, C_MAX = 700_000, 1_600_000          # characters in one text / mefarshim 
 TAG = re.compile(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)[^>]*?(/?)>')
 _M = names.M; _c = lambda *x: _M.join(map(chr, x))
 MAYBE = re.compile('|'.join([names.FOUR.pattern, _c(0x5d0, 0x5dc, 0x5d4, 0x5d9), _c(0x5d0, 0x5dc, 0x5d5, 0x5d4), '\u05d0' + _M + '\u05dc' + _M + '(?![\u05d0-\u05ea])', _c(0x5e9, 0x5d3, 0x5d9)]))
+BR = re.compile(r'<br/?>'); PIECE = re.compile(r'(?:(?!<br/?>)\S)+')
+bare = lambda s: TAG.sub('', BR.sub(' ', s)) if '<' in s else s        # letters only; a new line parts words
+IN = r'(?:<(?!br)[^>]*>)*'                                              # bold or small signs between the letters of one Name
+SPLIT = re.compile((names.M + IN + names.M).join(map(chr, (0x5d9, 0x5d4, 0x5d5, 0x5d4))) + names.M)
 def rewrite(s):
-    """names.rewrite, but only where a quick look finds something that could be a holy Name (the full rewrite is slow)"""
-    if not MAYBE.search(TAG.sub('', s) if '<' in s else s): return s
-    return re.sub(r'\S+', lambda m: names.rewrite(m[0])[0] if MAYBE.search(TAG.sub('', m[0])) else m[0], s)
+    """names.rewrite, but only where a quick look finds something that could be a holy Name (the full rewrite is slow), and also when the first letter of a Name is bold"""
+    if not MAYBE.search(bare(s)): return s
+    if '<' in s: s = SPLIT.sub(lambda m: names.four(TAG.sub('', m[0])) + ''.join(TAG.findall(m[0]) and re.findall(r'<[^>]*>', m[0])), s)
+    return PIECE.sub(lambda m: names.rewrite(m[0])[0] if MAYBE.search(bare(m[0])) else m[0], s)
 KEEP = {'b', 'i', 'small', 'big', 'br', 'strong', 'em', 'sup', 'sub', 'u'}
 def clean(s):
     """only plain layout tags, no attributes (so no pictures, links or scripts can hide in a text)"""
@@ -152,7 +157,7 @@ def one_book_(a):
 def check_file(p):
     s = open(p, encoding='utf-8').read(); text = f'{os.sep}data{os.sep}' in p or f'{os.sep}english{os.sep}' in p; bad = []
     if s.startswith('TWD('): s = zlib.decompress(base64.b64decode(s.split('","')[2][:-2]), -15).decode()
-    if names.FOUR.search(TAG.sub('', s)): bad.append((p, 'four letters'))
+    if names.FOUR.search(bare(s)): bad.append((p, 'four letters'))
     for x in re.findall(r'"((?:[^"\\]|\\.)*)"', s) if text else [s]:
         if rewrite(x) != x: bad.append((p, x[:80])); break
     if f'{os.sep}english{os.sep}' in p and names_en.scan(s): bad.append((p, 'English'))
@@ -174,10 +179,10 @@ def main():
         if not os.path.exists(os.path.join(a.out, 'app', 'catalog.js')) and os.listdir(a.out): sys.exit(a.out + ' is not an offline library: choose an empty folder')
         shutil.rmtree(a.out)
     os.makedirs(os.path.join(a.out, 'app')); open(os.path.join(a.out, 'app', 'catalog.js'), 'w').close()   # marks the folder as ours, so that a new build may replace it
-    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private, 'partial': a.partial, 'ids': ids, 'skip': books.BASIC_WITHOUT if a.size == 'basic' else []}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; W = {}
+    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private, 'partial': a.partial, 'ids': ids, 'skip': books.BASIC_WITHOUT if a.size == 'basic' else []}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; changed = {}; W = {}
     with ProcessPoolExecutor() as ex:
         for i, info, s, fix, src, whos in ex.map(one_book, jobs):
-            st += s; fixes += fix; b = cat[i]
+            st += s; fixes += fix; changed.update({i: fix} if fix else {}); b = cat[i]
             if not info: print('left out (no text):', i); continue
             h = X['HIER'].get(i); g = h if h else [[g, X['HEGROUP'].get(g, '')] for g in (b.get('group') or '').split(' / ') if g]; [W.setdefault(k, set()).update(v) for k, v in whos.items()]
             C.append([i, b['he'], en_name(b['title']), b['cat'], g, b.get('order') or 0, {'daf': 'd', 'chumash': 'c'}.get(b['type'], 'm'), info['n'], info['first'], b.get('author') or '', info['en']]); S.append([i, src])
@@ -202,7 +207,7 @@ def main():
     w('licenses/SOURCES.txt', names.rewrite('\n'.join(L))[0]); shutil.copy(os.path.join(A, 'READ-ME.txt'), a.out)
     with ProcessPoolExecutor() as ex: n, bad = check_names(a.out, ex)
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(a.out) for f in fs)
-    rep = {**info, 'files': n, 'folder_mb': round(size / 1e6, 1), 'texts_changed_by_name_check': fixes, 'files_with_full_name': len(bad), 'counts': {k: v for k, v in st.items() if not k.startswith('miss:')}, 'missing_sections': {k[5:]: v for k, v in st.items() if k.startswith('miss:')}, 'seconds': round(time.time() - t0)}
+    rep = {**info, 'files': n, 'folder_mb': round(size / 1e6, 1), 'texts_changed_by_name_check': fixes, 'files_with_full_name': len(bad), 'changed_in': changed, 'counts': {k: v for k, v in st.items() if not k.startswith('miss:')}, 'missing_sections': {k[5:]: v for k, v in st.items() if k.startswith('miss:')}, 'seconds': round(time.time() - t0)}
     if bad: print(J(rep)); print('STOP, full Name in:', bad[:10]); sys.exit(2)
     if a.zip:
         z = a.out.rstrip('/') + '.zip'
