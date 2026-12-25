@@ -1,0 +1,23 @@
+{
+ "page": 33,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0315,
+ "tokens": 11650,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 36,
+   "a": "החחתון",
+   "b": "התחתון",
+   "choice": "A",
+   "text": "החחתון",
+   "sure": false,
+   "box": [
+    0,
+    2769,
+    1305,
+    3020
+   ]
+  }
+ ]
+}
