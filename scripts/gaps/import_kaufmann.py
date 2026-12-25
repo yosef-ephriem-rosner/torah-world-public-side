@@ -12,7 +12,9 @@ from import_gaps import Out, Sefaria, SITE, clean, getj, letters, slug  # noqa: 
 VER = "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri"; SRC = 'https://archive.org/details/MishnaCorrectedKaufman00WHOLE'
 def seg(x):
     x = re.sub(r'<small>\s*([א-ת]{1,3})\s*</small>\s*', r'<small>(\1)</small> ', x); L = [clean(l) for l in x.split('\n')]
-    return re.sub(r'(?:<br/>)+$', '', '<br/>'.join(l for l in L if l))
+    x = re.sub(r'(?:<br/>)+$', '', '<br/>'.join(l for l in L if l))
+    # the editor's own signs < > around his words: shown as ‹ ›, so that they are not read as HTML
+    return ''.join(q if re.fullmatch(r'</?small>|<br/>', q) else q.replace('<', '‹').replace('>', '›') for q in re.split(r'(</?small>|<br/>)', x))
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); a = ap.parse_args()
     live = {b['id']: b for b in getj(SITE + 'catalog')['books']}; o = Out(a.out, 'kaufmann', live); S = Sefaria(); T = {b['title']: b for b in live.values() if b['cat'] == 'Mishnah' and b['group'].startswith('Seder')}
