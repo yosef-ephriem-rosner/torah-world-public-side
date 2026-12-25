@@ -34,3 +34,6 @@ one line each: `book | reading as printed | note`. Keep it short. Do not discuss
 
 ## eliyahu-rabbah-taharot
 - Brünn 1801, Rashi letters with square opening words. The full stop of this print is a raised dot between words: always type it as · with a space on both sides, never as ׳.
+
+## mishnat-rabbi-natan
+- Frankfurt 1862, two columns, Rashi letters; the opening words of each piece are in square letters. „משנה ה׳." in small square letters in the margin of a piece: type it at the start of the line. ״ and ׳ as usual; a raised dot after the opening words is typed as · with a space on both sides.
