@@ -60,3 +60,7 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 33, "a": "ומפתחא", "b": "ומפתהא", "final": "ומפתהא", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 34, "a": "להודיעך", "b": "להוריעך", "final": "להודיעך", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 34, "a": "*4", "b": "4*", "final": "*4", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 35, "a": "ממך :", "b": "ממך:", "final": "ממך :", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 35, "a": "מפיך :", "b": "מפיך:", "final": "מפיך :", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 35, "a": "נפלאת :", "b": "נפלאת:", "final": "נפלאת :", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 35, "a": "ואהר", "b": "ואחר", "final": "ואהר", "choice": "A", "sure": false, "escalated": false}
