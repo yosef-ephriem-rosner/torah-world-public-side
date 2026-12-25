@@ -88,7 +88,7 @@ const secLabel = (w, s) => { w = ALIAS[w] || w; const W = WORKS[w]; return W ? W
 const ago = ts => { const d = Math.floor(Date.now() / 1000) - ts; return d < 60 ? 'now' : d < 3600 ? Math.floor(d / 60) + 'm' : d < 86400 ? Math.floor(d / 3600) + 'h' : Math.floor(d / 86400) + 'd'; };
 // ---------- auth
 let ME = null;
-async function loadMe() { try { ME = (await api('/me')).user; } catch { ME = null; } renderWho(); }
+async function loadMe() { const was = ME; let u = null; try { u = (await api('/me')).user; } catch { } if (ME === was) ME = u; renderWho(); }   // a login that finished meanwhile wins
 function renderWho() {
   const w = $('#who');
   w.innerHTML = ME ? `<a href="#/me">${esc(ME.name)}</a> <span class="pill">${esc(LEVELS[ME.level] || ME.level)}</span> <button class="ghost sm" id="lo">${t('logout')}</button>` : `<button id="li">${t('login')}</button>`;
@@ -475,7 +475,7 @@ function route() {
     if (T[p[0]]) document.title = T[p[0]][lang === 'he' ? 1 : 0] + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
   }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
-  if (p[0] === 'chavrusa') return chavrusaPage();
+  if (p[0] === 'chavrusa') return CHAV.page(p[1], decodeURIComponent(p[2] || ''));
   if (p[0] === 'about') return aboutPage(); if (p[0] === 'terms') return textPage('terms'); if (p[0] === 'privacy') return textPage('privacy');
   if (p[0] === 'bookmarks') return bookmarksPage();
   if (p[0] === 'requests') return requestsPage();
@@ -553,6 +553,7 @@ async function readPage(work, sec, sel) {
       <button class="ghost icon" id="bm" aria-label="Bookmark this page" aria-pressed="${isBookmarked(work, sec)}" title="Bookmark">${ico('star', isBookmarked(work, sec) ? 'fill' : '')}</button>
       <button class="ghost only-sheet" id="opensb" aria-label="Open commentary and notes panel">☰ Panel</button>
       <button class="ghost" id="tzbtn" aria-label="מפרשים – choose mefarshim to show" title="Choose mefarshim">מפרשים</button>
+      <a class="ghost btnlink" id="chbtn" href="#/chavrusa" title="Learn this page with a chavrusa">חברותא</a>
       <button class="ghost xbtn" id="enbtn" aria-pressed="false" title="Show the English translation" hidden>English</button>
       <button class="ghost xbtn" id="scbtn" aria-pressed="false" title="Show a photo of the original printed page" hidden>Original page</button>
       <details class="view" id="viewmenu"><summary>⚙ View</summary><div class="viewpanel">
@@ -1026,7 +1027,7 @@ async function aboutPage() {
 }
 const TEXTS = {
   terms: ['Terms of use (draft)', ['These terms are a draft and not legal advice; they will be finalized before a public launch.', 'Torah World is free and non-commercial. Do not use it, or its texts, for commercial purposes.', 'The texts come from Sefaria and keep their own licenses and credits (see About &amp; licenses). You may use them only as those licenses allow.', 'Notes, questions and answers are written by users. They are opinions of their authors, labelled with a self-declared level, and are not rabbinic rulings (psak). For a halachic question ask your rav.', 'By posting a public note you allow other users to read it on this site. You can delete your own notes at any time. Private notes are visible only to you.', 'Do not post unlawful, abusive or misleading content, spam, or other people\'s private information. We may remove content or accounts that break these rules.', 'The site is provided as is, without any warranty.']],
-  privacy: ['Privacy (draft)', ['This page is a draft and not legal advice.', 'What we store: your chosen username, your self-declared level, a salted hash of your passcode (we cannot read your passcode), your notes, questions, answers, votes, groups you join, and your chavrusa posts and messages.', 'We do not ask for your email or real name and we use no advertising or tracking cookies. One sign-in cookie keeps you logged in (90 days). Your reading preferences (text size, dark mode, recent pages, bookmarks) are stored only in your own browser.', 'Cloudflare hosts the site and processes the web requests, which can include technical data such as IP addresses.', 'Private notes are visible only to you; public notes are visible to everyone; "professionals only" and "group only" notes are visible to the people those labels allow.', 'To delete an account or notes, delete your notes in the site or ask the site owner.']]
+  privacy: ['Privacy (draft)', ['This page is a draft and not legal advice.', 'What we store: your chosen username, your self-declared level, a salted hash of your passcode (we cannot read your passcode), your notes, questions, answers, votes, groups you join, your chavrusa posts and messages, and, if you fill it in, your chavrusa details: man or woman, languages, what you want to learn and your free times. People who fit see these details with your name and level.', 'Chavrusa calls go directly between the two browsers. The site does not carry or record them, but the other side\'s browser learns your internet (IP) address, as in most direct calls.', 'We do not ask for your email or real name and we use no advertising or tracking cookies. One sign-in cookie keeps you logged in (90 days). Your reading preferences (text size, dark mode, recent pages, bookmarks) are stored only in your own browser.', 'Cloudflare hosts the site and processes the web requests, which can include technical data such as IP addresses.', 'Private notes are visible only to you; public notes are visible to everyone; "professionals only" and "group only" notes are visible to the people those labels allow.', 'To delete an account or notes, delete your notes in the site or ask the site owner.']]
 };
 function textPage(k) {
   const [title, paras] = lang === 'he' && window.HE ? HE.TEXTS[k] : TEXTS[k]; document.title = title + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
@@ -1082,28 +1083,6 @@ async function shelfPage(work, sec, who) {
   S = { work, sec, W, data, sel: null, notes: [], links: { links: [], incoming: [] } }; S.W = W;
 }
 
-// ---------- chavrusa
-async function chavrusaPage() {
-  app.innerHTML = `<h1 style="font-size:28px">חברותא · Chavrusa board</h1><div class="card"><b>Looking for a chavrusa?</b>
-   <div class="row"><label>What</label><input id="ct" placeholder="e.g. Gemara Berakhos 2a, iyun" maxlength="100"></div>
-   <div class="row"><label>Text</label><input id="cr" placeholder="optional: Berakhot 2a" maxlength="100"></div>
-   <div class="row"><label>When</label><input id="cw" placeholder="Now / Sun–Thu 20:00–21:30" maxlength="100"><input id="ctz" aria-label="Time zone" value="${Intl.DateTimeFormat().resolvedOptions().timeZone}" style="max-width:190px"></div>
-   <div class="row"><label>Language</label><select id="cl"><option>Hebrew</option><option>English</option><option>Yiddish</option></select><label>Wants</label><select id="cv"><option value="">any level</option>${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
-   <div class="row"><label>Details</label><input id="cd" placeholder="pace, style (iyun / bekius), notes" maxlength="500"></div><div class="row"><button id="cp">Post request</button><span class="mut" style="font-size:12px">A video room link (Jitsi) is created automatically.</span></div></div>
-   <div class="row"><input id="cf" placeholder="filter by topic/text"><button class="ghost" id="cfb">Filter</button></div><div id="cl2"></div><div id="inb"></div>`;
-  $('#cp').onclick = async () => { if (!await needLogin()) return; try { await api('/chavrusa', { body: { topic: $('#ct').value, ref_label: $('#cr').value, when_text: $('#cw').value, tz: $('#ctz').value, lang: $('#cl').value, level_wanted: $('#cv').value, details: $('#cd').value } }); toast('Posted'); chavrusaPage(); } catch (e) { toast(e.message); } };
-  const load = async () => {
-    const { posts } = await api('/chavrusa?topic=' + encodeURIComponent($('#cf').value));
-    $('#cl2').innerHTML = posts.length ? '' : '<p class="mut">No open requests yet.</p>';
-    posts.forEach(p => { const e = h(`<div class="card"><b>${esc(p.topic)}</b> ${p.ref_label ? `<span class="pill">${esc(p.ref_label)}</span>` : ''}<div class="mut">${esc(p.author)} · ${esc(LEVELS[p.level] || p.level)} · ${esc(p.lang || '')} · ${esc(p.when_text)} (${esc(p.tz || '')}) ${p.level_wanted ? '· wants ' + esc(LEVELS[p.level_wanted] || '') : ''}</div>${p.details ? `<div>${esc(p.details)}</div>` : ''}
-      <div class="acts"><button class="sm" data-r>I'm in — message</button>${ME && ME.name === p.author ? '<button class="ghost sm" data-c>Close</button>' : ''}<a href="${esc(p.link)}" target="_blank" rel="noopener">Video room ↗</a><span class="mut">${p.responses} response(s)</span></div></div>`);
-      $('[data-r]', e).onclick = async () => { if (!await needLogin()) return; const m = prompt('Message to ' + p.author + ' (when are you free?)'); if (m) try { await api(`/chavrusa/${p.id}/respond`, { body: { message: m } }); toast('Sent'); load(); } catch (er) { toast(er.message); } };
-      const cb = $('[data-c]', e); if (cb) cb.onclick = async () => { await api(`/chavrusa/${p.id}/close`, { body: {} }); load(); };
-      $('#cl2').append(e); });
-  };
-  $('#cfb').onclick = load; load();
-  if (ME) { const { mine, sent } = await api('/inbox'); $('#inb').innerHTML = `<h3>Responses to my requests</h3>${mine.map(r => `<div class="card"><b>${esc(r.name)}</b> (${esc(LEVELS[r.level] || r.level)}) re “${esc(r.topic)}”: ${esc(r.message)} <a href="${esc(r.link)}" target="_blank" rel="noopener">Video room ↗</a></div>`).join('') || '<p class="mut">None yet.</p>'}<h3>Requests I answered</h3>${sent.map(r => `<div class="card">“${esc(r.topic)}”: ${esc(r.message)} <a href="${esc(r.link)}" target="_blank" rel="noopener">Video room ↗</a></div>`).join('') || '<p class="mut">None.</p>'}`; }
-}
 // ---------- my page
 async function mePage() {
   if (!await needLogin()) return home();
