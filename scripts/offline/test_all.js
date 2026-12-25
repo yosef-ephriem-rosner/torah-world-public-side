@@ -4,12 +4,12 @@ const Q = ['ואהבת לרעך כמוך', 'לא בשמים היא', 'דעלך �
 (async () => {
   const b = await chromium.launch({ args: ['--enable-precise-memory-info', ...(LOW ? ['--js-flags=--max-old-space-size=' + LOW] : [])] }), cx = await b.newContext({ offline: true }), p = await cx.newPage(), cdp = await cx.newCDPSession(p), er = []; p.on('pageerror', e => er.push(e.message));
   const go = async (q, all) => { await p.fill('#fq', q); return p.evaluate(all => new Promise(res => { const st = document.querySelector('#fs'), t = performance.now(); st.textContent = ''; let first = 0; const iv = setInterval(() => { if (!first && document.querySelector('#fr a')) first = performance.now() - t; if (/שניות|כמעט/.test(st.textContent)) { clearInterval(iv); res({ s: (performance.now() - t) / 1000, first: first / 1000, txt: st.textContent, read: st.dataset.read || '', n: +(/^(\d+)/.exec(st.textContent) || [0, 0])[1], hrefs: [...document.querySelectorAll('#fr a')].map(a => a.getAttribute('href')) }); } }, 15); if (all) document.querySelector('#fr').dataset.all = 1; document.querySelector('#fr').dataset.for = document.querySelector('#fq').value; document.querySelector('#ff').requestSubmit(); }), all); };
-  let max = 0, sum = 0, slowest = '';
-  for (const q of process.argv[3] ? Q.filter((_, i) => i % 3 === +process.argv[4]) : Q) {
+  let max = 0, sum = 0, cnt = 0, slowest = '';
+  for (const q of process.env.PART ? Q.filter((_, i) => i % 2 === +process.env.PART) : process.argv[3] ? Q.filter((_, i) => i % 3 === +process.argv[4]) : Q) {
     await p.goto('about:blank'); await p.goto('file://' + path.resolve(process.argv[2]) + '/index.html#/find'); await p.waitForSelector('#fc'); await p.selectOption('#fc', '*'); if (COM) await p.check('#fm');
-    const r = await go(q), m = await p.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)), r2 = await go(q); if (r.s > max) { max = r.s; slowest = q; } sum += r.s; let cmp = '';
+    const r = await go(q), m = await p.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6)), r2 = COM || LOW ? { s: 0 } : await go(q); if (r.s > max) { max = r.s; slowest = q; } sum += r.s; cnt++; let cmp = '';
     if (process.argv[3]) { const f = await go(q, true); await p.evaluate(() => { TWI.all = 0; }); const s = await go(q), A = new Set(f.hrefs), miss = s.hrefs.filter(x => !A.has(x)); cmp = ` | reading everything: ${s.n} in ${s.s.toFixed(1)} s, quick (to the end): ${f.n}${s.n <= 300 ? ', not in quick: ' + miss.length + ' ' + miss.slice(0, 2) : ''}`; }
     console.log(`${q} | ${r.n} places | first result ${r.first.toFixed(1)} s | done ${r.s.toFixed(1)} s | again ${r2.s.toFixed(1)} s | ${r.read} | ${m} MB${cmp}${/כמעט/.test(r.txt) ? ' | (asks for another word)' : ''}`);
   }
-  await cdp.send('HeapProfiler.collectGarbage'); console.log(`slowest ${max.toFixed(1)} s (${slowest}), average ${(sum / Q.length).toFixed(1)} s, memory really held ${await p.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6))} MB, errors: ${er.slice(0, 3).join(' | ') || 'none'}`); await b.close();
+  await cdp.send('HeapProfiler.collectGarbage'); console.log(`slowest ${max.toFixed(1)} s (${slowest}), average ${(sum / cnt).toFixed(1)} s, memory really held ${await p.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1e6))} MB, errors: ${er.slice(0, 3).join(' | ') || 'none'}`); await b.close();
 })();

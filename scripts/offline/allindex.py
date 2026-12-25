@@ -7,7 +7,7 @@ Files: search/<k>.js, base64 of deflate of [4 bytes length of the head][head as 
 import base64, collections, concurrent.futures as cf, glob, json, os, re, struct, sys, time, zlib
 import numpy as np
 MK = '[\u0591-\u05bd\u05bf-\u05c7]'
-PRE = set('ובהלכמש'); JOIN = re.compile('(?<=[א-ת])["״”׳\'’]+(?=[א-ת])'); DROP = re.compile(MK + r'|<(?!br)[^>]*>'); WORD = re.compile('[א-ת]{2,}')
+PRE = set('ובהלכמשד'); JOIN = re.compile('(?<=[א-ת])["״”׳\'’]+(?=[א-ת])'); DROP = re.compile(MK + r'|<(?!br)[^>]*>'); WORD = re.compile('[א-ת]{2,}')
 COMMON, SHARD = 250, 900_000            # how many words count as common; bytes in one file
 
 def stem(w):

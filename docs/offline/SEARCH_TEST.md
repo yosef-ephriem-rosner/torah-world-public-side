@@ -85,9 +85,34 @@ ok   no errors
 * Enter pressed at once opened the wrong sefer.
 
 ## 5. Not simple; proposals
-1. **Search over everything in full**: missing. Reading all the text would take about 1 to 1.5 minutes on this machine (estimate from the shelves above), longer on an old one. Measured: a word list per SEFER is 12 MB packed (482,000 word forms), but common words still leave 100 to 570 MB to read, so it does not help enough. Proposal: a word list per CHAPTER, split by first letter so that only the needed pieces are opened. Estimate, not measured: 100 to 200 MB more in the zip, 1 to 5 seconds a question, about half a day of building and testing.
-2. The same list would speed up the shelves (now 10 to 25 seconds).
+1. Search over everything: DONE, see part 6.
+2. The search on one shelf still reads all its texts (10 to 25 seconds in full). The word list can serve it too: small work, after Shabbat.
 3. Results are in the order of the shelf, not by importance; only exact words come before scattered words.
 4. Words that run over the end of a line (pasuk, segment) are not found together.
 5. No search by meaning, by root, or from English words to Hebrew text; the site has the last one.
 6. Not tested: Windows, Edge, an old computer, a memory stick (reading will be slower), search in the mefarshim of a whole shelf in full.
+
+## 6. Search over everything (25 December, afternoon)
+How: `scripts/offline/allindex.py` writes, for every word, the chapters in which it stands; one list for the texts, one for the mefarshim inside them. The reader opens only the pieces of the list and the chapters it needs, and checks every place in the text itself. `build.py` makes the lists by itself. Prefixes (also the Aramaic dalet), full or short spelling and gershayim do not matter.
+
+| Measured in Chromium on this machine (4 cores, fast disk) | basic | full |
+|---|---|---|
+| Added to the zip | 22.6 MB | 94.2 MB (estimated from the packed lists; the full zip was not made again) |
+| Added to the folder | 30 MB | 126 MB |
+| First results on the screen | 0.3 to 0.7 s | 0.3 to 0.9 s |
+| Until it stops, 22 questions | up to 4.4 s | average 1.9 s, slowest 4.6 s |
+| With the mefarshim too (measured before the last change of the list) | not measured | average 1.8 s, slowest 4.4 s |
+| Memory used while searching / really held afterwards | up to 270 MB / 6 MB | up to 800 MB / 12 MB |
+| Time to make the lists | 70 s | 270 s |
+
+It stops at about 100 places or after about 4 seconds, and says "the first places" with a button "search further". Order: main seforim first (Tanakh, Mishnah, Gemara, Rambam, Shulchan Arukh), inside them exact phrases before scattered words.
+
+**Does it miss anything?** Compared in basic with reading every text, 21 questions: in 13 of them every place was found. In the others:
+* Very common words (שם, הלכה alone): it asks for one more word. Where ALL the words are very common (לא בשמים היא, אם אין אני לי מי לי, על כן, שמע ישראל, אין עוד מלבדו) it finds them as a phrase, but not scattered in one line.
+* Part of a word is not found (אצל does not find אצלך): 2 places of 153 in one question. The search inside one sefer does find these.
+* One question (פתח ואמר) was not compared.
+Not tested: a memory stick or an old computer, where reading is slower. The stop after about 4 seconds holds there too, with fewer results at once.
+
+## 7. After Shabbat
+* Rebuild with the newly filled and new seforim, and with the two newly decided forms of holy names (docs/GOALS.md): `names.py` does not know them yet, and `build.py` checks only what `names.py` knows.
+* Use the word list for the shelves as well; test on Windows.

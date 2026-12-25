@@ -27,6 +27,7 @@ python3 scripts/offline/compare_live.py <library> --seforim 10 --each 3     # wo
 `build.py` opens every finished file again and stops if a full holy Name is left in Hebrew (or in Latin letters in the translations).
 
 ## How it works
+* `search/`: word lists for the search over everything (`scripts/offline/allindex.py`, called by build.py; see SEARCH_TEST.md, part 6).
 * `data/<shelf>/<sefer>.m.js` chapters, sources; `.t<n>.js` text; `.c<n>.js` mefarshim. Each is a script with packed text (deflate, base64), because a page opened from a file may load scripts but may not fetch files.
 * The reader (`scripts/offline/reader/`) uses `public/companions.js` unchanged, so separate seforim such as the Mishnah Berurah stand beside their base text as on the site. Its `fetch` is answered from the folder.
 * `docs/offline_only.json`: list of seforim whose mechaber allowed only this version. Empty now.

@@ -44,6 +44,7 @@ try:
         ok(js(D + 'return D.querySelectorAll(".last a").length') > 0, f'{size[0]}: last place is remembered')
         ok(js(D + 'return D.fonts.check("20px \'Frank Ruhl Libre\'", "א")') is True, f'{size[0]}: letters come from the folder')
         js('window.location.hash = "#/find/tanakh-genesis"'); until(D + 'return !!q("#fq")'); js(D + 'q("#fq").value = "ברא"; q("#ff .go").click()'); ok(until(D + 'return /שניות/.test(q("#fs").textContent)'), f'{size[0]}: search: ' + js(D + 'return q("#fs").textContent'))
+        js('window.location.hash = "#/find"'); until(D + 'return !!q("#fc")'); js(D + 'q("#fc").value = "*"; q("#fq").value = "ספק ברכות להקל"; q("#ff .go").click()'); ok(until(D + 'return /שניות/.test(q("#fs").textContent) && D.querySelectorAll("#fr a").length > 5', 40), f'{size[0]}: search over everything: ' + js(D + 'return q("#fs").textContent'))
 finally:
     p.terminate(); shutil.rmtree(prof, ignore_errors=True)
 print('FAILED' if bad else 'ALL OK'); sys.exit(bool(bad))

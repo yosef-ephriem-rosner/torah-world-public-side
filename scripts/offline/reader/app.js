@@ -236,7 +236,7 @@ async function xfile(k) {
   if (!XF.has(k)) { XF.set(k, (async () => { await script('search/' + k + '.js'); const u = await inflate(xwait[k]); delete xwait[k]; const n = new DataView(u.buffer, u.byteOffset).getUint32(0, true), [w, z] = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + n))), m = new Map(); let p = 4 + n; w.forEach((x, i) => { m.set(x, [p, z[i]]); p += z[i]; }); return { u, m }; })()); if (XF.size > 12) XF.delete(XF.keys().next().value); }
   return XF.get(k);
 }
-const PREF = new Set('ובהלכמש'), stem = w => { let i = 0; while (w.length - i > 3 && PREF.has(w[i])) i++; w = w.slice(i); return w[0] + w.slice(1).replace(/[וי]/g, ''); };
+const PREF = new Set('ובהלכמשד'), stem = w => { let i = 0; while (w.length - i > 3 && PREF.has(w[i])) i++; w = w.slice(i); return w[0] + w.slice(1).replace(/[וי]/g, ''); };
 async function places(XH, term) { // the numbers of the chapters, smallest first
   const f = XH.fam[term.includes(' ') ? '+' : term.slice(-2)]; if (!f) return new Uint32Array(0);
   let h = 0; for (let i = 0; i < term.length; i++) h = (h * 31 + term.charCodeAt(i)) >>> 0; const { u, m } = await xfile(XH.kd + (f[0] + (f[1] > 1 ? h % f[1] : 0))), e = m.get(term); if (!e) return new Uint32Array(0);
