@@ -19,3 +19,4 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 45, "a": "כמ״ל", "b": "כנ״ל", "final": "כנ״ל", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 46, "a": "והיא", "b": "זהיא", "final": "והיא", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 46, "a": "דק״ילן", "b": "דקי״לן", "final": "דק״ילן", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 47, "a": "ידועת", "b": "ידועה", "final": "ידועה", "choice": "B", "sure": false, "escalated": false}
