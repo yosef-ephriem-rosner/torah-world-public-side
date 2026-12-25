@@ -19,7 +19,7 @@ START = [k for k in L if re.match('סדרת השיעורים|סדר (זרעים|
 seen, todo, out = set(), [(L[k], k, '') for k in START], []
 def page(x):
     u, name, parent = x; t = g(u); items = []; have = set()
-    for m in re.finditer(r'https?://[^"\'<> ]+?\.mp3', t):
+    for m in re.finditer(r'https?://[^"\'<> ]+?\.(?:mp3|MP3)', t):
         if m.group(0) not in have:
             have.add(m.group(0)); ctx = clean(re.sub(r'^[^<]*>', '', t[max(0, m.start() - 900):m.start()]))[-160:]
             items.append({'url': html.unescape(m.group(0)), 'before': ctx, 'after': clean(re.sub(r'^[^>]*>', '', t[m.end():m.end() + 500]))[:120]})
