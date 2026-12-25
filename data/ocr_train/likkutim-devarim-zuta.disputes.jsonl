@@ -43,3 +43,6 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 25, "a": "יולדת", "b": "יולרת", "final": "יולדת", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 25, "a": "אהד", "b": "אחר", "final": "אחד", "choice": "other", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 26, "a": "את׳", "b": "את", "final": "את׳", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 27, "a": "בידו", "b": "בירו", "final": "בידו", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 27, "a": "„ילמדנו", "b": "״ילמדנו", "final": "„ילמדנו", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 27, "a": "הבדולח", "b": "הבדולה", "final": "הבדולח", "choice": "A", "sure": true, "escalated": false}
