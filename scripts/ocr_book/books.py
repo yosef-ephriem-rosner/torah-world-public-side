@@ -37,13 +37,13 @@ def shorten(p, top=900, want=450):
     return [p]
 
 def has(d, k): return os.path.exists(os.path.join(d, 'pages', f'n{k}.txt'))
-def preface(d, pages, label):
+def preface(d, pages, label, cont={}):
     """a plain preface: running text, notes (א) at the foot of the page"""
-    main, notes, warn = [], [], []; NUM = r'— ?[\dא-ת]+ ?—|\*?\d{1,2}'
+    main, notes, warn = [], [], []; NUM = r'— ?[\dא-ת]+ ?—|\*?\d{1,2}|[IVX]+'
     for k in pages:
-        L = [l for l in page(d, k) if not re.fullmatch(NUM, l)]; i = next((i for i, l in enumerate(L) if re.match(r'\([א-ת]{1,2}\) ', l) and i > 3), len(L)); main += L[:i]
+        L = [l for l in page(d, k) if not re.fullmatch(NUM, l)]; i = next((i for i, l in enumerate(L) if i > 3 and (l.startswith(cont.get(k, '¤')) or re.match(r'\([א-ת\d]{1,2}\) ', l))), len(L)); main += L[:i]
         for l in L[i:]:
-            m = re.match(r'\(([א-ת]{1,2})\) (.*)', l)
+            m = re.match(r'\(([א-ת\d]{1,2})\) (.*)', l)
             if m: notes.append([m[1], m[2]])
             else: notes[-1][1] += ' ' + l
     P = [main[0]] + paragraphs(main[1:], 45); S = {'id': '0.1', 'label': label, 'segs': P, 'notes': {}, 'pages': list(pages)}
@@ -91,7 +91,7 @@ def likkutim(d, lines):
     for l in rows: (T if '|' in l else rest).append(l)
     out.append({'id': '5.1', 'label': 'רשימת המאמרים בילקוט', 'segs': [l.replace(' | ', ' · ') for l in T] + ([' '.join(rest)] if rest else []), 'notes': {}, 'pages': [40, 41]})
     L = [l for l in page(d, 42) if not re.fullmatch(r'— ?\d+ ?—|\*?\d{1,2}', l)]; out.append({'id': '6.1', 'label': 'סוף דבר', 'segs': [L[0]] + paragraphs(L[1:], 40), 'notes': {}, 'pages': [42]})
-    if has(d, 2): S0, w = preface(d, [k for k in range(2, 8) if has(d, k)], 'פתח דבר'); out.insert(0, S0); warn += w
+    if has(d, 2): S0, w = preface(d, [k for k in range(2, 8) if has(d, k)], 'פתח דבר', {4: 'פ׳ נצבים אך חסר'}); out.insert(0, S0); warn += w
     return out, warn
 
 def split_page(L, cut):

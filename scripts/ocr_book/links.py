@@ -22,7 +22,7 @@ def pack_docs(book, kind):
     return {s: json.loads(F[fi][a:a + n]) for s, (fi, a, n) in ix['secs'].items()}
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--cache', required=True); ap.add_argument('--work', required=True); ap.add_argument('--publish', action='store_true'); a = ap.parse_args()
-    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); cat = {b['id']: b for b in json.loads(live.fetch('/api/catalog'))['books']}
+    os.makedirs(a.work, exist_ok=True); now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); cat = {b['id']: b for b in json.loads(live.fetch('/api/catalog'))['books']}
     T = {}
     for (w, s), d in live.sections([(b, s) for b in sorted(set(cites.B.values())) for s in cat[b]['secs']], a.cache).items():
         V = [''] * max(x['idx'] for x in d['segments'])
