@@ -3,7 +3,7 @@
 
   python3 scripts/dicta/import_dicta.py --out out [--max-year 1929] [--only name,name] [--all]
 Source list: github.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download (books.json; one zip of page texts per volume).
-Default choice = base seforim's mefarshim: Tanakh, Mishnah, Yerushalmi, Gemara, Rambam, Shulchan Aruch. --all takes the other categories too.
+Default choice = base seforim's mefarshim: Tanakh, Mishnah, Yerushalmi, Gemara, Rambam, Shulchan Aruch. --all takes the other categories too; --categories "Jewish Thought and Ethics|Derashot (Homilies)" takes only those named.
 Held back: volumes printed after --max-year (the edition may have a living rights holder) and titles the site already has (listed in report.json).
 One section = one printed page, numbered as in Dicta's file. Holy names are rewritten here and checked again after writing.
 Then: scripts/upload_pack.py <out>  (this publishes: catalog/dicta.json makes the books visible)."""
@@ -21,6 +21,7 @@ def get(u, tries=5):
             if i == tries - 1: raise
             time.sleep(2 ** i)
 g = lambda x, k: str(x.get(k) or '').strip()
+SKIP = json.load(open(os.path.join(ROOT, '..', 'docs', 'gaps', 'dicta_skip.json'), encoding='utf-8'))      # volumes whose work is on the site as typed text
 he = lambda s: re.sub(r'[^א-ת]', '', s)
 def place(x):
     """-> (id prefix, catalog category, group) or None when it is not one of the owner's priority families"""
@@ -32,7 +33,10 @@ def place(x):
     if c == 'Talmud and Commentaries': return 'bavli', 'Talmud', 'Rishonim' if s == 'Rishonim' else 'Commentaries'
     if c == 'Tanakh and Commentaries': return 'tanakh', 'Tanakh', 'Mefarshim'
 OTHER = {'Responsa': ('responsa', 'Responsa', 'Acharonim'), 'Halakha and Minhaggim': ('halakhah', 'Halakhah', 'Halakhah Acharonim'), 'Chassidut': ('chasidut', 'Chasidut', 'Other Chasidut Works'),
-         'Kabbala': ('kabbalah', 'Kabbalah', 'Other'), 'Jewish Thought and Ethics': ('musar', 'Musar', 'Other')}
+         'Kabbala': ('kabbalah', 'Kabbalah', 'Other'), 'Jewish Thought and Ethics': ('musar', 'Musar', 'Other'), 'Derashot (Homilies)': ('jewishthought', 'Jewish Thought', 'Derashot'), 'General Topics': ('reference', 'Reference', 'Other'), 'Rabbinic Literature': ('mishnah', 'Mishnah', 'Mefarshim'), 'Miscellaneous': ('reference', 'Reference', 'Other')}
+def other(x):
+    if g(x, 'categoryEnglish') == 'Jewish Thought and Ethics' and 'מוסר' not in g(x, 'subcategory'): return 'jewishthought', 'Jewish Thought', 'Rishonim' if 'ראשונ' in g(x, 'subcategory') else 'Acharonim'
+    return OTHER.get(g(x, 'categoryEnglish'))
 def year(x):
     m = re.search(r'1[4-9]\d\d|20\d\d', g(x, 'printYear')); return int(m.group()) if m else None
 def slug(x):
@@ -44,7 +48,7 @@ def one(job):
     title, h = g(x, 'displayNameEnglish') or sl, g(x, 'displayName'); lic = 'CC-BY-SA'; src = 'https://library.dicta.org.il'
     ver = f"Dicta library, machine-read from the print of {g(x, 'printLocationEnglish') or '?'} {g(x, 'printYear')}; may contain errors"
     for n in sorted((n for n in z.namelist() if n.endswith('.txt')), key=lambda n: int(re.findall(r'(\d+)\D*$', n[:-4] or '0')[-1]) if re.findall(r'(\d+)\D*$', n[:-4]) else 0):
-        t = z.read(n).decode('utf-8', 'replace').replace('\ufeff', ''); t = re.sub(r'<[^>]*>', '', t).replace('<', '‹').replace('>', '›')
+        t = z.read(n).decode('utf-8', 'replace').replace('\ufeff', ''); t = re.sub(r'<[^>]*>|\*\*|\$\$[^$\n]{0,40}\$\$', '', t).replace('<', '‹').replace('>', '›')
         seg = [re.sub(r'\s+', ' ', l).strip() for l in t.split('\n')]; seg = [names.rewrite(l)[0] for l in seg if len(re.sub(r'[^א-ת]', '', l)) > 1]
         if sum(map(len, seg)) < 25: continue
         m = re.findall(r'(\d+)\D*$', n[:-4]); sid = str(int(m[-1])) if m else str(len(secs) + 1)
@@ -61,16 +65,20 @@ def one(job):
     return entry, words
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--max-year', type=int, default=1929); ap.add_argument('--only', default=''); ap.add_argument('--all', action='store_true'); ap.add_argument('--threads', type=int, default=4); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--max-year', type=int, default=1929); ap.add_argument('--only', default=''); ap.add_argument('--all', action='store_true'); ap.add_argument('--categories', default=''); ap.add_argument('--threads', type=int, default=4); a = ap.parse_args()
     B = json.loads(get(LIST)); C = json.loads(get(CATALOG))['books']; have = {he(b.get('he') or ''): b['id'] for b in C}; have.pop('', None); ids = {b['id'] for b in C}
     jobs, held, dup, used = [], [], [], set()
     for x in B:
-        p = place(x) or (OTHER.get(g(x, 'categoryEnglish')) if a.all else None)
+        p = (None if a.categories else place(x)) or (other(x) if a.all or g(x, 'categoryEnglish') in a.categories.split('|') else None)
         if not p or (a.only and x['fileName'] not in a.only.split(',')): continue
+        if x['fileName'] in SKIP: dup.append([g(x, 'displayName'), SKIP[x['fileName']]]); continue
         y = year(x)
         if y is None or y > a.max_year: held.append([g(x, 'displayName'), g(x, 'author'), g(x, 'printYear')]); continue
         if he(g(x, 'displayName')) in have: dup.append([g(x, 'displayName'), have[he(g(x, 'displayName'))]]); continue
         s = slug(x); k = 2
+        part = lambda q: he(q.replace('חלק', ''))
+        if a.categories and any(part(q) == part(g(x, 'displayName')) for q in (b.get('he') or '' for b in C)): dup.append([g(x, 'displayName'), 'same work, other name form']); continue
+        if a.categories and any(i.endswith('-' + s) for i in ids): dup.append([g(x, 'displayName'), s]); continue
         while (p[0], s) in used or f'{p[0]}-{s}' in ids: s = f'{slug(x)}-{k}'; k += 1
         used.add((p[0], s)); jobs.append((x, p, s, a.out))
     print(len(jobs), 'volumes to import,', len(held), 'held (print year),', len(dup), 'already on the site', flush=True); ok, bad = [], []
