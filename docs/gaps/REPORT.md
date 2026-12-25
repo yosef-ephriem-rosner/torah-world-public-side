@@ -343,3 +343,22 @@ Not taken: the English (made with AI; the owner left such versions out), Pinot H
 ## Correction to the tests of rounds 1 to 4: "holy names left 0"
 
 That count comes from `scripts/divine_name/names.py`. By design it changes the short name and the name with shin only where the text has vowels, because without vowels the letters can be ordinary words. So "0 left" means "0 of the kind the tool looks for". Counted on 25 December 2026 in the files of rounds 3 and 4: the letters of the name with shin stand 6,360 times without being changed; in 627 of these places they come right after "Kel" or "the name", so there they are surely the Name. The short name without vowels was not counted. In round 5 the 37 places were read one by one, and `scripts/sofer/import_sofer.py` changes those that are the Name.
+
+# Round 6 (2026-12-25): Kaufmann Mishnah and Or HaYashar
+
+Prepared only, for publishing after Shabbat. Rebuild (about 1 minute):
+
+```
+python3 scripts/gaps/import_kaufmann.py --out r6/kaufmann
+python3 scripts/dicta/import_dicta.py --out r6/hayashar --max-year 1949 --only ohrhayashartahorot,ohrhayasharzeraim,ohrhayasharyerushalmi
+```
+
+| Set | Books | Sections | Check |
+|---|---|---|---|
+| Mishnah after the Kaufmann manuscript, Rabbi Dan Be'eri | 63 (all masechtot) | 525 perakim, 4,192 mishnayot | number of mishnayot equal to the live Mishnah in all 524 perakim that both have; Bikkurim 4 is only here |
+| Or HaYashar (R. Shmuel Yitzchak Hillman) on Tohorot, Zeraim and Yerushalmi | 3 | 484 pages, 198,027 words | machine-read, page by page, with the line "may contain errors" |
+
+* **Kaufmann, license**, read 25 December 2026: file page on Wikimedia Commons (Mishna_corrected_Kaufman_00_WHOLE.pdf): "אני מרשה לכל אחד להשתמש בפרי עמלי ולהפיצו ללא שום סייג, וגם ללא ציון שמי", and CC BY-SA 3.0; the archive.org item has the same license. The typed text is Sefaria's version of that file (there "PD" for 61 masechtot, "unknown" for 2). It is marked CC-BY-SA here.
+* **Hillman** died on 1 June 1953 (English Wikipedia, seen through a web search; its page could not be opened from here). The prints are of 1944-1948: free in Israel since 2024, but such prints may still be protected in the United States. That is why the Dicta importer held them until now; the main session asked for these three.
+* Neither is live already. Only Or HaYashar on Bekhorot is.
+

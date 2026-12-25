@@ -29,3 +29,6 @@
 ## 2026-12-25, fifth round (Friday 15:00-15:10)
 * The owner allowed sofer-texts and other sources that searcher A judges good. Ready: 13 new books, 8 better texts for live books. Details: docs/gaps/REPORT.md, round 5.
 * Next leads there: line data of the Vilna daf, corrected Shemot Rabbah, Yerushalmi Shekalim.
+
+## 2026-12-25, sixth round (Friday 15:28-15:35)
+* Ready: Mishnah after the Kaufmann manuscript (63 masechtot, typed, from Sefaria's copy of Rabbi Be'eri's file) and Or HaYashar on Tohorot, Zeraim, Yerushalmi (3, Dicta). Details: docs/gaps/REPORT.md, round 6.
