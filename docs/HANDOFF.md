@@ -81,3 +81,10 @@ Searcher B now lives in session_01HZLTognSQ5L6pP4CHhCwfE (has the repository, st
 * A push to main redeploys the live site; `[skip ci]` in the message avoids it.
 * Cloudflare allows about 1,200 requests in 5 minutes for everything together; a job that seems stuck is usually waiting for that.
 * OCR branches: claude/ocr-opus56 (runner, test result), claude/ocr-likkutim-devarim (3 pages), claude/ocr-baraita-mishkan (2 pages).
+
+## 25 December, 08:55: usage and OCR (replaces "two threads")
+- The user: searchers and importers matter much more than OCR. OCR is now ONE thread: `scripts/ocr_threads/thread2.sh jobs3.txt`. Before each page `gate.sh` asks for the official figures and waits while more than 45% of the 5-hour allowance (MAX5H) or 85% of the weekly one (MAXWK) is used.
+- Cheaper pages: reader A is now Sonnet medium, short cache, no settings loaded (`ocr/run.py` in the OCR branches). Test on 5 pages: reading cost about $0.17 in place of $0.29 a page.
+- `scripts/usage/usage.py probe` = official percentages plus this machine's spending at list price. Copy it to /home/user/tools_usage/ in a new container (its log stays out of this public repository).
+- First estimate, with the holiday offer (use counts half until 3 January 2027, 16:00 Pacific): a full 5-hour window is about $86 at list price, a week about 7 full windows. Improve it with more measurements.
+- The question about page photos went to another rav on 25 December; until he answers the photos stay behind the warning. Ask no one else about it without his word.
