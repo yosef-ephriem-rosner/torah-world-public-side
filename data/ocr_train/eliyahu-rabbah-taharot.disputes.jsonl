@@ -190,3 +190,4 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 50, "a": "בס ף", "b": "בסוף", "final": "בס ף", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 50, "a": "ותנייNא", "b": "ותנייכא", "final": "ותניינא", "choice": "other", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 50, "a": "בכ״מ", "b": "בכ״ח", "final": "בכ״ח", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 51, "a": "·", "b": ".", "final": ".", "choice": "B", "sure": true, "escalated": false}
