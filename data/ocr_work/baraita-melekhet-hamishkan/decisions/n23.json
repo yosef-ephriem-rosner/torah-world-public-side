@@ -1,0 +1,23 @@
+{
+ "page": 23,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0366,
+ "tokens": 11925,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 2,
+   "a": "תומו",
+   "b": "תמו",
+   "choice": "B",
+   "text": "תמו",
+   "sure": false,
+   "box": [
+    84,
+    304,
+    1351,
+    581
+   ]
+  }
+ ]
+}

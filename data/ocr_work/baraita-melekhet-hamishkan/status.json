@@ -90,6 +90,21 @@
    "words": 757,
    "dispute_rate": 0.0,
    "quality": 0.97
+  },
+  "23": {
+   "state": "final",
+   "cost_usd": 0.3275,
+   "tokens": 52510,
+   "readA_cost": 0.1415,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1494,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 1,
+   "words": 738,
+   "dispute_rate": 0.001,
+   "decide_cost": 0.0366,
+   "unsure": 1,
+   "quality": 0.967
   }
  },
  "archive_id": "baraitadimelekhe00frie",
