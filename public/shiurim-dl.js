@@ -5,7 +5,7 @@
 (function () {
   const H = () => document.documentElement.lang === 'he', T = (en, he) => H() ? he : en;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SEDER = [['מועד', 'Moed', 'berakhot shabbat eruvin pesachim rosh-hashanah yoma sukkah beitzah taanit megillah moed-katan chagigah'], ['נשים', 'Nashim', 'yevamot ketubot nedarim nazir sotah gittin kiddushin'], ['נזיקין', 'Nezikin', 'bava-kamma bava-metzia bava-batra sanhedrin makkot shevuot avodah-zarah horayot'], ['קדשים וטהרות', 'Kodashim and Taharos', 'zevachim menachot chullin bekhorot arakhin temurah keritot meilah tamid niddah']];
+  const SEDER = [['זרעים ומועד', 'Zeraim and Moed', 'berakhot shabbat eruvin pesachim rosh-hashanah yoma sukkah beitzah taanit megillah moed-katan chagigah'], ['נשים', 'Nashim', 'yevamot ketubot nedarim nazir sotah gittin kiddushin'], ['נזיקין', 'Nezikin', 'bava-kamma bava-metzia bava-batra sanhedrin makkot shevuot avodah-zarah horayot'], ['קדשים וטהרות', 'Kodashim and Taharos', 'zevachim menachot chullin bekhorot arakhin temurah keritot meilah tamid niddah']];
   const gem = n => { let o = ''; for (const [v, l] of [[100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ'], [10, 'י'], [9, 'ט'], [8, 'ח'], [7, 'ז'], [6, 'ו'], [5, 'ה'], [4, 'ד'], [3, 'ג'], [2, 'ב'], [1, 'א']]) { if (n === 15) return o + 'טו'; if (n === 16) return o + 'טז'; while (n >= v) { o += l; n -= v; } } return o; };
   const SERIES = [{
     id: 'grossman', speaker: ['Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל'], area: ['Gemara (English)', 'גמרא (באנגלית)'],
@@ -74,7 +74,7 @@
         <label>${T('Speaker', 'מגיד השיעור')} <select id="sdsp">${SERIES.map(s => `<option value="${s.id}" ${s === sr ? 'selected' : ''}>${esc(T(...s.speaker))} · ${esc(T(...s.area))}</option>`).join('')}</select></label>
         <div class="row" style="flex-wrap:wrap;margin:10px 0"><button class="ghost sm" data-all="1">${T('Select everything', 'בחירת הכול')}</button><button class="ghost sm" data-all="0">${T('Clear', 'ניקוי')}</button></div>
         ${groups.map(g => `<fieldset style="border:1px solid var(--line,#ccc);border-radius:10px;margin:0 0 10px;padding:8px 12px"><legend><label><input type="checkbox" data-g="${esc(g)}"> <b>${esc(g)}</b></label></legend><div style="display:flex;flex-wrap:wrap;gap:4px 16px">${books.filter(b => b.group === g).map(b => `<label><input type="checkbox" data-b="${esc(b.id)}" ${b.id === pre ? 'checked' : ''}> ${esc(b.name)}</label>`).join('')}</div></fieldset>`).join('')}
-        <div id="sdrange" class="row" style="flex-wrap:wrap" hidden></div>
+        <div id="sdrange" class="row" style="flex-wrap:wrap;display:none" hidden></div>
         <p id="sdsum" role="status" style="font-weight:600"></p>
         <div class="row"><button id="sdgo">${T('Download', 'הורדה')}</button><button id="sdstop" class="ghost" hidden>${T('Stop', 'עצירה')}</button></div>
         <progress id="sdbar" max="1" value="0" style="width:100%;margin-top:10px" hidden></progress><p id="sdmsg" role="status"></p></div>`;
@@ -82,7 +82,7 @@
       const chosen = () => { const on = new Set($$('[data-b]:checked').map(x => x.dataset.b)), out = []; for (const b of books) if (on.has(b.id)) { let it = b.items; if (on.size === 1) { const a = +$('#sdfrom').value, z = +$('#sdto').value; it = it.slice(Math.min(a, z), Math.max(a, z) + 1); } for (const x of it) out.push({ ...x, dir: b.dir }); } return out; };
       const sum = () => {
         const on = $$('[data-b]:checked'), one = on.length === 1 ? on[0].dataset.b : null;
-        if (one !== rangeOf) { rangeOf = one; $('#sdrange').hidden = !one; if (one) { const b = books.find(b => b.id === one), o = sel => b.items.map((x, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(x.label)}</option>`).join(''); $('#sdrange').innerHTML = `<label>${T('From', 'מ')} <select id="sdfrom">${o(0)}</select></label><label>${T('to', 'עד')} <select id="sdto">${o(b.items.length - 1)}</select></label>`; $('#sdfrom').onchange = $('#sdto').onchange = sum; } }
+        if (one !== rangeOf) { rangeOf = one; $('#sdrange').hidden = !one; $('#sdrange').style.display = one ? '' : 'none'; if (one) { const b = books.find(b => b.id === one), o = sel => b.items.map((x, i) => `<option value="${i}" ${i === sel ? 'selected' : ''}>${esc(x.label)}</option>`).join(''); $('#sdrange').innerHTML = `<label>${T('From', 'מ')} <select id="sdfrom">${o(0)}</select></label><label>${T('to', 'עד')} <select id="sdto">${o(b.items.length - 1)}</select></label>`; $('#sdfrom').onchange = $('#sdto').onchange = sum; } }
         for (const g of $$('[data-g]')) { const c = books.filter(b => b.group === g.dataset.g).map(b => $(`[data-b="${b.id}"]`).checked); g.checked = c.every(Boolean); g.indeterminate = !g.checked && c.some(Boolean); }
         const l = chosen(), kb = l.reduce((a, x) => a + x.kb, 0); $('#sdsum').textContent = l.length ? `${l.length.toLocaleString()} ${T('files', 'קבצים')} · ${size(kb)}` : T('Choose what to download.', 'בחרו מה להוריד.'); $('#sdgo').disabled = !l.length || !!JOB;
       };
