@@ -1090,6 +1090,21 @@
    "decide_cost": 0.0242,
    "unsure": 2,
    "quality": 0.963
+  },
+  "94": {
+   "state": "final",
+   "cost_usd": 0.1985,
+   "tokens": 53604,
+   "readA_cost": 0.0578,
+   "readA_model": "claude-sonnet-5-6/medium",
+   "readB_cost": 0.1152,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 2,
+   "words": 717,
+   "dispute_rate": 0.003,
+   "decide_cost": 0.0255,
+   "unsure": 1,
+   "quality": 0.967
   }
  },
  "archive_id": "baraitadimelekhe00frie",

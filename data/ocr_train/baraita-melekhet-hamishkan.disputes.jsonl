@@ -64,3 +64,5 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 92, "a": "וכ״ל", "b": "וצ״ל", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 93, "a": "מדידה", "b": "מדירה", "final": "מדירה", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 93, "a": "המקומות", "b": "המקומית", "final": "המקומית", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 94, "a": "אחריהם", "b": "אהריהם", "final": "אהריהם", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 94, "a": "היז", "b": "היו", "final": "היז", "choice": "A", "sure": true, "escalated": false}
