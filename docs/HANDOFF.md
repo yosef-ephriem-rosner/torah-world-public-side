@@ -1,4 +1,4 @@
-# Handoff: read this first (updated 2026-12-25, 01:45 Israel time)
+# Handoff: read this first (updated 2026-12-25, 02:15 Israel time)
 
 One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new session can continue from this page alone.
 
@@ -23,20 +23,22 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 | Versions | public/versions.js, docs/VERSIONS.md, tests/versions.mjs | altbase/ (Gemara text without Steinsaltz) |
 | 375 Dicta seforim | scripts/dicta/import_dicta.py | packs/*-dicta-*, manifest/, catalog/dicta.json |
 | Search: topic box, near-complete matches, Kabbalah switch | worker/search.js, topicInSearch in public/app.js, tests/search_questions.py, tests/search_compare.py | search/, topics/ |
+| Chavrusa: match now, weekly times, scheduling, invite link, call inside the site with the same page on both screens | worker/chavrusa.js, public/chavrusa.js, tests/chavrusa_* | D1 tables chav_* (made on first use) |
+| 216 Dicta mefarshim placed on the daf / siman / perek ("More mefarshim on this page") | scripts/tie/, public/companions.js, docs/tie/report.json | tie/ |
 | Source crawler, weekly | scripts/sources/, workflow source_crawler.yml | docs/sources/registry.json |
 
 ## Undo
 * The whole site: redeploy commit 27aebdf (before this session).
-* Dicta: delete R2 `catalog/dicta.json`. * Search index: copy `backups/search-manifest-before-dicta.json` over `search/manifest.json`. * Steinsaltz English: re-run pack_en.py without the Davidson version.
+* Mefarshim placed on the page: delete the R2 `tie/` keys. * Dicta: delete R2 `catalog/dicta.json`. * Search index: copy `backups/search-manifest-before-dicta.json` over `search/manifest.json`. * Steinsaltz English: re-run pack_en.py without the Davidson version.
 
 ## Running when this was written
-* GitHub: search index (run 51687599892), Shas photos (run 51686915603; it can be run again, finished pages are skipped).
-* Session "Torah World: seforim finder (Motzei Shabbat)" wakes Saturday 26 December 18:00 and prepares more seforim; it does not publish.
+* GitHub: Shas photos (run 51686915603; it can be run again, finished pages are skipped).
+* Session "Torah World: seforim finder" (session_01HZLToeQbh3RUZGR5FucBJN) works on the Tur gaps and the missing titles until Friday 15:00, and again from Saturday 26 December 18:00. It does not publish. Never start its scheduled task by hand: that opens a new session without the repository.
 
 ## To do, in order
-1. When the index finishes: check that search finds Dicta seforim and is not slower (tests/search_questions.py); if it fails, use the undo line.
-2. Tie the Dicta mefarshim to the daf / siman, so that they appear beside the Gemara, Rambam and Shulchan Aruch (now they follow scan page numbers).
-3. Fill the gaps: Tur Orach Chayim has only 227 simanim; Beit Yosef and Bach only Orach Chayim, Darkhei Moshe only Yoreh De'ah.
+1. Fill the gaps: Tur Orach Chayim has only 227 simanim; Beit Yosef and Bach only Orach Chayim, Darkhei Moshe only Yoreh De'ah (the finder session is on it).
+2. 159 Dicta seforim are not placed on a page, because their places could not be trusted (list in docs/tie/report.json). Most quote little of the base text; matching them also against Shach, Taz, Rosh and Rif text would help.
+3. Chavrusa: about one call in ten may not connect directly, because of strict networks (estimate, not measured); then the page offers an outside room (meet.ffmuc.net, no login). A relay (Cloudflare TURN, free up to a limit) would fix it, but needs a key made by the owner.
 4. 67 Dicta volumes printed in 1930 or later: rights not checked, held back. The other ~690 Dicta volumes (responsa, halakhah, chasidut) are not imported.
 5. More pages checked by eye; only a few of each kind were.
 6. Permission letters (docs/sources/BEST_NEW.md table B): drafts only, he sends them himself.

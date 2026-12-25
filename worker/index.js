@@ -222,6 +222,14 @@ R('GET', '/api/altbase', async ({ url, env }) => {
   if (!c.d || !c.d.secs[sec]) return err('no second text', 404);
   return json({ segments: c.d.secs[sec], version: c.d.version, license: c.d.license, source: c.d.source }, 200, { 'cache-control': 'public, max-age=3600' });
 });
+// machine-read mefarshim tied to a daf / siman / perek (scripts/tie): [[book id, page, first line, last line, line of the text or 0], ...]
+const TIE = new Map();
+R('GET', '/api/tie', async ({ url, env }) => {
+  const work = url.searchParams.get('work') || '', sec = url.searchParams.get('sec') || ''; if (!WORKS[work]) return err('bad book');
+  let c = TIE.get(work); if (!c || Date.now() - c.at > 600000) { const o = await r2get(env, 'tie/' + work + '.json'); c = { at: Date.now(), d: o ? await o.json() : null }; if (TIE.size > 6) TIE.clear(); TIE.set(work, c); }
+  const l = c.d && Object.hasOwn(c.d.secs, sec) ? c.d.secs[sec] : [];
+  return json({ list: l.map(x => [c.d.books[x[0]], ...x.slice(1)]) }, 200, { 'cache-control': 'public, max-age=600' });
+});
 R('GET', '/api/layouts', async ({ url, env }) => {
   const work = url.searchParams.get('work'); if (!WORKS[work]) return err('bad book');
   const o = await env.R2.get('layouts/' + work + '.json'); if (!o) return json({}, 200, { 'cache-control': 'public, max-age=300' });

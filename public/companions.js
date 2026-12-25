@@ -56,5 +56,31 @@ const COMPANIONS = (() => {
       if (data.sources && x.j.sources) data.sources.commentary.push({ who: x.p.who, title: x.p.who, version: x.j.sources.text.version, license: x.j.sources.text.license, source: x.j.sources.text.source });
     }
   }
-  return { add, plan, place, NAMES };
+  // ---- seforim numbered by printed page (Dicta library), tied by computer to the daf / siman / perek: a list under the text, each opens in place
+  const L = (en, he) => (lang === 'he' ? he : en), page = (id, p) => fetch(`/api/section?work=${id}&sec=${encodeURIComponent(p)}`).then(r => { if (!r.ok) throw new Error('load'); return r.json(); });
+  function toLine(n) { const q = $(`.sg[data-idx="${n}"]`); if (!q) return; $$('.chpt').forEach(x => x.classList.toggle('chpt', false)); q.classList.add('chpt'); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  function piece(id, [, p, a, b, line], segs) {
+    const e = h('<div class="tiec he" dir="rtl"></div>');
+    if (line) { const g = h(`<button type="button" class="ghost sm">${L('Line', 'שורה')} ${line}</button>`); g.onclick = () => toLine(line); e.append(g); }
+    segs.slice(a, b + 1).forEach(s => { const q = document.createElement('p'); q.textContent = String(s.he).replace(/^[\s:]+/, ''); e.append(q); });
+    e.append(h(`<a href="#/read/${id}/${encodeURIComponent(p)}">${L('Open in the sefer, page', 'פתיחה בספר, עמוד')} ${esc(p)}</a>`)); return e;
+  }
+  async function tie(work, sec) {
+    let j = null; try { const r = await fetch(`/api/tie?work=${work}&sec=${encodeURIComponent(sec)}`); if (r.ok) j = await r.json(); } catch { }
+    if (!j || !j.list || !j.list.length || !S || S.work !== work || S.sec !== sec || !$('#rmain') || $('#tie')) return;
+    const ok = new Set(LIB().map(x => x[0])), by = new Map(); for (const x of j.list) if (ok.has(x[0])) by.set(x[0], [...(by.get(x[0]) || []), x]); if (!by.size) return;
+    const el = h(`<section id="tie" class="card"><h2>${L('More mefarshim on this page', 'עוד מפרשים על הדף')} <span class="mut">(${by.size})</span></h2><p class="mut">${L('Read from the print and placed here by a computer. Expect some wrong words, and at times a place that is a page off.', 'נקראו מהדפוס והוצמדו לכאן על ידי מחשב. ייתכנו מילים שגויות, ולפעמים מקום שזז בדף.')}</p><div class="tiel"></div></section>`);
+    const sure = l => l.filter(x => x[4]).length;
+    for (const [id, l] of [...by].sort((a, b) => sure(b[1]) - sure(a[1]))) {
+      const d = h(`<details><summary><b class="he">${esc(WORKS[id].he)}</b></summary><div class="tieb"></div></details>`), box = $('.tieb', d);
+      d.ontoggle = async () => {
+        if (!d.open || box.dataset.on) return; box.dataset.on = '1'; box.textContent = '…';
+        try { const pages = [...new Set(l.map(x => x[1]))], got = new Map(await Promise.all(pages.map(async p => [p, (await page(id, p)).segments]))); box.textContent = ''; l.forEach(x => box.append(piece(id, x, got.get(x[1])))); }
+        catch { box.textContent = L('Could not load. Close and open to try again.', 'לא נטען. סגרו ופתחו לניסיון נוסף.'); box.dataset.on = ''; }
+      };
+      $('.tiel', el).append(d);
+    }
+    $('#rmain').append(el);
+  }
+  return { add, plan, place, tie, NAMES };
 })();

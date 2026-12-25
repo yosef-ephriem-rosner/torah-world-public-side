@@ -576,7 +576,7 @@ async function verify(ctx, spec, items) {
   for (const i of infos) {
     const doc = await docs.get(i.loc.book + '\0' + i.loc.sec); if (!doc) continue;
     const pop = ctx.prior ? ctx.prior[i.gid] >> 4 : 0, X = { avgdl: m.avgdl || 20, N: i.L === 'comm' ? (m.ncomm || m.segments * 3) : m.segments, pop, canon: CANON[i.loc.book.split('-')[0]] };
-    const mk = (mt, extra) => { const h = { val: i.val, work: i.loc.book, sec: i.loc.sec, idx: i.loc.idx, kind: i.L === 'comm' ? 'comm' : 'base', ...extra, he: snippet(mt), score: Math.round(mt.score * 100) / 100, _fz: mt.fuzzy }; if (mt.fuzzy) { h.fuzzy = true; h.matched = mt.matched.map(disp); } return h; };
+    const mk = (mt, extra) => { const h = { val: i.val, work: i.loc.book, sec: i.loc.sec, idx: i.loc.idx, kind: i.L === 'comm' ? 'comm' : 'base', ...extra, he: snippet(mt), score: Math.round(mt.score * (i.loc.book.includes('-dicta-') ? 78 : 100)) / 100, _fz: mt.fuzzy }; if (mt.fuzzy) { h.fuzzy = true; h.matched = mt.matched.map(disp); } return h; };
     if (i.L === 'base') { const txt = doc.text.segments[i.loc.idx - 1]; const mt = txt && analyze(txt, spec, 'base', X); if (mt) res.push(mk(mt, {})); }
     else {
       const w = m.whoById[i.cid]; if (!w) continue; let bestMt = null;

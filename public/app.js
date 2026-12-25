@@ -592,7 +592,7 @@ async function readPage(work, sec, sel) {
   applyView();
   await renderText();
   if (my !== navId) return;
-  TWX.load(work, sec);
+  TWX.load(work, sec); COMPANIONS.tie(work, sec);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources) {
     const s = data.sources, lic = x => `${esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">source</a>` : ''}`;
@@ -970,6 +970,12 @@ async function topicInSearch(q) {
     $('#so-r').insertAdjacentHTML('beforebegin', `<div class="card tpin"><span class="mut">${/words/.test(T[0].how) ? (he ? 'נושא' : 'Topic') : (he ? 'אולי הנושא' : 'Perhaps the topic')}</span> <a class="tpin1" href="#/topics/${esc(T[0].id)}">${esc(nm(T[0]))}</a>${T[0].d && !he ? `<div class="mut">${esc(T[0].d)}</div>` : ''}${refs.length ? `<div class="chips">${refs.slice(0, 8).map(x => `<a class="chip he" href="#/read/${esc(x.w)}/${esc(x.s)}${x.i ? '/' + (+x.i) : ''}">${esc(secLabel(x.w, x.s))}</a>`).join('')}</div>` : ''}${T.length > 1 ? `<div class="mut" style="margin-top:6px">${he ? 'אולי גם' : 'Also'}: ${T.slice(1).map(t => `<a href="#/topics/${esc(t.id)}">${esc(nm(t))}</a>`).join(' · ')}</div>` : ''}</div>`);
   } catch { /* results stand without it */ }
 }
+// seforim whose own name is what was typed ("turei even", "aruch laner sukkah"): shown above the text results
+function seferInSearch(q) {
+  const nrm = x => String(x || '').toLowerCase().replace(/[\u0591-\u05c7'"׳״”’]/g, '').replace(/\bon\b|(^| )על(?= )/g, ' ').replace(/[^a-z\u05d0-\u05ea0-9]+/g, ' ').trim(), Q = nrm(q).split(' ').filter(Boolean); if (!Q.length) return;
+  const set = new Set(Q.flatMap(w => [w, w.replace(/^ה(?=...)/, '')])), hit = LIB().map(([id, W]) => { let n = 0; for (const t of [W.he, W.en]) { const T = nrm(t).replace(/^(גמרא|משנה|מסכת|תלמוד ירושלמי|jerusalem talmud|mishnah) (?=.)/, '').split(' ').filter(w => w.length > 1); if (!T.length) continue; const m = T.filter(w => set.has(w) || set.has(w.replace(/^ה(?=...)/, ''))).length; if (m === T.length && (m > 1 || Q.length === 1)) n = Math.max(n, 10 + m); else if ((m === Q.length && m > 1) || (T.length > 2 && set.has(T[0]) && set.has(T[1]))) n = Math.max(n, m); } return [n, id, W]; }).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 8); if (!hit.length) return;
+  const h2 = $$('h2', app)[0]; if (h2) h2.insertAdjacentHTML('beforebegin', `<div class="card" id="so-sefer"><b>${lang === 'he' ? 'ספרים בשם הזה' : 'Seforim with this name'}</b><div>${hit.map(([, id, W]) => `<a class="chip he" href="#/read/${id}/${encodeURIComponent(W.secs[0])}">${esc(W.he)}</a>`).join(' ')}</div></div>`);
+}
 async function searchPage(q) {
   const o = window._so || (window._so = { layer: 'all', pref: false, phrase: false, cat: '', book: '', who: '', sort: 'relevance' });
   const bookOpts = LIB().map(([id]) => `<option value="${esc(id)}">${esc(WORKS[id].he || id)}</option>`).join('');
@@ -1000,7 +1006,7 @@ async function searchPage(q) {
     const mb = $('#so-m'); let nxt = r.next;
     if (mb) mb.onclick = async () => { mb.disabled = true; try { const r2 = await run(nxt); $('#so-r').insertAdjacentHTML('beforeend', r2.text.map(card).join('')); nxt = r2.next; if (!r2.more) mb.remove(); else mb.disabled = false; } catch (e) { toast(e.message); mb.disabled = false; } };
     if ($('#so-kab')) $('#so-kab').onclick = () => { pref.set('kab', !pref.get('kab', false)); searchPage(q); };
-    topicInSearch(q);
+    seferInSearch(q); topicInSearch(q);
     if (window.shiurimInSearch) shiurimInSearch(q, app);
   } catch (e) { app.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
 }
