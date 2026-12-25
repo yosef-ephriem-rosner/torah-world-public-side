@@ -86,4 +86,4 @@ def main():
                'note': 'Text from Hebrew Wikisource (https://he.wikisource.org), CC BY-SA 4.0, by Wikisource contributors (see each page history). Adapted copies must keep this license.'}, open(os.path.join(a.out, 'manifest', bid + '.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump({'schema': 1, 'books': [entry]}, open(os.path.join(a.out, 'catalog', 'ws-' + w['id'] + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('done', bid, len(secs))
-main()
+if __name__ == "__main__": main()
