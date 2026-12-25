@@ -184,16 +184,18 @@ def cmd_merge(a):
     stats = {}; dfs = {}
     import numpy as np
     for fam in ('b', 'c'):
-        ex = collections.defaultdict(lambda: array.array('Q')); xp = collections.defaultdict(lambda: array.array('Q'))
-        for p in parts:
-            d = load(p['_file']); o = p['_off']; src = d['base'] if fam == 'b' else d['comm']; del d
-            wmap = [whos[w['who']]['id'] for w in p['who']]
-            for t, dl in src.items():
-                vals = undelta(dl)
-                if fam == 'b': vals = array.array('Q', ((o + v) for v in vals))
-                else: vals = array.array('Q', ((((o + (v >> 10)) << bits) | wmap[v & 1023]) for v in vals))
-                ex[t].extend(vals)
-                for k in keys_of(t)[1:]: xp[k].extend(vals)
+        def postings(expand):                                 # one index at a time (memory: the runner has 16 GB); expand = also the words without their prefix letters
+            idx = collections.defaultdict(lambda: array.array('Q'))
+            for p in parts:
+                d = load(p['_file']); o = p['_off']; src = d['base'] if fam == 'b' else d['comm']; del d
+                wmap = [whos[w['who']]['id'] for w in p['who']]
+                for t, dl in src.items():
+                    vals = undelta(dl)
+                    if fam == 'b': vals = array.array('Q', ((o + v) for v in vals))
+                    else: vals = array.array('Q', ((((o + (v >> 10)) << bits) | wmap[v & 1023]) for v in vals))
+                    for k in (keys_of(t) if expand else (t,)): idx[k].extend(vals)
+            return idx
+        ex = postings(False)
         dfs[fam] = {t: len(v) for t, v in ex.items()}
         if fam == 'b':                                        # prior.bin: per base segment 1 byte = log2(distinct terms) (4 bits) | #commentators (4 bits) -> BM25 length norm + popularity without reading text
             cnt = np.zeros(off, dtype=np.uint16)
@@ -203,11 +205,8 @@ def cmd_merge(a):
             top = sorted(ex, key=lambda t: -len(ex[t]))[:40]
             pairs = np.unique(np.concatenate([np.frombuffer(ex[t], dtype=np.uint64) for t in top]).astype(np.int64))
             pop = np.bincount(pairs >> bits, minlength=off).astype(np.int64)[:off]; n_pairs = int(len(pairs))
-        # expanded index also contains the exact words themselves
-        for t, v in ex.items(): xp[t].extend(v)
-        for name, idx in ((fam, ex), (fam + 'x', xp)):
-            stats[name] = write_family(outdir, name, idx)
-        del ex, xp
+        stats[fam] = write_family(outdir, fam, ex); del ex
+        xp = postings(True); stats[fam + 'x'] = write_family(outdir, fam + 'x', xp); del xp
     prior = (lenq | (np.minimum(15, pop) << 4).astype(np.uint8)).astype(np.uint8)
     open(os.path.join(outdir, 'prior.bin'), 'wb').write(prior.tobytes())
     stats['dict'] = write_dict(outdir, dfs)
@@ -225,14 +224,14 @@ def write_family(outdir, fam, idx, limit=300_000):
     for t, v in idx.items(): est[''.join(chr(96 + CODE[c]) for c in t[:2])] += len(v) * 2 + len(t) + 8
     split = {k for k, b in est.items() if b > limit}
     groups = collections.defaultdict(list)
-    for t, v in idx.items(): groups[key_of(t, split)].append((t, sorted(set(v))))
+    for t, v in idx.items(): groups[key_of(t, split)].append(t)                 # names only: the postings stay compact arrays until their shard is written
     os.makedirs(os.path.join(outdir, fam), exist_ok=True)
     loc = {}; pack = 0; cur = bytearray(); total = 0; mx = 0; nterms = 0; tmp = os.path.join(outdir, fam, '_tmp.bin')
     def flush():
         nonlocal pack, cur
         if cur: open(os.path.join(outdir, fam, f'p{pack}.bin'), 'wb').write(cur); pack += 1; cur = bytearray()
     for k in sorted(groups):
-        n = write_shard(tmp, groups[k]); data = open(tmp, 'rb').read()
+        n = write_shard(tmp, [(t, sorted(set(idx[t]))) for t in groups[k]]); data = open(tmp, 'rb').read()
         if cur and len(cur) + n > PACK: flush()
         loc[k] = [pack, len(cur), n]; cur += data; total += n; mx = max(mx, n); nterms += len(groups[k])
     flush(); os.remove(tmp)
