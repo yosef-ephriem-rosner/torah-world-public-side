@@ -19,6 +19,8 @@ HOLAM, PATACH = '\u05b9', '\u05b7'
 TSERE, SHIN_DOT, SEGOL_LIKE = '\u05b5', '\u05c1', '\u05b6'
 ALLOWED = {(chr(HE), chr(KUF)), (chr(ALEF), chr(KUF)), (chr(DALET), chr(KUF))}
 
+ASKS = re.compile(L(SHIN) + M + r'\(' + L(VAV) + M + r'\)$')
+
 def four(s): return FOUR.sub(lambda m: chr(DALET) + ''.join(TROPE.findall(m.group(0))) + "'", s)
 
 def rewrite(s):
@@ -37,12 +39,13 @@ def rewrite(s):
             if '\u05d0' <= ch <= '\u05ea': letters.append([ch, '', t.start() + k])
             elif letters: letters[-1][1] += ch
         sk = ''.join(x[0] for x in letters)
+        if ASKS.search(plain[max(0, t.start() - 12):t.start()]): continue   # "asks" with its vav in brackets
         for p in range(0, min(4, len(sk) + 1)):
             if p and sk[p - 1] not in PRE: break
             core = sk[p:]
             if core[:4] == L(ALEF, LAMED, HE, YOD) and len(core) >= 4: out[pos[letters[p + 2][2]]] = chr(KUF); cnt['god'] += 1; break
             if core[:4] == L(ALEF, LAMED, VAV, HE): out[pos[letters[p + 3][2]]] = chr(KUF); cnt['god'] += 1; break
-            if p > 1 and sk[p - 1] == chr(VAV) and HOLAM in letters[p - 1][1] + letters[p - 2][1]: continue   # a vav with holam belongs to the word ("asks"), it is no prefix
+            if p > 1 and sk[p - 1] == chr(VAV) and re.search('[' + HOLAM + '\u05bc]', letters[p - 1][1] + letters[p - 2][1].replace('\u05bc', '')): continue   # a vav with holam belongs to the word ("asks"), it is no prefix
             if core == L(ALEF, LAMED) and TSERE in letters[p][1] and not re.search('[\u05b0-\u05bb\u05c7]', letters[p + 1][1]) and L(HE) not in sk[:p]:
                 out[pos[letters[p][2]]] = chr(KUF); cnt['short'] += 1; break
             if core == L(SHIN, DALET, YOD) and SHIN_DOT in letters[p][1] and PATACH in letters[p][1] and re.search('[\u05b7\u05b8]', letters[p + 1][1]):   # other vowels: ordinary words ("throws")
