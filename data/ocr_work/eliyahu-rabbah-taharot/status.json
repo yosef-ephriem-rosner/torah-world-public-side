@@ -578,6 +578,21 @@
    "words": 676,
    "dispute_rate": 0.0,
    "quality": 0.97
+  },
+  "49": {
+   "state": "final",
+   "cost_usd": 0.2656,
+   "tokens": 49743,
+   "readA_cost": 0.1178,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1067,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 3,
+   "words": 623,
+   "dispute_rate": 0.005,
+   "decide_cost": 0.0411,
+   "unsure": 3,
+   "quality": 0.96
   }
  },
  "archive_id": "sefereliyahrabae00elij",
