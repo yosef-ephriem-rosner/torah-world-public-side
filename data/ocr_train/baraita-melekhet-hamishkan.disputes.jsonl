@@ -71,3 +71,10 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 97, "a": "כאשר", "b": "כאשד", "final": "כאשד", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 97, "a": "ה׳", "b": "ח׳", "final": "ה׳", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 97, "a": "פנויך.", "b": "פנוין.", "final": "פנוין.", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 98, "a": "במזרה.", "b": "במזרח.", "final": "במזרה.", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 98, "a": "ח׳", "b": "ה׳", "final": "ח׳", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 98, "a": "כיור", "b": "כיזר", "final": "כיזר", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 98, "a": "כ״ה", "b": "כ״ח", "final": "כ״ח", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 98, "a": "מיומי", "b": "מימי", "final": "מימי", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 98, "a": "ז׳).", "b": "ז).", "final": "ז).", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 98, "a": "והמרחצים", "b": "והמרחבים", "final": "והמרחבים", "choice": "B", "sure": false, "escalated": false}
