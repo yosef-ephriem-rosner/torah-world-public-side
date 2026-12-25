@@ -12,7 +12,7 @@ The machine-readable version of this table is `RULES` in `scripts/ledger/build_l
 | CC-BY-NC-SA | yes, while non-commercial | **no** | yes | credit; non-commercial; adaptations under the same license |
 | CC-BY-ND | yes | yes | **no** (only the unchanged work) | credit |
 | CC-BY-NC-ND | yes, while non-commercial | **no** | **no** | credit; unchanged work only |
-| "unknown", empty, all rights reserved | **not without permission** | no | no | ask the rights holder (Sefaria says "unknown" means *unverified*, and advises assuming at least CC-BY-NC duties; that is not a grant) |
+| "unknown", empty, all rights reserved | **not without permission** | no | no | ask the rights holder (Sefaria says "unknown" means *unverified*, and advises assuming at least CC-BY-NC duties; that is not a grant). **Exception since 25 December 2026:** Sefaria's support answered the owner in writing on 16 December 2026 that versions marked "unknown" in Sefaria may be treated as CC-BY-NC. Such a version is used only when the author died before 1956, the print is old, the source site does not forbid copying, and it is no protected edition. It is Sefaria's word, not a license from whoever typed the text: on an objection the book comes down |
 
 ## What "non-commercial" means for a nonprofit
 * The CC NonCommercial definition (BY-NC 4.0, section 1) is about the **use**: "not primarily intended for or directed towards commercial advantage or monetary compensation". Being a nonprofit does not by itself decide it, and a nonprofit can still use NC texts commercially.
