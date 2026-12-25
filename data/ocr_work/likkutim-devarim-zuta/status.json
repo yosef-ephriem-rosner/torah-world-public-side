@@ -1,0 +1,103 @@
+{
+ "pages": {
+  "8": {
+   "state": "final",
+   "cost_usd": 0.1471,
+   "tokens": 28787,
+   "readA_cost": 0.0785,
+   "readB_cost": 0.0686,
+   "disputes": 0,
+   "words": 460,
+   "dispute_rate": 0.0,
+   "quality": 0.97
+  },
+  "9": {
+   "state": "final",
+   "cost_usd": 0.213,
+   "tokens": 42894,
+   "readA_cost": 0.0907,
+   "readB_cost": 0.0823,
+   "disputes": 2,
+   "words": 571,
+   "dispute_rate": 0.004,
+   "decide_cost": 0.04,
+   "unsure": 2,
+   "quality": 0.963
+  },
+  "10": {
+   "state": "final",
+   "cost_usd": 0.2244,
+   "tokens": 43180,
+   "readA_cost": 0.0913,
+   "readB_cost": 0.0962,
+   "disputes": 2,
+   "words": 603,
+   "dispute_rate": 0.003,
+   "decide_cost": 0.0369,
+   "unsure": 2,
+   "quality": 0.96
+  },
+  "11": {
+   "state": "final",
+   "cost_usd": 0.2156,
+   "tokens": 43005,
+   "readA_cost": 0.0933,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.0739,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 4,
+   "words": 599,
+   "dispute_rate": 0.007,
+   "decide_cost": 0.0484,
+   "unsure": 4,
+   "quality": 0.957
+  },
+  "12": {
+   "state": "final",
+   "cost_usd": 0.2058,
+   "tokens": 41431,
+   "readA_cost": 0.0834,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.0885,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 1,
+   "words": 609,
+   "dispute_rate": 0.002,
+   "decide_cost": 0.0339,
+   "unsure": 1,
+   "quality": 0.967
+  },
+  "13": {
+   "state": "final",
+   "cost_usd": 0.1962,
+   "tokens": 41902,
+   "readA_cost": 0.086,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.0768,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 1,
+   "words": 575,
+   "dispute_rate": 0.002,
+   "decide_cost": 0.0334,
+   "unsure": 0,
+   "quality": 0.97
+  },
+  "14": {
+   "state": "final",
+   "cost_usd": 0.2109,
+   "tokens": 43919,
+   "readA_cost": 0.083,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.0721,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 5,
+   "words": 577,
+   "dispute_rate": 0.009,
+   "decide_cost": 0.0558,
+   "unsure": 1,
+   "quality": 0.967
+  }
+ },
+ "archive_id": "liuimmimidrashel00unse",
+ "book": "ליקוטים ממדרש אלה הדברים זוטא (Vienna 1884)"
+}

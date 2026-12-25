@@ -13,6 +13,10 @@ import sys, os, re, json, glob
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import snippets as SN  # noqa: E402
+import linecut  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'scripts', 'divine_name'))
+import names  # noqa: E402
+CHANGED = re.compile(r'ה׳|ד׳|א-ל|א־ל|אלק|צב-?קות|י-ה|ש-ד-י|שד-י')   # words that may stand for a holy name: the print can differ there, so training must mask them
 
 def pages_in(d):
     return sorted(int(re.search(r'n(\d+)\.txt$', f).group(1)) for f in glob.glob(os.path.join(d, 'n*.txt')))
@@ -39,15 +43,17 @@ def main(slug, repo=REPO):
             ip = os.path.join(repo, 'ocr', 'cache', slug, 'img', f'n{k}.jpg')
             if os.path.exists(ip):
                 from PIL import Image
-                rows, _ = SN.rows_from_ink(Image.open(ip).convert('L'))
-                if rows:
+                pim = Image.open(ip); cut = linecut.boxes(pim, len(L)) if '|SPLIT|' not in open(os.path.join(W, 'pages', f'n{k}.txt'), encoding='utf-8').read() else None
+                rows = None if cut else SN.rows_from_ink(pim.convert('L'))[0]
+                if cut: boxes = [list(b) for b in cut[0]]; conf = [x >= .5 for x in cut[1]]
+                elif rows:
                     am = SN.align(rows, L)
                     for i, r in enumerate(am):
                         R = rows[r]; boxes[i] = [int(min(b[0] for b in R)), int(min(b[1] for b in R)), int(max(b[2] for b in R)), int(max(b[3] for b in R))]
                         conf[i] = len(R) == len(L[i].split())
             for i, t in enumerate(L):
                 f.write(json.dumps({'archive_id': aid, 'page': k, 'line': i, 'text': t, 'box': boxes[i], 'box_confident': conf[i],
-                                    'image_url': f'https://archive.org/download/{aid}/page/n{k}_w2400.jpg', 'source': src[i],
+                                    'image_url': f'https://archive.org/download/{aid}/page/n{k}_w2400.jpg', 'source': src[i], 'mask_words': [w for w, x in enumerate(t.split()) if CHANGED.search(x)],
                                     'print': meta.get(str(k), {}).get('print', 'square')}, ensure_ascii=False) + '\n'); nl += 1
     nr = 0
     with open(os.path.join(T, f'{slug}.readers.jsonl'), 'w', encoding='utf-8') as f:
@@ -55,7 +61,7 @@ def main(slug, repo=REPO):
             b = os.path.join(W, 'readerB', f'n{k}.txt')
             f.write(json.dumps({'archive_id': aid, 'page': k, 'a': open(os.path.join(W, 'readerA', f'n{k}.txt'), encoding='utf-8').read(),
                                 'b': open(b, encoding='utf-8').read() if os.path.exists(b) else None,
-                                'a_model': 'opus/low', 'b_model': 'opus/medium'}, ensure_ascii=False) + '\n'); nr += 1
+                                'a_model': st.get('pages', {}).get(str(k), {}).get('readA_model', 'opus/low'), 'b_model': st.get('pages', {}).get(str(k), {}).get('readB_model', 'opus/medium')}, ensure_ascii=False) + '\n'); nr += 1
     ng = 0
     gd = os.path.join(W, 'gold')
     if os.path.isdir(gd):

@@ -9,6 +9,7 @@
   python3 ocr/run.py <slug> decide  <pages>   snippets + ONE decider call per page (Opus medium) -> decisions/n<k>.json
   python3 ocr/run.py <slug> escalate <pages>  snippets with sure=false -> Opus high, snippet only
   python3 ocr/run.py <slug> final   <pages>   apply decisions -> pages/n<k>.txt, disputes log, pages_meta quality
+  python3 ocr/run.py <slug> gold    <pages>   independent third reading (Opus high) of a TEST page -> gold/n<k>.txt (never used to correct the page)
   python3 ocr/run.py <slug> auto    <pages>   per page: prep, readA, readB, merge, decide, final (no escalation;
                                               decided 2026-12-08: the Opus-high recheck changed 28 of 140 spots for ~20% cost)
   python3 ocr/run.py <slug> status            table of page states and cost
@@ -22,8 +23,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'scripts', 'ocr_agent'))
 import snippets as SN  # noqa: E402
 import dualread as DR  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'scripts', 'divine_name'))
+import names as NM  # noqa: E402  the owner's rule: a holy name is never written out in a file, not even in raw readings
 
-MODELS = {'readA': ('opus', 'low'), 'readB': ('opus', 'medium'), 'decide': ('opus', 'medium'), 'escalate': ('opus', 'high')}
+MODELS = {'readA': ('opus', 'low'), 'readB': ('opus', 'medium'), 'decide': ('opus', 'medium'), 'escalate': ('opus', 'high'), 'gold': ('opus', 'high')}
 MODELS_SEEN = set()
 ORDER = ['todo', 'prepped', 'readA', 'readB', 'merged', 'decided', 'final', 'published']
 
@@ -62,7 +65,7 @@ def pages_arg(s):
 
 def git_save(slug, msg):
     att = os.environ.get('OCR_COMMIT_TRAILER', '\n\nCo-Authored-By: Claude <noreply@anthropic.com>')
-    subprocess.run(['git', '-C', REPO, 'add', W(slug)], check=True)
+    subprocess.run(['git', '-C', REPO, 'add', W(slug)] + glob.glob(os.path.join(REPO, 'data', 'ocr_train', slug + '.*')) + glob.glob(os.path.join(REPO, 'data', 'ocr_train', 'gold', slug + '.jsonl')), check=True)
     if subprocess.run(['git', '-C', REPO, 'diff', '--cached', '--quiet']).returncode == 0: return
     subprocess.run(['git', '-C', REPO, 'commit', '-q', '-m', msg + att], check=True)
     # pushes the CURRENT branch (never main: a push to main redeploys the live site)
@@ -154,7 +157,7 @@ def strips(slug, k, offset):
 
 def read(slug, st, k, which, backend):
     model, effort = MODELS[which]
-    d, names = strips(slug, k, which == 'readB')
+    d, names = strips(slug, k, which != 'readA')
     prev = ''
     pf = W(slug, 'pages', f'n{k - 1}.txt')
     if os.path.exists(pf): prev = '\n'.join([l for l in open(pf, encoding='utf-8').read().split('\n') if l.strip() and l != '|SPLIT|'][-2:])
@@ -165,11 +168,13 @@ def read(slug, st, k, which, backend):
     heb = [l for l in txt.split('\n') if re.search(r'[\u05d0-\u05ea]{2}', l) and '[?]' not in l]
     if len(heb) < 3 or re.search(r"can't transcribe|couldn't transcribe|cannot transcribe", txt, re.I):
         raise RuntimeError('reader returned no usable text (image problem?): ' + txt[:150].replace('\n', ' '))
+    txt = '\n'.join(NM.rewrite(l)[0] for l in txt.split('\n'))
     if re.search(r'Reply\s*#', txt): raise RuntimeError('chat header left inside the page text')
-    sub = 'readerA' if which == 'readA' else 'readerB'
+    sub = {'readA': 'readerA', 'readB': 'readerB', 'gold': 'gold'}[which]
     os.makedirs(W(slug, sub), exist_ok=True)
     open(W(slug, sub, f'n{k}.txt'), 'w', encoding='utf-8').write(txt.strip() + '\n')
-    set_state(st, k, which, cost_usd=cost, tokens=tok, **{f'{which}_cost': round(cost, 4)})
+    if which == 'gold': p = st['pages'][str(k)]; p['gold_cost'] = round(cost, 4); p['cost_usd'] = round(p.get('cost_usd', 0) + cost, 4); p['tokens'] = p.get('tokens', 0) + tok; return
+    set_state(st, k, which, cost_usd=cost, tokens=tok, **{f'{which}_cost': round(cost, 4)}, **{f'{which}_model': '+'.join(sorted(MODELS_SEEN)) + '/' + effort})
 
 
 def merge(slug, st, k):
@@ -221,6 +226,7 @@ def decide(slug, st, k, backend, escalate=False):
             text = a.get('text', '')
             if a.get('choice') == 'A': text = x['a']
             elif a.get('choice') == 'B': text = x['b']
+            text = NM.rewrite(text)[0]
             rec['decisions'].append({'id': x['id'], 'line': x['line'], 'a': x['a'], 'b': x['b'], 'choice': a.get('choice'),
                                      'text': text, 'sure': bool(a.get('sure', False)), 'box': x['box']})
     os.makedirs(W(slug, 'decisions'), exist_ok=True)
@@ -255,6 +261,31 @@ def final(slug, st, k):
     set_state(st, k, 'final', quality=q)
 
 
+def split_of(k):
+    """fixed for ever by page number: 1 page in 10 is kept for the final test, 1 in 10 for choosing between models; these never go into training"""
+    return 'test' if k % 10 == 0 else 'val' if k % 10 == 5 else 'train'
+
+
+def train(slug, st):
+    """everything a later model of our own needs, rebuilt after every page (docs/OCR_TRAINING.md)"""
+    import hashlib
+    from PIL import Image
+    import train_export
+    train_export.main(slug, REPO)                       # line boxes + text, raw readers, gold pairs
+    meta = json.load(open(W(slug, 'pages_meta.json'), encoding='utf-8')); T = os.path.join(REPO, 'data', 'ocr_train', slug + '.pages.jsonl'); old = {}
+    if os.path.exists(T): old = {r['page']: r for r in map(json.loads, open(T, encoding='utf-8'))}
+    out = []
+    for f in sorted(glob.glob(W(slug, 'pages', 'n*.txt')), key=lambda f: int(re.search(r'n(\d+)\.txt', f).group(1))):
+        k = int(re.search(r'n(\d+)\.txt', f).group(1)); p = st['pages'].get(str(k), {}); ip = C(slug, 'img', f'n{k}.jpg'); o = old.get(k, {})
+        text = open(f, encoding='utf-8').read().strip(); im = Image.open(ip).size if os.path.exists(ip) else o.get('image_size')
+        out.append({'schema': 1, 'id': f"{st['archive_id']}/n{k}", 'book': st['book'], 'archive_id': st['archive_id'], 'page': k, 'image_url': f"https://archive.org/download/{st['archive_id']}/page/n{k}_w2400.jpg",
+                    'image_size': list(im) if im else None, 'image_sha256': hashlib.sha256(open(ip, 'rb').read()).hexdigest() if os.path.exists(ip) else o.get('image_sha256'), 'license': st.get('license', 'Public Domain'),
+                    'text': text, 'lines': len([l for l in text.split('\n') if l.strip() and l.strip() != '|SPLIT|']), 'columns': 2 if '|SPLIT|' in text else 1, 'print': meta.get(str(k), {}).get('print', 'square'), 'language': 'he',
+                    'quality': p.get('quality'), 'words': p.get('words'), 'disputes': p.get('disputes'), 'unsure': p.get('unsure') or 0, 'illegible': text.count('[?]'), 'split': split_of(k), 'gold': os.path.exists(W(slug, 'gold', f'n{k}.txt')),
+                    'made_by': {'method': 'two independent model readings, disagreements decided on the image', 'reader_a': p.get('readA_model'), 'reader_b': p.get('readB_model')}, 'checked_by_person': bool(o.get('checked_by_person'))})
+    with open(T, 'w', encoding='utf-8') as f: f.write(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in out))
+
+
 def status(slug):
     st = load_status(slug); tot = 0
     print(f"{slug} ({st['archive_id']})\npage | state | disputes | unsure | quality | cost $ | tokens")
@@ -283,7 +314,8 @@ def main():
             elif cmd == 'merge': merge(slug, st, k)
             elif cmd == 'decide': decide(slug, st, k, backend)
             elif cmd == 'escalate': decide(slug, st, k, backend, escalate=True)
-            elif cmd == 'final': final(slug, st, k)
+            elif cmd == 'final': final(slug, st, k); train(slug, st)
+            elif cmd == 'gold': read(slug, st, k, 'gold', backend); train(slug, st)
             elif cmd == 'auto':
                 done = st['pages'].get(str(k), {}).get('state', 'todo')
                 for stage, need in (('prep', 'prepped'), ('readA', 'readA'), ('readB', 'readB'), ('merge', 'merged'),
@@ -295,6 +327,8 @@ def main():
                     elif stage == 'decide': decide(slug, st, k, backend)
                     else: final(slug, st, k)
                     save_status(slug, st)
+                if split_of(k) == 'test' and not os.path.exists(W(slug, 'gold', f'n{k}.txt')): read(slug, st, k, 'gold', backend); save_status(slug, st)
+                train(slug, st)
             else: raise SystemExit(__doc__)
         except UsageLimit as e:
             save_status(slug, st); print('USAGE LIMIT - stopped cleanly at page', k, ':', str(e)[:200]); sys.exit(3)
