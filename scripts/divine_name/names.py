@@ -8,6 +8,9 @@ Rules (see convert_move.py for how files are moved first):
   Almighty-name     -> DALET becomes KUF                (pointed text: SHIN with shin-dot, DALET, YOD;
                        without vowels only right after the short name or after "name" / "the name", and not before a place ("fields of ..."):
                        elsewhere the same letters are ordinary words; the short name before it is changed as well)
+  Adnus             -> the word "adnut" (owner, 25.12.2026; vowels go, trope and prefix stay). Pointed text: only with qamats under the NUN
+                       (hiriq, patah: "my master(s)", ordinary). Without vowels: only right before the four-letter name or right after
+                       "name" / "the name"; elsewhere it can be "my master" or "sockets of" and stays for a person.
 Everything else (every other letter, vowel, trope, tag) is kept. Tags inside words are skipped when matching."""
 import re
 L = lambda *c: ''.join(chr(x) for x in c)
@@ -34,12 +37,30 @@ BARE = lambda w: re.sub('[' + MARKS + ']', '', w)
 
 ASKS = re.compile(L(SHIN) + M + r'\(' + L(VAV) + M + r'\)$')
 
+NUN, TAV = 0x5e0, 0x5ea
+ADN = L(ALEF, DALET, NUN, YOD); ADNUT = L(ALEF, DALET, NUN, VAV, TAV)
+_T = '(?:<[^>]*>)*'
+ADNUS = re.compile('(?<![\u05d0-\u05ea])((?:[' + ''.join(sorted(PRE | {chr(DALET)})) + ']' + M + '){0,3})' + chr(ALEF) + '(' + M + ')' + chr(DALET) + '(' + M + ')(' + chr(VAV) + M + ')?' + chr(NUN) + '(' + M + ')' + chr(YOD) + '(' + M + ')(?![\u05d0-\u05ea\'\u05f3"\u05f4])')
+def adnus(s):
+    n = [0]
+    def f(m):
+        nun = m.group(5); pts = ''.join(g or '' for g in m.groups()[1:])
+        if m.group(4) and not VOWEL.search(nun): return m.group(0)
+        if VOWEL.search(pts) or '\u05b9' in pts:
+            if not re.search('[\u05b8\u05c7]', nun): return m.group(0)
+        else:
+            after = TAG.sub('', s[m.end():m.end() + 60]); before = re.sub('[' + MARKS + ']', '', TAG.sub('', s[max(0, m.start() - 60):m.start()]))
+            if not (re.match('[ \u05be]' + chr(DALET) + "[\u0591-\u05af]*'", after) or re.match('[ \u05be]' + FOUR.pattern, after) or re.search('(?:^|[^\u05d0-\u05ea])[' + L(HE, 0x5d1) + ']?' + L(SHIN, 0x5dd) + ' $', before)): return m.group(0)
+        n[0] += 1
+        return m.group(1) + ADNUT + ''.join(TROPE.findall(pts))
+    return ADNUS.sub(f, s), n[0]
+
 def four(s): return FOUR.sub(lambda m: chr(DALET) + ''.join(TROPE.findall(m.group(0))) + "'", s)
 
 def rewrite(s):
     """-> (new string, {'four':n,'god':n,'short':n,'almighty':n})"""
-    cnt = {'four': len(FOUR.findall(s)), 'god': 0, 'short': 0, 'almighty': 0, 'hosts': 0, 'yah': 0}
-    s = four(s)
+    cnt = {'four': len(FOUR.findall(s)), 'god': 0, 'short': 0, 'almighty': 0, 'hosts': 0, 'yah': 0, 'adnus': 0}
+    s = four(s); s, cnt['adnus'] = adnus(s)
     plain, pos = [], []
     i = 0
     for m in re.finditer(r'<[^>]*>|.', s, re.S):
@@ -83,7 +104,7 @@ def walk(x, c):
     if isinstance(x, list): return [walk(i, c) for i in x]
     if isinstance(x, dict): return {k: walk(v, c) for k, v in x.items()}
     return x
-NEW = lambda: {'four': 0, 'god': 0, 'short': 0, 'almighty': 0, 'hosts': 0, 'yah': 0}
+NEW = lambda: {'four': 0, 'god': 0, 'short': 0, 'almighty': 0, 'hosts': 0, 'yah': 0, 'adnus': 0}
 
 def verify(old, new):
     """same whitespace tokens; differing tokens differ only by allowed letter swaps or by the four-letter rewrite"""
@@ -92,5 +113,6 @@ def verify(old, new):
     for x, y in zip(a, b):
         if x == y: continue
         if FOUR.search(x): continue
+        if ADNUT in y and ADNUT not in x: x, y = BARE(ADNUS.sub(lambda m: m.group(1) + ADNUT, x)), BARE(y)
         if len(x) != len(y) or any(p != q and (p, q) not in ALLOWED for p, q in zip(x, y)): return False
     return True
