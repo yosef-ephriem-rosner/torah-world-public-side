@@ -184,7 +184,7 @@ def main():
     w('app/catalog.js', f'var TWI={J(info)};\nvar TWC={names.rewrite(J(C))[0]};\nvar TWN={J({"who": WHO, "cat": X["CAT"], "order": X["ORDER"]})};\n')
     w('app/sources.js', f'TWS({names.rewrite(J(S))[0]});\n')
     A = os.path.join(HERE, 'reader')
-    for f in ('app.js', 'inflate.js', 'about.js'): shutil.copy(os.path.join(A, f), os.path.join(a.out, 'app', f))
+    for f in ('app.js', 'inflate.js', 'about.js', 'addons.js'): shutil.copy(os.path.join(A, f), os.path.join(a.out, 'app', f))
     shutil.copy(os.path.join(ROOT, 'public', 'companions.js'), os.path.join(a.out, 'app', 'companions.js')); shutil.copy(os.path.join(A, 'index.html'), a.out)
     F = os.path.join(ROOT, 'public', 'fonts'); b64 = lambda f: 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(F, f), 'rb').read()).decode()
     css = open(os.path.join(A, 'style.css'), encoding='utf-8').read()

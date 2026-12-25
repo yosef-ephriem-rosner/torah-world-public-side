@@ -140,6 +140,10 @@ const credits = src => `<details class="src"><summary>${L('Source and license of
 
 // ---------- reading page
 const RANK = w => { const i = TWN.order.indexOf(w); return i < 0 ? 99 : i; };
+function shiur(id, sec) { // only when the optional shiurim folder was added
+  const x = typeof TWSH !== 'undefined' && TWSH && TWSH[id]; if (!x || !x.secs.includes(sec)) return '';
+  return `<div class="shiur"><b>${L('Shiur on this daf', 'שיעור על הדף')}</b> <span class="mut sm">${L('Rav Dovid Grossman, Dafyomi.org, in English. CC BY-NC-ND 3.0', 'הרב דוד גרוסמן, Dafyomi.org, באנגלית. CC BY-NC-ND 3.0')}</span><audio controls preload="none" src="shiurim/${x.item}/${x.pre}_${sec.slice(0, -1).padStart(3, '0')}${sec.slice(-1)}.MP3"></audio></div>`;
+}
 async function read(id, sec, at) {
   const me = ++run, w = WORKS[id], m = await meta(id), i = w.pos.get(sec); if (i == null) return book(id);
   const data = await section(id, sec); if (!data) throw new Error(id + ' ' + sec); await companions(id, sec, data); if (me !== run) return;
@@ -152,7 +156,7 @@ async function read(id, sec, at) {
   const nav = (d, t) => { const s = m.secs[i + d]; return `<a ${s ? `href="${href(id, s)}"` : ''}><button ${s ? '' : 'disabled'}>${t}</button></a>`; };
   show(`<div class="bar"><h1><a href="#/book/${id}" style="text-decoration:none">${esc(bname(w))}</a></h1>${nav(-1, L('‹ Previous', '› הקודם'))}<select id="sec" aria-label="${L('Go to', 'מעבר אל')}">${m.secs.map(s => `<option value="${esc(s)}" ${s === sec ? 'selected' : ''}>${esc(label(id, s))}</option>`).join('')}</select>${nav(1, L('Next ›', 'הבא ‹'))}<span class="sp"></span>
     ${whos.length ? `<select id="mode" aria-label="${L('Where to show the mefarshim', 'מקום המפרשים')}"><option value="side">${L('Mefarshim beside the text', 'מפרשים לצד הטקסט')}</option><option value="under">${L('Mefarshim under each line', 'מפרשים מתחת לכל שורה')}</option><option value="none">${L('Text only', 'טקסט בלבד')}</option></select><button id="rashi" aria-pressed="${get('rashi', false)}">${L('Rashi script', 'כתב רש״י')}</button>` : ''}<button id="nik" aria-pressed="${get('nik', true)}">${L('Nikkud', 'ניקוד')}</button>${en ? `<button id="eng" aria-pressed="${get('eng', false)}">${L('English translation', 'תרגום לאנגלית')}</button>` : ''}<a href="#/find/${id}"><button>${L('Search in this sefer', 'חיפוש בספר')}</button></a></div>
-    <div class="whos" role="group" aria-label="${L('Mefarshim', 'מפרשים')}">${whos.map(x => `<button data-w="${esc(x)}">${esc(whoName(x))}</button>`).join('')}</div><div class="read"><div id="rmain"><div class="txt" id="txt"></div></div><div class="panel" id="panel"></div></div>
+    <div class="whos" role="group" aria-label="${L('Mefarshim', 'מפרשים')}">${whos.map(x => `<button data-w="${esc(x)}">${esc(whoName(x))}</button>`).join('')}</div>${shiur(id, sec)}<div class="read"><div id="rmain"><div class="txt" id="txt"></div></div><div class="panel" id="panel"></div></div>
     <div class="bar" style="margin-top:14px">${nav(-1, L('‹ Previous', '› הקודם'))}${nav(1, L('Next ›', 'הבא ‹'))}</div>${credits([['', data.sources.text.version, data.sources.text.license, data.sources.text.source], ...data.sources.commentary.map(c => [c.who, c.version, c.license, c.source])])}`);
   const N = s => get('nik', true) ? s : s.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, ''), by = new Map();
   data.comments.slice().sort((a, b) => ((a.pos || a.idx) - (b.pos || b.idx)) || RANK(a.who) - RANK(b.who)).forEach(c => { const k = c.idx || 0; if (!by.has(k)) by.set(k, []); by.get(k).push(c); });
