@@ -18,7 +18,9 @@ for b in sorted(R):
     r = R[b]
     P = json.load(open(os.path.join(a.src, b + '.json'))); g = good(r)
     if not g:
-        k = sum(x[5] == 2 and x[6] >= 6 for x in P); (part if k >= 5 else left).append([b, r['segs'], k, round(r['own'] / max(1, r['segs']), 2), r['marks'], r['ok']])
+        k = sum(x[5] == 2 and x[6] >= 6 for x in P)
+        if r['own'] / max(1, r['segs']) < .2 or (r['marks'] >= 20 and r['ok'] / r['marks'] < .4): k = 0   # hardly quotes the base text, or its marks say the places are wrong
+        (part if k >= 5 else left).append([b, r['segs'], k, round(r['own'] / max(1, r['segs']), 2), r['marks'], r['ok']])
         if k < 5: continue
     else: used.append(b)
     n = len(P); runs = []; last_own = -99

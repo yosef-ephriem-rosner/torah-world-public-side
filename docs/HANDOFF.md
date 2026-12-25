@@ -4,7 +4,7 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 
 ## The owner's decisions
 1. Priorities: registering the NPO is first. Right under it: better search and other gains for this site, and finding more legal seforim.
-2. Image-to-text (OCR) is OFF until he says so. It is the heaviest user of his allowance. Order when it resumes: missing base seforim and mefarshim on them (Tanakh, Mishnah, Gemara, Yerushalmi, Tosefta, Midrash
+2. Image-to-text (OCR): ONE thread is on since 25 December (his word), branch claude/ocr-likkutim-devarim, with full training data for a later model of our own (docs/OCR_TRAINING.md on that branch). More threads only when he says so: it is the heaviest user of his allowance (about $0.22 a page). Order when it resumes: missing base seforim and mefarshim on them (Tanakh, Mishnah, Gemara, Yerushalmi, Tosefta, Midrash
    and all sefarim of the Tannaim and Amoraim, Rif, Rambam, Tur, Shulchan Aruch). Queue: `data/checklist/ocr_queue.json`.
 3. Holy names are never spelled out, in Hebrew or English: always through `scripts/divine_name` (names.py, names_en.py). Photos show the print as it is, with a note.
 4. Steinsaltz (William Davidson) English for the Gemara: yes, with a switch to block all Steinsaltz material.
@@ -24,7 +24,7 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 | 391 Dicta seforim (16 of them printed after 1929, but by authors who died before 1926: Beit Yaakov and Torat Gittin of the Netivot, Chefetz Hashem, Chidushei Rabbeinu Chaim HaLevi, Mahari Asad, Gevurot Shmonim, Minchat Netanel, Merkevet HaMishneh 1-2, Nachalat David 1-3, Panim Yafot, Torat Chaim 1-2, Vayizra Yitzchak) | scripts/dicta/import_dicta.py | packs/*-dicta-*, manifest/, catalog/dicta.json |
 | Search: topic box, near-complete matches, Kabbalah switch | worker/search.js, topicInSearch in public/app.js, tests/search_questions.py, tests/search_compare.py | search/, topics/ |
 | Chavrusa: match now, weekly times, scheduling, invite link, call inside the site with the same page on both screens | worker/chavrusa.js, public/chavrusa.js, tests/chavrusa_* | D1 tables chav_* (made on first use) |
-| 216 Dicta mefarshim placed on the daf / siman / perek ("More mefarshim on this page") | scripts/tie/, public/companions.js, docs/tie/report.json | tie/ |
+| 372 Dicta mefarshim placed (270 whole, 102 only where they clearly quote a line) on the daf / siman / perek ("More mefarshim on this page") | scripts/tie/, public/companions.js, docs/tie/report.json | tie/ |
 | Source crawler, weekly | scripts/sources/, workflow source_crawler.yml | docs/sources/registry.json |
 
 ## Undo
@@ -36,8 +36,8 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 * Session "Torah World: seforim finder" (session_01HZLToeQbh3RUZGR5FucBJN) works on the Tur gaps and the missing titles until Friday 15:00, and again from Saturday 26 December 18:00. It does not publish. Never start its scheduled task by hand: that opens a new session without the repository.
 
 ## To do, in order
-1. Tur gaps: DONE on 25 December (scripts/gaps, docs/gaps/REPORT.md; R2 catalog/zz-gaps-tur.json). To undo: delete that catalog file and copy backups/tur-before-gaps/** back over packs/ and manifest/. The four reference seforim (Sefer HeArukh, Machberet Menachem, Shem HaGedolim, Devash LeFi) are prepared by the same script and wait for the owner's yes. After any change of these books rebuild the search index with force for them.
-2. 159 Dicta seforim are not placed on a page, because their places could not be trusted (list in docs/tie/report.json). Most quote little of the base text; matching them also against Shach, Taz, Rosh and Rif text would help.
+1. Tur gaps: DONE on 25 December (scripts/gaps, docs/gaps/REPORT.md; R2 catalog/zz-gaps-tur.json). To undo: delete that catalog file and copy backups/tur-before-gaps/** back over packs/ and manifest/. The four reference seforim (Sefer HeArukh, Machberet Menachem, Shem HaGedolim, Devash LeFi) are live too, with his yes (R2 catalog/zz-gaps-reference.json). After any change of these books rebuild the search index with force for them.
+2. 19 Dicta seforim are not placed on a page (list in docs/tie/report.json).
 3. Chavrusa: about one call in ten may not connect directly, because of strict networks (estimate, not measured); then the page offers an outside room (meet.ffmuc.net, no login). A relay (Cloudflare TURN, free up to a limit) would fix it, but needs a key made by the owner.
 4. 51 Dicta volumes printed in 1930 or later stay held back: the author died after 1925, is not surely identified (Birkat Avraham, Tiferet Banim, Chidud Halacha), or the edition itself is newer work (Tosafot HaRosh Kiddushin, 1952). Rav Hillman (d. 1953), Rav Elchonon Wasserman (d. 1941), Rav M. M. Epstein (d. 1933) and Rav Walkin (d. 1942) are probably free in Israel (70 years), but American law counts 95 years from printing for many of them, and the site is hosted by an American company: ask a lawyer before adding. The other ~690 Dicta volumes (responsa, halakhah, chasidut) are not imported.
 5. More pages checked by eye; only a few of each kind were.

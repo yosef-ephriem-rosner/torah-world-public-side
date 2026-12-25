@@ -1,9 +1,10 @@
 {
- "used": 216,
- "left": [
+ "used": 270,
+ "part": [
   [
    "bavli-dicta-aruch-laner-sanhedrin",
    165,
+   42,
    0.7,
    3,
    1
@@ -11,6 +12,7 @@
   [
    "bavli-dicta-atvan-de-oraita",
    250,
+   51,
    0.39,
    0,
    0
@@ -18,20 +20,15 @@
   [
    "bavli-dicta-avodat-avodah-part-2",
    171,
+   25,
    0.35,
-   0,
-   0
-  ],
-  [
-   "bavli-dicta-baer-sheva-hakdama",
-   6,
-   0.33,
    0,
    0
   ],
   [
    "bavli-dicta-baer-sheva-horayot",
    366,
+   279,
    0.9,
    13,
    11
@@ -39,6 +36,7 @@
   [
    "bavli-dicta-barukh-mordekhai-part-1",
    132,
+   17,
    0.35,
    0,
    0
@@ -46,6 +44,7 @@
   [
    "bavli-dicta-barukh-mordekhai-part-2",
    162,
+   28,
    0.41,
    0,
    0
@@ -53,6 +52,7 @@
   [
    "bavli-dicta-beit-aharon-bava-kamma",
    198,
+   37,
    0.43,
    1,
    1
@@ -60,6 +60,7 @@
   [
    "bavli-dicta-beit-meir-shas",
    158,
+   37,
    0.47,
    5,
    4
@@ -67,6 +68,7 @@
   [
    "bavli-dicta-benefesh-david",
    397,
+   83,
    0.34,
    0,
    0
@@ -74,20 +76,15 @@
   [
    "bavli-dicta-bikurei-yosef",
    335,
+   59,
    0.42,
-   0,
-   0
-  ],
-  [
-   "bavli-dicta-binat-nevonim",
-   11,
-   0.45,
    0,
    0
   ],
   [
    "bavli-dicta-birchat-rosh-berakhot",
    164,
+   35,
    0.47,
    2,
    2
@@ -95,6 +92,7 @@
   [
    "bavli-dicta-biyur-mordechai-berakhot",
    135,
+   8,
    0.22,
    0,
    0
@@ -102,27 +100,15 @@
   [
    "bavli-dicta-chana-david",
    344,
+   63,
    0.4,
-   0,
-   0
-  ],
-  [
-   "bavli-dicta-chiddushei-harim-on-bava-batra",
-   42,
-   0.29,
-   1,
-   1
-  ],
-  [
-   "bavli-dicta-chiddushei-harim-on-bava-kamma",
-   44,
-   0.23,
    0,
    0
   ],
   [
    "bavli-dicta-chiddushei-harim-on-bava-metzia",
    203,
+   24,
    0.31,
    3,
    2
@@ -130,6 +116,7 @@
   [
    "bavli-dicta-chiddushei-harim-on-gittin",
    182,
+   17,
    0.3,
    2,
    2
@@ -137,6 +124,7 @@
   [
    "bavli-dicta-chiddushei-harim-on-ketubot",
    210,
+   19,
    0.21,
    3,
    3
@@ -144,6 +132,7 @@
   [
    "bavli-dicta-chiddushei-harim-on-kiddushin",
    74,
+   7,
    0.23,
    3,
    1
@@ -151,6 +140,7 @@
   [
    "bavli-dicta-chiddushei-harim-on-shevuot",
    45,
+   7,
    0.29,
    1,
    1
@@ -158,27 +148,15 @@
   [
    "bavli-dicta-chiddushei-maharit-algazi-on-bekhorot-and-challah",
    174,
+   23,
    0.3,
    0,
    0
   ],
   [
-   "bavli-dicta-chidushei-harim-even-haezer-kiddushin",
-   508,
-   0.3,
-   6,
-   6
-  ],
-  [
-   "bavli-dicta-chidushei-harim-even-haezer-part-3",
-   1504,
-   0.33,
-   1,
-   1
-  ],
-  [
    "bavli-dicta-devash-tamar-rif",
    1204,
+   556,
    0.84,
    715,
    418
@@ -186,6 +164,7 @@
   [
    "bavli-dicta-devash-tamar-rosh",
    977,
+   316,
    0.78,
    405,
    241
@@ -193,6 +172,7 @@
   [
    "bavli-dicta-divrei-binah",
    736,
+   90,
    0.43,
    4,
    4
@@ -200,6 +180,7 @@
   [
    "bavli-dicta-erech-shi-shas",
    222,
+   31,
    0.33,
    3,
    3
@@ -207,6 +188,7 @@
   [
    "bavli-dicta-gelyoni-hashas-moed",
    3131,
+   1715,
    0.72,
    10,
    1
@@ -214,6 +196,7 @@
   [
    "bavli-dicta-gelyoni-hashas-nashim",
    2477,
+   1417,
    0.76,
    7,
    0
@@ -221,6 +204,7 @@
   [
    "bavli-dicta-gelyoni-hashas-nezikin",
    1800,
+   1005,
    0.73,
    7,
    0
@@ -228,13 +212,23 @@
   [
    "bavli-dicta-gelyoni-hashas-zeraim",
    146,
+   14,
    0.23,
    0,
    0
   ],
   [
+   "bavli-dicta-hidushei-mahari-ketuvot",
+   161,
+   27,
+   0.36,
+   1,
+   1
+  ],
+  [
    "bavli-dicta-igrah-ramah-part-1",
    428,
+   76,
    0.36,
    26,
    22
@@ -242,6 +236,7 @@
   [
    "bavli-dicta-imrei-hatzvi-part-2",
    1729,
+   364,
    0.49,
    4,
    3
@@ -249,6 +244,7 @@
   [
    "bavli-dicta-imrei-hatzvi-part-3",
    2355,
+   494,
    0.48,
    4,
    2
@@ -256,6 +252,7 @@
   [
    "bavli-dicta-imrei-moshe",
    1080,
+   119,
    0.41,
    0,
    0
@@ -263,6 +260,7 @@
   [
    "bavli-dicta-keren-orah-berakhot",
    123,
+   20,
    0.46,
    2,
    2
@@ -270,6 +268,7 @@
   [
    "bavli-dicta-ketav-sofer-chullin",
    281,
+   24,
    0.28,
    0,
    0
@@ -277,6 +276,7 @@
   [
    "bavli-dicta-ketav-sofer-gittin-part-1",
    150,
+   5,
    0.24,
    2,
    2
@@ -284,6 +284,7 @@
   [
    "bavli-dicta-ketav-sofer-gittin-part-2",
    99,
+   8,
    0.2,
    1,
    1
@@ -291,6 +292,7 @@
   [
    "bavli-dicta-lekach-tov",
    718,
+   168,
    0.44,
    0,
    0
@@ -298,6 +300,7 @@
   [
    "bavli-dicta-melo-ha-royim-part-2",
    60,
+   12,
    0.3,
    0,
    0
@@ -305,6 +308,7 @@
   [
    "bavli-dicta-mincha-chareiva",
    1749,
+   582,
    0.5,
    98,
    80
@@ -312,6 +316,7 @@
   [
    "bavli-dicta-minchat-ani",
    844,
+   141,
    0.36,
    0,
    0
@@ -319,13 +324,23 @@
   [
    "bavli-dicta-mishpetei-shmuel-rabinowitz-vol-1",
    1122,
+   187,
    0.48,
    0,
    0
   ],
   [
+   "bavli-dicta-nachalat-david-bava-metzia",
+   64,
+   8,
+   0.3,
+   1,
+   1
+  ],
+  [
    "bavli-dicta-nidre-zerizin-part-2",
    215,
+   34,
    0.35,
    3,
    3
@@ -333,6 +348,7 @@
   [
    "bavli-dicta-petach-ha-bayit-part-1",
    2070,
+   388,
    0.45,
    6,
    6
@@ -340,6 +356,7 @@
   [
    "bavli-dicta-petach-ha-bayit-part-2",
    104,
+   8,
    0.26,
    0,
    0
@@ -347,6 +364,7 @@
   [
    "bavli-dicta-tevuot-hasadah-part-1",
    294,
+   35,
    0.28,
    1,
    1
@@ -354,6 +372,7 @@
   [
    "bavli-dicta-tevuot-hasadah-part-4",
    176,
+   22,
    0.34,
    0,
    0
@@ -361,6 +380,7 @@
   [
    "bavli-dicta-tevuot-hasadah-part-6",
    172,
+   27,
    0.41,
    0,
    0
@@ -368,6 +388,7 @@
   [
    "bavli-dicta-tiferet-yaakov-gittin",
    439,
+   94,
    0.5,
    2,
    2
@@ -375,6 +396,7 @@
   [
    "bavli-dicta-tzionim-letorah",
    791,
+   167,
    0.47,
    2,
    1
@@ -382,6 +404,7 @@
   [
    "bavli-dicta-tzlach-beitzah",
    54,
+   8,
    0.44,
    0,
    0
@@ -389,6 +412,7 @@
   [
    "bavli-dicta-zecher-yehosef-part-1",
    1210,
+   134,
    0.25,
    2,
    2
@@ -396,20 +420,15 @@
   [
    "bavli-dicta-zecher-yehosef-part-2",
    519,
+   53,
    0.26,
    1,
    1
   ],
   [
-   "bavli-dicta-zecher-yehosef-part-3",
-   499,
-   0.14,
-   0,
-   0
-  ],
-  [
    "bavli-dicta-zecher-yehosef-part-4",
    656,
+   69,
    0.24,
    1,
    1
@@ -417,503 +436,247 @@
   [
    "bavli-dicta-zekher-yeshayahu-part-2",
    87,
+   9,
    0.21,
    5,
    5
   ],
   [
-   "halakhah-dicta-alfei-menashe-choshen-mishpat",
-   666,
-   0.26,
-   0,
-   0
-  ],
-  [
    "halakhah-dicta-avraham-yagel-rambam",
    811,
-   0.44,
+   377,
+   0.8,
    229,
-   178
-  ],
-  [
-   "halakhah-dicta-bait-yaakov-tushinsky",
-   56,
-   0.34,
-   1,
-   0
+   181
   ],
   [
    "halakhah-dicta-beit-el-part-2",
    1802,
-   0.18,
+   531,
+   0.73,
    12,
-   9
+   10
   ],
   [
-   "halakhah-dicta-biur-menachem",
-   991,
-   0.1,
-   0,
-   0
+   "halakhah-dicta-beit-levi",
+   215,
+   91,
+   0.78,
+   12,
+   10
   ],
   [
-   "halakhah-dicta-chelko-shel-yosef-rambam",
-   921,
-   0.32,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-darkhe-teshuvah-part-1",
-   3,
-   0.33,
-   0,
-   0
+   "halakhah-dicta-choshen-aharon-vol-1",
+   1764,
+   984,
+   0.87,
+   10,
+   8
   ],
   [
    "halakhah-dicta-darkhe-teshuvah-part-3",
    244,
-   0.39,
+   79,
+   0.8,
    3,
-   1
+   0
   ],
   [
    "halakhah-dicta-darkhe-teshuvah-part-4",
    347,
-   0.33,
+   126,
+   0.84,
    3,
    1
   ],
   [
-   "halakhah-dicta-derekh-hamelekh-choidanski",
-   104,
-   0.16,
-   0,
-   0
-  ],
-  [
    "halakhah-dicta-devash-tamar-rambam",
    60,
-   0.77,
+   22,
+   0.85,
    22,
    15
   ],
   [
    "halakhah-dicta-erech-shi-even-haezer-part-1",
    1478,
-   0.36,
+   501,
+   0.84,
    4,
-   2
+   1
   ],
   [
-   "halakhah-dicta-erekh-hashulchan-even-haezer",
-   1198,
+   "halakhah-dicta-erekh-hashulchan-choshen-mishpat-part-3",
+   1932,
+   1048,
+   0.87,
+   7,
+   4
+  ],
+  [
+   "halakhah-dicta-gevurot-shmonim",
+   667,
+   103,
    0.44,
-   2,
-   2
+   0,
+   0
   ],
   [
    "halakhah-dicta-gushpanka-de-malka-rambam",
    1581,
-   0.25,
+   529,
+   0.68,
    118,
-   110
-  ],
-  [
-   "halakhah-dicta-hevel-yosef-hadrei-deah",
-   251,
-   0.3,
-   5,
-   5
-  ],
-  [
-   "halakhah-dicta-hevel-yosef-huke-haazara",
-   51,
-   0.35,
-   1,
-   1
-  ],
-  [
-   "halakhah-dicta-hevel-yosef-olam-hamisphat-part-2",
-   176,
-   0.36,
-   4,
-   4
-  ],
-  [
-   "halakhah-dicta-hidushei-inshi-shem",
-   298,
-   0.19,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-hidushei-maharah-part-1",
-   120,
-   0.15,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-hidushei-maharah-part-2",
-   49,
-   0.31,
-   2,
-   2
-  ],
-  [
-   "halakhah-dicta-ikarei-hadat-yoreh-deah",
-   70,
-   0.06,
-   2,
-   2
-  ],
-  [
-   "halakhah-dicta-ikari-hadt-orach-chaim",
-   2138,
-   0.35,
-   38,
-   13
+   97
   ],
   [
    "halakhah-dicta-kappei-aharon-rambam",
    37,
-   0.32,
+   11,
+   0.68,
    3,
-   2
-  ],
-  [
-   "halakhah-dicta-kedushat-yom-tov-lipman",
-   152,
-   0.07,
-   0,
    0
   ],
   [
    "halakhah-dicta-keruv-mimshach",
    3158,
-   0.11,
+   699,
+   0.5,
    59,
-   44
+   46
+  ],
+  [
+   "halakhah-dicta-keter-hamelech-part-1",
+   1384,
+   700,
+   0.82,
+   154,
+   125
   ],
   [
    "halakhah-dicta-keter-hamelech-part-2",
    1594,
-   0.5,
+   833,
+   0.79,
    329,
-   275
-  ],
-  [
-   "halakhah-dicta-keter-torah-rabbi-meir-of-berdichev-rambam",
-   64,
-   0.42,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-li-li-yeshuah-shulchan-aruch",
-   28,
-   0.32,
-   2,
-   2
-  ],
-  [
-   "halakhah-dicta-machaneh-ephraim-part-1",
-   980,
-   0.29,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-malbushe-yom-tov-part-1",
-   965,
-   0.27,
-   2,
-   1
+   270
   ],
   [
    "halakhah-dicta-malbushe-yom-tov-part-2",
    945,
-   0.23,
+   209,
+   0.69,
    4,
-   3
-  ],
-  [
-   "halakhah-dicta-mekor-chayim-1",
-   116,
-   0.41,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-mekor-chayim-tur-bareket-part-1-3",
-   138,
-   0.38,
-   0,
-   0
+   1
   ],
   [
    "halakhah-dicta-mekor-chayim-tur-bareket-part-3-3",
    113,
-   0.42,
+   25,
+   0.49,
    0,
    0
-  ],
-  [
-   "halakhah-dicta-mekor-chayim-tur-bareket-part-4-3",
-   277,
-   0.46,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-minhat-patim-choshen-mishpat",
-   101,
-   0.29,
-   5,
-   5
   ],
   [
    "halakhah-dicta-minhat-patim-even-haezer",
    122,
-   0.16,
+   20,
+   0.6,
    7,
-   2
-  ],
-  [
-   "halakhah-dicta-mishneh-lamelekh-aharon-rambam",
-   177,
-   0.16,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-orach-mishpat",
-   275,
-   0.21,
-   4,
-   3
-  ],
-  [
-   "halakhah-dicta-otzros-yoset-yoreh-deah",
-   364,
-   0.24,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-petach-ha-bayit-rambam",
-   317,
-   0.35,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-seder-halacha-rambam",
-   74,
-   0.05,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-shaarei-torah-part-1",
-   1125,
-   0.31,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-shulkhan-hamelekh-rambam",
-   147,
-   0.07,
-   1,
    1
   ],
   [
-   "halakhah-dicta-sidrei-taharah",
-   620,
-   0.48,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-tiferes-yaakov-even-haezer-kiddushin",
-   156,
-   0.41,
-   2,
-   2
+   "halakhah-dicta-rishon-li-tzion-on-shulchan-aruch",
+   215,
+   115,
+   0.78,
+   40,
+   33
   ],
   [
    "halakhah-dicta-tiferet-menahem-rambam",
    709,
-   0.19,
+   266,
+   0.89,
    10,
-   9
-  ],
-  [
-   "halakhah-dicta-tiferet-yaakov-choshen-mishpat-part-1",
-   348,
-   0.24,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-tiferet-yaakov-choshen-mishpat-part-2",
-   116,
-   0.23,
-   1,
-   1
-  ],
-  [
-   "halakhah-dicta-tiferet-yaakov-yoreh-deah-shechita-vetreifot",
-   271,
-   0.34,
-   5,
-   5
-  ],
-  [
-   "halakhah-dicta-tiv-kidushin",
-   1479,
-   0.47,
-   3,
-   3
+   7
   ],
   [
    "halakhah-dicta-vayikra-avraham",
    949,
-   0.33,
+   247,
+   0.71,
    6,
-   0
-  ],
-  [
-   "halakhah-dicta-yad-hamelech-part-4",
-   178,
-   0.16,
-   3,
-   3
-  ],
-  [
-   "halakhah-dicta-yad-shlomo-rambam",
-   172,
-   0.22,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-yad-yitzchak-rambam",
-   126,
-   0.31,
-   0,
-   0
+   2
   ],
   [
    "halakhah-dicta-yad-yitzhak-part-1",
    90,
-   0.09,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-yeshuot-malko-rambam",
-   760,
-   0.39,
-   90,
-   68
-  ],
-  [
-   "halakhah-dicta-yeshuot-yaakov",
-   148,
-   0.18,
-   5,
-   5
-  ],
-  [
-   "halakhah-dicta-yismach-yisrael-rambam",
-   38,
-   0.16,
-   0,
-   0
-  ],
-  [
-   "halakhah-dicta-zechuta-de-avraham-rambam",
-   36,
+   18,
    0.44,
    0,
    0
   ],
   [
-   "halakhah-dicta-zekher-yeshayahu-rambam",
-   88,
-   0.12,
-   0,
-   0
+   "halakhah-dicta-yalkut-ha-gershuni-shut-orach-chayim-part-2",
+   143,
+   46,
+   0.76,
+   10,
+   8
   ],
   [
-   "halakhah-dicta-zichron-yaakov-rambam",
-   33,
-   0.45,
-   4,
-   1
+   "halakhah-dicta-yeshuot-malko-rambam",
+   760,
+   317,
+   0.77,
+   90,
+   58
+  ],
+  [
+   "halakhah-dicta-yeshuot-yaakov",
+   148,
+   43,
+   0.76,
+   5,
+   2
   ],
   [
    "mishnah-dicta-ahvata-itan",
    323,
-   0.4,
+   90,
+   0.74,
    212,
-   98
+   155
+  ],
+  [
+   "mishnah-dicta-challat-aharon-zaraim",
+   437,
+   175,
+   0.65,
+   51,
+   41
   ],
   [
    "mishnah-dicta-kol-haramaz-kodashim",
    41,
-   0.12,
+   8,
+   0.46,
    0,
-   0
-  ],
-  [
-   "mishnah-dicta-kol-haramaz-moed",
-   70,
-   0.17,
-   1,
-   1
-  ],
-  [
-   "mishnah-dicta-kol-haramaz-nashim",
-   48,
-   0.23,
-   2,
-   0
-  ],
-  [
-   "mishnah-dicta-kol-haramaz-nezikin",
-   34,
-   0.12,
-   0,
-   0
-  ],
-  [
-   "mishnah-dicta-kol-haramaz-zeraim",
-   40,
-   0.2,
-   1,
    0
   ],
   [
    "mishnah-dicta-mishnah-achrona",
    503,
-   0.56,
+   251,
+   0.83,
    13,
-   10
-  ],
-  [
-   "mishnah-dicta-petach-haohel",
-   213,
-   0.16,
-   0,
-   0
+   11
   ],
   [
    "tanakh-dicta-baer-hetev-torah",
    811,
+   148,
    0.39,
    0,
    0
@@ -921,48 +684,31 @@
   [
    "tanakh-dicta-beer-yitzchak",
    638,
+   60,
    0.4,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-beer-yitzchak-billitzer",
-   235,
-   0.17,
    0,
    0
   ],
   [
    "tanakh-dicta-birkat-moshe-shapira",
    957,
+   238,
    0.43,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-brit-shalom-megillot-haggadah-shel-pesach",
-   143,
-   0.18,
    0,
    0
   ],
   [
    "tanakh-dicta-divrei-yehonatan",
    424,
+   70,
    0.33,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-eshkol-hakofer-on-ruth",
-   128,
-   0.15,
    0,
    0
   ],
   [
    "tanakh-dicta-helkei-avonim",
    52,
+   6,
    0.46,
    0,
    0
@@ -970,55 +716,15 @@
   [
    "tanakh-dicta-ibn-ezra-hakatzar",
    129,
+   15,
    0.43,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-iggeret-shmuel",
-   627,
-   0.03,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-keli-chemdah-bamidbar",
-   1833,
-   0.04,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-keli-chemdah-bereshit",
-   452,
-   0.09,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-keli-chemdah-dvarim",
-   1134,
-   0.08,
-   1,
-   1
-  ],
-  [
-   "tanakh-dicta-keli-chemdah-shemot",
-   754,
-   0.13,
-   0,
-   0
-  ],
-  [
-   "tanakh-dicta-keli-chemdah-vayikra",
-   954,
-   0.08,
    0,
    0
   ],
   [
    "tanakh-dicta-li-li-yeshuah-tanach",
    105,
+   25,
    0.48,
    0,
    0
@@ -1026,6 +732,7 @@
   [
    "tanakh-dicta-luah-erez-hachdash",
    457,
+   65,
    0.4,
    0,
    0
@@ -1033,27 +740,23 @@
   [
    "tanakh-dicta-luah-erez-part-1",
    451,
+   136,
    0.47,
    0,
    0
   ],
   [
-   "tanakh-dicta-maasei-hashem-part-1",
-   824,
-   0.52,
-   6,
-   2
-  ],
-  [
    "tanakh-dicta-maasei-hashem-part-2",
-   646,
-   0.56,
-   68,
-   19
+   712,
+   164,
+   0.49,
+   0,
+   0
   ],
   [
    "tanakh-dicta-maharam-shik-torah",
    192,
+   18,
    0.23,
    0,
    0
@@ -1061,6 +764,7 @@
   [
    "tanakh-dicta-maraot-hatzovoat-neviim-rishonim",
    873,
+   143,
    0.49,
    0,
    0
@@ -1068,6 +772,7 @@
   [
    "tanakh-dicta-megaleh-amukot-part-2",
    656,
+   119,
    0.37,
    0,
    0
@@ -1075,27 +780,23 @@
   [
    "tanakh-dicta-meorei-eish",
    957,
-   0.33,
-   2,
-   2
-  ],
-  [
-   "tanakh-dicta-ohr-david",
-   334,
-   0.36,
+   171,
+   0.32,
    0,
    0
   ],
   [
-   "tanakh-dicta-rokach-shir-hashirim",
-   24,
-   0.12,
+   "tanakh-dicta-ohr-david",
+   334,
+   66,
+   0.36,
    0,
    0
   ],
   [
    "tanakh-dicta-zevach-hashlamim",
    546,
+   100,
    0.4,
    0,
    0
@@ -1103,6 +804,7 @@
   [
    "tanakh-dicta-zichron-aharon",
    187,
+   29,
    0.38,
    0,
    0
@@ -1110,17 +812,172 @@
   [
    "yerushalmi-dicta-mata-deyerushalayim",
    4178,
+   1163,
    0.5,
    9,
    8
   ]
  ],
- "base": 239,
- "places": 106666,
- "marks": 15019,
- "marks_ok": 14374,
- "within_one": 14600,
- "largest_file": 179078,
+ "left": [
+  [
+   "bavli-dicta-baer-sheva-hakdama",
+   6,
+   2,
+   0.33,
+   0,
+   0
+  ],
+  [
+   "bavli-dicta-binat-nevonim",
+   11,
+   3,
+   0.45,
+   0,
+   0
+  ],
+  [
+   "bavli-dicta-chiddushei-harim-on-bava-batra",
+   42,
+   4,
+   0.29,
+   1,
+   1
+  ],
+  [
+   "bavli-dicta-chiddushei-harim-on-bava-kamma",
+   44,
+   2,
+   0.23,
+   0,
+   0
+  ],
+  [
+   "bavli-dicta-zecher-yehosef-part-3",
+   499,
+   0,
+   0.14,
+   0,
+   0
+  ],
+  [
+   "halakhah-dicta-darkhe-teshuvah-part-1",
+   3,
+   0,
+   0.33,
+   0,
+   0
+  ],
+  [
+   "halakhah-dicta-ikarei-hadat-yoreh-deah",
+   70,
+   3,
+   0.23,
+   2,
+   1
+  ],
+  [
+   "halakhah-dicta-ikari-hadt-orach-chaim",
+   2138,
+   0,
+   0.81,
+   38,
+   12
+  ],
+  [
+   "mishnah-dicta-kol-haramaz-nezikin",
+   34,
+   2,
+   0.35,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-beer-yitzchak-billitzer",
+   235,
+   0,
+   0.17,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-brit-shalom-megillot-haggadah-shel-pesach",
+   143,
+   0,
+   0.18,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-eshkol-hakofer-on-ruth",
+   128,
+   0,
+   0.15,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-iggeret-shmuel",
+   627,
+   0,
+   0.03,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-keli-chemdah-bamidbar",
+   1833,
+   0,
+   0.04,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-keli-chemdah-bereshit",
+   452,
+   0,
+   0.09,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-keli-chemdah-dvarim",
+   1134,
+   0,
+   0.08,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-keli-chemdah-shemot",
+   754,
+   0,
+   0.13,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-keli-chemdah-vayikra",
+   954,
+   0,
+   0.08,
+   0,
+   0
+  ],
+  [
+   "tanakh-dicta-rokach-shir-hashirim",
+   24,
+   0,
+   0.12,
+   0,
+   0
+  ]
+ ],
+ "base": 258,
+ "places": 143352,
+ "marks": 15861,
+ "marks_ok": 15156,
+ "within_one": 15409,
+ "largest_file": 230544,
  "books": [
   "bavli-dicta-aruch-la-ner-yevamot",
   "bavli-dicta-aruch-laner-rosh-hashanah",
@@ -1138,11 +995,13 @@
   "bavli-dicta-beis-pinchas-yevamos-makkos",
   "bavli-dicta-beit-aharon-bava-metzia",
   "bavli-dicta-beit-aharon-ketubot",
+  "bavli-dicta-beit-yaakov-ketubot",
   "bavli-dicta-beka-legulgole-shas",
   "bavli-dicta-bini-smichi",
   "bavli-dicta-birchas-mordechai-treistman",
   "bavli-dicta-birchat-aharon",
   "bavli-dicta-birchat-rosh-nazir",
+  "bavli-dicta-chefetz-hashem",
   "bavli-dicta-chelko-shel-yosef-shas",
   "bavli-dicta-chiddushei-ha-maharit",
   "bavli-dicta-chiddushei-haraah-ketubot",
@@ -1159,6 +1018,8 @@
   "bavli-dicta-chidud-halachot-niddah",
   "bavli-dicta-chidushei-harim-choshen-mishpat-part-1",
   "bavli-dicta-chidushei-harim-choshen-mishpat-part-2",
+  "bavli-dicta-chidushei-harim-even-haezer-kiddushin",
+  "bavli-dicta-chidushei-harim-even-haezer-part-3",
   "bavli-dicta-derush-vchidush-part-1",
   "bavli-dicta-derush-vchidush-part-2",
   "bavli-dicta-devash-tamar-shas",
@@ -1214,10 +1075,13 @@
   "bavli-dicta-melo-ha-royim-part-1",
   "bavli-dicta-meorot-natan",
   "bavli-dicta-mile-da-agadeta-u-sheelot-u-teshuvot",
+  "bavli-dicta-minchat-netanel",
   "bavli-dicta-mishmerot-kehunah-part-1",
   "bavli-dicta-mishmerot-kehunah-part-2",
   "bavli-dicta-mishmerot-kehunah-part-3",
   "bavli-dicta-mishpetei-shmuel-rabinowitz-vol-2",
+  "bavli-dicta-nachalat-david-bava-batra",
+  "bavli-dicta-nachalat-david-bava-kamma",
   "bavli-dicta-nefesh-chayah-landa",
   "bavli-dicta-nefesh-chayah-on-hashas",
   "bavli-dicta-ohel-dovid-masechetot-shonot",
@@ -1247,6 +1111,9 @@
   "bavli-dicta-tiferet-yaakov-chullin-part-1",
   "bavli-dicta-tiferet-yaakov-chullin-part-3",
   "bavli-dicta-tiferet-yaakov-chullin-part-3-2",
+  "bavli-dicta-torat-chaim-part-1",
+  "bavli-dicta-torat-chaim-part-2",
+  "bavli-dicta-torat-gittin-masechet",
   "bavli-dicta-tosafot-rabino-yehuda-hachasid-berachot",
   "bavli-dicta-tosefet-yom-hakippurim",
   "bavli-dicta-tosfot-rosh-berakhot",
@@ -1270,16 +1137,20 @@
   "bavli-dicta-yashar-vetov",
   "bavli-dicta-yede-david",
   "bavli-dicta-yom-teruah",
+  "halakhah-dicta-alfei-menashe-choshen-mishpat",
   "halakhah-dicta-avnei-miluim-shulchan-aruch-part-1",
   "halakhah-dicta-avnei-miluim-shulchan-aruch-part-2",
   "halakhah-dicta-avraham-yagel-shulchan-aruch",
-  "halakhah-dicta-beit-levi",
+  "halakhah-dicta-bait-yaakov-tushinsky",
   "halakhah-dicta-beit-meir-orach-chayim",
   "halakhah-dicta-beit-meir-yoreh-deah",
+  "halakhah-dicta-biur-menachem",
   "halakhah-dicta-chamude-daniyel",
-  "halakhah-dicta-choshen-aharon-vol-1",
+  "halakhah-dicta-chelko-shel-yosef-rambam",
+  "halakhah-dicta-chidushei-chaim-halevi",
   "halakhah-dicta-daas-torah-yoreh-deah-part-1",
   "halakhah-dicta-darkhe-teshuvah-part-2",
+  "halakhah-dicta-derekh-hamelekh-choidanski",
   "halakhah-dicta-divre-shaul-yosef-daat-part-1",
   "halakhah-dicta-divre-shaul-yosef-daat-part-2",
   "halakhah-dicta-divrei-hatorah",
@@ -1289,30 +1160,67 @@
   "halakhah-dicta-erech-shi-even-haezer-part-2",
   "halakhah-dicta-erech-shi-orach-chayim",
   "halakhah-dicta-erekh-hashulchan-choshen-mishpat-part-2",
-  "halakhah-dicta-erekh-hashulchan-choshen-mishpat-part-3",
+  "halakhah-dicta-erekh-hashulchan-even-haezer",
   "halakhah-dicta-halachah-pesukah-yoreh-deah-vol-2",
-  "halakhah-dicta-keter-hamelech-part-1",
+  "halakhah-dicta-hevel-yosef-hadrei-deah",
+  "halakhah-dicta-hevel-yosef-huke-haazara",
+  "halakhah-dicta-hevel-yosef-olam-hamisphat-part-2",
+  "halakhah-dicta-hidushei-inshi-shem",
+  "halakhah-dicta-hidushei-maharah-part-1",
+  "halakhah-dicta-hidushei-maharah-part-2",
+  "halakhah-dicta-kedushat-yom-tov-lipman",
+  "halakhah-dicta-keter-torah-rabbi-meir-of-berdichev-rambam",
   "halakhah-dicta-lechem-abirim",
   "halakhah-dicta-levush-ir-shushan",
+  "halakhah-dicta-li-li-yeshuah-shulchan-aruch",
   "halakhah-dicta-machaneh-dan-rambam",
+  "halakhah-dicta-machaneh-ephraim-part-1",
   "halakhah-dicta-machaneh-ephraim-part-2",
+  "halakhah-dicta-malbushe-yom-tov-part-1",
+  "halakhah-dicta-mekor-chayim-1",
+  "halakhah-dicta-mekor-chayim-tur-bareket-part-1-3",
   "halakhah-dicta-mekor-chayim-tur-bareket-part-2-3",
+  "halakhah-dicta-mekor-chayim-tur-bareket-part-4-3",
   "halakhah-dicta-mekor-chayim-tur-pateda-part-1-2",
   "halakhah-dicta-mekor-chayim-tur-pateda-part-2-2",
   "halakhah-dicta-mekor-chayim-tur-yahalom-4",
   "halakhah-dicta-meshovev-netivot",
+  "halakhah-dicta-minhat-patim-choshen-mishpat",
+  "halakhah-dicta-mirkevet-ha-mishneh-chelma-part-1",
+  "halakhah-dicta-mirkevet-ha-mishneh-chelma-part-2",
+  "halakhah-dicta-mishneh-lamelekh-aharon-rambam",
   "halakhah-dicta-neum-david-rambam",
-  "halakhah-dicta-rishon-li-tzion-on-shulchan-aruch",
+  "halakhah-dicta-orach-mishpat",
+  "halakhah-dicta-otzros-yoset-yoreh-deah",
+  "halakhah-dicta-petach-ha-bayit-rambam",
+  "halakhah-dicta-seder-halacha-rambam",
   "halakhah-dicta-shaar-mishpat-part-1",
+  "halakhah-dicta-shaarei-torah-part-1",
   "halakhah-dicta-shulchano-shel-avraham",
+  "halakhah-dicta-shulkhan-hamelekh-rambam",
+  "halakhah-dicta-sidrei-taharah",
   "halakhah-dicta-tevunah",
   "halakhah-dicta-tiferes-yaakov-even-haezer-gittin",
+  "halakhah-dicta-tiferes-yaakov-even-haezer-kiddushin",
+  "halakhah-dicta-tiferet-yaakov-choshen-mishpat-part-1",
+  "halakhah-dicta-tiferet-yaakov-choshen-mishpat-part-2",
+  "halakhah-dicta-tiferet-yaakov-yoreh-deah-shechita-vetreifot",
+  "halakhah-dicta-tiv-kidushin",
   "halakhah-dicta-yad-hamelech-part-1",
-  "halakhah-dicta-yalkut-ha-gershuni-shut-orach-chayim-part-2",
+  "halakhah-dicta-yad-hamelech-part-4",
+  "halakhah-dicta-yad-shlomo-rambam",
+  "halakhah-dicta-yad-yitzchak-rambam",
+  "halakhah-dicta-yismach-yisrael-rambam",
+  "halakhah-dicta-zechuta-de-avraham-rambam",
+  "halakhah-dicta-zekher-yeshayahu-rambam",
+  "halakhah-dicta-zichron-yaakov-rambam",
   "halakhah-dicta-ziv-mishnah-part-1",
-  "mishnah-dicta-challat-aharon-zaraim",
   "mishnah-dicta-devash-tamar-hamishnayot-rmbam",
   "mishnah-dicta-gulot-iliyot",
+  "mishnah-dicta-kol-haramaz-moed",
+  "mishnah-dicta-kol-haramaz-nashim",
+  "mishnah-dicta-kol-haramaz-zeraim",
+  "mishnah-dicta-petach-haohel",
   "tanakh-dicta-aderet-eliyahu-neviim-ketuvim",
   "tanakh-dicta-avraham-yagel-tanch",
   "tanakh-dicta-beka-legulgolet-tanach",
@@ -1322,10 +1230,12 @@
   "tanakh-dicta-divre-david-turei-zahav-part-2",
   "tanakh-dicta-divre-shaul-torah-chamesh-megillot",
   "tanakh-dicta-luah-erez-part-2",
+  "tanakh-dicta-maasei-hashem-part-1",
   "tanakh-dicta-machazeh-leavraham",
   "tanakh-dicta-megaleh-amukot-part-1",
   "tanakh-dicta-melekhet-mahashevet-part-1",
   "tanakh-dicta-melekhet-mahashevet-part-2",
+  "tanakh-dicta-panim-yafot-bershit",
   "tanakh-dicta-rishon-li-tzion-on-nach",
   "tanakh-dicta-siftei-kohen-r-m-kohen-of-safed-bamidbar",
   "tanakh-dicta-siftei-kohen-r-m-kohen-of-safed-bereshit",
@@ -1333,6 +1243,7 @@
   "tanakh-dicta-siftei-kohen-r-m-kohen-of-safed-shemot",
   "tanakh-dicta-siftei-kohen-r-m-kohen-of-safed-vayikra",
   "tanakh-dicta-tiferet-yehonatan",
+  "tanakh-dicta-vayizra-yitzhak",
   "tanakh-dicta-yeshuot-yaakov-torah",
   "yerushalmi-dicta-noam-yerushalami-moed",
   "yerushalmi-dicta-noam-yerushalami-nashim",
