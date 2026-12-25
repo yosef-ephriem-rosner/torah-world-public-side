@@ -7,7 +7,7 @@
 * Sefaria is used up for openly licensed Hebrew titles: do not search it again, only new versions.
 * Next leads: (1) the Wikisource dump against ALL of missing.json by title; (2) Torat Emet's own files for works Sefaria lacks; (3) Pninim (GNU FDL): Yad David, Birkat HaZevach, Birkei Yosef, Chok Natan; (4) Dicta volumes still missing, starting with mefarshim on Shas.
 
-## 2026-12-25, second round (Friday 08:50-09:40)
+## 2026-12-25, second round (Friday 08:50-09:07)
 * Searched: 609 Hebrew titles of Sefaria without a stated license; the Wikisource dump against all 349 missing works, by title.
 * Ready: 113 new books + 2 from Wikisource; 79 typed books of works that are live only by printed page. Held: 108 (Radak, Abarbanel, Meiri, Chomat Anakh and others). Details: docs/gaps/REPORT.md, round 3.
 * Rejected: Friedberg edition, On Your Way, edited and modern editions, texts copied from sites with unknown terms, works present only in part.
