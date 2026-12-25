@@ -2,3 +2,4 @@
 - 2026-12-25: manuscript-transcription university projects (Digital Mishnah, Sofer Mahir); Zenodo datasets; Latin Mishnah / libraries; open critical Tosefta/Midrash; CC shiurim audio; European library prints (e-rara, Polona, Frankfurt). New: 4.
 - 2026-12-25: set-up test, no search
 - 2026-12-25: HF/HTR Rashi ground truth; OPenn; Yemenite/Judeo-Arabic texts; open Torah journals; rare-book libraries; author-permits-copying seforim; CC commentary editions; Hadar; Frankfurt Judaica. New: 2 (small).
+- 2026-12-25: archive.org license-filtered shiurim audio; Commons Hebrew audio; mussar "permission to copy"; CC podcast/yeshiva footers; living mussar publishers; GitHub open texts. New: Sofer texts (CC BY-SA); 5 audio sets (ask).
