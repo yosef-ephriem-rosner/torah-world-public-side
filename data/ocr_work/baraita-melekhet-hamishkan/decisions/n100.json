@@ -1,0 +1,68 @@
+{
+ "page": 100,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0282,
+ "tokens": 12794,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 5,
+   "a": "נכנס",
+   "b": "נכנם",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    1384,
+    2451,
+    2460,
+    2698
+   ]
+  },
+  {
+   "id": 2,
+   "line": 7,
+   "a": "מצופין",
+   "b": "מציפין",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    1384,
+    2891,
+    2458,
+    3168
+   ]
+  },
+  {
+   "id": 3,
+   "line": 22,
+   "a": "רוחב",
+   "b": "רותב",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    210,
+    1381,
+    1418,
+    1640
+   ]
+  },
+  {
+   "id": 4,
+   "line": 29,
+   "a": "את",
+   "b": "אח",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    210,
+    1999,
+    1408,
+    2244
+   ]
+  }
+ ]
+}

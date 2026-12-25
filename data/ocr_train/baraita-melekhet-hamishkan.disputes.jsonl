@@ -84,3 +84,7 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 99, "a": "נכנם", "b": "נכנס", "final": "נכנס", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 99, "a": "להכנם", "b": "להכנס", "final": "להכנס", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 99, "a": "נכנם", "b": "נכנס", "final": "נכנס", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 100, "a": "נכנס", "b": "נכנם", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 100, "a": "מצופין", "b": "מציפין", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 100, "a": "רוחב", "b": "רותב", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 100, "a": "את", "b": "אח", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
