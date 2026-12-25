@@ -38,7 +38,7 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 ## Rules that stand above every goal
 1. **Legal only.** Read the license on the source's own page, save the words and the link in the ledger (docs/LICENSE_GUIDE.md, docs/ledger). Unclear = ask or hold. On a "no", the text comes down.
 2. **Holy names:** the exact way is in the next section. It stands above speed, neatness and every other rule here.
-3. **No work on Shabbat or Yom Tov.** Everything stops on Friday at 15:00 Israel time.
+3. **No work on Shabbat or Yom Tov.** Before Shabbat work may go on until 20 minutes before candle lighting in Jerusalem (the owner, 25 December 2026: a need of a mitzvah and of the public); then everything stops, finished or not. Letters to people are still not sent close to Shabbat.
 4. **The owner's standing word:** publish all good seforim without asking. Good = clear license, no holy names left, no duplicate, nothing missing, samples read. Computer-read text gets a warning line.
 5. Leave out Mendelssohn, Frankel, (I.H.) Weiss and missionary material.
 6. If the site ever takes money or shows ads, all texts with a non-commercial license must come off first.
