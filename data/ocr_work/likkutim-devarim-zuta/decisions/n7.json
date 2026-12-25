@@ -1,0 +1,23 @@
+{
+ "page": 7,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.034,
+ "tokens": 11857,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 1,
+   "a": "בנדפס,",
+   "b": "בנדפם,",
+   "choice": "B",
+   "text": "בנדפם,",
+   "sure": false,
+   "box": [
+    1058,
+    149,
+    1980,
+    416
+   ]
+  }
+ ]
+}

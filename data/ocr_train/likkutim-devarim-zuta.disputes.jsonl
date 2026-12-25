@@ -93,3 +93,4 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 4, "a": "״ויש", "b": "„ויש", "final": "„ויש", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 5, "a": "ר״ם", "b": "ר״ס", "final": "ר״ם", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 6, "a": "כ״ז", "b": "ל״ז", "final": "ל״ז", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 7, "a": "בנדפס,", "b": "בנדפם,", "final": "בנדפם,", "choice": "B", "sure": false, "escalated": false}
