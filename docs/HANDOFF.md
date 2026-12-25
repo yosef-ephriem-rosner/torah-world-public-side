@@ -1,11 +1,10 @@
-# Handoff: read this first (updated 2026-12-25, 02:45 Israel time)
+# Handoff: read this first (updated 2026-12-25, 03:35 Israel time)
 
 One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new session can continue from this page alone.
 
 ## The owner's decisions
 1. Priorities: registering the NPO is first. Right under it: better search and other gains for this site, and finding more legal seforim.
-2. Image-to-text (OCR): ONE thread is on since 25 December (his word), branch claude/ocr-likkutim-devarim, with full training data for a later model of our own (docs/OCR_TRAINING.md on that branch). More threads only when he says so: it is the heaviest user of his allowance (about $0.22 a page). Order when it resumes: missing base seforim and mefarshim on them (Tanakh, Mishnah, Gemara, Yerushalmi, Tosefta, Midrash
-   and all sefarim of the Tannaim and Amoraim, Rif, Rambam, Tur, Shulchan Aruch). Queue: `data/checklist/ocr_queue.json`.
+2. Image-to-text (OCR): TWO threads are on (his word, 25 December). More only when he says so. About $0.20-0.30 a page at list price. His order: Baraita DeMelekhet HaMishkan and Likkutim Devarim Zuta (running), then Eliyahu Rabbah of the Vilna Gaon, Rishonim on the Megillot, Mishnat Rabbi Natan, R. Yedaiah on Midrash Tehillim, Mahari Kurkus; only then the other long ones (Ahavat Tzion, Yalkut HaMakhiri 1-2, Midrash HaGadol, Ohel Yaakov). A new text gets FULL integration: text, page photos beside it, search, links, topics, and its place on the page of the sefer it explains.
 3. Holy names are never spelled out, in Hebrew or English: always through `scripts/divine_name` (names.py, names_en.py). Photos show the print as it is, with a note.
 4. Steinsaltz (William Davidson) English for the Gemara: yes, with a switch to block all Steinsaltz material.
 5. Versions: General (default), Haredi, Haredi strict, plus Lean. Hidden books are in two groups: "Mizrahi and disputed" and "not Torah". Works of Geonim, Rishonim and gedolim always stay. The lists are a DRAFT until a rav checks them.
@@ -13,6 +12,11 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 7. Dicta seforim: he left the decision to the session; published with a warning line.
 8. New books go live only with his yes. Warn him before any very heavy use of his allowance. No work on Shabbat. Leave out Mendelssohn, Frankel, Weiss and missionary material.
 9. Future idea: an AI chavrusa in the site (slim Tavi AI, Sonnet 5.6 and maybe DeepSeek through an API). Not started. If the site charges money or runs ads, all NC-licensed texts (Steinsaltz too) must come off.
+
+10. Photos: every queued sefer is up at once as a photo-only sefer, and before any page photo a warning is shown that holy names may be written out and that some forbid using such pages; only a source known to be clean goes without it ("clean": true in scans/<book>.json; none so far).
+11. His own OCR model later, free for the public, also for handwritten chiddushei Torah. No training on Claude's readings before Anthropic gives written permission (docs/OCR_TRAINING.md on the OCR branches). He may want the permission request drafted; he sends it himself.
+12. At least two searchers look for new legal material all the time: A remembers, B starts fresh each round with only a short log. They prepare and prove; nothing goes live without his yes.
+13. Rav Chaim Kanievsky on the Yerushalmi: he asked for it. Not possible: the author died in 2022, no free license found.
 
 ## Live now
 | Part | Code | Data in R2 |
@@ -32,10 +36,19 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 * The 16 later volumes: put the earlier list back (R2 `catalog/dicta.json`, without them) and `backups/search-manifest-1637-books.json` over `search/manifest.json`. * Mefarshim placed on the page: delete the R2 `tie/` keys. * Dicta: delete R2 `catalog/dicta.json`. * Search index: copy `backups/search-manifest-before-dicta.json` over `search/manifest.json`. * Steinsaltz English: re-run pack_en.py without the Davidson version.
 
 ## Running when this was written
-* Shas photos: all 37 tractates. The Vilna scan (all free copies come from one Duke volume) lacks Kiddushin 42b-82b; those 81 pages come from the Zhitomir 1857 print (data/scans/extra.json). Only Shevuot 3b and 4a have no photo.
-* Session "Torah World: seforim finder" (session_01HZLToeQbh3RUZGR5FucBJN) works on the Tur gaps and the missing titles until Friday 15:00, and again from Saturday 26 December 18:00. It does not publish. Never start its scheduled task by hand: that opens a new session without the repository.
+| What | Where |
+|---|---|
+| OCR thread 1 | worktree /home/user/wt/ocr-b1 (branch claude/ocr-likkutim-devarim, pages to n42), then /home/user/wt/ocr-b3 (claude/ocr-eliyahu-rabbah, n10-n95) |
+| OCR thread 2 | /home/user/wt/ocr-b2 (claude/ocr-baraita-mishkan, n18-n105), then /home/user/wt/ocr-b4 (claude/ocr-rishonim-megillot, n154-n104 and n90-n23, bound backwards) |
+| Photo-only seforim | scripts/scans/photo_book.py, list data/scans/photo_books.json; can be run again, finished photos are skipped |
+| Searcher A | session session_01HZLToeQbh3RUZGR5FucBJN, scheduled task trig_01NXSXXF63atqRyeAUU43XvW, Sunday-Thursday 02:17, 08:17, 14:17, 21:17; branch claude/seforim-finder. Never start its task by hand (that opens a session without the repository): send it a message |
+| Searcher B | scheduled task trig_017xNuQ8JpNhaehHX7LVixLG, Sunday-Thursday 05:41, 11:41, 23:41, a new session each time; branch claude/seforim-fresh |
+| Hizma walk-through, one small section | session session_01HZLToeRMLF7urWruwZQbqn, repo hizma, branch claude/hizma-walk-zone1 (Opus, high) |
+
+OCR stops by itself on Friday 15:00 and does NOT start again by itself. To go on: in the worktree run `python3 ocr/run.py <slug> auto <pages> --push`; pages already done are skipped. Loop script: scripts/ocr_threads/chain.sh (change its deadline line first). If the machine was replaced: clone the branch; the page pictures are fetched again by themselves.
 
 ## To do, in order
+0. When an OCR sefer is finished: import its text in place of the photo-only book (same id: set "done": true in data/scans/photo_books.json and run photo_book.py so that its entry leaves catalog/zz-photos.json), keep the photos beside the text, rebuild search, links, topics and scripts/tie. The import script for this is not written yet.
 1. Tur gaps: DONE on 25 December (scripts/gaps, docs/gaps/REPORT.md; R2 catalog/zz-gaps-tur.json). To undo: delete that catalog file and copy backups/tur-before-gaps/** back over packs/ and manifest/. The four reference seforim (Sefer HeArukh, Machberet Menachem, Shem HaGedolim, Devash LeFi) are live too, with his yes (R2 catalog/zz-gaps-reference.json). After any change of these books rebuild the search index with force for them.
 2. 19 Dicta seforim are not placed on a page (list in docs/tie/report.json).
 3. Chavrusa: about one call in ten may not connect directly, because of strict networks (estimate, not measured); then the page offers an outside room (meet.ffmuc.net, no login). A relay (Cloudflare TURN, free up to a limit) would fix it, but needs a key made by the owner.
