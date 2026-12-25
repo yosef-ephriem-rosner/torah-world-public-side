@@ -47,6 +47,14 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 
 OCR stops by itself on Friday 15:00 and does NOT start again by itself. To go on: in the worktree run `python3 ocr/run.py <slug> auto <pages> --push`; pages already done are skipped. Loop script: scripts/ocr_threads/chain.sh (change its deadline line first). If the machine was replaced: clone the branch; the page pictures are fetched again by themselves.
 
+### How a finished OCR sefer goes live (built 25 December; Likkutim is the first one, live)
+1. All its pages are read (`data/ocr_work/<slug>/pages`). Its parser is in `scripts/ocr_book/books.py` (Likkutim and the Baraita have one; the next seforim need one each).
+2. `scripts/ocr_book/suspects.py <ocr dir> --lex lex.json --sheet ...`: doubtful words cut from the photos. Most are misprints of the print and stay; only worn look-alike letters go into `<ocr dir>/fixes.json`.
+3. `scripts/ocr_book/publish.sh <slug> <ocr dir> <work dir>` = trial; with `--go` it publishes text, notes, photos beside it, and links both ways (the links of other seforim are kept; it counts them).
+4. Actions "Build search index" with only=<book id>, extra, force, merge. A rebuild with links_all.py would drop these links: run links.py --publish again after it.
+The OCR threads now run from `scripts/ocr_threads/thread.sh <job file>`; queues: jobs1 = Likkutim, Gra on Taharot, Mishnat R. Natan; jobs2 = Baraita, Rishonim on Megillos, R. Yedaiah on Midrash Tehillim, Mahari Kurkus.
+Waiting for the owner's yes: 35 seforim of searcher A (docs/gaps/REPORT.md on claude/seforim-finder; the files are rebuilt by scripts/gaps/import_gaps.py). Searcher B cannot push until the owner adds this repository to its scheduled task.
+
 ## To do, in order
 0. When an OCR sefer is finished: import its text in place of the photo-only book (same id: set "done": true in data/scans/photo_books.json and run photo_book.py so that its entry leaves catalog/zz-photos.json), keep the photos beside the text, rebuild search, links, topics and scripts/tie. The import script for this is not written yet.
 1. Tur gaps: DONE on 25 December (scripts/gaps, docs/gaps/REPORT.md; R2 catalog/zz-gaps-tur.json). To undo: delete that catalog file and copy backups/tur-before-gaps/** back over packs/ and manifest/. The four reference seforim (Sefer HeArukh, Machberet Menachem, Shem HaGedolim, Devash LeFi) are live too, with his yes (R2 catalog/zz-gaps-reference.json). After any change of these books rebuild the search index with force for them.

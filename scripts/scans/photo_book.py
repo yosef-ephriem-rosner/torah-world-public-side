@@ -36,11 +36,11 @@ def book(x, work):
         key = f'img/{bid}/n{k}.webp'
         if key in old: return k, old[key]
         if str(k) in done: return k, done[str(k)]
-        for i, w in enumerate((2100, 2100, 1800, 2400, 2000, 1600, 2100)):   # archive.org sometimes keeps a cut-off copy of one size; another width works
+        for i, w in enumerate((2100, 1800, 2400, 1950, 1600, 2300, 1500)):   # archive.org sometimes keeps a cut-off copy of one size; another width works
             q = urllib.request.Request(f'https://archive.org/download/{ia}/page/n{k}_w{w}.jpg', headers={'User-Agent': UA})
             try: im = Image.open(io.BytesIO(urllib.request.urlopen(q, timeout=120).read())).convert('RGB'); break
             except (OSError, http.client.HTTPException):
-                if i == 6: raise
+                if i == 6: print('no complete photo of leaf', k, flush=True); raise
                 time.sleep(2 + 3 * i)
         im = B.finish(im); B.r2('PUT', key, B.encode(im), 'image/webp'); v = {'src': 0, 'img': key, 'w': im.width, 'h': im.height, 'page_url': url(k)}; done[str(k)] = v
         if len(done) % 25 == 0: json.dump(dict(done), open(log, 'w'))
