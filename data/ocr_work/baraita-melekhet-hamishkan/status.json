@@ -456,6 +456,19 @@
    "words": 709,
    "dispute_rate": 0.0,
    "quality": 0.97
+  },
+  "49": {
+   "state": "final",
+   "cost_usd": 0.2986,
+   "tokens": 41853,
+   "readA_cost": 0.1469,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1517,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 0,
+   "words": 795,
+   "dispute_rate": 0.0,
+   "quality": 0.97
   }
  },
  "archive_id": "baraitadimelekhe00frie",
