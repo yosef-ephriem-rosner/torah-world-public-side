@@ -5,7 +5,7 @@
 Needs pillow, numpy; CLOUDFLARE_API_TOKEN. Can be run again: photos already online are skipped.
 Writes img/<book>/n<leaf>.webp, scans/<book>.json, packs/<book>/*, manifest/<book>.json; the list catalog/zz-photos.json is written after every book, so a
 sefer appears only when all its photos are there. When the text is ready the real book takes the same id: remove its entry from photo_books.json ("done": true) and run again."""
-import argparse, datetime, io, json, os, sys, time, urllib.request
+import argparse, datetime, http.client, io, json, os, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -36,12 +36,12 @@ def book(x, work):
         key = f'img/{bid}/n{k}.webp'
         if key in old: return k, old[key]
         if str(k) in done: return k, done[str(k)]
-        q = urllib.request.Request(f'https://archive.org/download/{ia}/page/n{k}_w2100.jpg', headers={'User-Agent': UA})
-        for i in range(7):
+        for i, w in enumerate((2100, 2100, 1800, 2400, 2000, 1600, 2100)):   # archive.org sometimes keeps a cut-off copy of one size; another width works
+            q = urllib.request.Request(f'https://archive.org/download/{ia}/page/n{k}_w{w}.jpg', headers={'User-Agent': UA})
             try: im = Image.open(io.BytesIO(urllib.request.urlopen(q, timeout=120).read())).convert('RGB'); break
-            except OSError:
+            except (OSError, http.client.HTTPException):
                 if i == 6: raise
-                time.sleep(3 * 2 ** i)
+                time.sleep(2 + 3 * i)
         im = B.finish(im); B.r2('PUT', key, B.encode(im), 'image/webp'); v = {'src': 0, 'img': key, 'w': im.width, 'h': im.height, 'page_url': url(k)}; done[str(k)] = v
         if len(done) % 25 == 0: json.dump(dict(done), open(log, 'w'))
         return k, v
