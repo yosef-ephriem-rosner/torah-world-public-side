@@ -15,6 +15,7 @@ TROPE = re.compile('[\u0591-\u05af]')
 TAG = re.compile(r'<[^>]*>')
 TOK = re.compile('[\u05d0-\u05ea' + MARKS + ']+')
 PRE = set(L(0x5d5, 0x5d1, 0x5d4, 0x5db, 0x5dc, 0x5de, 0x5e9))
+HOLAM, PATACH = '\u05b9', '\u05b7'
 TSERE, SHIN_DOT, SEGOL_LIKE = '\u05b5', '\u05c1', '\u05b6'
 ALLOWED = {(chr(HE), chr(KUF)), (chr(ALEF), chr(KUF)), (chr(DALET), chr(KUF))}
 
@@ -41,9 +42,10 @@ def rewrite(s):
             core = sk[p:]
             if core[:4] == L(ALEF, LAMED, HE, YOD) and len(core) >= 4: out[pos[letters[p + 2][2]]] = chr(KUF); cnt['god'] += 1; break
             if core[:4] == L(ALEF, LAMED, VAV, HE): out[pos[letters[p + 3][2]]] = chr(KUF); cnt['god'] += 1; break
+            if p > 1 and sk[p - 1] == chr(VAV) and HOLAM in letters[p - 1][1] + letters[p - 2][1]: continue   # a vav with holam belongs to the word ("asks"), it is no prefix
             if core == L(ALEF, LAMED) and TSERE in letters[p][1] and not re.search('[\u05b0-\u05bb\u05c7]', letters[p + 1][1]) and L(HE) not in sk[:p]:
                 out[pos[letters[p][2]]] = chr(KUF); cnt['short'] += 1; break
-            if core == L(SHIN, DALET, YOD) and SHIN_DOT in letters[p][1]:
+            if core == L(SHIN, DALET, YOD) and SHIN_DOT in letters[p][1] and PATACH in letters[p][1]:   # other vowels: ordinary words ("throws")
                 out[pos[letters[p + 1][2]]] = chr(KUF); cnt['almighty'] += 1; break
     return ''.join(out), cnt
 

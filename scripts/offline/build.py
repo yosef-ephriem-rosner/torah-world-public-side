@@ -29,6 +29,20 @@ def clean(s):
     """only plain layout tags, no attributes (so no pictures, links or scripts can hide in a text)"""
     if '<' in s: s = TAG.sub(lambda m: f'<{m[1]}{m[2].lower()}>' if m[2].lower() in KEEP else (' ' if m[2].lower() in ('p', 'div', 'li', 'tr') else ''), s)
     return s
+FIXES = {}
+for _b, *_k in json.load(open(os.path.join(HERE, 'repairs.json'), encoding='utf-8'))['words']: FIXES.setdefault(_b, set()).add(tuple(_k))
+WORD = re.compile('[^\\s\u05be]+'); LET = re.compile('[\u05d0-\u05ea]')
+def repair(s, fx):
+    """puts back the letter in ordinary words that were changed by mistake (repairs.json)"""
+    chars, pos = [], []
+    for m in re.finditer(r'<[^>]*>|.', s, re.S):
+        if len(m[0]) > 1: chars += ' ' if m[0].startswith('<br') else ''; pos += [m.start()] if m[0].startswith('<br') else []
+        else: chars.append(m[0]); pos.append(m.start())
+    t = ''.join(chars); w = [(''.join(LET.findall(m[0])), m.start(), m[0]) for m in WORD.finditer(t)]; w = [x for x in w if x[0]]; out = list(s)
+    for n, (k, a, x) in enumerate(w):
+        if (w[n - 1][0] if n else '', k, w[n + 1][0] if n + 1 < len(w) else '') in fx:
+            q = x.rindex('\u05e7'); out[pos[a + q]] = '\u05d3' if k.endswith('\u05d9') else '\u05d0'
+    return ''.join(out)
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
 
 class Cache(R2):                            # reads the cache only; never the network
@@ -82,7 +96,7 @@ def one_book(a):
 
 def one_book_(a):
     cache, out, b, ver, opts = a
-    i = b['id']; r = Cache(cache); st = collections.Counter(); T = names.NEW(); src = collections.OrderedDict(); fix = 0
+    i = b['id']; fx = FIXES.get(i); r = Cache(cache); st = collections.Counter(); T = names.NEW(); src = collections.OrderedDict(); fix = 0
     stre = re.compile(ver['src'], re.I) if ver['src'] else None
     private = b.get('data') and json.load(open(os.path.join(opts['private'], b['data']), encoding='utf-8'))
     ix = None if private else r.json(f'packs/{i}/index.json'); bins = {}
@@ -93,6 +107,8 @@ def one_book_(a):
         c = clean(s); s2 = rewrite(c)
         if re.search('[A-Za-z]', re.sub('<[^>]*>', '', s2)): s2 = names_en.rewrite_en(s2)
         if s2 != c: fix += 1
+        if fx and '\u05e7' in s2:
+            s3 = repair(s2, fx); st['repaired'] += s3 != s2; s2 = s3
         return s2
     def credit(who, x):
         k = J([who, en_name(x.get('version')), x.get('license') or '', x.get('source') or '']); src[k] = src.get(k, 0) + 1
