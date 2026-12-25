@@ -2,7 +2,7 @@
 Read after a compaction, or as a new leading session, in this order: `docs/GOALS.md` (goals, rules, holy names), this page, then `docs/HANDOFF.md` only when a detail is missing. This repository is public: no contacts here; they stand in the owner's private sheet "Torah World: whom to ask for seforim and shiurim".
 
 ## 1. How to answer the owner
-* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#91** ("try preparing a pre-compaction file ..."). System and background notices do not raise N.
+* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#93** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
 * His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
 
@@ -12,13 +12,14 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 ## 3. Running until 16:20 today
 | What | Where | Look at |
 |---|---|---|
-| Hosts-name and two-letter name into changed form, all books in packs, 25 at a time | `scripts/divine_name/run_all_books.sh` (runs from the scratchpad as all2.sh) | all2.log, st2.txt (finished books) in /tmp/claude-0/s/578445011238/scratchpad. Siddurim: finished (1,294 + 746 places) |
+| Hosts-name and two-letter name into changed form, all books in packs, 25 at a time | `scripts/divine_name/run_all_books.sh` (runs from the scratchpad as all3.sh, which starts a batch again after a time limit) | all3.log, st2.txt (finished books) in /tmp/claude-0/s/578445011238/scratchpad. Siddurim: finished (1,294 + 746 places) |
 | One OCR thread, stops 15:38 | scripts/ocr_threads/thread2.sh with jobs3.txt | t3d.log |
 | Search index (gilyonos), ledger | GitHub Actions | `gh api .../runs` |
 | Searcher A | session_01HZLToeQbh3RUZGR5FucBJN | authors of 1,287 seforim -> data/authors.json, branch claude/seforim-finder |
-| Searcher B | session_01HZLTognSQ5L6pP4CHhCwfE | extra round, shiurim |
+| Searcher B | session_01HZLTognSQ5L6pP4CHhCwfE | one more round until 16:15: typed mussar and mefarshim |
 | Offline version | session_01HZLToe7sbuCTphMx6bmeKU | search over everything, branch claude/offline-version |
-| Researchers 1 and 2 | session_01HZLToiQhk5FaEd99CEZw1p, session_01HZLTodgX7YVKEi3RJ8jEDw | round 4 / finished |
+| Researcher 1 | session_01HZLToiQhk5FaEd99CEZw1p | round 6, mussar (until 16:15) |
+| Researcher 2 | session_01HZLTodgX7YVKEi3RJ8jEDw | finished, not resumed (memory nearly full) |
 
 ## 4. Scheduled
 | When | What | Task |
@@ -35,7 +36,7 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 ## 5. To do after Shabbat, in this order
 1. **Holy names:** finish the packs run (new `--stage` name only if the state file is lost), then the same for the books in single files: `convert_move.py sections --include-bavli --stage stage2-20261225`; Bavli page layouts afterwards. Adnus as soon as the owner names the form. "Beit Elokim" in the cross references of 35 pages of Berakhot.
 2. **Gilyonos:** 31 without text (scans 61-87, 86-2 and three forms): read them. Check that search finds the others.
-3. **Search by author and filters** for seforim and shiurim (his wish of today), with searcher A's data/authors.json.
+3. Search by author is live for seforim (`#/find`); the same for shiurim when there are more speakers.
 4. Fill the rest: Likutei Halachot (terms of orhaganuz.co.il first), siddurim, Pardes Rimonim, Tikkunei Zohar, Hafla'ah ShebaArachin; run scripts/gaps/coverage.py again.
 5. Search index for the 164 corrected seforim. Credit Pninim on four works (docs/gaps/REPORT.md, round 4). 17 held volumes: year of death of the author (PROJECT_STATE.md).
 6. Offline version: merge the branch, rebuild with all of today's changes, then the owner tests it on Windows with a memory card; only then may letters say that it is ready.
@@ -44,6 +45,8 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 9. A better estimate of his 5-hour and weekly limits from /home/user/tools_usage/usage_log.jsonl. The weekly limit resets Monday 04:00 by the official figure.
 
 10. **Finds of Friday 14:55 (not in the sheet yet):** Rabbi Bechhofer is living (his blog, 24 December 2026) and his Yerushalmi series is complete, 747 files. Shlomo Shulman, daily Yerushalmi shiur (theyerushalmi.org, contact page there): write and ask; no title without checking. Machon Daat LeYisrael (Shulchan Aruch HaMevuar), Maaliyot (Yad Peshutah): small chance. Free scans: Mishnah Tohorot with the Rambam (Derenbourg, archive.org), Leiden Yerushalmi manuscript part 1 (docs/sources/fresh/2026-12-25-1254.md on branch claude/seforim-fresh).
+11. **Researcher 1, round 5 (Friday 14:59; full table with contacts in that session, not here):** free by their own words: Rav Dovid Grossman's Mishnayos (dafyomi.org/mishnayos.php, 165 recordings, all masechtos except Kesuvos and Tevul Yom; "Absolutely yes ... do not charge ... acknowledge the source") and his Chumash (57). The file server download.dafyomi.org gave 503 through this container's proxy: test it from another network before linking; no copy found on archive.org. Rabbi Reuven Chaim Klein, Pirkei DeRabbi Eliezer, archive.org item pirkei-drabbi-eliezer, 113 files, CC BY-NC-ND 4.0. To ask: Mishna Berura Yomi of Rav Berkovits, Daf HaChaim, Rabbi Padowitz (Mishnah), Kollel Iyun HaDaf, TAG613 (Rambam). No: Rabbi Rosenfeld's Nach, mishna.org.il.
+12. **Held books, details from searcher A:** Meiri 28, Radak on Nach 21, Shita Mekubetzet on Ketubot 1 (no source named), Abarbanel 21, Chomat Anakh 35, Petach Einayim 1 (named prints of 1959-1965). Lowest risk first: Abarbanel, Chomat Anakh, Petach Einayim; Meiri last. Leave out Yad Ramah on Bava Batra (the round 4 copy takes its place).
 
 ## 6. Questions that wait for the owner
 1. Adnus: ד' or אדנ-י? (He refused alef-dash.)
