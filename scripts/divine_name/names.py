@@ -45,7 +45,7 @@ def rewrite(s):
             if p > 1 and sk[p - 1] == chr(VAV) and HOLAM in letters[p - 1][1] + letters[p - 2][1]: continue   # a vav with holam belongs to the word ("asks"), it is no prefix
             if core == L(ALEF, LAMED) and TSERE in letters[p][1] and not re.search('[\u05b0-\u05bb\u05c7]', letters[p + 1][1]) and L(HE) not in sk[:p]:
                 out[pos[letters[p][2]]] = chr(KUF); cnt['short'] += 1; break
-            if core == L(SHIN, DALET, YOD) and SHIN_DOT in letters[p][1] and PATACH in letters[p][1]:   # other vowels: ordinary words ("throws")
+            if core == L(SHIN, DALET, YOD) and SHIN_DOT in letters[p][1] and PATACH in letters[p][1] and re.search('[\u05b7\u05b8]', letters[p + 1][1]):   # other vowels: ordinary words ("throws")
                 out[pos[letters[p + 1][2]]] = chr(KUF); cnt['almighty'] += 1; break
     return ''.join(out), cnt
 
