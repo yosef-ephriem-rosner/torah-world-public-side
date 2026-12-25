@@ -65,12 +65,12 @@ HaMeshiv's [terms](https://hameshiv.com/terms), read 2026-12-25, allow copying o
 ## Where it stands
 | Ready, only the owner's yes is missing | Held for a decision |
 |---|---|
-| Published on 25 December by the main session: 9 Tur books, 4 reference books. Waiting: the 35 books of the second round, below | 75 HaMeshiv books (6,214 sections), 5 Gur Aryeh books (186 sections) |
+| Published on 25 December by the main session: 9 Tur books, 4 reference books. The 35 books of the second round, below, are live too | 75 HaMeshiv books (6,214 sections), 5 Gur Aryeh books (186 sections) |
 
 ## Checks done
 Files match the catalog lists; old ids, labels and order unchanged; 18 live sections of the Tur books compared with the prepared copy, all equal; one page per Tur mefaresh and one per other group read, not whole books.
 
-# Second round, 2026-12-25: 35 more books prepared, not published
+# Second round, 2026-12-25: 35 more books, live since 25 December (published by the main session; the owner said yes)
 Holy names left: 0. No title or id is already in the live catalog (1,660 books). Same script; the Wikisource part needs the monthly dump.
 
 | Group | Books | Sections | Words | License |
