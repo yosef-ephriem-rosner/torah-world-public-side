@@ -114,3 +114,7 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 37, "a": "בל״א):", "b": "בל״א) :", "final": "בל״א):", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 38, "a": "מבתוך", "b": "מבחוץ", "final": "מבחוץ", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 38, "a": "תחתיו׳", "b": "תחתיו", "final": "תחתיו׳", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 39, "a": "גוכא", "b": "גוונא", "final": "גוכא", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 39, "a": "אא", "b": "אלא", "final": "אא", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 39, "a": "(קופרט בל״א)", "b": "( קופרט בל״א )", "final": "(קופרט בל״א)", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 39, "a": "(דפ״ט״ו נ׳)", "b": "(דפ״ט ו ג׳)", "final": "(דפ״ט״ו נ׳)", "choice": "A", "sure": false, "escalated": false}
