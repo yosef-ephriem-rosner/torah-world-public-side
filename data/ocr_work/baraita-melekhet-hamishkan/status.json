@@ -255,6 +255,21 @@
    "words": 476,
    "dispute_rate": 0.0,
    "quality": 0.97
+  },
+  "35": {
+   "state": "final",
+   "cost_usd": 0.3184,
+   "tokens": 53032,
+   "readA_cost": 0.1374,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1419,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 2,
+   "words": 678,
+   "dispute_rate": 0.003,
+   "decide_cost": 0.0391,
+   "unsure": 2,
+   "quality": 0.964
   }
  },
  "archive_id": "baraitadimelekhe00frie",

@@ -4,3 +4,5 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 26, "a": "העון", "b": "העין", "final": "העון", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 29, "a": "דונתת", "b": "דונחת", "final": "דונחת", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 33, "a": "החחתון", "b": "התחתון", "final": "החחתון", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 35, "a": "כתצי", "b": "כחצי", "final": "כתצי", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 35, "a": "כ״ל", "b": "נ״ל", "final": "נ״ל", "choice": "B", "sure": false, "escalated": false}
