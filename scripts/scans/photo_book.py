@@ -56,8 +56,9 @@ def book(x, work):
     put(f'manifest/{bid}.json', js({'id': bid, 'family': 'photos', 'book': x['title'], 'catalog_entry': e, 'sections': len(secs), 'base': {'version': x['print'], 'license': 'Public Domain', 'source': src}, 'generated': now})); return e
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--work', required=True); ap.add_argument('rank', nargs='*', type=int); a = ap.parse_args(); os.makedirs(a.work, exist_ok=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--work', required=True); ap.add_argument('--list-only', action='store_true', help='only write the list again (after "done" was set on a sefer)'); ap.add_argument('rank', nargs='*', type=int); a = ap.parse_args(); os.makedirs(a.work, exist_ok=True)
     A = json.load(open(LIST, encoding='utf-8'))['books']; keep = {x['id'] for x in A if not x.get('done')}; live = {b['id']: b for b in current() if b['id'] in keep}
+    if a.list_only: put('catalog/zz-photos.json', js({'schema': 1, 'books': list(live.values())})); print('list:', len(live)); sys.exit()
     for x in A:
         if x.get('done') or (a.rank and x['rank'] not in a.rank): continue
         t = time.time(); live[x['id']] = book(x, a.work); put('catalog/zz-photos.json', js({'schema': 1, 'books': list(live.values())})); print(x['rank'], x['id'], len(live[x['id']]['secs']), 'pages', round(time.time() - t), 's', flush=True)
