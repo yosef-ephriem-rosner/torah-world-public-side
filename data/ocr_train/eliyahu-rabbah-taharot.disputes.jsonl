@@ -34,3 +34,7 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 20, "a": "·", "b": "׳", "final": "·", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 20, "a": "·", "b": "׳", "final": "·", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 10, "a": "שנישא", "b": "שנושא", "final": "שנישא", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 12, "a": "·", "b": "", "final": "·", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 12, "a": "שתוי", "b": "שתויי", "final": "שתויי", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 12, "a": "בשתוי", "b": "בשתויי", "final": "בשתויי", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 12, "a": "·", "b": "", "final": "·", "choice": "A", "sure": true, "escalated": false}
