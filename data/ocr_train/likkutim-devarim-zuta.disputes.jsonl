@@ -78,3 +78,14 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 40, "a": "חתכט", "b": "תתכט", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 40, "a": "ואתחנן", "b": "ואתסנן", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 40, "a": "בארפבוסיא,", "b": "בארפכוסיא,", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״אלה", "b": "„אלה", "final": "„אלה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״שמר״", "b": "„שמר״", "final": "„שמר״", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״במדבר", "b": "„במדבר", "final": "„במדבר", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״במר״", "b": "„במר״", "final": "„במר״", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״במר״.", "b": "„במר״.", "final": "„במר״.", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״אלה", "b": "„אלה", "final": "„אלה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״זוטא״", "b": "„זוטא״", "final": "„זוטא״", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״רבה״,", "b": "„רבה״,", "final": "„רבה״,", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״שמר", "b": "„שמר", "final": "„שמר", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״ואלה", "b": "„ואלה", "final": "„ואלה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 2, "a": "״ואלה", "b": "„ואלה", "final": "„ואלה", "choice": "B", "sure": false, "escalated": false}
