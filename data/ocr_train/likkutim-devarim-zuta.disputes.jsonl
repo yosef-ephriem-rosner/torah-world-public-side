@@ -40,3 +40,5 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 24, "a": "נה)", "b": "מה)", "final": "מה)", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 24, "a": "נו)", "b": "מו)", "final": "מו)", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 24, "a": "נז)", "b": "מז)", "final": "מז)", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 25, "a": "יולדת", "b": "יולרת", "final": "יולדת", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 25, "a": "אהד", "b": "אחר", "final": "אחד", "choice": "other", "sure": true, "escalated": false}
