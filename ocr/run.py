@@ -111,13 +111,23 @@ def call(backend, *a, **kw):
 
 
 # ---------------- stages ----------------
+def fetch_image(aid, k, fp):
+    """Page photo. archive.org sometimes keeps a cut-off copy of one size; another width then gives the same photo complete."""
+    err = None
+    for w in (2400, 1800, 2000, 2200, 1600):
+        for i in range(2):
+            try:
+                req = urllib.request.Request(f'https://archive.org/download/{aid}/page/n{k}_w{w}.jpg', headers={'user-agent': 'TorahWorldBot/1.0'})
+                d = urllib.request.urlopen(req, timeout=180).read(); break
+            except Exception as e: err = e; d = None; time.sleep(2)
+        if d and d[-2:] == b'\xff\xd9': open(fp, 'wb').write(d); return
+    raise err or OSError(f'n{k}: no complete photo')
+
 def prep(slug, st, k):
     os.makedirs(C(slug, 'img'), exist_ok=True)
     fp = C(slug, 'img', f'n{k}.jpg')
-    if not os.path.exists(fp):
-        url = f"https://archive.org/download/{st['archive_id']}/page/n{k}_w2400.jpg"
-        req = urllib.request.Request(url, headers={'user-agent': 'TorahWorldBot/1.0'})
-        open(fp, 'wb').write(urllib.request.urlopen(req, timeout=180).read())
+    if not os.path.exists(fp) or os.path.getsize(fp) == 0:
+        fetch_image(st['archive_id'], k, fp)
     from PIL import Image
     im = Image.open(fp)
     if im.size[0] < 2000:  # archive.org serves some pages only at scan size (e.g. 927 px): enlarge like its 3360 px pages
