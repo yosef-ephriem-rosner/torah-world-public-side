@@ -201,3 +201,6 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 56, "a": "בכולו", "b": "בכילו", "final": "בכילו", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 56, "a": "", "b": "·", "final": "·", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 56, "a": "אז״כ", "b": "א״ז״כ", "final": "א.ז״כ", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 57, "a": "י יא", "b": "י׳יא", "final": "י יא", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 57, "a": "עצי ו", "b": "עצ״ו", "final": "עצי ו", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 57, "a": "שכדיך", "b": "שכרוך", "final": "שכרוך", "choice": "B", "sure": true, "escalated": false}
