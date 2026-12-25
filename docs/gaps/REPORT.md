@@ -230,3 +230,99 @@ All 349 works of missing.json that are not marked "have" were compared by title 
 * Only in part there: Sefer Yuchasin, Toldot Adam VeChavah, Torat HaAdam, Sefer HaManhig, Eliyahu Zuta, Birkei Yosef on Orach Chayim, Torah Lishmah, Rosh Amanah, HaEmunah VeHaBitachon, Shaagat Aryeh, Avnei Nezer, Turei Even, Keren Orah, Josippon, Yalkut HaMakhiri, Sefer HaShorashim, Olat Reiyah, Derech HaChaim, Rabbeinu Yonah on Mishlei.
 * Radak's Mikhlol: long, but built from color and layout marks; needs its own reader.
 * Baraita DeMelechet HaMishkan is already live (missing.json still lists it as missing).
+
+# Round 4 (2026-12-25): Pninim, more of Wikisource, more of Dicta
+
+Prepared only; nothing was uploaded. Rebuild:
+
+```
+git clone --depth 1 https://gitlab.com/pninim.org/pninim.git
+python3 scripts/pninim/import_pninim.py --src pninim --out r4/pn-new                  # 54 new books
+python3 scripts/pninim/import_pninim.py --src pninim --out r4/pn-overlap --set overlap  # Zecher Yehosef, typed (live only by Dicta page)
+python3 scripts/pninim/import_pninim.py --src pninim --out r4/pn-hold --set hold        # Megilat Sefer: needs a decision
+python3 scripts/gaps/import_gaps.py wikisource3 --out r4/ws --src hewikisource-latest-pages-articles.xml.bz2
+python3 scripts/dicta/import_dicta.py --out r4/dicta --threads 6 --categories "Jewish Thought and Ethics|Derashot (Homilies)|General Topics|Rabbinic Literature"
+python3 scripts/dicta/import_dicta.py --out r4/dicta-halakha --categories "Halakha and Minhaggim|Chassidut|Kabbala"
+python3 scripts/dicta/import_dicta.py --out r4/dicta-responsa --categories "Responsa"
+```
+
+## 1. Pninim (https://pninim.org): proofread text, GNU Free Documentation License 1.3
+
+The license is stated in the library's README and LICENSE and in the index of every book used. It allows public use, also on a site, on conditions: the notice, the two cover texts, the sections "Pninim project" and "dedications" word for word, a statement of changes and a copy of the license. All but the last stand in the last section (`pninim`) of every book; the copy of the license is `public/licenses/gfdl-1.3.txt`. **The books must not go live without that file and that section.**
+
+| Work | Books | Sections | Words |
+|---|---|---|---|
+| Kli Yakar (Laniado) | 6 | 309 | 1,367,835 |
+| Yad David | 12 | 1,521 | 573,578 |
+| Tzeidah LaDerech on Rashi | 1 | 208 | 476,947 |
+| Siddur Otzar HaTefilot | 1 | 180 | 468,573 |
+| Birkei Yosef on Shulchan Arukh, Orach Chayim | 1 | 538 | 422,279 |
+| Midrash Talpiyot | 1 | 580 | 410,834 |
+| Teshuvot Meshivat Nefesh | 1 | 117 | 320,492 |
+| Migdal Oz | 1 | 94 | 282,206 |
+| Teshuvot Maharatz Chajes | 1 | 120 | 254,338 |
+| Tzon Kodashim | 6 | 751 | 250,212 |
+| Artzot HaChaim on Shulchan Arukh, Orach Chayim | 1 | 125 | 241,349 |
+| Birkat HaZevach | 7 | 704 | 212,141 |
+| Birkei Yosef on Shulchan Arukh, Yoreh De'ah | 1 | 209 | 209,466 |
+| Chok Natan | 2 | 370 | 168,900 |
+| Ateret Tzvi | 1 | 60 | 126,771 |
+| Ezrah LeHavin on Ibn Ezra | 1 | 118 | 121,411 |
+| Tzafnat Pa'neach on Ibn Ezra | 1 | 63 | 112,117 |
+| Torat Nevi'im | 1 | 34 | 110,517 |
+| Chidushei HaRashba (Asifat Zekenim) | 1 | 133 | 105,826 |
+| Panim Meirot | 1 | 222 | 100,674 |
+| Kli Paz | 1 | 16 | 75,517 |
+| Darkhei Hora'ah | 1 | 29 | 59,511 |
+| Artzot HaShalom | 1 | 15 | 47,391 |
+| Mayim Kedoshim | 2 | 147 | 38,003 |
+| Aleh LiTrufah on Mishneh Torah, Human Dispositions 4 | 1 | 14 | 8,568 |
+| **Total** | **54** | **6,677** | **6,565,456** |
+
+* Tests: holy names left 0; letters compared with the source files: equal within 0.6% for all but three groups. Those three: Ezrah LeHavin (+1.2%) and Migdal Oz (+25%), where my count holds long headings that the first count of the source leaves out (Migdal Oz with headings: 1,150,551 in the source, 1,150,542 here); Zecher Yehosef (-4.3%), where the introductions are not included. One passage of each book read.
+* Section ids are the daf, perek or siman of the base sefer; `at` = verse or se'if.
+* The introductions of Yad David are not included. Pictures and drawings are left out. Siddur Otzar HaTefilot is marked "not yet completed" by Pninim itself.
+* Held: Megilat Sefer, the memoir printed in the name of R. Yaakov Emden (27 sections): its text is disputed and it speaks sharply of people.
+* **Credit for books already live:** Haggahot Ya'avetz (46 books) and Sheilat Yaavetz hold the same typing as Pninim: 98.6% and 99.7% of the abbreviation marks have the same of two possible signs, where chance would give 71% and 93%. Cheshbon HaNefesh and Imrei Da'at look the same way (100%, on fewer places). For Tikvat Enosh, Ateret Zekeinim, Eretz Chemdah, Horeb and Matteh Dan this test proves nothing either way, but Pninim has all five. Pninim's license is firmer than the "unknown" of Sefaria: replace the text, or at least credit Pninim.
+
+## 2. Hebrew Wikisource, complete works (CC BY-SA 4.0)
+
+| Work | Sections | Words | Pages missing there |
+|---|---|---|---|
+| Yad Ramah on Bava Batra | 352 | 558,937 | 0 |
+| Ibn Nachmias on Proverbs | 7 | 17,197 | 0 |
+| Kava DeKushaita | 102 | 19,402 | 0 |
+| Toldot Yosef on the Megillot | 60 | 233,937 | 0 |
+| UVacharta BaChaim on Rashi | 58 | 73,377 | 0 |
+| Tochachat Chaim | 72 | 265,552 | 12 |
+| Kaf HaChaim (Palagi) | 43 | 136,410 | 0 |
+| Moed LeKol Chai | 41 | 134,266 | 0 |
+| Teshuvot Chaim BeYad | 143 | 252,380 | 0 |
+| Saba Eliyahu | 120 | 173,615 | 1 |
+| Keter Rosh (Orchot Chaim) | 2 | 6,608 | 0 |
+| Mishmeret HaKodesh | 21 | 69,548 | 0 |
+| Beit Moed | 31 | 89,640 | 3 |
+| Emunat Chachamim | 38 | 80,228 | 0 |
+| Shushan Sodot | 18 | 102,184 | 0 |
+
+Tochachat Chaim lacks 12 pages (among them the parshiyot Shemot, Vaera, Bo, Beshalach and Yitro). Yad Ramah on Bava Batra takes the place of the Sefaria copy that was held in round 3 because its source was not named.
+
+## 3. Dicta (CC BY-SA 4.0): the categories left out until now
+
+Machine-read text with errors, one section a page, as in the 391 volumes already live. Rule as before: printed by 1929. Volumes whose work is on the site as typed text are skipped (`dicta_skip.json`). The years of death of the authors were not checked one by one.
+
+| Set | Books | Pages | Words | Failed |
+|---|---|---|---|---|
+| Mussar, thought, derashot, various | 52 | 7,854 | 5,345,848 | 0 |
+| Halakhah, Chasidut, Kabbalah | 163 | 23,968 | 21,064,393 | 0 |
+| Responsa | 345 | 61,650 | 66,402,013 | 1 |
+
+
+These cover many works of missing.json, among them Torat HaAdam (Ramban), Sefer HaIttur, Yad Malachi, Sdei Chemed, Mateh Moshe, Teshuvot HaMabit, Beit Ephraim, Nachal Yitzchak, Oneg Yom Tov and Yitav Lev.
+
+## 4. Looked for and not found
+
+* No typed text with a free license: Chochmah UMussar (Kelm), Madreigat HaAdam, Sefer HaMusar (Kalatz), Musar HaSekhel, Sefer HaMiddot (other than Breslov, live).
+* This generation's mashgichim: three web searches found free listening, but no permission to copy. This needs letters to the people themselves.
+* Maharam of Lublin: the file at Dicta is empty.
+* Otzaria's own files: its license now forbids public use without written permission; it says that a non-profit gets permission gladly on request. "Yam HaChochmah": copying to free Torah libraries is allowed, but only of ALL its books, among them works still protected.
