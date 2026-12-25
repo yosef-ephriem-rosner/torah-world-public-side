@@ -44,3 +44,14 @@ Tested on Linux only: Chromium and Firefox ESR, network off. NOT tested: Windows
 * Left out of basic on purpose: `BASIC_WITHOUT` and the note in `scripts/offline/books.py`. Me'ilah 18b has no text in basic (only a Steinsaltz text exists), its mefarshim are there.
 * `scripts/offline/repairs.json`: ordinary words that the change of the holy Names had changed by mistake; the builder puts them back. When the site's data is corrected, the file does no harm.
 * Next: placing by daf as in the Vilna print, a fast index for searching everything in full, a test on Windows.
+
+### Saved copies of this build (not published)
+Handed to the owner as files in the builder's chat on 25 December 2026. GitHub releases are refused for this kind of session, and an upload to R2 was not permitted, so there is no copy in either place. Sizes and sums are of the files as sent.
+
+| File | Bytes | sha256 |
+|---|---|---|
+| TorahWorld.zip (basic) | 219642012 | f5553d59e693c666daf4a307f98c831f0a5c24468fe44689e193d143f06574f4 |
+| TorahWorld-full-1of2.zip | 387255129 | 25c2327bfd657276a834e82c51c99e556e293481c606bb96f61e7bba08963dc7 |
+| TorahWorld-full-2of2.zip | 387111359 | eb8ab72cf0162aa339d1ff0ff59ff5fe97a01fffaa4235530efb802af07c41b5 |
+
+Extract both parts of "full" into the same place; together they make one folder, TorahWorld-full. Do not hand them out yet: about 65 seforim of the site are incomplete and the folders are rebuilt after that.
