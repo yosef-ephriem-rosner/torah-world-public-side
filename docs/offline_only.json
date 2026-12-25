@@ -1,0 +1,4 @@
+{
+  "about": "Seforim whose mechaber allowed ONLY the version without internet. They go into the offline folder and never on the site. This repository is public: no names of private people, no addresses. A book entry is a catalog entry (see docs/CONTENT_CONTRACT.md) plus \"data\": the path of a local JSON file {\"<sec>\": <section document>} that is NOT kept in git, relative to the folder given with build.py --private.",
+  "books": []
+}
