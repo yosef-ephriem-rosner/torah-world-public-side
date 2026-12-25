@@ -43,7 +43,7 @@ def main(slug, repo=REPO):
             ip = os.path.join(repo, 'ocr', 'cache', slug, 'img', f'n{k}.jpg')
             if os.path.exists(ip):
                 from PIL import Image
-                pim = Image.open(ip); cut = linecut.boxes(pim, len(L)) if '|SPLIT|' not in open(os.path.join(W, 'pages', f'n{k}.txt'), encoding='utf-8').read() else None
+                pim = Image.open(ip); cut = linecut.boxes(pim, len(L), linecut.thin(L)) if '|SPLIT|' not in open(os.path.join(W, 'pages', f'n{k}.txt'), encoding='utf-8').read() else None
                 rows = None if cut else SN.rows_from_ink(pim.convert('L'))[0]
                 if cut: boxes = [list(b) for b in cut[0]]; conf = [x >= .5 for x in cut[1]]
                 elif rows:
