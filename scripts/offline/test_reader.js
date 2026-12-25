@@ -22,7 +22,7 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     await p.click('#fr a >> nth=0'); await p.waitForSelector('.sg.on'); ok(true, `${name}: a found place opens and is marked`);
     if (name === 'computer') { await p.evaluate(() => { window.TW_PLAIN = 1; CH.clear(); }); await p.click('text=הבא'); await p.waitForFunction(() => document.querySelectorAll('#txt .sg').length > 1); ok(true, 'older browsers: own unpacking works'); }
     for (const k of ['sources', 'copy', 'about']) { await go('#/' + k); ok((await p.textContent('#main')).length > 200, `${name}: page ${k}`); if (k !== 'about') await shot('8-' + k); }
-    if (await p.evaluate(() => !!WORKS['halakhah-shulchan-arukh-orach-chayim'])) { await go('#/read/halakhah-shulchan-arukh-orach-chayim/1'); ok(await p.evaluate(() => S.data.comments.some(c => c.who === 'Mishnah Berurah')), `${name}: Mishnah Berurah stands beside the Shulchan Arukh`); await shot('9-halakhah'); }
+    if (await p.evaluate(() => !!WORKS['halakhah-shulchan-arukh-orach-chayim'])) { await go('#/read/halakhah-shulchan-arukh-orach-chayim/242'); ok(await p.evaluate(() => S.data.comments.some(c => c.who === 'Mishnah Berurah')), `${name}: Mishnah Berurah stands beside the Shulchan Arukh`); await shot('9-halakhah'); }
     ok(!out.length, `${name}: no request to any outside address ${out.slice(0, 3)}`); ok(!errs.length, `${name}: no errors ${errs.slice(0, 4).join(' | ')}`); await cx.close();
   }
   await b.close(); console.log(bad ? bad + ' FAILED' : 'ALL OK'); process.exit(bad ? 1 : 0);

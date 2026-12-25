@@ -13,6 +13,8 @@ def main():
     t0 = time.time(); n = 0; packed, single = books.where(r)
     alt = {k for k, _ in r.list('altbase/')}; place = {k.split('/')[1] for k, _ in r.list('linkpacks/') if k.endswith('/placement.index.json')}
     tie = {k[4:-5] for k, _ in r.list('tie/')}; en = {k.split('/')[1] for k, _ in r.list('enpacks/') if k.endswith('/index.json')}
+    pl1 = {}      # placement of mefarshim: packed, or one small file per section
+    for k, _ in r.list('placement/'): pl1.setdefault(k.split('/')[1], []).append(k)
     def one(i):
         try:
             r.get(f'manifest/{i}.json')
@@ -27,7 +29,8 @@ def main():
                 for f in sorted({ix['files'][e[0]] for e in ix['secs'].values()}): r.get(f'packs/{i}/{f}')
                 miss = [s for s in cat[i]['secs'] if s not in ix['secs']]
             else: miss = cat[i]['secs']
-            return [f'sections/{i.replace("-", "/", 1)}/{s}.json' for s in miss]
+            miss += ['*' + k for k in pl1.get(i, [])]
+            return [k[1:] if k[0] == '*' else f'sections/{i.replace("-", "/", 1)}/{k}.json' for k in miss]
         except Exception as e: print('FAILED', i, e, flush=True); return []
     with ThreadPoolExecutor(a.threads) as ex:
         secs = []

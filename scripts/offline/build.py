@@ -30,8 +30,8 @@ class Cache(R2):                            # reads the cache only; never the ne
     known = None
     def _call(self, url):
         key = urllib.parse.unquote(url[len(API) + 1:])
-        if Cache.known is None: Cache.known = {k for p in ('packs/', 'linkpacks/', 'enpacks/', 'altbase/', 'tie/') for k, _ in self.list(p)}
-        if key.split('/')[0] in ('packs', 'linkpacks', 'enpacks', 'altbase', 'tie') and key not in Cache.known: return None
+        if Cache.known is None: Cache.known = {k for p in ('packs/', 'linkpacks/', 'enpacks/', 'altbase/', 'tie/', 'placement/') for k, _ in self.list(p)}
+        if key.split('/')[0] in ('packs', 'linkpacks', 'enpacks', 'altbase', 'tie', 'placement') and key not in Cache.known: return None
         raise FileNotFoundError(key + ' is not downloaded yet: run fetch.py')
 
 def section(r, i, sec, ix, bins):
@@ -45,7 +45,10 @@ def section(r, i, sec, ix, bins):
 def en_name(s): return names_en.rewrite_en(s) if s and not s.startswith('http') else (s or '')
 def he_who(titles):
     """Hebrew name of a mefaresh out of the titles of his seforim: what they share, without 'on <sefer>'"""
-    l = [re.split(r' על (?!ה?יד )|; ', t)[0].split() for t in titles if t]; k = 0
+    l = [re.split(r' על (?!ה?יד )|; ', t)[0].strip(' ,-') for t in titles if t]; k = 0
+    top = collections.Counter(l).most_common(1)
+    if top and (top[0][1] > 1 or len(l) == 1): return top[0][0]
+    l = [x.split() for x in l]
     while l and all(len(x) > k and x[k] == l[0][k] for x in l): k += 1
     return ' '.join(l[0][:k]).strip(' ,-') if l else ''
 
@@ -110,10 +113,11 @@ def one_book_(a):
             e = pix['secs'][sec]; f = pix['files'][e[0]]
             if f not in pb: pb[f] = r.get(f'linkpacks/{i}/{f}')
             pl = json.loads(pb[f][e[1]:e[1] + e[2]])
+        elif not private: pl = r.json(f'placement/{i}/{sec}.json')
         o = {'s': [he(x or '') for x in seg]}
         if isinstance(d.get('at'), list): o['at'] = d['at']
         cs = {}
-        for c, l in comments(d, pl, set(ver['who']), stre):
+        for c, l in comments(d, pl, set(ver['who']) | set(opts['skip']), stre):
             cs.setdefault(c['who'], []).extend([a_, he(h)] for a_, h in l); whos[c['who']] += len(l); heb.setdefault(c['who'], set()).add(c.get('he_title') or ''); credit(c['who'], c)
         if not any(o['s']) and not cs: st['empty'] += 1; continue
         credit('', t); st['secs'] += 1; st['segs'] += len(o['s']); st['comments'] += sum(map(len, cs.values()))
@@ -169,7 +173,7 @@ def main():
         if not os.path.exists(os.path.join(a.out, 'app', 'catalog.js')) and os.listdir(a.out): sys.exit(a.out + ' is not an offline library: choose an empty folder')
         shutil.rmtree(a.out)
     os.makedirs(os.path.join(a.out, 'app')); open(os.path.join(a.out, 'app', 'catalog.js'), 'w').close()   # marks the folder as ours, so that a new build may replace it
-    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private, 'partial': a.partial, 'ids': ids}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; W = {}
+    jobs = [(a.cache, a.out, cat[i], ver, {'english': a.english, 'private': a.private, 'partial': a.partial, 'ids': ids, 'skip': books.BASIC_WITHOUT if a.size == 'basic' else []}) for i in ids]; st = collections.Counter(); C = []; S = []; fixes = 0; W = {}
     with ProcessPoolExecutor() as ex:
         for i, info, s, fix, src, whos in ex.map(one_book, jobs):
             st += s; fixes += fix; b = cat[i]

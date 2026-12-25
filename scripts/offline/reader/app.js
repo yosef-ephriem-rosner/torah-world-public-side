@@ -194,9 +194,9 @@ const FO = { text: true, com: false };
 async function find(id) {
   if (id) await meta(id); const w = id && WORKS[id], q0 = get('q', ''); title(L('Search', 'חיפוש'));
   show(`<h1>${w ? L('Search in ', 'חיפוש ב') + esc(bname(w)) : L('Search in the seforim', 'חיפוש בתוך הספרים')}</h1><form id="ff"><input type="search" id="fq" value="${esc(q0)}" aria-label="${L('Words', 'מילים')}" placeholder="${L('Hebrew words, without nikkud', 'מילים לחיפוש')}"><div class="bar" style="margin-top:8px"><button class="go">${L('Search', 'חיפוש')}</button>
-    ${w ? '' : `<select id="fc" aria-label="${L('Where', 'היכן')}">${CATS.map(c => `<option value="${esc(c)}">${esc(catName(c))} (${count(tree(c))})</option>`).join('')}<option value="*">${L('The whole library', 'כל הספרייה')} (${LIB().length})</option></select>`}
+    ${w ? '' : `<select id="fc" aria-label="${L('Where', 'היכן')}">${CATS.map(c => `<option value="${esc(c)}">${esc(catName(c))} (${count(tree(c))})</option>`).join('')}${LIB().length > 600 ? "" : `<option value="*">${L("The whole library", "כל הספרייה")} (${LIB().length})</option>`}</select>`}
     <label><input type="checkbox" id="fm" style="min-height:0" ${FO.com ? 'checked' : ''}> ${L('also in the mefarshim', 'גם במפרשים')}</label>${w ? `<a href="#/find">${L('Search in other seforim', 'חיפוש בספרים אחרים')}</a>` : ''}</div></form><p id="fs" class="mut" role="status"></p><div class="res" id="fr"></div>`);
-  if (!w) $('#fc').value = get('fcat', CATS[0]); $('#fq').focus();
+  if (!w) { $('#fc').value = get('fcat', CATS[0]); if (!$('#fc').value) $('#fc').value = CATS[0]; } $('#fq').focus();
   $('#ff').onsubmit = async e => {
     e.preventDefault(); const me = ++run, raw = $('#fq').value; set('q', raw); FO.com = $('#fm').checked; const q = hnorm(nameForm(hnorm(raw))); const st = $('#fs'), box = $('#fr'); box.innerHTML = '';
     if (q.replace(/ /g, '').length < 2) { st.textContent = L('Write at least two letters.', 'נא לכתוב לפחות שתי אותיות.'); return; }

@@ -6,7 +6,7 @@ OFFLINE_ONLY = os.path.join(ROOT, 'docs', 'offline_only.json')
 SA = 'orach-chayim|yoreh-de-?ah|even-haezer|choshen-mishpat'
 MT = 'maggid-mishneh|kessef-mishneh|lechem-mishneh|hasagot-hara-avad|peirush'
 BASIC = [re.compile(p) for p in (
-    r'^mishnah-(?!.*(-on-|dicta|achrona))', r'^yerushalmi-(?!.*(-on-|dicta))',
+    r'^mishnah-(?!.*(-on-|dicta|achrona|mishnat-eretz))', r'^yerushalmi-(?!.*(-on-|dicta))',
     r'^halakhah-mishneh-torah-', r'^halakhah-(%s)-on-mishneh-torah-' % MT,
     r'^halakhah-tur-(%s)$' % SA, r'^halakhah-(beit-yosef|bach|darkhei-moshe)$',
     r'^halakhah-shulchan-arukh-(%s)$' % SA, r'^halakhah-(magen-avraham|mishnah-berurah|beit-shmuel|chelkat-mechokek)$', r'^halakhah-siftei-kohen-on-shulchan-arukh-(%s)$' % SA,
@@ -14,6 +14,8 @@ BASIC = [re.compile(p) for p in (
     r'^musar-(mesillat-yesharim|sha-arei-teshuvah|orchot-tzadikim|menorat-hamaor|pele-yoetz|iggeret-haramban|iggeret-hagra|orchot-chaim-l-harosh|tomer-devorah|kav-hayashar|shemirat-halashon|sefer-hayirah|shevet-musar)$',
     r'^jewishthought-(duties-of-the-heart|derekh-hashem|nefesh-hachayim|eight-chapters)$')]
 
+# modern works that are not the "main mefarshim" of the small size (the full size follows the version rules only)
+BASIC_WITHOUT = ['Mishnat Eretz Yisrael', 'A New Israeli Commentary', 'Reshimot Shiurim']
 def in_basic(b): return b['type'] in ('chumash', 'daf') or any(p.search(b['id']) for p in BASIC)
 
 def catalog(r):
