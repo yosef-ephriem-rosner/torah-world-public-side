@@ -297,6 +297,22 @@
    "decide_cost": 0.0379,
    "unsure": 1,
    "quality": 0.967
+  },
+  "30": {
+   "state": "final",
+   "cost_usd": 0.3978,
+   "tokens": 69183,
+   "readA_cost": 0.1238,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1141,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 1,
+   "words": 734,
+   "dispute_rate": 0.001,
+   "decide_cost": 0.035,
+   "unsure": 1,
+   "quality": 0.967,
+   "gold_cost": 0.1249
   }
  },
  "archive_id": "sefereliyahrabae00elij",
