@@ -34,6 +34,7 @@ class Out:
         for s in secs:
             assert re.fullmatch(r'[0-9A-Za-z.:_-]{1,30}', s['id']), s['id']
             doc = {'schema': 1, 'work': work, 'sec': s['id'], 'book': title, 'kind': 'mishnah', 'text': {'version': s['version'], 'license': s['license'], 'source': s['source'], 'segments': [names.rewrite(x)[0] for x in s['segs']]}, 'commentary': []}
+            if s.get('at'): doc['at'] = s['at']                          # line of the base sefer each segment belongs to (public/companions.js)
             json.dump(doc, open(os.path.join(od, s['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
         lic = collections.Counter(s['license'] for s in secs).most_common(1)[0][0]
@@ -171,7 +172,7 @@ def toratemet(o, a):
                 for c in flat(hal if isinstance(hal, list) else [hal]):
                     c = bare(clean(c))
                     if letters(c) and not re.fullmatch(r'\([א-ת, -]{1,9}\)', c): att.append([str(n), h, len(segs)]); segs.append(c)
-            if segs: secs.append(dict(id=str(n), label=None, segs=segs, version='Torat Emet', license='CC-BY-NC-SA', source='http://www.toratemetfreeware.com/'))
+            if segs: secs.append(dict(id=str(n), label=None, segs=segs, at=[x[1] for x in att if x[0] == str(n)], version='Torat Emet', license='CC-BY-NC-SA', source='http://www.toratemetfreeware.com/'))
         base = 'halakhah-mishneh-torah-' + slug(m.group(2)); bid = 'halakhah-' + slug(m.group(1)) + '-on-mishneh-torah-' + slug(m.group(2)); assert base in o.live, base
         json.dump({'book': bid, 'base': base, 'who': m.group(1), 'at': att}, open(os.path.join(a.out, 'attach', bid + '.json'), 'w'), separators=(',', ':'))
         extra = [s for s in secs if s['id'] not in o.live[base]['secs']]

@@ -15,7 +15,9 @@ const COMPANIONS = (() => {
       cm: [['Siftei Kohen', 'ש״ך', 'halakhah-siftei-kohen' + SA('choshen-mishpat')], ['Netivot HaMishpat, Beurim', 'נתיבות המשפט, ביאורים', 'halakhah-netivot-hamishpat-beurim' + SA('choshen-mishpat')], ['Pitchei Teshuva', 'פתחי תשובה', 'halakhah-pitchei-teshuva' + SA('choshen-mishpat')], ['Chatam Sofer', 'חתם סופר', 'halakhah-chatam-sofer' + SA('choshen-mishpat')]] }
   };
   const FIXED = { 'midrash-bereshit-rabbah': [['Etz Yosef', 'עץ יוסף', 'midrash-etz-yosef-on-bereishit-rabbah']] };
-  const NAMES = {}; for (const f of Object.values(T)) for (const l of Object.values(f)) for (const [w, he] of l) NAMES[w] = he; for (const l of Object.values(FIXED)) for (const [w, he] of l) NAMES[w] = he;
+  // mefarshim of the Rambam that are separate books: <who>-on-mishneh-torah-<laws>; every comment carries its halakhah (field "at")
+  const RAMBAM = [['Maggid Mishneh', 'מגיד משנה', 'maggid-mishneh'], ['Kessef Mishneh', 'כסף משנה', 'kessef-mishneh'], ['Lechem Mishneh', 'לחם משנה', 'lechem-mishneh'], ["Hasagot HaRa'avad", 'השגות הראב״ד', 'hasagot-hara-avad'], ['Peirush', 'פירוש', 'peirush']];
+  const NAMES = {}; for (const [w, he] of RAMBAM) NAMES[w] = he; for (const f of Object.values(T)) for (const l of Object.values(f)) for (const [w, he] of l) NAMES[w] = he; for (const l of Object.values(FIXED)) for (const [w, he] of l) NAMES[w] = he;
 
   const raw = (W, s) => { const r = W.secLabels && W.secLabels[s] != null ? String(W.secLabels[s]) : s; return r.trim(); };
   const num = r => { const m = /^0*(\d+)$/.exec(r); return m ? +m[1] : null; };
@@ -26,6 +28,7 @@ const COMPANIONS = (() => {
   function plan(work, sec) {
     const W = WORKS[work], n = W && num(raw(W, sec)); if (!n) return [];
     let list = FIXED[work] || null, part = null;
+    const mt = /^halakhah-mishneh-torah-(.+)$/.exec(work); if (mt) list = RAMBAM.map(([w, he, s]) => [w, he, `halakhah-${s}-on-mishneh-torah-${mt[1]}`]);
     if (!list) for (const [pre, parts] of Object.entries(T)) if (work.startsWith(pre)) { part = tail[work.slice(pre.length)]; list = part && parts[part]; }
     return (list || []).map(([who, he, id, multi]) => { const C = WORKS[id], s = C && findSec(C, n, multi ? part : null); return s ? { who, he, id, sec: s } : null; }).filter(Boolean);
   }
@@ -50,7 +53,7 @@ const COMPANIONS = (() => {
     const have = new Set(data.comments.map(c => c.who));
     const got = await Promise.all(P.filter(p => !have.has(p.who)).map(p => fetch(`/api/section?work=${p.id}&sec=${encodeURIComponent(p.sec)}`).then(r => r.ok ? r.json() : null).then(j => j && { p, j }).catch(() => null)));
     for (const x of got) {
-      if (!x) continue; const list = x.j.segments.map(s => s.he), at = place(data.segments, list);
+      if (!x) continue; const list = x.j.segments.map(s => s.he), at = Array.isArray(x.j.at) && x.j.at.length === list.length ? x.j.at.map(n => data.segments.some(s => s.idx === n) ? n : 0) : place(data.segments, list);
       let pos = data.segments[0] ? data.segments[0].idx : 0;   // unmatched comments keep their printed order on the page but stay tied to no line
       list.forEach((he, i) => { if (at[i]) pos = at[i]; data.comments.push({ idx: at[i], pos, who: x.p.who, n: i + 1, he, from: x.p.id }); });
       if (data.sources && x.j.sources) data.sources.commentary.push({ who: x.p.who, title: x.p.who, version: x.j.sources.text.version, license: x.j.sources.text.license, source: x.j.sources.text.source });

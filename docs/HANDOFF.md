@@ -53,7 +53,9 @@ OCR stops by itself on Friday 15:00 and does NOT start again by itself. To go on
 3. `scripts/ocr_book/publish.sh <slug> <ocr dir> <work dir>` = trial; with `--go` it publishes text, notes, photos beside it, and links both ways (the links of other seforim are kept; it counts them).
 4. Actions "Build search index" with only=<book id>, extra, force, merge. A rebuild with links_all.py would drop these links: run links.py --publish again after it.
 The OCR threads now run from `scripts/ocr_threads/thread.sh <job file>`; queues: jobs1 = Likkutim, Gra on Taharot, Mishnat R. Natan; jobs2 = Baraita, Rishonim on Megillos, R. Yedaiah on Midrash Tehillim, Mahari Kurkus.
-Waiting for the owner's yes: 35 seforim of searcher A (docs/gaps/REPORT.md on claude/seforim-finder; the files are rebuilt by scripts/gaps/import_gaps.py). Searcher B cannot push until the owner adds this repository to its scheduled task.
+**The owner's standing word (25 December): "publish all good seforim, no need to ask".** Good = clear free license read on the source's own page and logged, 0 holy names left, no duplicate, a page read. Unclear license still waits (HaMeshiv 75, Gur Aryeh). After every import: `scripts/ledger/build_ledger.py` (his old workflow: every sefer's legal status checked and logged), then PROJECT_STATE.md.
+The 35 seforim of searcher A: 7 reference works and 16 Rambam mefarshim (each comment on its halakhah, notice of Torat Emet at the head) are live; 12 from Wikisource follow.
+Searcher B now lives in session_01HZLTognSQ5L6pP4CHhCwfE (has the repository, starts one fresh subagent every round), task trig_01CMyVfbz8TwChL6pQ5xCp6b; the old task is switched off.
 
 ## To do, in order
 0. When an OCR sefer is finished: import its text in place of the photo-only book (same id: set "done": true in data/scans/photo_books.json and run photo_book.py so that its entry leaves catalog/zz-photos.json), keep the photos beside the text, rebuild search, links, topics and scripts/tie. The import script for this is not written yet.
