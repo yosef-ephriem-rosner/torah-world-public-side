@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Prepare texts of Sofer (github.com/soferbooks/sofer-texts, CC BY-SA 4.0) as section files. Writes files only; nothing is uploaded.
+
+  git clone --depth 1 https://github.com/soferbooks/sofer-texts
+  python3 scripts/sofer/import_sofer.py --src sofer-texts --out out --set new       Birkon Edot HaMizrach; Aderet Eliyahu on Nach by perek and pasuk
+  python3 scripts/sofer/import_sofer.py --src sofer-texts --out out --set better    corrected and vowelled text for books that are live already: same book ids, section ids and labels
+
+Left out: the English (made with AI), Pinot HaMerkavah and Moreh Nevuchim (their base text comes from On Your Way, whose terms are not known)."""
+import argparse, collections, os, sys, urllib.parse, json
+from concurrent.futures import ThreadPoolExecutor
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'gaps'))
+from import_gaps import Out, SITE, bare, clean, flat, getj, letters, cut, slug  # noqa: E402
+URL = 'https://github.com/soferbooks/sofer-texts'
+BETTER = {'halakhah-moreh-beetzba': 'moreh-beetzba', 'halakhah-tziporen-shamir': 'tziporen-shamir', 'halakhah-kesher-gudal': 'kesher-gudal', 'halakhah-kaf-achat': 'kaf-achat', 'halakhah-yosef-beseder': 'yosef-beseder', 'halakhah-sansan-leyair': 'sansan-leyair', 'jewishthought-sefer-hahiggayon': 'sefer-hahiggayon', 'jewishthought-nefesh-hachayim': 'nefesh-hachaim'}
+NACH = {'Joshua': 'יהושע', 'I Samuel': 'שמואל א', 'II Samuel': 'שמואל ב', 'I Kings': 'מלכים א', 'Ezekiel': 'יחזקאל', 'Hosea': 'הושע', 'Jonah': 'יונה', 'Nahum': 'נחום', 'Habakkuk': 'חבקוק', 'Job': 'איוב', 'I Chronicles': 'דברי הימים א', 'II Chronicles': 'דברי הימים ב'}
+par = lambda x: [q for q in (bare(clean(y)) for y in flat(x if isinstance(x, list) else [x])) if letters(q)]
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--src', required=True); ap.add_argument('--out', required=True); ap.add_argument('--set', required=True, choices=['new', 'better']); a = ap.parse_args()
+    o = Out(a.out, 'sofer-' + a.set, {b['id']: b for b in getj(SITE + 'catalog')['books']}); rd = lambda d: json.load(open(os.path.join(a.src, d, 'hebrew.json'), encoding='utf-8'))
+    if a.set == 'new':
+        d = rd('sefer-kiddush-edot-hamizrach'); L = {n['key']: n['heTitle'] for n in d['schema']['nodes']}; base = dict(version='Sofer (soferbooks.com)', license='CC-BY-SA', source=URL); secs = []
+        for k, x in d['text'].items():
+            for i, p in enumerate(cut([(None, y) for y in par(x)])): secs.append(dict(id=k[1:] + (f'-{i + 1}' if i else ''), label=L[k] + (f' ({i + 1})' if i else ''), segs=[y for _, y in p], **base))
+        o.book('liturgy-birkon-edot-hamizrach', 'Birkon (Edot HaMizrach)', d['heTitle'], 'Liturgy', 'Siddur', 9460, ('חלק', 'Part'), secs, 'Text of Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.')
+        d = rd('aderet-eliyahu-on-nach'); base = dict(version='Dicta library, print of Vilna 1871, arranged by perek and pasuk by Sofer (soferbooks.com); may contain errors', license='CC-BY-SA', source=URL)
+        for en, he in NACH.items():
+            assert 'tanakh-' + slug(en) in o.live, en; secs = []
+            for n, ch in enumerate(d['text'][en], 1):
+                ps = [(v, q) for v, x in enumerate(ch, 1) for q in par(x)]
+                for i, p in enumerate(cut(ps)):
+                    if p: secs.append(dict(id=str(n) + (f'-{i + 1}' if i else ''), label=f'{n} ({i + 1})' if i else None, segs=[y for _, y in p], at=[v for v, _ in p], **base))
+            o.book('tanakh-aderet-eliyahu-on-' + slug(en), 'Aderet Eliyahu on ' + en, 'אדרת אליהו על ' + he, 'Tanakh', 'Mefarshim', 9460, ('פרק', 'Chapter'), secs, 'Text from the Dicta library, arranged by Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.', 'Elijah of Vilna (Gra)')
+    else:
+        for bid, d in BETTER.items():
+            b, j = o.live[bid], rd(d); t = j['text']; t = t if isinstance(t, dict) else {'': t}
+            with ThreadPoolExecutor(6) as ex: live = dict(zip(b['secs'], ex.map(lambda s: [x['he'] for x in getj(SITE + 'section?work=' + bid + '&sec=' + urllib.parse.quote(s))['segments']], b['secs'])))
+            new = {}; group = collections.OrderedDict()
+            if all('.' in s for s in b['secs']):
+                for s in b['secs']: group.setdefault(s.split('.')[0], []).append(s)
+            else: group['1'] = list(b['secs'])
+            assert len(group) == len(t), (bid, len(group), list(t))
+            for (g, S), x in zip(group.items(), t.values()):
+                if isinstance(x[0], list) or any(isinstance(y, list) for y in x):
+                    x = [par(y) for y in x]; x = [y for y in x if y]; assert len(x) == len(S), (bid, g, len(x), len(S)); new.update(zip(S, x))
+                else:                                          # one long list that the site cuts into parts: cut at the same paragraphs
+                    x = par(x); assert len(x) == sum(len(live[s]) for s in S), (bid, g, len(x), [len(live[s]) for s in S]); k = 0
+                    for s in S: new[s] = x[k:k + len(live[s])]; k += len(live[s])
+            G = lambda s: {s[i:i + 5] for i in range(len(s) - 4)}; low = []; other = []
+            for s in b['secs']:
+                p, q = G(letters(' '.join(live[s]))), G(letters(' '.join(new[s]))); r = len(p & q) / max(1, min(len(p), len(q)))
+                if r < .7: low.append((s, round(r, 2)))
+                if len(live[s]) != len(new[s]): other.append((s, len(live[s]), len(new[s])))
+            print('  ', bid, 'sections under 70% alike:', low, '| other number of paragraphs:', other[:12], len(other))
+            lab = b.get('secLabels') or {}; secs = [dict(id=s, label=lab.get(s), segs=new[s], version=j['versionTitle'], license='CC-BY-SA', source=URL, new=False) for s in b['secs']]
+            o.book(bid, b['title'], b['he'], b['cat'], b['group'], b['order'], (b.get('secWord'), b.get('secWordEn')), secs, 'Text corrected and vowelled by Sofer (soferbooks.com), CC BY-SA 4.0: abbreviations written out, sources added in round brackets. Adapted copies must keep this license.', b.get('author'))
+    o.close()
+if __name__ == '__main__': main()

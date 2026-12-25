@@ -326,3 +326,17 @@ These cover many works of missing.json, among them Torat HaAdam (Ramban), Sefer 
 * This generation's mashgichim: three web searches found free listening, but no permission to copy. This needs letters to the people themselves.
 * Maharam of Lublin: the file at Dicta is empty.
 * Otzaria's own files: its license now forbids public use without written permission; it says that a non-profit gets permission gladly on request. "Yam HaChochmah": copying to free Torah libraries is allowed, but only of ALL its books, among them works still protected.
+
+# Round 5 (2026-12-25): sofer-texts (https://github.com/soferbooks/sofer-texts, CC BY-SA 4.0)
+
+License read in its README and LICENSE on 25 December 2026: "All except `daat-corrected` (public domain) are released under CC BY-SA 4.0". The library names the print and source of every base text, and says that the vowels began with Dicta's tool, used with permission. Prepared only; rebuild with `scripts/sofer/import_sofer.py` (commands at its top).
+
+| Set | Books | What |
+|---|---|---|
+| new | 13 | Birkon, nusach Edot HaMizrach (30 parts); Aderet Eliyahu (Gra) on 12 seforim of Nach by perek and pasuk. The Gra's work is live only by printed page (`tanakh-dicta-aderet-eliyahu-neviim-ketuvim`); this one can stand beside the pasuk |
+| better | 8 | Corrected text, with vowels, abbreviations written out and sources in round brackets, for Moreh BeEtzba, Tziporen Shamir, Kesher Gudal, Kaf Achat, Yosef BeSeder, Sansan LeYair (Chida), Sefer HaHiggayon (Ramchal) and Nefesh HaChaim. Same book ids, section ids and labels. Every section was compared with the live one; the paragraphs are the same in number except Moreh BeEtzba 206 (1 became 2) |
+
+The better set REPLACES live text: keep the old files first.
+
+Not taken: the English (made with AI; the owner left such versions out), Pinot HaMerkavah and Moreh Nevuchim (base text from On Your Way, terms not known), Tanach and Targumim (the site has them). Worth a later look: Shemot Rabbah, Ibn Ezra and Rashbam from Daat with typing errors corrected (public domain); Yerushalmi Shekalim with vowels after the Vilna Shas; the lines of the Vilna daf for all 37 masechtos; the labels of question and answer in the Gemara (made by computer).
+
