@@ -26,8 +26,8 @@ import dualread as DR  # noqa: E402
 sys.path.insert(0, os.path.join(REPO, 'scripts', 'divine_name'))
 import names as NM  # noqa: E402  the owner's rule: a holy name is never written out in a file, not even in raw readings
 
-MODELS = {'readA': ('opus', 'low'), 'readB': ('opus', 'medium'), 'decide': ('opus', 'medium'), 'escalate': ('opus', 'high'), 'gold': ('opus', 'high')}
-MODELS_SEEN = set()
+MODELS = {'readA': ('sonnet', 'medium'), 'readB': ('opus', 'medium'), 'decide': ('opus', 'medium'), 'escalate': ('opus', 'high'), 'gold': ('opus', 'high')}
+MODELS_SEEN = set()   # reader A = Sonnet medium since 25 Dec 2026: $0.06 a page in place of $0.14; on 4 pages it differed from the final text in 0.8% of the words, and every difference is decided on the picture
 ORDER = ['todo', 'prepped', 'readA', 'readB', 'merged', 'decided', 'final', 'published']
 
 
@@ -93,13 +93,15 @@ def clean_reply(t):
 
 def call_cli(prompt, cwd, model, effort, max_turns=4):
     cmd = ['claude', '-p', prompt, '--model', model, '--effort', effort, '--max-turns', str(max_turns),
-           '--output-format', 'json', '--strict-mcp-config', '--tools', 'Read', '--allowedTools', 'Read']
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=900)
+           '--output-format', 'json', '--strict-mcp-config', '--tools', 'Read', '--allowedTools', 'Read', '--setting-sources', '']
+    MODELS_SEEN.clear()
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL,
+                       env={**os.environ, 'FORCE_PROMPT_CACHING_5M': '1'})   # the pictures are read once: the short cache costs a third less than the long one
     try: j = json.loads(r.stdout)
     except Exception: raise RuntimeError(f'claude -p failed: {r.stdout[-500:]} {r.stderr[-500:]}')
     txt = clean_reply(j.get('result') or '')
     if j.get('is_error') and re.search(r'limit|429|quota', txt + str(j.get('subtype')), re.I): raise UsageLimit(txt)
-    MODELS_SEEN.update(m for m in (j.get('modelUsage') or {}) if 'opus' in m)   # 'opus' = the newest Opus; record which one really answered
+    MODELS_SEEN.update(m for m in (j.get('modelUsage') or {}) if model in m)   # record which version really answered
     u = j.get('usage', {})
     tok = sum(u.get(x, 0) or 0 for x in ('input_tokens', 'cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens'))
     return txt, float(j.get('total_cost_usd') or 0), tok, j
@@ -114,12 +116,12 @@ def call(backend, *a, **kw):
 def fetch_image(aid, k, fp):
     """Page photo. archive.org sometimes keeps a cut-off copy of one size; another width then gives the same photo complete."""
     err = None
-    for w in (2400, 1800, 2000, 2200, 1600):
+    for w in (2400, 1800, 2000, *range(2390, 1700, -60)):
         for i in range(2):
             try:
                 req = urllib.request.Request(f'https://archive.org/download/{aid}/page/n{k}_w{w}.jpg', headers={'user-agent': 'TorahWorldBot/1.0'})
                 d = urllib.request.urlopen(req, timeout=180).read(); break
-            except Exception as e: err = e; d = None; time.sleep(2)
+            except Exception as e: err = e; d = None; time.sleep(1)
         if d and d[-2:] == b'\xff\xd9': open(fp, 'wb').write(d); return
     raise err or OSError(f'n{k}: no complete photo')
 
