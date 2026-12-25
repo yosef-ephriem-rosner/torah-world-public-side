@@ -1,0 +1,23 @@
+{
+ "page": 20,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0329,
+ "tokens": 11730,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 8,
+   "a": "פסילום,",
+   "b": "פסילוס,",
+   "choice": "B",
+   "text": "פסילוס,",
+   "sure": false,
+   "box": [
+    443,
+    618,
+    1538,
+    833
+   ]
+  }
+ ]
+}
