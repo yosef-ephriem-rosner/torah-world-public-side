@@ -171,3 +171,6 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 42, "a": "דתכו", "b": "דת כו", "final": "דת כו", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 42, "a": "טומאה", "b": "ט מאה", "final": "ט מאה", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 42, "a": "פי״ב", "b": "סי״ב", "final": "פי״ב", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 43, "a": "מציל)", "b": "מציל )", "final": "מציל)", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 43, "a": "חוצץ:", "b": "חוצץ :", "final": "חוצץ:", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 43, "a": "שא", "b": "אלא", "final": "שא", "choice": "A", "sure": false, "escalated": false}
