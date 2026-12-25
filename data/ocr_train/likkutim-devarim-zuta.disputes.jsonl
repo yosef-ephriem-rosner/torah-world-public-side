@@ -54,3 +54,7 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 32, "a": "מ״ד", "b": "מ״ר", "final": "מ״ד", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 32, "a": "אותיות.", "b": "אותיות,", "final": "אותיות.", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 32, "a": "הנדפם", "b": "הנדפס", "final": "הנדפם", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 33, "a": "י״ד", "b": "י״ר", "final": "י״ד", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 33, "a": "והשיבו", "b": "והשיכו", "final": "והשיכו", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 33, "a": "ב׳", "b": "ב,", "final": "ב,", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 33, "a": "ומפתחא", "b": "ומפתהא", "final": "ומפתהא", "choice": "B", "sure": false, "escalated": false}
