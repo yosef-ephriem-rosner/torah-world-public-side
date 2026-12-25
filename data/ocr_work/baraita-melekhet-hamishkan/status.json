@@ -691,6 +691,19 @@
    "decide_cost": 0.0363,
    "unsure": 1,
    "quality": 0.967
+  },
+  "66": {
+   "state": "final",
+   "cost_usd": 0.2899,
+   "tokens": 41394,
+   "readA_cost": 0.1431,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1468,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 0,
+   "words": 730,
+   "dispute_rate": 0.0,
+   "quality": 0.97
   }
  },
  "archive_id": "baraitadimelekhe00frie",
