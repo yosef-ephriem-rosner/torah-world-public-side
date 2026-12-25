@@ -1,0 +1,38 @@
+{
+ "page": 87,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0371,
+ "tokens": 12253,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 9,
+   "a": "הורגם",
+   "b": "הורגס",
+   "choice": "B",
+   "text": "הורגס",
+   "sure": false,
+   "box": [
+    0,
+    769,
+    1459,
+    1046
+   ]
+  },
+  {
+   "id": 2,
+   "line": 23,
+   "a": "ירך",
+   "b": "יוך",
+   "choice": "A",
+   "text": "ירך",
+   "sure": true,
+   "box": [
+    774,
+    2163,
+    2233,
+    2466
+   ]
+  }
+ ]
+}

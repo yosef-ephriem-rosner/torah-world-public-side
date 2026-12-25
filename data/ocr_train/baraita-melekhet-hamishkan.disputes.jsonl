@@ -53,3 +53,5 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 83, "a": "נכנם", "b": "נכנס", "final": "נכנם", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 83, "a": "יעלליגעק.", "b": "יעללינעק.", "final": "יעללינעק.", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 86, "a": "קרויון", "b": "קרויין", "final": "קרויון", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 87, "a": "הורגם", "b": "הורגס", "final": "הורגס", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 87, "a": "ירך", "b": "יוך", "final": "ירך", "choice": "A", "sure": true, "escalated": false}
