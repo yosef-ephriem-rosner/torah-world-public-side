@@ -1,0 +1,38 @@
+{
+ "page": 17,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0364,
+ "tokens": 12197,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 20,
+   "a": "כבודך",
+   "b": "כבורך",
+   "choice": "B",
+   "text": "כבורך",
+   "sure": false,
+   "box": [
+    0,
+    1419,
+    1075,
+    1632
+   ]
+  },
+  {
+   "id": 2,
+   "line": 26,
+   "a": "הם",
+   "b": "חס",
+   "choice": "A",
+   "text": "הם",
+   "sure": false,
+   "box": [
+    9,
+    1801,
+    1084,
+    2022
+   ]
+  }
+ ]
+}
