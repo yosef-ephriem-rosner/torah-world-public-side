@@ -105,3 +105,7 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 33, "a": "להציאה", "b": "להוציאה", "final": "להציאה", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 33, "a": "וריא", "b": "נריא", "final": "וריא", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 33, "a": "ג ·", "b": "ג.", "final": "ג ·", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 34, "a": "בחוץ", "b": "בחוך", "final": "בחוץ", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 34, "a": "ו", "b": "ז", "final": "ז", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 34, "a": "לחצוץ", "b": "לחצוך", "final": "לחצוץ", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 34, "a": "דכלי", "b": "דבלי", "final": "דבלי", "choice": "B", "sure": false, "escalated": false}
