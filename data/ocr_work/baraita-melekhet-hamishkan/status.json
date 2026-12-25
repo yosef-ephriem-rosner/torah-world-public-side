@@ -201,6 +201,19 @@
    "dispute_rate": 0.0,
    "quality": 0.97,
    "gold_cost": 0.1178
+  },
+  "31": {
+   "state": "final",
+   "cost_usd": 0.2983,
+   "tokens": 41873,
+   "readA_cost": 0.1492,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1491,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 0,
+   "words": 682,
+   "dispute_rate": 0.0,
+   "quality": 0.97
   }
  },
  "archive_id": "baraitadimelekhe00frie",
