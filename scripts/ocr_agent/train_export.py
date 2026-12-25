@@ -43,14 +43,14 @@ def main(slug, repo=REPO):
             ip = os.path.join(repo, 'ocr', 'cache', slug, 'img', f'n{k}.jpg')
             if os.path.exists(ip):
                 from PIL import Image
-                pim = Image.open(ip); cut = linecut.boxes(pim, len(L), linecut.thin(L)) if '|SPLIT|' not in open(os.path.join(W, 'pages', f'n{k}.txt'), encoding='utf-8').read() else None
+                pim = Image.open(ip); cut = linecut.boxes(pim, len(L), linecut.thin(L)) if st.get('columns', 1) == 1 and '|SPLIT|' not in open(os.path.join(W, 'pages', f'n{k}.txt'), encoding='utf-8').read() else None
                 rows = None if cut else SN.rows_from_ink(pim.convert('L'))[0]
                 if cut: boxes = [list(b) for b in cut[0]]; conf = [x >= .5 for x in cut[1]]
                 elif rows:
                     am = SN.align(rows, L)
                     for i, r in enumerate(am):
                         R = rows[r]; boxes[i] = [int(min(b[0] for b in R)), int(min(b[1] for b in R)), int(max(b[2] for b in R)), int(max(b[3] for b in R))]
-                        conf[i] = len(R) == len(L[i].split())
+                        conf[i] = len(R) == len(L[i].split()) and st.get('columns', 1) == 1   # two columns: the boxes are only a guess for now
             for i, t in enumerate(L):
                 f.write(json.dumps({'archive_id': aid, 'page': k, 'line': i, 'text': t, 'box': boxes[i], 'box_confident': conf[i],
                                     'image_url': f'https://archive.org/download/{aid}/page/n{k}_w2400.jpg', 'source': src[i], 'doubtful': doubt[i], 'mask_words': [w for w, x in enumerate(t.split()) if CHANGED.search(x)],
