@@ -86,3 +86,147 @@ Holy names left: 0. No title or id is already in the live catalog (1,660 books).
 **Checklist corrections.** `docs/checklist/missing.json` says "no source found" for many works that Sefaria does hold, with the license field "unknown": Noam Yerushalmi, Tziyun LeNefesh Chayah, Arukh LaNer (2 tractates), Chomat Anakh, Paaneach Raza, Nachalat Avot, Eliyahu Rabbah and others. They stay out until a license is shown. All 11,764 versions were read: of 6,220 Hebrew titles, only 13 with an open license were missing on the site (8 reference works, one of them only 180 words, and the 5 Gur Aryeh books).
 
 **HaMeshiv.** Its public pages show the license of each book, but its own machine-read books are not in the public sitemap, and its robots file closes the lookup address. So the 44 cannot be named without a login; the 75 books stay held. Its Sefer HaMeorot, Sefer HaHashlamah and Sefer HaMikhtam are "by permission of the rights holder" (Rav Blau): not free to copy.
+
+
+# Round 3 (2026-12-25): works without a stated license, and more from Wikisource
+
+Prepared only; nothing was uploaded. Rebuild (about 4 minutes in all, no storage needed):
+
+```
+python3 scripts/gaps/import_gaps.py unknown --set new     --out r3/new
+python3 scripts/gaps/import_gaps.py unknown --set overlap --out r3/overlap
+python3 scripts/gaps/import_gaps.py unknown --set hold    --out r3/hold      # only after a decision
+python3 scripts/gaps/import_gaps.py wikisource2 --out r3/ws --src hewikisource-latest-pages-articles.xml.bz2
+```
+
+**Ground for use:** Sefaria marks these versions "unknown". Its support answered the owner in writing on 16 December 2026 that they may be treated as CC-BY-NC. This is Sefaria's word, not a license from whoever typed a text; if a rights holder objects, the book must come down. Every book carries this note in its manifest. The full list, with author, year of death, print and source: `unknown_license.json`.
+
+**Tests:** holy names left 0 in all sections; no id or Hebrew title is a double of a live book (except where the table "typed text" says so); all 300 books hold the same number of Hebrew letters as their source, within 0.4% (73,552,377 against 73,552,062); one passage of each new work read. Whole books were not read.
+
+**Section ids** are those of the base sefer where there is one (daf `49b`, perek `3`, Yerushalmi `1.5`), and `at` holds the verse, line or se'if of each comment, so these mefarshim can also be shown on the page itself.
+
+## 1. New on the site
+
+| Work | Books | Sections | Words | Print | Author died |
+|---|---|---|---|---|---|
+| Pardes Yosef | 1 | 196 | 784,707 | Piotrkow, 1930 | 1942 |
+| Seder HaDorot | 1 | 1,460 | 549,413 | Warsaw, 1878-1882 | 1746 |
+| Sheilat Yaavetz | 1 | 380 | 423,106 | Sheilat Yaavetz, Altona, 1738-1759 | 1776 |
+| Od Yosef Chai | 2 | 337 | 416,289 | Jerusalem, 1910 | 1909 |
+| Eretz Chemdah | 1 | 528 | 404,039 | Vilna, 1913 | 1879 |
+| Chanah Ariel | 1 | 132 | 377,304 | Berdychiv, 1912 | 1857 |
+| Teshuvot Maharsham Volume III | 1 | 380 | 341,428 | Satmar, 1910 | 1911 |
+| Teshuvot Maharsham Volume II | 1 | 278 | 292,009 | Piotrkow, 1904 | 1911 |
+| Teshuvot Maharsham Volume I | 1 | 231 | 274,366 | Warsaw, 1902 | 1911 |
+| Horeb | 1 | 719 | 228,965 | Vilna, 1895 | 1888 |
+| Menot HaLevi | 1 | 47 | 210,441 | Lemberg, 1911 | 1584 |
+| Teshuvot Meshiv Davar | 1 | 160 | 208,052 | Warsaw, 1894 | 1893 |
+| Ta'amei HaMinhagim | 1 | 1,118 | 199,845 | Lemberg, 1928 | 1921 |
+| Chakham Tzvi | 1 | 171 | 179,415 | Debrecen, 1942 | 1718 |
+| Sidduro Shel Shabbat | 1 | 48 | 178,659 | Warsaw, 1872 | 1817 |
+| Ahavat David | 1 | 39 | 170,268 | Ahavat David, Livorno 1799 | 1806 |
+| Chiddushei HaRadal | 10 | 487 | 167,951 | Midrash Rabbah, Vilna, 1878 | 1855 |
+| Haggahot Ya'avetz | 46 | 2,508 | 120,003 | Vilna Edition | 1776 |
+| Derekh Pikudekha | 1 | 65 | 118,643 | Lemberg, 1914 | 1841 |
+| Pirkei Moshe | 1 | 21 | 101,121 | Thessalonikē, 1563 | 1580 |
+| HaAgur | 1 | 175 | 100,324 | Piotrkow, 1884 | 1493 |
+| Rabbeinu Chananel | 1 | 295 | 98,660 | Vilna Edition | 1055 |
+| Paaneach Raza | 1 | 55 | 94,938 | Paaneach Raza, Warsaw 1932 | 1300 |
+| Shemirat HaLashon | 1 | 86 | 83,376 | Shemirat HaLashon -- Torat Emet 370 | 1933 |
+| Ritva | 1 | 120 | 76,847 | Vilna, 1884 | 1330 |
+| Sefer Charedim | 1 | 53 | 73,320 | Bardejov, 1925 | 1600 |
+| Kol Yaakov | 1 | 29 | 71,861 | Jerusalem, 1910 | 1939 |
+| Matteh Dan | 1 | 101 | 69,503 | Warsaw, 1865 | 1728 |
+| Beit Yisrael (Ruzhin) | 1 | 118 | 63,976 | Piotrków, 1913 | 1850 |
+| Tikvat Enosh | 1 | 43 | 60,664 | Berlin, 1868 | 1300 |
+| Kinaat Sofrim | 1 | 33 | 58,352 | Sefer HaMitzvot, Warsaw 1883 | 1704 |
+| Imrei Da'at | 1 | 32 | 50,402 | Vienna, 1871 | 1300 |
+| Shomer Emunim | 1 | 20 | 49,254 | Vilna, 1875 | 1730 |
+| Piskei Recanati | 1 | 589 | 48,920 | Piotrków, 1894 | 1310 |
+| Ateret Zekeinim | 1 | 29 | 40,401 | Ateret Zekenim, Amsterdam, 1739 | 1508 |
+| Meshiv Tzedek | 1 | 104 | 39,218 | Piotrkow, 1921 | 1900 |
+| Sefer HaChaim | 1 | 44 | 38,307 | Berehove, 1921 | 1588 |
+| Irin Kadishin | 1 | 56 | 38,172 | Warsaw, 1889 | 1850 |
+| Cheshbon HaNefesh | 1 | 226 | 37,745 | Warsaw, 1894 | 1826 |
+| Pilpula Charifta | 1 | 11 | 30,964 | Vilna. Romm, 1880 | 1654 |
+| Irin Kadishin Tlita'a | 1 | 62 | 25,859 | Mielec, 1914 | 1850 |
+| Hilkhot HaRamban | 1 | 114 | 24,614 | Vilna, 1884 | 1270 |
+| Davar BeItto | 1 | 22 | 22,789 | Warsaw, 1895 | 1933 |
+| Meshiv HaTa'anah | 1 | 5 | 21,758 | Warsaw, 1929 | 1900 |
+| Alon Bakhut | 1 | 5 | 18,270 | Warsaw, 1871 | 1764 |
+| Imrei Shefer | 1 | 22 | 17,704 | Lʹviv, 1884 | 1827 |
+| Irin Kadishin Tinyana | 1 | 35 | 16,394 | Bardejov, 1907 | 1850 |
+| Kuntres Chovat HaShemirah | 1 | 12 | 13,673 | Poltava, 1918 | 1933 |
+| Ra'avad | 2 | 5 | 13,596 | Vilna, 1897 | 1198 |
+| Chidushei Agadot | 1 | 29 | 13,337 | Vilna Edition - new | 1631 |
+| Hilkhot Niddah of the Ramban | 1 | 10 | 8,437 | Ba'alei HaNefesh, Vilna, 1911 | 1270 |
+| Kuntres Sefat Tamim | 1 | 7 | 8,150 | Warsaw, 1890 | 1933 |
+| Rav Nissim Gaon | 1 | 78 | 6,651 | Wien, 1847 | 1062 |
+| Sefer HaYirah | 1 | 2 | 6,140 | Sefer HaYirah, Vilna 1886 | 1263 |
+| Ma'amar Tzipita LeYeshuah | 1 | 3 | 4,709 | Tzipita L'Yeshuah -- Torat Emet | 1933 |
+| Ahavat Yisrael | 1 | 5 | 2,925 | Piotrkow, 1928 | 1933 |
+| Megillat Eifah | 1 | 1 | 2,316 | Shevet Yehudah, Hanover, 1855 | 1662 |
+| **Total** | **113** | **11,941** | **7,198,550** | | |
+
+Shemirat HaLashon and Ma'amar Tzipita LeYeshuah are Torat Emet texts: CC BY-NC-SA, with its notice. Haggahot Ya'avetz are short by nature: he does not comment on every daf.
+
+From Hebrew Wikisource (CC BY-SA 4.0): דעת תבונות (195 sections, 41,035 words); תיקון מידות הנפש (6 sections, 11,476 words). The Wikisource pages of Tikkun Middot HaNefesh carry the mark "in progress"; all five parts are there.
+
+## 2. Typed text of works the site holds only by printed page (Dicta)
+
+These are the same works as live books, but typed and divided by daf, perek or parasha. Publish them beside or in place of the page versions.
+
+| Work | Books | Sections | Words | Print | Author died |
+|---|---|---|---|---|---|
+| Noam Yerushalmi | 39 | 829 | 990,045 | Vilna, 1869 | 1873 |
+| Yam shel Shelomoh | 5 | 166 | 818,196 | Shtettin, 1861 | 1573 |
+| Keli Chemdah on Torah | 1 | 396 | 765,911 | Piotrkow, 1906-1939 | 1928 |
+| Tziyyun LeNefesh Chayyah | 10 | 352 | 602,181 | Prague, 1791 | 1793 |
+| Dor Revi'i | 1 | 287 | 429,025 | Cluj-Napoca, 1921 | 1924 |
+| Arukh LaNer | 2 | 264 | 249,097 | Warsaw, 1873 | 1871 |
+| Minchat Ani on Torah | 1 | 61 | 215,081 | Altona, 1873 | 1871 |
+| Marot HaTzoveot | 6 | 123 | 201,230 | Warsaw, 1862 | 1593 |
+| Tiferet Yehonatan on Torah | 1 | 97 | 190,039 | Warsaw, 1873 | 1764 |
+| Tosafot HaRosh | 1 | 114 | 54,016 | Warsaw, 1863 | 1327 |
+| Eliyahu Rabbah | 12 | 123 | 52,717 | Vilna, 1901 | 1797 |
+| **Total** | **79** | **2,812** | **4,567,538** | | |
+
+## 3. Held, needs a decision
+
+| Work | Books | Sections | Words | Print | Author died |
+|---|---|---|---|---|---|
+| Meiri | 28 | 3,991 | 3,165,122 | Meiri on Shas | 1316 |
+| Abarbanel | 21 | 422 | 1,222,732 | Abarbanel, Tel Aviv 1960 | 1508 |
+| Shita Mekubetzet | 1 | 285 | 1,051,575 | Shita Mekubetzet on Ketubot | 1592 |
+| Yad Ramah | 1 | 352 | 558,643 | Yad Ramah on Bava Batra | 1244 |
+| Radak | 21 | 379 | 486,702 | Radak on Nach | 1235 |
+| Chomat Anakh | 34 | 703 | 257,884 | Chomat Anakh, Jerusalem 1965 | 1806 |
+| Chomat Anakh on Torah | 1 | 166 | 74,411 | Chomat Anakh, Jerusalem 1965 | 1806 |
+| Petach Einayim | 1 | 2 | 2,887 | Petach Einayim, Jerusalem 1959 | 1806 |
+| **Total** | **108** | **6,300** | **6,819,956** | | |
+
+Reason for each is in `unknown_license.json`: a print of 1959-1965, or no source named for the typed text. The words of these authors are free; whether the editions are is not known.
+
+## 4. Left out
+
+| What | Why |
+|---|---|
+| Friedberg edition (Kessef Mishneh, Lechem Mishneh, Hasagot HaRa'avad and others, 50 titles) | their own edition; permission was asked, no answer yet |
+| Malbim (2), Da'at Tevunot (Sefaria copy) | from "On Your Way", whose site shows no license |
+| Sirilio (12), Torat HaAdam, Bereshit Rabbati, Teshuvot Rashi, Pe'er HaDor, Sha'arei Torat Bavel (71), Mishnat Eretz Yisrael (36), Benayahu (12), Hoffmann, Hartman, Steinsaltz, Kehot | edited or modern editions, or living authors |
+| Sulam, Zohar in the Sulam edition and Baal HaSulam's introductions | he died in 1954, but the print is of 1945 and may still be protected in the United States |
+| Ma'amar Zohar HaRakia | the author died after 1955 |
+| Abulafia and other Kabbalah texts from grimoar.cz (8), Breslov texts of rabenubook and breslovbooks (5) | terms of those sites not known |
+| Teshuvot HaRashbash, Mahari Bruna, Mahari Weil, Orot HaTeshuvah, Tze'enah Ure'enah | Sefaria holds only a small part |
+| Machzorim and siddurim (about 15), Immanuel of Rome, Cassuto, Leibowitz and academic works | source not named, or the content needs the owner's word first |
+
+## 5. Wikisource against missing.json
+
+All 349 works of missing.json that are not marked "have" were compared by title with the 284,702 pages of the dump of 1 December 2026. Complete and usable: the two above. Not used:
+
+* Likutei Tefilot: complete, but the page says it was copied from breslev.eip.co.il; terms not known.
+* Gur Aryeh: complete, but the page checked has 93% of its wording in common with the Machon Yerushalayim text held since round 1.
+* Sefer HaTemunah: copied from grimoar.cz.
+* Only in part there: Sefer Yuchasin, Toldot Adam VeChavah, Torat HaAdam, Sefer HaManhig, Eliyahu Zuta, Birkei Yosef on Orach Chayim, Torah Lishmah, Rosh Amanah, HaEmunah VeHaBitachon, Shaagat Aryeh, Avnei Nezer, Turei Even, Keren Orah, Josippon, Yalkut HaMakhiri, Sefer HaShorashim, Olat Reiyah, Derech HaChaim, Rabbeinu Yonah on Mishlei.
+* Radak's Mikhlol: long, but built from color and layout marks; needs its own reader.
+* Baraita DeMelechet HaMishkan is already live (missing.json still lists it as missing).
