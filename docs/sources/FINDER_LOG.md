@@ -23,3 +23,5 @@
 
 ## 2026-12-25, fourth round (Friday 14:51-15:00)
 * Made data/authors.json (scripts/authors/build_authors.py): author, years, land and explained sefer of the live books, each fact with its source. Run it again after new books go live.
+* Torat Emet: its own site answers automatic readers with a waiting page, so its files were not read (a block: not gone around). Its books have to come from its own program, downloaded by a person, or from Sefaria.
+* Likutei Halachot: orhaganuz.co.il and the web archive did not answer; or-breslev.co.il shows no license of its own. Needs a letter.
