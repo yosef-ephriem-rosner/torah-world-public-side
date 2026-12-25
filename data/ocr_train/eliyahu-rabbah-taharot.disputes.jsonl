@@ -45,3 +45,8 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 14, "a": "טובא", "b": "טיבא", "final": "טובא", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 14, "a": "עוקץ", "b": "עוקיץ", "final": "עוקיץ", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 14, "a": "והעוקץ", "b": "והעוקיץ", "final": "והעוקיץ", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "א", "b": "אא", "final": "אא", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "כותל", "b": "פותל", "final": "פותל", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "נותבין", "b": "נותנין", "final": "נותבין", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "בעומק׳", "b": "בעומק", "final": "בעומק׳", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 15, "a": "o", "b": "ס", "final": "o", "choice": "A", "sure": true, "escalated": false}
