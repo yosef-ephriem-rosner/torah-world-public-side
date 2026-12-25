@@ -88,3 +88,9 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "י׳", "b": "י ·", "final": "י ·", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 26, "a": "מיניה", "b": "מינייה", "final": "מיניה", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 26, "a": "2", "b": "פ", "final": "[?]", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "וכדתכן", "b": "וכדתנן", "final": "וכדתנן", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "נמי", "b": "כמי", "final": "נמי", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "מוכח", "b": "מונח", "final": "מונח", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "הגאם", "b": "הנאם", "final": "הגאם", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "ומוכח", "b": "ומונח", "final": "ומונח", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "מכחא", "b": "מנחא", "final": "מנחא", "choice": "B", "sure": false, "escalated": false}
