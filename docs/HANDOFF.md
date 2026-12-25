@@ -97,6 +97,8 @@ Searcher B now lives in session_01HZLTognSQ5L6pP4CHhCwfE (has the repository, st
 - Version without internet: did not exist; being built by session_01HZLToe7sbuCTphMx6bmeKU on claude/offline-version. Letters say "in preparation".
 
 ## STATE FOR THE NEXT SESSION OR AFTER A COMPACTION (25 December 2026, 09:35 Israel time) - the newest part of this page wins over older parts
+
+**25 December, 09:50:** (1) The live catalog gave error 503 at times since the 194 new books (CPU limit). Now `/api/catalog` streams a ready-made file `cache/catalog-<signature>.json`; `scripts/merge_catalog.py` makes it and `upload_pack.py` runs it by itself. After any other change to catalog files run it by hand. (2) Rav Dovid Grossman's daf shiurim stand on 35 masechtos (docs/shiurim/SOURCES.md). The user prefers self-hosting and later searchable transcripts. (3) Slim researcher 2 reported; its 9 finds are in the private sheet, letters not written yet. (4) The weekly limit resets Monday 04:00 Israel time by the official figure; the user said Monday night.
 **Site:** 1,898 books live. License ledger check passed. Search index run 51745979165 was still running: check it (`gh run list`). Undo of today's import: PROJECT_STATE.md, last entry.
 **His order now:** 1. more seforim and shiurim, base seforim with mefarshim first; 2. mussar, also of this generation's mashgichim; 3. searchers and importers before OCR.
 **His standing words:** publish all good seforim without asking; send permission letters to mechabrim without asking (each made for its receiver, true, never on Shabbat, also not where the receiver lives); the version without internet may be offered alone or together with the site; stop everything on Friday by 15:00.

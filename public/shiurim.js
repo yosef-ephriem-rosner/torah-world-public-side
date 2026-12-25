@@ -7,11 +7,28 @@
   const LICL = { own: ['My own shiur', 'השיעור שלי'], permission: ['I have the speaker/publisher\'s permission', 'יש לי רשות מהמרצה/המו״ל'], 'cc-by': ['CC-BY', 'CC-BY'], 'cc-by-sa': ['CC-BY-SA', 'CC-BY-SA'], 'cc-by-nc': ['CC-BY-NC', 'CC-BY-NC'], 'public-domain': ['Public domain', 'נחלת הכלל'] };
   const lic = k => (LICL[k] || [k, k])[H() ? 1 : 0];
   const card = x => `<a class="card shcard" href="#/shiur/${x.id}"><b>${esc(x.title)}</b>${x.speaker ? ` <span class="mut">· ${esc(x.speaker)}</span>` : ''}<div class="mut" style="font-size:12px">${esc(lic(x.license))}${x.has_tr ? ' · ' + T('transcript', 'תמלול') : ''}${x.audio_url ? ' · 🎧' : ''}</div>${x.snip ? `<div class="snip">…${esc(x.snip)}…</div>` : ''}</a>`;
+  // Daf shiurim by Rav Dovid Grossman zt"l (dafyomi.org): the recordings stay on archive.org, we only link to them, unchanged
+  let DAFS = null;
+  const dafs = () => DAFS || (DAFS = fetch('/daf-shiurim.json').then(r => r.json()).catch(() => { DAFS = null; return {}; }));
+  const credit = () => `${T('From', 'מתוך')} <a href="https://dafyomi.org" target="_blank" rel="noopener">Dafyomi.org</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener">CC BY-NC-ND 3.0</a>`;
+  window.dafShiur = async function (work, sec) {
+    if (!/^bavli-/.test(work)) return; const x = (await dafs())[work], box = document.getElementById('rmain');
+    if (!x || !box || (x.miss || []).includes(sec) || !location.hash.includes(work + '/' + sec) || document.getElementById('dafsh')) return;
+    const m = /^(\d+)([ab])$/.exec(sec); if (!m) return;
+    const url = `https://archive.org/download/${x.item}/${x.pre}_${m[1].padStart(3, '0')}${m[2]}.MP3`;
+    box.insertAdjacentHTML('afterbegin', `<details class="card" id="dafsh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${T('Shiur on this page (English)', 'שיעור על העמוד (באנגלית)')} · ${T('Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל')}</summary><audio controls preload="none" src="${url}" style="width:100%;margin-top:8px"></audio><div class="mut" style="font-size:12px">${credit()}</div></details>`);
+  };
+  async function dafList() {
+    const d = await dafs(), el = document.getElementById('shdaf'); if (!el) return; const ks = Object.keys(d); if (!ks.length) return;
+    el.innerHTML = `<div class="card"><h3 style="margin:0 0 4px">🎧 ${T('Gemara shiurim, page by page: Rav Dovid Grossman zt"l', 'שיעורי גמרא על כל עמוד: הרב דוד גרוסמן זצ״ל')}</h3>
+      <p class="mut" style="margin:0 0 8px">${T(`In English, on ${ks.length} masechtos. Choose a masechta: the shiur stands above every page.`, `באנגלית, על ${ks.length} מסכתות. בחרו מסכת: השיעור נמצא מעל כל עמוד.`)} ${credit()}</p>
+      <div class="row" style="flex-wrap:wrap">${ks.map(k => { const w = d[k]; return `<a class="btnlink ghost" style="padding:4px 10px" href="#/read/${k}/${w.first}">${esc(w.he)}</a>`; }).join('')}</div></div>`;
+  }
   window.shiurimPage = async function (q) {
     const app = document.getElementById('app'); q = q || '';
     app.innerHTML = `<div class="card"><h2 style="margin:0 0 4px">${T('Shiurim', 'שיעורים')}</h2>
       <p class="mut" style="margin:0 0 10px">${T('Shiurim shared by people who have the right to share them. We link to the audio and never copy it. Transcripts are searchable. Looking for big sites like YUTorah, OU or AllDaf? See', 'שיעורים ששותפו על ידי מי שיש לו רשות לשתף אותם. אנחנו מקשרים לשמע ולא מעתיקים אותו. התמלולים ניתנים לחיפוש. מחפשים אתרים גדולים כמו יוטורה, OU או אול דף? ראו')} <a href="#/links/shiurim">${T('Torah sites & links', 'קישורים לאתרי תורה')}</a>.</p>
-      <div class="row"><input id="shq" placeholder="${T('Search shiurim and transcripts…', 'חיפוש בשיעורים ובתמלולים…')}" value="${esc(q)}" aria-label="${T('Search shiurim', 'חיפוש שיעורים')}"><button id="shs">${T('Search', 'חיפוש')}</button><button class="ghost" id="shadd">+ ${T('Add a shiur', 'הוספת שיעור')}</button></div></div><div id="shl">…</div>`;
+      <div class="row"><input id="shq" placeholder="${T('Search shiurim and transcripts…', 'חיפוש בשיעורים ובתמלולים…')}" value="${esc(q)}" aria-label="${T('Search shiurim', 'חיפוש שיעורים')}"><button id="shs">${T('Search', 'חיפוש')}</button><button class="ghost" id="shadd">+ ${T('Add a shiur', 'הוספת שיעור')}</button></div></div><div id="shdaf"></div><div id="shl">…</div>`; dafList();
     const run = async () => { const v = document.getElementById('shq').value.trim(); try { const r = await (await fetch('/api/shiurim' + (v ? '?q=' + encodeURIComponent(v) : ''))).json(); document.getElementById('shl').innerHTML = (r.items || []).map(card).join('') || `<p class="mut">${T('No shiurim yet. Be the first to add one!', 'עוד אין שיעורים. היו הראשונים להוסיף!')}</p>`; } catch (e) { document.getElementById('shl').textContent = e.message; } };
     document.getElementById('shs').onclick = run; document.getElementById('shq').onkeydown = e => { if (e.key === 'Enter') run(); };
     document.getElementById('shadd').onclick = () => window.shiurAddModal(); run();

@@ -167,18 +167,23 @@ R('GET', '/api/section', async ({ url, env }) => {
   const clauses = cobj && cobj.segs ? Object.fromEntries(Object.entries(cobj.segs).filter(([, v]) => v && v.cuts && v.cuts.length > 1).map(([i, v]) => [i, v.cuts])) : null;
   return json({ segments, comments, ...(Array.isArray(doc.at) ? { at: doc.at } : {}), clauses, xrefs: xr.results.map(r => ({ idx: r.idx, cat: r.cat, items: JSON.parse(r.items) })), noteCounts: nc.results, align: al.results, sources });
 });
-let CATALOG_CACHE = null; // { at, books } kept per isolate for 5 min; the R2 reads below took ~5 s on a cold isolate
+// The merged catalog is about 6 MB. Parsing all its parts on a cold isolate went over the CPU limit (error 503), so a ready-made file is streamed.
+// Its name carries the signature of the parts it was made from. scripts/merge_catalog.py makes it after every upload; if it is missing, the parts are merged here.
 R('GET', '/api/catalog', async ({ env }) => {
   // catalog.json (core books) + every catalog/<group>.json (other sessions add their own group files without touching the core one)
-  const hdr = { 'cache-control': 'public, max-age=300' };
-  if (CATALOG_CACHE && Date.now() - CATALOG_CACHE.at < 300000) return json({ schema: 1, books: CATALOG_CACHE.books }, 200, hdr);
+  const hdr = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' };
+  const list = await env.R2.list({ prefix: 'catalog' });
+  const parts = list.objects.filter(o => o.key === 'catalog.json' || o.key.startsWith('catalog/'));
+  const sig = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(parts.map(o => o.key + ':' + o.etag).sort().join('\n'))))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const MK = `cache/catalog-${sig}.json`, ready = await env.R2.get(MK);
+  if (ready) return new Response(ready.body, { headers: hdr });
   const get = async key => { const o = await env.R2.get(key); return o ? (await o.json()).books || [] : []; };
-  const list = await env.R2.list({ prefix: 'catalog/' });
-  const keys = ['catalog.json', ...list.objects.map(o => o.key).sort((x, y) => x.localeCompare(y))];
+  const keys = ['catalog.json', ...parts.map(o => o.key).filter(k => k !== 'catalog.json').sort((x, y) => x.localeCompare(y))];
   const books = new Map(); for (const arr of await Promise.all(keys.map(get))) for (const b of arr) books.set(b.id, b);
   if (!books.size) return err('no catalog yet', 404);
-  CATALOG_CACHE = { at: Date.now(), books: [...books.values()] };
-  return json({ schema: 1, books: CATALOG_CACHE.books }, 200, hdr);
+  const body = JSON.stringify({ schema: 1, books: [...books.values()] });
+  await env.R2.put(MK, body).catch(() => { });
+  return new Response(body, { headers: hdr });
 });
 R('GET', '/api/manifest', async ({ url, env }) => {
   const work = url.searchParams.get('work'); if (!WORKS[work]) return err('bad book');

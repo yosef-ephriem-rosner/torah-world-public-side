@@ -86,3 +86,4 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
   Held for the owner: 108 books (Abarbanel print of 1960, Chida prints of 1959-1965, and Radak, Meiri, Yad Ramah, Shita Mekubetzet without a named source).
   OCR: Eliyahu Rabbah (Gra on Taharot) stopped at page 64 of 95, because the typed text of all 12 parts is now live. Before any new OCR book: look for typed text in the Sefaria "unknown" list first.
 
+- 2026-12-25: Catalog streamed from a ready-made file (fixes 503); daf shiurim of Rav Dovid Grossman on 35 masechtos (5,058 amudim).
