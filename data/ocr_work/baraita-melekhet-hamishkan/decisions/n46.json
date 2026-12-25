@@ -1,0 +1,38 @@
+{
+ "page": 46,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0354,
+ "tokens": 12216,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 2,
+   "a": "והיא",
+   "b": "זהיא",
+   "choice": "A",
+   "text": "והיא",
+   "sure": false,
+   "box": [
+    0,
+    261,
+    1344,
+    527
+   ]
+  },
+  {
+   "id": 2,
+   "line": 14,
+   "a": "דק״ילן",
+   "b": "דקי״לן",
+   "choice": "A",
+   "text": "דק״ילן",
+   "sure": true,
+   "box": [
+    58,
+    1159,
+    1402,
+    1427
+   ]
+  }
+ ]
+}
