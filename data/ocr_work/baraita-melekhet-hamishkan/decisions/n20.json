@@ -1,0 +1,23 @@
+{
+ "page": 20,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0343,
+ "tokens": 11843,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 15,
+   "a": "פס״ב",
+   "b": "סס״ב",
+   "choice": "B",
+   "text": "סס״ב",
+   "sure": false,
+   "box": [
+    861,
+    1278,
+    2128,
+    1535
+   ]
+  }
+ ]
+}
