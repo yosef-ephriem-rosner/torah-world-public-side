@@ -56,3 +56,4 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 87, "a": "הורגם", "b": "הורגס", "final": "הורגס", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 87, "a": "ירך", "b": "יוך", "final": "ירך", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 88, "a": "י״ח)", "b": "י״ה)", "final": "י״ה)", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 80, "a": "גובחו", "b": "גובהו", "final": "[?]", "choice": "other", "sure": false, "escalated": false}

@@ -888,9 +888,9 @@
    "quality": 0.97
   },
   "80": {
-   "state": "merged",
-   "cost_usd": 0.4847,
-   "tokens": 63144,
+   "state": "final",
+   "cost_usd": 0.7053,
+   "tokens": 106401,
    "readA_cost": 0.246,
    "readA_model": "claude-opus-5-6/low",
    "readB_cost": 0.2387,
@@ -898,7 +898,10 @@
    "disputes": 1,
    "words": 748,
    "dispute_rate": 0.001,
-   "error": "auto: Coordinate 'lower' is less than 'upper'"
+   "decide_cost": 0.0196,
+   "unsure": 1,
+   "quality": 0.965,
+   "gold_cost": 0.201
   },
   "81": {
    "state": "final",
@@ -1013,6 +1016,13 @@
    "decide_cost": 0.0323,
    "unsure": 0,
    "quality": 0.97
+  },
+  "89": {
+   "state": "readA",
+   "cost_usd": 0.1458,
+   "tokens": 20752,
+   "readA_cost": 0.1458,
+   "readA_model": "claude-opus-5-6/low"
   }
  },
  "archive_id": "baraitadimelekhe00frie",
