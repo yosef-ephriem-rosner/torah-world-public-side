@@ -24,7 +24,7 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 | Voice to text for shiurim, so that they can be searched | decided, later | not started; needs a license or permission that allows transcripts |
 | A version without internet that is copied from a memory card and passed on from person to person; also for rabbanim who do not want the internet | decided | built in two sizes on branch claude/offline-version, being tested; docs/offline/ |
 | Search that finds a sefer, a place or a sentence as people really type it | decided | docs/SEARCH_DESIGN.md; keep testing with real questions |
-| Search by author, and the other ways that large seforim and shiurim companies offer: author, century, land, subject, sefer it explains, place (daf, siman, pasuk), kind (peshat, halacha, mussar), language, printed or computer-read text; for shiurim: speaker, sefer, daf or perek, subject, language, length; lists by author and by subject; filters beside the results; exact phrase, words near each other, without a word | decided 25 December 2026 | not started. 1,235 of 2,521 seforim have an author in the catalog; Sefaria's index gives authors, dates and places for most of the others |
+| Search by author, and the other ways that large seforim and shiurim companies offer: author, century, land, subject, sefer it explains, place (daf, siman, pasuk), kind (peshat, halacha, mussar), language, printed or computer-read text; for shiurim: speaker, sefer, daf or perek, subject, language, length; lists by author and by subject; filters beside the results; exact phrase, words near each other, without a word | decided 25 December 2026 | seforim: page `#/find` with author, subject, sefer it explains, years, kind of text, has shiurim; pages for every author; author box in the ordinary search (public/finder.js; after new books run scripts/authors/build_authors.py and build_finder.py). Still to do: the same for shiurim when there are more speakers, language filter, more place and century data |
 | Gilyonos (weekly leaflets) with the original pages as the first view and the text behind them for search | decided | first: Azamra LeShimcha of Rav Amram Fried, by written permission (scripts/gilyonos/) |
 | The page looks like the printed page (Vilna style), with a simple layout for phones | decided | live |
 | Photos of the original print beside the text | decided | live, behind a warning |
@@ -38,13 +38,14 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 ## Rules that stand above every goal
 1. **Legal only.** Read the license on the source's own page, save the words and the link in the ledger (docs/LICENSE_GUIDE.md, docs/ledger). Unclear = ask or hold. On a "no", the text comes down.
 2. **Holy names:** the exact way is in the next section. It stands above speed, neatness and every other rule here.
-3. **No work on Shabbat or Yom Tov.** Before Shabbat work may go on until 20 minutes before candle lighting in Jerusalem (the owner, 25 December 2026: a need of a mitzvah and of the public); then everything stops, finished or not. Letters to people are still not sent close to Shabbat.
+3. **No work on Shabbat or Yom Tov.** Before Shabbat work may go on until 20 minutes before shkiah in Jerusalem, which is about 20 minutes after candle lighting (the owner, 25 December 2026: a need of a mitzvah and of the public); then everything stops, finished or not. Letters to people are still not sent close to Shabbat.
 4. **The owner's standing word:** publish all good seforim without asking. Good = clear license, no holy names left, no duplicate, nothing missing, samples read. Computer-read text gets a warning line.
 5. Leave out Mendelssohn, Frankel, (I.H.) Weiss and missionary material.
 6. If the site ever takes money or shows ads, all texts with a non-commercial license must come off first.
 7. **This repository is public:** no contacts, phone numbers, private mail or secrets in it.
 8. Spend no money without the owner's yes, and warn before very heavy use of the AI allowance.
 9. Tell the truth in letters, on the site and to the owner: what is not ready is "in preparation"; what was not tested is "not tested".
+10. **Sessions:** the leading session may add sessions and replace old ones as needed, without asking (the owner, 25 December 2026). Replace one when its memory is nearly full or its work is done; write the new one's number, task and limits in docs/STATE.md, and choose its work by the order of importance above.
 
 ## Holy names: exactly how (the owner's words of 22 December 2026)
 What he asked for: do not copy a file and then edit the original; **move the original by changing only its file location, and make a corrected copy from it, so that a name of G-d is never actually deleted.** Cover all the names, not only the four-letter one. Never spell the names out, so that they are not erased from a screen or from memory when the page changes.
@@ -64,8 +65,8 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 | The name with shin | a kuf in place of the dalet: שקי | Shakkai |
 | Tzevakos | צבקות (decided 25 December 2026; still to be done in the texts) | Tzevakos |
 | The two-letter name | קה (decided 25 December 2026; still to be done) | Kah |
-| Adnus | **form not decided:** the owner did not accept alef, dash, dalet...; ask him | Hashem |
-| "Ekyeh" | form not asked yet | |
+| Adnus | the word אדנות, and ד' only for the four-letter Name (decided 25 December 2026; being done in the texts). Text without vowels: only where it is certain, right before the four-letter Name or after "the name"; the rest goes on the list for a person | Hashem |
+| "Ekyeh" | proposed: אקיה (same source); not decided | |
 
 **3. Never write a name out**: not in a file, a commit, a test, a log, a chat or a screen. In code the letters stand as code points (`scripts/divine_name/names.py`, `names_en.py`). Tools print counts, not the words.
 
@@ -74,6 +75,8 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 **5. Look again after every import**, also for letters that are parted by bold signs, vowels or a line break, and in headings, cross references and titles.
 
 **6. Photos of old prints** show the print unchanged, behind a warning, until the rav who was asked has answered.
+
+**7. Text without vowels:** the short name and the name with shin look like ordinary words there. Since 25 December names.py changes the name with shin (and the short name before it) also without vowels when it stands right after the short name or after "the name", unless a place name follows. Other places without vowels stay and go on a list for a person; searcher A counted 6,360 of them in the books of rounds 3 and 4. So "0 names left" from the tool does not cover these.
 
 ## What good work looks like
 * A sefer goes live complete: text, headings, author, license, search, mefarshim tied to the page.

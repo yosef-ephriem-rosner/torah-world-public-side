@@ -472,7 +472,7 @@ function route() {
   const hash = location.hash.replace(/^#\/?/, ''), [path, qs] = hash.split('?'), p = path.split('/');
   window.scrollTo(0, 0);
   { // default tab title per page (pages that know more, e.g. the reader, overwrite it)
-    const T = { chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], 'shiurim-download': ['Download shiurim', 'הורדת שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], requests: ['Request a sefer', 'בקשת ספר'], topics: ['Topics', 'נושאים'] };
+    const T = { find: ['Find a sefer', 'חיפוש ספר'], authors: ['Authors', 'מחברים'], chavrusa: ['Chavrusa', 'חברותא'], shiurim: ['Shiurim', 'שיעורים'], 'shiurim-download': ['Download shiurim', 'הורדת שיעורים'], shiur: ['Shiurim', 'שיעורים'], links: ['Links', 'קישורים'], mefarshim: ['Mefarshim', 'מפרשים'], shelf: ['Mefarshim', 'מפרשים'], search: ['Search', 'חיפוש'], handwriting: ['Handwriting to text', 'כתב יד לטקסט'], me: ['My account', 'החשבון שלי'], requests: ['Request a sefer', 'בקשת ספר'], topics: ['Topics', 'נושאים'] };
     if (T[p[0]]) document.title = T[p[0]][lang === 'he' ? 1 : 0] + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
   }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
@@ -481,6 +481,7 @@ function route() {
   if (p[0] === 'bookmarks') return bookmarksPage();
   if (p[0] === 'requests') return requestsPage();
   if (p[0] === 'handwriting') return window.handwritingPage(+p[1] || 0);
+  if (p[0] === 'find') return window.finderPage(qs); if (p[0] === 'authors') return window.authorsPage(); if (p[0] === 'author') return window.authorPage(p[1]);
   if (p[0] === 'shiurim-download') return window.shiurDownloadPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiurim') return window.shiurimPage(decodeURIComponent(p[1] || ''));
   if (p[0] === 'shiur') return window.shiurPage(+p[1]);
@@ -517,7 +518,7 @@ function home() {
     <div class="mut" style="font-size:13px">${total} books · press <kbd>/</kbd> to search the texts</div></div>
   <section class="starts"><h2>Start here</h2><div class="startrow">${[['tanakh-genesis', '1', 'בראשית', 'Genesis'], ['tanakh-psalms', '1', 'תהילים', 'Psalms'], ['mishnah-berakhot', '1', 'משנה ברכות', 'Mishnah'], ['bavli-berakhot', '2a', 'גמרא ברכות', 'Gemara'], ['halakhah-shulchan-arukh-orach-chayim', '1', 'שולחן ערוך', 'Halakhah'], ['chasidut-tanya', '1.1', 'תניא', 'Chasidut']].filter(x => WORKS[x[0]]).map(x => `<a class="start" href="#/read/${x[0]}/${x[1]}"><b class="he">${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div></section>
   ${libraryTiles(bc)}
-  <div class="feats"><a class="feat" href="#/shiurim"><span class="ic">🎧</span><span><b>Shiurim</b><span class="d">Listen, read transcripts, search them</span></span></a><a class="feat" href="#/links"><span class="ic">↗</span><span><b>Torah sites &amp; links</b><span class="d">YUTorah, OU, Chabad, Kol Halashon and more</span></span></a><a class="feat" href="#/search"><span class="ic">⌕</span><span><b>Search the texts</b><span class="d">Words and phrases across all ${total} books</span></span></a><a class="feat" href="#/mefarshim"><span class="ic">❖</span><span><b>Mefarshim shelf</b><span class="d">Read each commentary on its own</span></span></a><a class="feat" href="#/chavrusa"><span class="ic">⚭</span><span><b>Find a chavrusa</b><span class="d">Learn with a partner, now or scheduled</span></span></a><a class="feat" href="#/bookmarks"><span class="ic">★</span><span><b>Bookmarks</b><span class="d">Pick up where you left off</span></span></a></div>
+  <div class="feats"><a class="feat" href="#/find"><span class="ic">⌕</span><span><b>Find a sefer</b><span class="d">By author, subject, time or the sefer it explains</span></span></a><a class="feat" href="#/shiurim"><span class="ic">🎧</span><span><b>Shiurim</b><span class="d">Listen, read transcripts, search them</span></span></a><a class="feat" href="#/links"><span class="ic">↗</span><span><b>Torah sites &amp; links</b><span class="d">YUTorah, OU, Chabad, Kol Halashon and more</span></span></a><a class="feat" href="#/search"><span class="ic">⌕</span><span><b>Search the texts</b><span class="d">Words and phrases across all ${total} books</span></span></a><a class="feat" href="#/mefarshim"><span class="ic">❖</span><span><b>Mefarshim shelf</b><span class="d">Read each commentary on its own</span></span></a><a class="feat" href="#/chavrusa"><span class="ic">⚭</span><span><b>Find a chavrusa</b><span class="d">Learn with a partner, now or scheduled</span></span></a><a class="feat" href="#/bookmarks"><span class="ic">★</span><span><b>Bookmarks</b><span class="d">Pick up where you left off</span></span></a></div>
   ${bookmarks().filter(b => WORKS[b.work]).length ? `<section class="recent"><h2>Bookmarks</h2><div class="chips">${bookmarks().filter(b => WORKS[b.work]).slice(0, 8).map(b => `<a class="chip" href="#/read/${b.work}/${b.sec}">${esc(secLabel(b.work, b.sec))}</a>`).join('')}</div><p><a href="#/bookmarks">All bookmarks</a></p></section>` : ''}
   ${recent.length ? `<section class="recent"><h2>Continue reading</h2><div class="chips">${recent.map(r => `<a class="chip" href="#/read/${r.work}/${r.sec}">${esc(secLabel(r.work, r.sec))}</a>`).join('')}</div></section>` : ''}
   <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" data-cat="${esc(c)}" ${i < 3 ? 'open' : ''}><summary><span class="cic">${ico(FAMILY_ICON[c] || 'mishnah')}</span>${title} <span class="count">${n} books</span></summary>${nodeHTML(treeOf(c), 0)}</details>`; }).join('')}</div>
@@ -532,6 +533,7 @@ function home() {
 let S = null; // reader state
 let navId = 0;
 function notHere() { app.innerHTML = `<div class="empty"><h1>This book is not part of the version you chose</h1><p><button class="ghost" onclick="PROFILE.open()">Choose your version</button> · <a href="#/">Home</a></p></div>`; }
+window.TWLIB = () => LIB(); window.TWCAT = c => (CAT_TITLES[c] || '').split(' · ')[1]; window.TWWHO = w => HEWHO[w];
 async function readPage(work, sec, sel) {
   const my = ++navId, W = WORKS[work]; if (!W) return PROFILE.bookOut(work) ? notHere() : home();
   if (!sec || !W.secs.includes(sec)) sec = W.secs[0];
@@ -1010,7 +1012,7 @@ async function searchPage(q) {
     const mb = $('#so-m'); let nxt = r.next;
     if (mb) mb.onclick = async () => { mb.disabled = true; try { const r2 = await run(nxt); $('#so-r').insertAdjacentHTML('beforeend', r2.text.map(card).join('')); nxt = r2.next; if (!r2.more) mb.remove(); else mb.disabled = false; } catch (e) { toast(e.message); mb.disabled = false; } };
     if ($('#so-kab')) $('#so-kab').onclick = () => { pref.set('kab', !pref.get('kab', false)); searchPage(q); };
-    seferInSearch(q); topicInSearch(q);
+    seferInSearch(q); topicInSearch(q); if (window.authorInSearch) authorInSearch(q, app);
     if (window.shiurimInSearch) shiurimInSearch(q, app);
   } catch (e) { app.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
 }
