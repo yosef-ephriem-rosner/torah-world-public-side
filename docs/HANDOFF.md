@@ -16,7 +16,7 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 10. Photos: every queued sefer is up at once as a photo-only sefer, and before any page photo a warning is shown that holy names may be written out and that some forbid using such pages; only a source known to be clean goes without it ("clean": true in scans/<book>.json; none so far).
 11. His own OCR model later, free for the public, also for handwritten chiddushei Torah. No training on Claude's readings before Anthropic gives written permission (docs/OCR_TRAINING.md on the OCR branches). He may want the permission request drafted; he sends it himself.
 12. At least two searchers look for new legal material all the time: A remembers, B starts fresh each round with only a short log. They prepare and prove; nothing goes live without his yes.
-13. Rav Chaim Kanievsky on the Yerushalmi: he asked for it. Not possible: the author died in 2022, no free license found.
+13. Rav Chaim Kanievsky on the Yerushalmi: he asked for it twice. No free license (the author died in 2022). A letter to the machon of his family is written and goes out on Motzei Shabbat 26 December; put nothing online before a clear yes.
 
 ## Live now
 | Part | Code | Data in R2 |
