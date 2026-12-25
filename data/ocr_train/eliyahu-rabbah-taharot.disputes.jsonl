@@ -81,3 +81,8 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 24, "a": "לחזוק", "b": "לחזוק׳", "final": "לחזוק׳", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 24, "a": "מכניס", "b": "מכנים", "final": "מכנים", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 24, "a": "·", "b": "", "final": "·", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "הטוי״ה", "b": "הטויה", "final": "הטוייה", "choice": "other", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "כף", "b": "רף", "final": "רף", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "ב״מ", "b": "ב״ע", "final": "ב״ע", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "כגמר", "b": "נגמר", "final": "נגמר", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 25, "a": "י׳", "b": "י ·", "final": "י ·", "choice": "B", "sure": true, "escalated": false}
