@@ -181,3 +181,5 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 45, "a": "ברום", "b": "ברוס", "final": "ברום", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 45, "a": "תחתיהן", "b": "תחהיהן", "final": "תחהיהן", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 45, "a": "דמציאה", "b": "דמביאה", "final": "דמביאה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 47, "a": "הגת", "b": "תגת", "final": "הגת", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 47, "a": "שבונת", "b": "שכונת", "final": "שבונת", "choice": "A", "sure": true, "escalated": false}
