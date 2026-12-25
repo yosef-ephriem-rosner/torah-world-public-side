@@ -26,3 +26,6 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "ויהלק", "b": "ויחלק", "final": "ויהלק", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "ובדהי״ב", "b": "וברהי״ב", "final": "וברהי״ב", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 55, "a": "ח׳", "b": "ה׳", "final": "ח׳", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 56, "a": "ה׳.", "b": "ח׳.", "final": "ה׳.", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 56, "a": "ישעיה", "b": "ישעה", "final": "ישעיה", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 56, "a": "דיה", "b": "היה", "final": "היה", "choice": "B", "sure": true, "escalated": false}
