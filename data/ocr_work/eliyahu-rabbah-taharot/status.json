@@ -119,6 +119,21 @@
    "decide_cost": 0.0447,
    "unsure": 3,
    "quality": 0.962
+  },
+  "17": {
+   "state": "final",
+   "cost_usd": 0.2459,
+   "tokens": 47109,
+   "readA_cost": 0.1003,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.0888,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 5,
+   "words": 718,
+   "dispute_rate": 0.007,
+   "decide_cost": 0.0568,
+   "unsure": 3,
+   "quality": 0.962
   }
  },
  "archive_id": "sefereliyahrabae00elij",
