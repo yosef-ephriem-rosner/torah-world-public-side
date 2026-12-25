@@ -29,4 +29,9 @@ The site has photos of 5,347 pages of the Shas and the text of the Gemara, Rashi
 
 ## Rights
 * Pictures and old texts: public domain (each record names the source).
-* Anthropic allows training a model on Claude's answers when it does not compete with its own models, and forbids it when it does (https://support.claude.com/en/articles/12326764, read through a search on 25 December 2026). A narrow reader of old Hebrew print looks like the first kind, but that page does not name OCR. Ask Anthropic before selling it or widening it to a general assistant. `made_by` in every record shows what came from Claude, so those pages can be taken out.
+* **No model is trained on Claude's readings before Anthropic gives written permission.** Its page (https://support.claude.com/en/articles/12326764, read in full on 25 December 2026) says: "We prohibit customers from using our services to train or develop AI models without our written permission." It allows specialised tools that do not compete, such as information extraction, but lists "Using Outputs as training targets for models" as forbidden, and a page text read by Claude is exactly such a target. That the tool is free does not change this: the page speaks of competing, not of price.
+* Reading seforim for the site is a normal use and needs no permission. `made_by` in every record shows what came from Claude, so those pages can be left out.
+* **Training that needs no permission from Anthropic:** pictures with texts that did not come from Claude: the Shas photos with the texts the site already has, open data sets, and pages typed or corrected letter by letter by people.
+
+## Handwriting
+The owner wants a free public tool: handwritten chiddushei Torah to text. Printed pages do not teach a model handwriting; it needs handwritten pages with their text, from many writers who agreed to it (`train_ok` in the site's upload form). The best source is the writers themselves: each one corrects the text of his own page, and says yes to its use.
