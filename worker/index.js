@@ -33,6 +33,8 @@ async function login(env, user) {
   return { 'set-cookie': `tw=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=7776000` };
 }
 const s = (v, n) => String(v ?? '').slice(0, n);
+// D1 refuses a LIKE pattern over 50 bytes (about 24 Hebrew letters), so a long search is cut there; it then finds a little more, never an error
+const likeOf = q => { let t = String(q).replace(/[%_]/g, ' ').trim(); while (enc.encode(t).length > 48) t = t.slice(0, -1); return '%' + t.trim() + '%'; };
 const int = v => (Number.isFinite(+v) ? Math.trunc(+v) : null);
 // any book id of the form <category>-<name> (tanakh-genesis, bavli-pesachim, yerushalmi-berakhot, midrash-..., halakhah-...) is valid (the data itself lives in R2; unknown ids simply 404)
 const WORKS = new Proxy({}, { get: (_, k) => (typeof k === 'string' && /^[a-z]{3,14}-[a-z0-9-]{1,120}$/.test(k) ? 1 : undefined) });
@@ -238,7 +240,7 @@ R('GET', '/api/layouts', async ({ url, env }) => {
 R('GET', '/api/search', async ({ url, env, u }) => {
   const q = s(url.searchParams.get('q'), 60).replace(/[֑-ׇ]/g, '').trim();
   if (q.length < 2) return json({ text: [], notes: [] });
-  const like = '%' + q.replace(/[%_]/g, '') + '%';
+  const like = likeOf(q);
   let idx = null, expanded = null;
   if (!url.searchParams.get('legacy')) {
     try {
@@ -276,8 +278,8 @@ R('GET', '/api/notes', async ({ url, env, u }) => {
   if (p.get('author')) add('us.name=?', p.get('author'));
   if (p.get('level')) add('n.level=?', p.get('level'));
   if (p.get('kind')) add('n.kind=?', p.get('kind'));
-  if (p.get('tag')) add('n.tags LIKE ?', '%' + s(p.get('tag'), 30).toLowerCase() + '%');
-  if (p.get('q')) { const l = '%' + s(p.get('q'), 60) + '%'; w.push('(n.body LIKE ? OR n.title LIKE ? OR n.quote LIKE ?)'); b.push(l, l, l); }
+  if (p.get('tag')) add('n.tags LIKE ?', likeOf(s(p.get('tag'), 30).toLowerCase()));
+  if (p.get('q')) { const l = likeOf(s(p.get('q'), 60)); w.push('(n.body LIKE ? OR n.title LIKE ? OR n.quote LIKE ?)'); b.push(l, l, l); }
   if (p.get('mine') && u) add('n.user_id=?', u.id);
   if (p.get('parent')) add('n.parent_id=?', int(p.get('parent'))); else w.push('n.parent_id IS NULL');
   if (p.get('answered') === '1') w.push("(n.kind='question' AND EXISTS(SELECT 1 FROM notes a WHERE a.parent_id=n.id AND a.kind='answer'))");
@@ -434,7 +436,7 @@ const okUrl = x => { try { const t = new URL(x); return t.protocol === 'https:' 
 R('GET', '/api/shiurim', async ({ url, env }) => {
   await shTbl(env); const q = (url.searchParams.get('q') || '').trim().slice(0, 80);
   let r;
-  if (q) { const like = '%' + q.replace(/[%_]/g, ' ') + '%'; r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,substr(transcript,max(1,instr(transcript,?2)-80),240) AS snip, (transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' AND (title LIKE ?1 OR speaker LIKE ?1 OR topic LIKE ?1 OR tags LIKE ?1 OR transcript LIKE ?1) ORDER BY id DESC LIMIT 40").bind(like, q).all(); }
+  if (q) { const like = likeOf(q); r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,substr(transcript,max(1,instr(transcript,?2)-80),240) AS snip, (transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' AND (title LIKE ?1 OR speaker LIKE ?1 OR topic LIKE ?1 OR tags LIKE ?1 OR transcript LIKE ?1) ORDER BY id DESC LIMIT 40").bind(like, q).all(); }
   else r = await env.DB.prepare("SELECT id,title,speaker,topic,audio_url,source_url,license,tr_by,created,'' AS snip,(transcript IS NOT NULL AND transcript!='') AS has_tr FROM shiurim WHERE status='ok' ORDER BY id DESC LIMIT 60").all();
   return json({ items: r.results || [] });
 });
@@ -496,7 +498,7 @@ R('POST', '/api/notes/:id/report', async ({ req, env, u, params }) => {
 });
 R('GET', '/api/chavrusa', async ({ url, env }) => {
   const t = url.searchParams.get('topic');
-  const w = ["c.status='open'"], b = []; if (t) { w.push('(c.topic LIKE ? OR c.ref_label LIKE ? OR c.details LIKE ?)'); b.push(...Array(3).fill('%' + s(t, 40) + '%')); }
+  const w = ["c.status='open'"], b = []; if (t) { w.push('(c.topic LIKE ? OR c.ref_label LIKE ? OR c.details LIKE ?)'); b.push(...Array(3).fill(likeOf(s(t, 40)))); }
   const rows = await env.DB.prepare(`SELECT c.id,c.topic,c.ref_label,c.when_text,c.tz,c.lang,c.level_wanted,c.details,c.link,c.created,us.name author,us.level,(SELECT COUNT(*) FROM responses r WHERE r.chav_id=c.id) responses FROM chavrusa c JOIN users us ON us.id=c.user_id WHERE ${w.join(' AND ')} ORDER BY c.created DESC LIMIT 100`).bind(...b).all();
   return json({ posts: rows.results });
 });

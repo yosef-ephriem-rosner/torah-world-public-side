@@ -16,6 +16,7 @@ check section-mishnah "/api/section?work=mishnah-peah&sec=1" "len(d['segments'])
 check links "/api/links?work=bavli-berakhot&sec=2a" "'links' in d and 'incoming' in d"
 check layouts "/api/layouts?work=bavli-berakhot" "isinstance(d,dict)"
 check search "/api/search?q=%D7%A9%D7%9E%D7%A2" "'text' in d and 'notes' in d"
+check search-long "/api/search?q=%D7%9E%D7%A6%D7%95%D7%94%20%D7%94%D7%91%D7%90%D7%94%20%D7%91%D7%A2%D7%91%D7%99%D7%A8%D7%94%20%D7%90%D7%99%D7%A0%D7%94%20%D7%9E%D7%A6%D7%95%D7%94%20%D7%9B%D7%9C%D7%9C" "'text' in d and 'notes' in d"
 check notes "/api/notes?work=tanakh-exodus&sec=3" "'notes' in d"
 check me "/api/me" "'user' in d"
 check chavrusa "/api/chavrusa" "'posts' in d"
