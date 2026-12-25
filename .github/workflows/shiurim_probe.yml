@@ -1,0 +1,12 @@
+name: Probe shiurim download host
+# Checks from a GitHub server whether the Dafyomi.org files answer (the host is not reachable from the work container). Downloads nothing.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          for u in $(curl -sL "https://dafyomi.org/download.php?masechta=kesuvos&daf=2a" | grep -oE 'http[^"]*\.mp3' | head -2) $(curl -sL "https://dafyomi.org/download.php?masechta=erchin&daf=2a" | grep -oE 'http[^"]*\.mp3' | head -2) http://download.dafyomi.org/content/dafyomi/mp3/temurah/temurah_005a.mp3 http://download.dafyomi.org/Mishnayos/RGMBERACHOT1.mp3; do
+            curl -sIL -m 25 -o /dev/null -w "$u %{http_code} %header{content-length}\n" "$u" || echo "$u failed"; done

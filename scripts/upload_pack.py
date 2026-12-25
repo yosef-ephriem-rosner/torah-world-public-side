@@ -61,6 +61,8 @@ def main():
     with ThreadPoolExecutor(a.threads) as ex: list(ex.map(up, others))
     print(f'done: {n_obj[0]} objects uploaded, {len(failed)} failed')
     for k, e in failed[:10]: print('FAILED', k, e)
+    if os.path.exists(os.path.join(a.dir, 'catalog')) or os.path.exists(os.path.join(a.dir, 'catalog.json')):
+        import merge_catalog; merge_catalog.main(a.bucket)
     sys.exit(1 if failed else 0)
 
 if __name__ == '__main__':

@@ -195,7 +195,8 @@ let HIER = {};
 async function loadCatalog() {
   try { HIER = await (await fetch('/hier.json')).json(); } catch { HIER = {}; }
   try {
-    const cat = await (await fetch('/api/catalog')).json(); if (!cat.books || !cat.books.length) return;
+    let r; for (let i = 0; i < 4; i++) { r = await fetch('/api/catalog').catch(() => null); if (r && r.ok) break; await new Promise(z => setTimeout(z, 400 * (i + 1))); }
+    const cat = await r.json(); if (!cat.books || !cat.books.length) return;
     for (const k of Object.keys(WORKS)) delete WORKS[k];
     for (const b of cat.books) {
       if (PROFILE.bookOut(b.id)) continue;
@@ -593,6 +594,7 @@ async function readPage(work, sec, sel) {
   await renderText();
   if (my !== navId) return;
   TWX.load(work, sec); COMPANIONS.tie(work, sec);
+  if (window.dafShiur) window.dafShiur(work, sec);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book
   if (data.sources) {
