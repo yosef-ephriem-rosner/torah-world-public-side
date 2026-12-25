@@ -4,7 +4,7 @@
   python3 scripts/gaps/import_gaps.py tur       --out out   Tur and its mefarshim: all four parts (Sefaria export, Public Domain, Vilna 1923)
   python3 scripts/gaps/import_gaps.py reference --out out   Sefer HeArukh, Machberet Menachem, Shem HaGedolim, Devash LeFi (Sefaria export, Public Domain)
   python3 scripts/gaps/import_gaps.py guraryeh  --out hold  Gur Aryeh: marked Public Domain, but typed from a 1989-95 edition, so keep it apart until the owner decides
-  python3 scripts/gaps/import_gaps.py hameshiv  --out out --src <checkout of github.com/Otzaria/otzaria-library, folder hameshivToOtzaria>
+  python3 scripts/gaps/import_gaps.py hameshiv  --out hold --src <checkout of github.com/Otzaria/otzaria-library, folder hameshivToOtzaria>   (license of each book to be settled first: docs/gaps/REPORT.md)
   python3 scripts/gaps/import_gaps.py wikisource --out out --src <hewikisource-latest-pages-articles.xml.bz2>
 Book files hold the WHOLE book (old + new sections), because upload_pack.py replaces a book's index. Section ids already on the site never change.
 Each run writes <out>/report-<mode>.json: sections added, license, source, holy names left (must be 0), and live sections compared."""
