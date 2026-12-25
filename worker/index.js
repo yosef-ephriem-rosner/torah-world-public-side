@@ -165,7 +165,7 @@ R('GET', '/api/section', async ({ url, env }) => {
   const sources = { text: { version: doc.text.version, license: doc.text.license, source: doc.text.source }, others: Array.isArray(doc.others) ? doc.others.slice(0, 12).map(o => ({ name: String(o.name || '').slice(0, 80), url: String(o.url || '').slice(0, 400) })) : [],
     commentary: doc.commentary.map(c => ({ who: c.who, title: c.title, version: c.version, license: c.license, source: c.source })) };
   const clauses = cobj && cobj.segs ? Object.fromEntries(Object.entries(cobj.segs).filter(([, v]) => v && v.cuts && v.cuts.length > 1).map(([i, v]) => [i, v.cuts])) : null;
-  return json({ segments, comments, clauses, xrefs: xr.results.map(r => ({ idx: r.idx, cat: r.cat, items: JSON.parse(r.items) })), noteCounts: nc.results, align: al.results, sources });
+  return json({ segments, comments, ...(Array.isArray(doc.at) ? { at: doc.at } : {}), clauses, xrefs: xr.results.map(r => ({ idx: r.idx, cat: r.cat, items: JSON.parse(r.items) })), noteCounts: nc.results, align: al.results, sources });
 });
 let CATALOG_CACHE = null; // { at, books } kept per isolate for 5 min; the R2 reads below took ~5 s on a cold isolate
 R('GET', '/api/catalog', async ({ env }) => {

@@ -28,7 +28,7 @@ def main():
         V = [''] * max(x['idx'] for x in d['segments'])
         for x in d['segments']: V[x['idx'] - 1] = x['he']
         T[(w, s)] = V
-    mine = [os.path.basename(p)[:-5] for p in glob.glob(os.path.join(a.out, 'manifest', '*.json'))]; books = {b['id']: b for b in json.load(open(os.path.join(a.out, 'catalog', 'zz-ocr.json'), encoding='utf-8'))['books'] if b['id'] in mine}
+    mine = [os.path.basename(p)[:-5] for p in glob.glob(os.path.join(a.out, 'manifest', '*.json'))]; books = {b['id']: b for f in glob.glob(os.path.join(a.out, 'catalog', '*.json')) for b in json.load(open(f, encoding='utf-8'))['books'] if b['id'] in mine}
     fwd = {b: collections.defaultdict(list) for b in books}; stat = collections.Counter(); YAL = 'midrash-yalkut-shimoni-on-torah'
     def add(b, s, fr, to, typ, conf, note):
         L = fwd[b][s]
@@ -42,7 +42,7 @@ def main():
                 for g in G: add(b, s, {'idx': i, 'ws': g['ws'], 'we': g['we']}, {'work': g['work'], 'sec': g['sec'], 'idx': g['idx']}, 'quotation', min(0.97, 0.7 + 0.05 * g['words']), f"printed reference ({g['cite']}); {g['words']} words agree")
                 m = re.match(r'(?:\(\S{1,3}\) )*\((?:ילקוט )?[^()]{0,14}רמז ([א-ת״׳]+)\)', x)
                 if m and str(num(re.sub('[״׳]', '', m[1]))) in cat[YAL]['secs']: rem[(s, i)] = str(num(re.sub('[״׳]', '', m[1])))
-            for c in D[s]['commentary']:
+            for c in D[s].get('commentary') or []:
                 for i, N in c['seg'].items():
                     for n in N:
                         for m in re.finditer(r'(?:דב״ר|דברים רבה)(?: שם)? פ(?:רשה )?[״׳]?([א-ת]{1,2})׳? אות ([א-ת״׳]+)', n):

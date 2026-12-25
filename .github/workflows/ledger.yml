@@ -1,0 +1,31 @@
+name: License ledger
+# Every day except Shabbat: is every live sefer in docs/ledger? If not, the ledger is rebuilt and committed (the commit is the dated proof).
+on:
+  schedule:
+    - cron: '23 3 * * 0-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: ledger, cancel-in-progress: false }
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Rebuild when a sefer is missing
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if python3 scripts/ledger/check.py; then exit 0; fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            export CLOUDFLARE_ACCOUNT_ID=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['id'])")
+          fi
+          python3 scripts/ledger/build_ledger.py
+          python3 scripts/ledger/check.py || echo "a sefer went live during the rebuild: the next run takes it"
+          git config user.name "license-ledger"; git config user.email "actions@users.noreply.github.com"
+          git add docs/ledger; git commit -m "License ledger: rebuilt after new seforim [skip ci]"; git pull --rebase origin main; git push

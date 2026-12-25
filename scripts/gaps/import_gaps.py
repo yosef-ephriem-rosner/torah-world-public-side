@@ -3,6 +3,8 @@
 
   python3 scripts/gaps/import_gaps.py tur       --out out   Tur and its mefarshim: all four parts (Sefaria export, Public Domain, Vilna 1923)
   python3 scripts/gaps/import_gaps.py reference --out out   Sefer HeArukh, Machberet Menachem, Shem HaGedolim, Devash LeFi (Sefaria export, Public Domain)
+  python3 scripts/gaps/import_gaps.py reference2 --out out  seven more reference works (Sefaria export, Public Domain)
+  python3 scripts/gaps/import_gaps.py toratemet --out out   mefarshim of the Rambam from Torat Emet (CC BY-NC-SA 2.5)
   python3 scripts/gaps/import_gaps.py guraryeh  --out hold  Gur Aryeh: marked Public Domain, but typed from a 1989-95 edition, so keep it apart until the owner decides
   python3 scripts/gaps/import_gaps.py hameshiv  --out hold --src <checkout of github.com/Otzaria/otzaria-library, folder hameshivToOtzaria>   (license of each book to be settled first: docs/gaps/REPORT.md)
   python3 scripts/gaps/import_gaps.py wikisource --out out --src <hewikisource-latest-pages-articles.xml.bz2>
@@ -32,6 +34,7 @@ class Out:
         for s in secs:
             assert re.fullmatch(r'[0-9A-Za-z.:_-]{1,30}', s['id']), s['id']
             doc = {'schema': 1, 'work': work, 'sec': s['id'], 'book': title, 'kind': 'mishnah', 'text': {'version': s['version'], 'license': s['license'], 'source': s['source'], 'segments': [names.rewrite(x)[0] for x in s['segs']]}, 'commentary': []}
+            if s.get('at'): doc['at'] = s['at']                          # line of the base sefer each segment belongs to (public/companions.js)
             json.dump(doc, open(os.path.join(od, s['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
         lic = collections.Counter(s['license'] for s in secs).most_common(1)[0][0]
@@ -134,10 +137,10 @@ def leaves(x, path=()):
     if isinstance(x, dict):
         for k, v in x.items(): yield from leaves(v, path + ((k,) if k else ()))
     else: yield path, x
-def reference(o, a, step=25):
+def reference(o, a, step=25, table=None):
     """one section = up to 25 entries of one letter; the label shows the letter and the entry numbers"""
     S = Sefaria()
-    for t, (short, author) in REF.items():
+    for t, (short, author) in (table or REF).items():
         v = max(S.versions(t), key=lambda v: len(json.dumps(v['text']))); secs = []
         for path, arr in leaves(v['text']):
             ent = [bare(seg(x)) for x in arr]; ent = [x for x in ent if letters(x)]
@@ -145,6 +148,35 @@ def reference(o, a, step=25):
                 part = ent[i:i + step]; lab = heb(path) + (f' {i + 1}-{i + len(part)}' if len(ent) > step else '')
                 secs.append(dict(id='%04d' % (len(secs) + 1), label=lab, segs=part, version=v['version'], license=v['license'], source=v['source']))
         o.book('reference-' + slug(short), t, v['he'] or t, 'Reference', 'Dictionaries' if short in ('Sefer HeArukh', 'Machberet Menachem') else 'Encyclopedic Works', 100 + len(o.books), ('חלק', 'Part'), secs, 'Text from Sefaria (https://www.sefaria.org), Public Domain.', author)
+REF2 = {"Hafla'ah ShebaArakhin on Sefer HeArukh": ("Hafla'ah ShebaArakhin", 'Isaiah Berlin (Pick)'), 'Midbar Kedemot': ('Midbar Kedemot', 'Chaim Yosef David Azulai'), 'Ayin Zokher': ('Ayin Zokher', 'Chaim Yosef David Azulai'), 'Sefat Yeter': ('Sefat Yeter', 'Abraham ibn Ezra'),
+        'Hagahot Menachem Tzion': ('Hagahot Menachem Tzion', None), "Hagahot She'erit Tzion": ("Hagahot She'erit Tzion", None), 'Kuntres Peleitat Sefarim': ('Kuntres Peleitat Sefarim', None)}
+def reference2(o, a): reference(o, a, table=REF2)
+TE = {'halakhah-mishneh-torah-': ["Hasagot HaRa'avad", 'Kessef Mishneh', 'Lechem Mishneh', 'Maggid Mishneh', 'Peirush']}
+TE_NOTE = "כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון CC BY-NC-SA 2.5 - אסור בשימוש מסחרי. http://creativecommons.org/licenses/by-nc-sa/2.5/ Text of Torat Emet (http://www.toratemetfreeware.com), through Sefaria's export. Free, non-commercial use only; adapted copies must keep this license."
+def toratemet(o, a):
+    """Mefarshim of the Rambam whose Sefaria copy names Torat Emet as its source but leaves the license field 'unknown'. Torat Emet's own page
+    (https://www.toratemetfreeware.com/contents/copyrights2.html) puts every book that is not marked Wikisource under CC BY-NC-SA 2.5; the notice must stand at the head of the book.
+    Section = perek. <out>/attach/<id>.json ties every comment to its perek and halakhah: [sec, halakhah, index of the segment]."""
+    S = Sefaria(); os.makedirs(os.path.join(a.out, 'attach'), exist_ok=True)
+    for t in sorted(S.by):
+        m = re.match(r'(.+?) on Mishneh Torah, (.+)', t)
+        if not m or m.group(1) not in TE['halakhah-mishneh-torah-']: continue
+        bs = [b for b in S.by[t] if 'emet' in b['versionTitle'].lower()]
+        if not bs or len(bs) != len(S.by[t]): continue                 # another, licensed, version exists: it is on the site already
+        d = getj(bs[0]['json_url'])
+        if norm_license(d.get('license'))[0] or 'toratemet' not in (d.get('versionSource') or ''): continue
+        text = d['text'] if isinstance(d['text'], list) else max(d['text'].values(), key=lambda x: len(json.dumps(x))); secs, att = [], []
+        for n, ch in enumerate(text, 1):
+            segs = []
+            for h, hal in enumerate(ch if isinstance(ch, list) else [ch], 1):
+                for c in flat(hal if isinstance(hal, list) else [hal]):
+                    c = bare(clean(c))
+                    if letters(c) and not re.fullmatch(r'\([א-ת, -]{1,9}\)', c): att.append([str(n), h, len(segs)]); segs.append(c)
+            if segs: secs.append(dict(id=str(n), label=None, segs=segs, at=[x[1] for x in att if x[0] == str(n)], version='Torat Emet', license='CC-BY-NC-SA', source='http://www.toratemetfreeware.com/'))
+        base = 'halakhah-mishneh-torah-' + slug(m.group(2)); bid = 'halakhah-' + slug(m.group(1)) + '-on-mishneh-torah-' + slug(m.group(2)); assert base in o.live, base
+        json.dump({'book': bid, 'base': base, 'who': m.group(1), 'at': att}, open(os.path.join(a.out, 'attach', bid + '.json'), 'w'), separators=(',', ':'))
+        extra = [s for s in secs if s['id'] not in o.live[base]['secs']]
+        o.book(bid, t, d.get('heTitle') or t, 'Halakhah', 'Mishneh Torah Commentaries', 9100, ('פרק', 'Chapter'), secs, TE_NOTE, extra=dict(comments=len(att), chapters_not_in_rambam=len(extra)))
 def guraryeh(o, a):
     S = Sefaria()
     for i, b in enumerate(('Bereishit', 'Shemot', 'Vayikra', 'Bamidbar', 'Devarim')):
@@ -206,33 +238,66 @@ def hameshiv(o, a, most=80, limit=3000):
             o.book(bid, title, clean(re.sub(r'<[^>]*>', '', L[0])), cat, group, 9300, sw, secs, 'Text made by HaMeshiv (https://hameshiv.com) from an old print and given to the Otzaria library without conditions; credit asked. Changes: holy names written in changed form, split into sections.', author, extra=dict(odd_words_percent=round(100 * sum(1 for w in words if len(letters(w)) == 1 and w.strip('.,:;()[]') == letters(w) or re.search(r'[^\u0590-\u05ff\s.,:;()\[\]"\'\-–?!״׳*0-9]', w)) / max(1, len(words)), 1)))
 
 # ---------- Hebrew Wikisource dump ----------
-WS = {'קרבן אהרן': ('midrash-korban-aharon', 'Korban Aharon on the Sifra', 'Midrash', 'Midrash Halakhah', 'Aaron ibn Chaim')}
+M = 'מאירי על הש"ס/'
+# id: (title, Hebrew title, category, group, author, regex of the page titles (group 1 = label), section word)
+WS = {'midrash-mishlei-buber': ('Midrash Mishlei', 'מדרש משלי', 'Midrash', 'Midrash Aggadah', None, r'מדרש משלי \(בובר\) ([א-ת]{1,2})$', ('פרק', 'Chapter')),
+      'jewishthought-derashot-haran': ('Derashot HaRan', 'דרשות הר"ן', 'Jewish Thought', 'Rishonim', 'Nissim ben Reuven Gerondi (Ran)', r'דרשות הר"ן ([א-ת]{1,2})$', ('דרוש', 'Derush')),
+      'kabbalah-avodat-hakodesh-ibn-gabbai': ('Avodat HaKodesh (Ibn Gabbai)', 'עבודת הקודש (אבן גבאי)', 'Kabbalah', 'Other Kabbalah Works', 'Meir ibn Gabbai', r'עבודת הקדש \(אבן גבאי\)/((?:הקדמה|חלק .+/.+))$', ('פרק', 'Chapter'))}
+for he, en, cat in [('ברכות', 'Berakhot', 'Talmud'), ('עירובין', 'Eruvin', 'Talmud'), ('שבועות', 'Shevuot', 'Talmud'), ('מכות', 'Makkot', 'Talmud'), ('אבות', 'Avot', 'Mishnah'), ('משנה מקוואות', 'Mikvaot', 'Mishnah'), ('משנה שקלים', 'Shekalim', 'Mishnah'), ('משנה חלה', 'Challah', 'Mishnah'), ('משנה מידות', 'Middot', 'Mishnah')]:
+    WS[('bavli' if cat == 'Talmud' else 'mishnah') + '-meiri-beit-habechirah-' + slug(en)] = ('Meiri (Beit HaBechirah) on ' + en, 'מאירי (בית הבחירה) על ' + he.replace('משנה ', ''), cat, 'Rishonim' if cat == 'Talmud' else 'Mefarshim', 'Menachem HaMeiri', re.escape(M + he) + '/(.+)$', ('פרק', 'Chapter'))
+def unwrap(w, pages, depth=0):
+    """wiki templates: keep the text and the source references, drop navigation; a {{:page}} is replaced by that page"""
+    def one(m):
+        a = [x.strip() for x in m.group(1).split('|')]; n = a[0]; v = [x for x in a[1:] if not re.match(r'[^ ]{0,8}=', x)]
+        if n.startswith(':'): return '\n' + (unwrap(pages.get(n[1:].replace('_', ' '), ''), pages, depth + 1) if depth < 3 else '') + '\n'
+        if n in ('ממ', 'מצ', 'הפניה-גמ', 'ממ משנה', 'שם'): v = v[1:] if n == 'מצ' and len(v) > 4 else v; return ' (' + ('שם ' if n == 'שם' and not v else '') + ' '.join(x for x in v[:3] if x) + ') '
+        if n == 'מקור': return f' ({v[0]}) ' if v else ''
+        if n in ('צ', 'צפ', 'קטן', 'כו', 'דה מפרש', 'צמ', 'צמד', 'פסוק'): return (v[0] if v else '') + (f" ({' '.join(v[1:2] if n != 'פסוק' else v[1:4])})" if len(v) > 1 and n in ('צמ', 'צמד', 'פסוק') else '')
+        if n == 'כצמד' and len(v) > 1: return f'{v[1]} ({v[0]})'
+        return ' '
+    w = re.sub(r'<!--.*?-->', '', w, flags=re.S)
+    for _ in range(8): w = re.sub(r'\{\{([^{}]*)\}\}', one, w)
+    return w
+def dump_pages(src, cache):
+    """all pages of the works in WS (and their subpages); one pass over the dump, kept in a small cache file"""
+    if os.path.exists(cache): return json.load(open(cache, encoding='utf-8'))
+    import html; pre = tuple({'מדרש משלי (בובר)', 'דרשות הר"ן', 'עבודת הקדש (אבן גבאי)', 'מאירי על הש"ס'}); out, t, ns, buf = {}, '', '', None
+    with bz2.open(src, 'rt', encoding='utf-8') as fh:
+        for l in fh:
+            if '<title>' in l: t = html.unescape(l.strip()[7:-8]); buf = None
+            elif '<ns>' in l: ns = l.strip()[4:-5]
+            elif '<text' in l and ns == '0' and t.startswith(pre): buf = [l[l.index('>', l.index('<text')) + 1:]]
+            elif buf is not None: buf.append(l)
+            if buf is not None and '</text>' in l: out[t] = html.unescape(''.join(buf).split('</text>')[0]); buf = None
+    json.dump(out, open(cache, 'w', encoding='utf-8'), ensure_ascii=False); return out
+def tidy(x, top=3000, want=1200):
+    """left-over wiki marks out ([[target|shown]], [[shown]], __WORD__); a very long paragraph is cut at full stops only"""
+    x = re.sub(r'\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]', r'\1', re.sub(r'__[^_\s]+__', '', x)).strip()
+    if not letters(x): return []
+    if len(x) <= top or '<' in x and x.count('<') != x.count('>'): return [x]
+    out, cur = [], ''
+    for s in re.split(r'(?<=[.:]) +', x):
+        if cur and len(cur) + len(s) > want: out.append(cur); cur = s
+        else: cur = (cur + ' ' + s).strip()
+    out = out + [cur] if cur else out
+    return out if all(len(re.findall(r'<(?!/)', q)) == q.count('</') for q in out) else [x]
 def wikisource(o, a):
     from import_ws import clean as wclean, natkey
-    P = collections.defaultdict(dict); allt = collections.Counter(); title = ns = None; buf = None; red = False
-    with bz2.open(a.src, 'rt', encoding='utf-8') as fh:
-        for l in fh:
-            s = l.strip()
-            if s.startswith('<title>'): title = s[7:-8].replace('&quot;', '"').replace('&amp;', '&'); red = False
-            elif s.startswith('<ns>'): ns = s[4:-5]; hit = next((w for w in WS if ns in ('0', '104', '106', '112', '116', '118') and w in title), None)
-            elif s.startswith('<redirect'): red = True
-            elif '<text' in l and ns is not None and hit and not red: buf = [l[l.index('>', l.index('<text')) + 1:]]
-            elif buf is not None: buf.append(l)
-            if buf is not None and '</text>' in l:
-                import html
-                P[hit][title] = html.unescape(''.join(buf).split('</text>')[0]); buf = None
-    json.dump({w: {t: len(x) for t, x in v.items()} for w, v in P.items()}, open(os.path.join(a.out, 'wikisource-pages.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    for w, (bid, en, cat, group, author) in WS.items():
-        secs = []
-        for t in sorted((t for t in P[w] if t.startswith(w)), key=natkey):
-            segs = [bare(clean(x)) for x in wclean(P[w][t])]; segs = [x for x in segs if letters(x)]
-            if sum(len(letters(x)) for x in segs) < 25: continue
-            secs.append(dict(id='%04d' % (len(secs) + 1), label=t[len(w):].strip(' /') or t, segs=segs, version=f'Hebrew Wikisource contributors ({t})', license='CC-BY-SA', source='https://he.wikisource.org/wiki/' + urllib.parse.quote(t.replace(' ', '_'))))
-        if secs: o.book(bid, en, w, cat, group, 9300, ('חלק', 'Part'), secs, 'Text from Hebrew Wikisource (https://he.wikisource.org), CC BY-SA 4.0. Adapted copies must keep this license.', author)
-        else: print('no text on Wikisource:', w, len(P[w]), 'pages mention it')
+    P = dump_pages(a.src, a.cache or os.path.join(a.out, 'wikisource-pages.json'))
+    first = lambda t: (0 if re.search('הקדמה|פתיחה', t) else 1, natkey(t))
+    for bid, (en, he, cat, group, author, rx, sw) in WS.items():
+        secs, gaps = [], []; hit = sorted((t for t in P if re.match(rx, t) and not re.match(r'\s*#', P[t])), key=first)
+        for t in hit:
+            if '{{להשלים' in P[t]: gaps.append(t)
+            segs = [bare(clean(x)) for x in wclean(unwrap(P[t], P))]; segs = [q for x in segs for q in tidy(re.sub(r' +([,.:;])', r'\1', x))]
+            if sum(len(letters(x)) for x in segs) < 60: continue
+            lab = re.match(rx, t).group(1).replace('/', ' · ')
+            for i, part in enumerate(chunks(segs, 200, 6000)): secs.append(dict(id='%04d' % (len(secs) + 1), label=re.sub('^פרק ', '', lab) + (f' ({i + 1})' if i else ''), segs=part, version=f'Hebrew Wikisource contributors ({t})', license='CC-BY-SA', source='https://he.wikisource.org/wiki/' + urllib.parse.quote(t.replace(' ', '_'))))
+        assert bid not in o.live, bid
+        if secs: o.book(bid, en, he, cat, group, 9300, sw, secs, 'Text from Hebrew Wikisource (https://he.wikisource.org), CC BY-SA 4.0. Adapted copies must keep this license.', author, extra=dict(marked_unfinished=gaps, labels=[s['label'] for s in secs][:60]))
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['tur', 'reference', 'guraryeh', 'hameshiv', 'wikisource']); ap.add_argument('--out', required=True); ap.add_argument('--src')
+    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['tur', 'reference', 'reference2', 'toratemet', 'guraryeh', 'hameshiv', 'wikisource']); ap.add_argument('--out', required=True); ap.add_argument('--src'); ap.add_argument('--cache')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); o = Out(a.out, a.mode, {b['id']: b for b in getj(SITE + 'catalog')['books']})
     globals()[a.mode](o, a); o.close()
 if __name__ == '__main__': main()

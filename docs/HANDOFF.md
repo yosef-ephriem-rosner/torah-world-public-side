@@ -47,13 +47,26 @@ One long session (session_01HZLTof1j3RB4GJBs1Q6pM1) did all of this. A new sessi
 
 OCR stops by itself on Friday 15:00 and does NOT start again by itself. To go on: in the worktree run `python3 ocr/run.py <slug> auto <pages> --push`; pages already done are skipped. Loop script: scripts/ocr_threads/chain.sh (change its deadline line first). If the machine was replaced: clone the branch; the page pictures are fetched again by themselves.
 
+### Open with the owner (25 December, 05:00)
+- Ask the rav whether page photos that show the explicit Name may stay behind the warning? (A rav answered him on 18 December about files with the Name: not to use them. The photos were not asked about.)
+- Friedberg (1,423 texts) and On Your Way (239): stay up until they answer; the letters promise to take them down on a no.
+- Hizma: the first walkable section is ready (its own session); two conflicts in the main model wait for him.
+
+### Outreach (his word of 25 December: yes, send)
+- Sent on 25 December 04:46 Israel time from his Gmail: permission letters to Friedberg and to On Your Way; a reminder to the office of the rav who had agreed on 16 December to send his writings. Look for the answers in Gmail.
+- Mechabrim researcher: session_01HZLToiQhk5FaEd99CEZw1p looks for widely liked mechabrim, machonim and shiurim sites with public contact details. THIS REPOSITORY IS PUBLIC: contacts go only into a private Google Sheet, never here. He asked for the emails to be sent; the first ones go out one by one from Sunday morning 27 December (not on erev Shabbat), in his name, wording shown to him on 25 December.
+- Sefaria's support answered him in writing on 16 December 2026: versions with license "unknown" may be treated as CC-BY-NC, no limit on the number. Searcher A prepares those of authors who died before 1956 and whose source does not forbid copying.
+- One-time wake-ups on Friday 25 December 08:50: this session, searcher A, searcher B, the researcher.
+
 ### How a finished OCR sefer goes live (built 25 December; Likkutim is the first one, live)
 1. All its pages are read (`data/ocr_work/<slug>/pages`). Its parser is in `scripts/ocr_book/books.py` (Likkutim and the Baraita have one; the next seforim need one each).
 2. `scripts/ocr_book/suspects.py <ocr dir> --lex lex.json --sheet ...`: doubtful words cut from the photos. Most are misprints of the print and stay; only worn look-alike letters go into `<ocr dir>/fixes.json`.
 3. `scripts/ocr_book/publish.sh <slug> <ocr dir> <work dir>` = trial; with `--go` it publishes text, notes, photos beside it, and links both ways (the links of other seforim are kept; it counts them).
 4. Actions "Build search index" with only=<book id>, extra, force, merge. A rebuild with links_all.py would drop these links: run links.py --publish again after it.
 The OCR threads now run from `scripts/ocr_threads/thread.sh <job file>`; queues: jobs1 = Likkutim, Gra on Taharot, Mishnat R. Natan; jobs2 = Baraita, Rishonim on Megillos, R. Yedaiah on Midrash Tehillim, Mahari Kurkus.
-Waiting for the owner's yes: 35 seforim of searcher A (docs/gaps/REPORT.md on claude/seforim-finder; the files are rebuilt by scripts/gaps/import_gaps.py). Searcher B cannot push until the owner adds this repository to its scheduled task.
+**The owner's standing word (25 December): "publish all good seforim, no need to ask".** Good = clear free license read on the source's own page and logged, 0 holy names left, no duplicate, a page read. Unclear license still waits (HaMeshiv 75, Gur Aryeh). After every import: `scripts/ledger/build_ledger.py` (his old workflow: every sefer's legal status checked and logged), then PROJECT_STATE.md.
+The 35 seforim of searcher A: 7 reference works and 16 Rambam mefarshim (each comment on its halakhah, notice of Torat Emet at the head) are live; 12 from Wikisource follow.
+Searcher B now lives in session_01HZLTognSQ5L6pP4CHhCwfE (has the repository, starts one fresh subagent every round), task trig_01CMyVfbz8TwChL6pQ5xCp6b; the old task is switched off.
 
 ## To do, in order
 0. When an OCR sefer is finished: import its text in place of the photo-only book (same id: set "done": true in data/scans/photo_books.json and run photo_book.py so that its entry leaves catalog/zz-photos.json), keep the photos beside the text, rebuild search, links, topics and scripts/tie. The import script for this is not written yet.

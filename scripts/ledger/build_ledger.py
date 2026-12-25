@@ -23,6 +23,9 @@ LIC_URLS = {
  'cc-by-4.0': 'https://creativecommons.org/licenses/by/4.0/legalcode.txt', 'cc-by-sa-4.0': 'https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt',
  'cc-by-nc-4.0': 'https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt', 'cc-by-nc-sa-4.0': 'https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt',
  'cc-by-nc-nd-4.0': 'https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.txt', 'cc0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt',
+ 'cc-by-nc-sa-2.5': 'https://creativecommons.org/licenses/by-nc-sa/2.5/legalcode', 'toratemet-copyrights': 'https://www.toratemetfreeware.com/contents/copyrights2.html',
+ 'dicta-library-readme': 'https://raw.githubusercontent.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/main/README.md', 'dicta-library-books': 'https://raw.githubusercontent.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/main/books.json',
+ 'hebrew-wikisource-copyrights': 'https://he.wikisource.org/wiki/%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98:%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%99%D7%95%D7%A6%D7%A8%D7%99%D7%9D', 'internet-archive-terms': 'https://archive.org/about/terms',
  'sefaria-developers-usage': 'https://developers.sefaria.org/docs/usage-of-our-name-and-logo', 'sefaria-developers-faq': 'https://developers.sefaria.org/docs/general-faq',
  'sefaria-export-license': 'https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/LICENSE.md',
 }
@@ -79,10 +82,26 @@ def main():
         b = bymap[bid]; lic = lic or ''; r = RULES.get(norm(lic.split(' (')[0]))
         rows.append({'book_id': bid, 'book': b.get('title'), 'category': b.get('cat'), 'role': 'commentary', 'commentator': who or '', 'title': title or '', 'version': ver or '', 'license': lic, 'license_note': '', 'source_url': src or '',
                      'commercial_ok': '' if r is None else r['commercial'], 'edits_ok': '' if r is None else r['edits'], 'share_alike': '' if r is None else r['share_alike'], 'attribution_required': '' if r is None else r['attribution'], 'manifest_sha256': 'section-sources(' + str(n) + ' sections)'})
-    FLAGS = {'fjms.genizah.org': 'REVIEW: source portal terms say research-only (see docs/reports/license-review.md)', 'mobile.tora.ws': 'REVIEW: source gives no license text', 'toratemetfreeware.com': 'check Torat Emet terms'}
+    FLAGS = {'fjms.genizah.org': 'REVIEW: source portal terms say research-only (see docs/reports/license-review.md)', 'mobile.tora.ws': 'REVIEW: source gives no license text', 'toratemetfreeware.com': 'Torat Emet page read 2026-12-25: CC BY-NC-SA 2.5 unless marked otherwise, notice at the head of the book; treat as non-commercial'}
     for r in rows:
         r['flag'] = next((v for k, v in FLAGS.items() if k in (r['source_url'] or '')), '')
         if not r['license']: r['flag'] = (r['flag'] + '; ' if r['flag'] else '') + 'REVIEW: no license recorded'
+    # page photos of the original prints: one row per source of scans/<book>.json (needs CLOUDFLARE_API_TOKEN; without it the photo rows of the last run are kept)
+    if os.environ.get('CLOUDFLARE_API_TOKEN'):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'links')); import r2
+        def scan(b):
+            try: return b, json.loads(r2.rest_get('scans/' + b + '.json'))
+            except Exception as e: return b, str(e)
+        keys = [k[6:-5] for k in r2.rest_list('scans/') if k.endswith('.json')]
+        with ThreadPoolExecutor(4) as ex:
+            for b, d in ex.map(scan, [k for k in keys if k in bymap]):
+                if isinstance(d, str): fails.append((b + ' (photos)', d[:80])); continue
+                n = sum(len(v) for v in (d.get('pages') or {}).values())
+                for s in d.get('sources') or []:
+                    lic = s.get('license') or ''; r = RULES.get(norm(lic)); c = bymap[b]
+                    rows.append({'book_id': b, 'book': c.get('title'), 'category': c.get('cat'), 'role': 'page photos', 'commentator': '', 'title': f'{n} photos of the printed page', 'version': s.get('name') or '', 'license': lic, 'license_note': '', 'source_url': s.get('url') or '',
+                                 'commercial_ok': '' if r is None else r['commercial'], 'edits_ok': '' if r is None else r['edits'], 'share_alike': '' if r is None else r['share_alike'], 'attribution_required': '' if r is None else r['attribution'], 'manifest_sha256': '', 'flag': '' if lic else 'REVIEW: no license recorded'})
+    elif os.path.exists(os.path.join(a.out, 'ledger.csv')): rows += [{k: {'True': True, 'False': False}.get(v, v) for k, v in r.items()} for r in csv.DictReader(open(os.path.join(a.out, 'ledger.csv'), encoding='utf-8')) if r['role'] == 'page photos']
     # license texts (dated copies) + index
     idx = {}
     for name, url in LIC_URLS.items():
