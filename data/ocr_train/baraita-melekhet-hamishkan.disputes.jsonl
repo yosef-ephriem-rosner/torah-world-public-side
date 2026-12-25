@@ -6,3 +6,7 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 33, "a": "החחתון", "b": "התחתון", "final": "החחתון", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 35, "a": "כתצי", "b": "כחצי", "final": "כתצי", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 35, "a": "כ״ל", "b": "נ״ל", "final": "נ״ל", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 37, "a": "שני", "b": "שנ׳", "final": "שנ׳", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 37, "a": "וכ״ל", "b": "ונ״ל", "final": "ונ״ל", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 37, "a": "ובתוי״ט", "b": "ובתו״יט", "final": "ובתו״יט", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 37, "a": "לפנים", "b": "לפכים", "final": "לפנים", "choice": "A", "sure": false, "escalated": false}
