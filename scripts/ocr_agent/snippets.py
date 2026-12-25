@@ -181,7 +181,7 @@ def main(merged, img_p, xml, k, outdir, nrows=1, letter=30):
         x1 = min(img.size[0], x0 + 2 * half) if rx1 - rx0 > 2 * half else rx1 + 20
         lo = max(0, r - nrows); hi = min(len(rows) - 1, r + nrows)
         y0 = min(b[1] for b in rows[lo]) - hs * .3; y1 = max(b[3] for b in rows[hi]) + hs * .3
-        cr = img.crop((int(max(0, x0)), int(max(0, y0)), int(x1), int(min(img.size[1], y1))))
+        L, T = int(max(0, x0)), int(max(0, y0)); cr = img.crop((min(L, img.size[0] - 2), min(T, img.size[1] - 2), max(L + 2, int(x1)), max(T + 2, int(min(img.size[1], y1)))))
         cr = cr.resize((max(1, int(cr.size[0] * scale)), max(1, int(cr.size[1] * scale))))
         # underline mark below the estimated word position on the middle row
         dr = ImageDraw.Draw(cr); my = (max(b[3] for b in row) + hs * .15 - max(0, y0)) * scale
