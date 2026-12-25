@@ -2,7 +2,7 @@
 """Embed public/ files into worker/assets.js so the Worker deploys as a single script (static-asset upload is blocked behind the sandbox proxy)."""
 import json, os, base64
 root = os.path.join(os.path.dirname(__file__), '..')
-types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+types = {'.txt': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
          '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json; charset=utf-8'}
 files = {}
 def walk(d, prefix):
