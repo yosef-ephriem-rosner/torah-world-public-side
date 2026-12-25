@@ -1,0 +1,23 @@
+{
+ "page": 37,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0326,
+ "tokens": 11799,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 18,
+   "a": "תשגשני",
+   "b": "תשגשגני",
+   "choice": "A",
+   "text": "תשגשני",
+   "sure": true,
+   "box": [
+    122,
+    1278,
+    832,
+    1490
+   ]
+  }
+ ]
+}
