@@ -13,3 +13,5 @@
 {"archive_id": "liuimmimidrashel00unse", "page": 14, "a": "תחוס", "b": "תחום", "final": "תחום", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 14, "a": "(עמוס", "b": "(עמום", "final": "(עמום", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "liuimmimidrashel00unse", "page": 14, "a": "חציפא", "b": "הציפא", "final": "הציפא", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 16, "a": "תצער", "b": "תצעד", "final": "תצער", "choice": "A", "sure": false, "escalated": false}
+{"archive_id": "liuimmimidrashel00unse", "page": 16, "a": "ביריך", "b": "בידיך", "final": "ביריך", "choice": "A", "sure": false, "escalated": false}
