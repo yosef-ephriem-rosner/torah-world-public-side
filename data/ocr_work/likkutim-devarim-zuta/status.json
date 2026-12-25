@@ -299,6 +299,21 @@
    "decide_cost": 0.0383,
    "unsure": 2,
    "quality": 0.963
+  },
+  "29": {
+   "state": "final",
+   "cost_usd": 0.2172,
+   "tokens": 42699,
+   "readA_cost": 0.0899,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.094,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 1,
+   "words": 602,
+   "dispute_rate": 0.002,
+   "decide_cost": 0.0333,
+   "unsure": 0,
+   "quality": 0.97
   }
  },
  "archive_id": "liuimmimidrashel00unse",

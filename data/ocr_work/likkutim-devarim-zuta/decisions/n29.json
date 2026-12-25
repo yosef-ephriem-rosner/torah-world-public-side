@@ -1,0 +1,23 @@
+{
+ "page": 29,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0333,
+ "tokens": 11838,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 27,
+   "a": "חגי",
+   "b": "חני",
+   "choice": "B",
+   "text": "חני",
+   "sure": true,
+   "box": [
+    878,
+    1800,
+    1608,
+    2009
+   ]
+  }
+ ]
+}
