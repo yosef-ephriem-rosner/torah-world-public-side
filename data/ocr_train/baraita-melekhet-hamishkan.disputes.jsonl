@@ -92,3 +92,7 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 101, "a": "שאינך", "b": "שאינן", "final": "שאינן", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 101, "a": "בל״כ.", "b": "בל״נ.", "final": "בל״נ.", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 101, "a": "הָיה", "b": "היה", "final": "היה", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 102, "a": "פקודי", "b": "פקידי", "final": "פקידי", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 102, "a": "פרוס", "b": "פרום", "final": "פרום", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 102, "a": "נדפם", "b": "נדפס", "final": "נדפס", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 102, "a": "לבוץ", "b": "לבון", "final": "לבון", "choice": "B", "sure": true, "escalated": false}
