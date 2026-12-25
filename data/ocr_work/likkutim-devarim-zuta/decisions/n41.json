@@ -1,0 +1,68 @@
+{
+ "page": 41,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0421,
+ "tokens": 12921,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 0,
+   "a": "במדרש",
+   "b": "במדוש",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    842,
+    169,
+    2014,
+    809
+   ]
+  },
+  {
+   "id": 2,
+   "line": 38,
+   "a": "תתעג",
+   "b": "תתענ",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    206,
+    2331,
+    846,
+    2711
+   ]
+  },
+  {
+   "id": 3,
+   "line": 51,
+   "a": "חותביי׳",
+   "b": "חוחביי׳",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    424,
+    3071,
+    854,
+    3233
+   ]
+  },
+  {
+   "id": 4,
+   "line": 54,
+   "a": "והמאנר",
+   "b": "והמאמר",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    424,
+    3071,
+    854,
+    3233
+   ]
+  }
+ ]
+}
