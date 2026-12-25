@@ -21,10 +21,13 @@ const canon = w => {
     if (c.startsWith(U(0x5d0, 0x5dc, 0x5e7, 0x5d9))) return sw(2, 0x5d4);
     if (c.startsWith(U(0x5d0, 0x5dc, 0x5d5, 0x5e7))) return sw(3, 0x5d4);
     if (c === U(0x5e9, 0x5e7, 0x5d9)) return sw(1, 0x5d3);
+    if (c === U(0x5e6, 0x5d1, 0x5e7, 0x5d5, 0x5ea)) return sw(2, 0x5d0);
   }
   return w;
 };
-export const words = s => strip(s).replace(SHORT, U(0x5d0)).replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]).replace(/[^א-ת]+/g, ' ').trim().split(' ').filter(Boolean).map(canon);
+// the two-letter name with its points: qamats, and a mappiq in the heh
+const YAH = new RegExp(U(0x5e7) + '(?=[\\u0591-\\u05bd]*\\u05b8[\\u0591-\\u05bd]*' + U(0x5d4) + '[\\u0591-\\u05bb\\u05bd]*\\u05bc(?![\\u05d0-\\u05ea]))', 'g');
+export const words = s => strip(s).replace(SHORT, U(0x5d0)).replace(YAH, U(0x5d9)).replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]).replace(/[^א-ת]+/g, ' ').trim().split(' ').filter(Boolean).map(canon);
 const keysOf = w => { const o = [w]; for (let i = 0; i < 2 && w.length >= 3 && PREFIX.includes(w[0]); i++) { w = w.slice(1); o.push(w); } return o; };
 const keyOf = (t, split) => { let k = ''; for (let i = 0; i < 2; i++) k += String.fromCharCode(96 + CODE[t[i]]); if (split && split.includes(k)) k = t.length >= 3 ? k + String.fromCharCode(96 + CODE[t[2]]) : k + '_'; return k; };
 
