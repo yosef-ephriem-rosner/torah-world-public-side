@@ -38,3 +38,5 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 12, "a": "שתוי", "b": "שתויי", "final": "שתויי", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 12, "a": "בשתוי", "b": "בשתויי", "final": "בשתויי", "choice": "B", "sure": true, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 12, "a": "·", "b": "", "final": "·", "choice": "A", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 13, "a": "נייירות", "b": "ניירות", "final": "ניירות", "choice": "B", "sure": true, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 13, "a": "הלוביז", "b": "הלזביז", "final": "הלזביז", "choice": "B", "sure": false, "escalated": false}
