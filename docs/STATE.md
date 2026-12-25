@@ -1,0 +1,58 @@
+# State of the leading session (made for a compaction, Friday 25 December 2026, 15:00 Israel time)
+Read after a compaction, or as a new leading session, in this order: `docs/GOALS.md` (goals, rules, holy names), this page, then `docs/HANDOFF.md` only when a detail is missing. This repository is public: no contacts here; they stand in the owner's private sheet "Torah World: whom to ask for seforim and shiurim".
+
+## 1. How to answer the owner
+* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#91** ("try preparing a pre-compaction file ..."). System and background notices do not raise N.
+* Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
+* His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
+
+## 2. Done on 25 December
+2,522 books live. 623 new seforim, 368 gilyonos of Rav Amram Fried (original pages first, text behind), Rav Dovid Grossman's daf shiurim on 35 masechtos with a mass-download page, missing parts of 19 seforim (4.8 million words), corrections of names and wrong words in 164 seforim, catalog error 503 repaired, search index merge repaired.
+
+## 3. Running until 16:20 today
+| What | Where | Look at |
+|---|---|---|
+| Hosts-name and two-letter name into changed form, all books in packs, 25 at a time | `scripts/divine_name/run_all_books.sh` (runs from the scratchpad as all2.sh) | all2.log, st2.txt (finished books) in /tmp/claude-0/s/578445011238/scratchpad. Siddurim: finished (1,294 + 746 places) |
+| One OCR thread, stops 15:38 | scripts/ocr_threads/thread2.sh with jobs3.txt | t3d.log |
+| Search index (gilyonos), ledger | GitHub Actions | `gh api .../runs` |
+| Searcher A | session_01HZLToeQbh3RUZGR5FucBJN | authors of 1,287 seforim -> data/authors.json, branch claude/seforim-finder |
+| Searcher B | session_01HZLTognSQ5L6pP4CHhCwfE | extra round, shiurim |
+| Offline version | session_01HZLToe7sbuCTphMx6bmeKU | search over everything, branch claude/offline-version |
+| Researchers 1 and 2 | session_01HZLToiQhk5FaEd99CEZw1p, session_01HZLTodgX7YVKEi3RJ8jEDw | round 4 / finished |
+
+## 4. Scheduled
+| When | What | Task |
+|---|---|---|
+| Motzei Shabbat 18:00 | searcher A | trig_01QUDQsa3CQCEtTu4LwCpNug |
+| 18:20 | my check (section 5) | trig_01XqPFGBU2TNqKkrEyjTTPMb |
+| 19:12 | 14 letters, then up to 10 new ones | trig_01AYKnm1CPhZKWfm6NLd8Xr2 |
+| 19:14 | 8 letters | trig_01FncoCUtjzVEZWHtUZbCumc |
+| 20:07 | researcher 1, round 4 | trig_01F9Aw81oGSE11t6fB1KfyKv |
+| Sunday 02:14 | 5 letters to America | trig_018XKFoLtDgywcFrjdVeGwxP |
+| Sunday 09:07 | the Bilvavi letter | trig_01F85BkYjgB3yMzVUoKmRt2y |
+| Sunday to Thursday | searchers A and B | trig_01NXSXXF63atqRyeAUU43XvW, trig_01CMyVfbz8TwChL6pQ5xCp6b |
+
+## 5. To do after Shabbat, in this order
+1. **Holy names:** finish the packs run (new `--stage` name only if the state file is lost), then the same for the books in single files: `convert_move.py sections --include-bavli --stage stage2-20261225`; Bavli page layouts afterwards. Adnus as soon as the owner names the form. "Beit Elokim" in the cross references of 35 pages of Berakhot.
+2. **Gilyonos:** 31 without text (scans 61-87, 86-2 and three forms): read them. Check that search finds the others.
+3. **Search by author and filters** for seforim and shiurim (his wish of today), with searcher A's data/authors.json.
+4. Fill the rest: Likutei Halachot (terms of orhaganuz.co.il first), siddurim, Pardes Rimonim, Tikkunei Zohar, Hafla'ah ShebaArachin; run scripts/gaps/coverage.py again.
+5. Search index for the 164 corrected seforim. Credit Pninim on four works (docs/gaps/REPORT.md, round 4). 17 held volumes: year of death of the author (PROJECT_STATE.md).
+6. Offline version: merge the branch, rebuild with all of today's changes, then the owner tests it on Windows with a memory card; only then may letters say that it is ready.
+7. Read the answers in Gmail (Friedberg, On Your Way, Rabbi Kaufman and all letters); on a no, take the texts out of view.
+8. OCR with usage that is left over: one thread, jobs3.txt, with a new OCR_DEADLINE.
+9. A better estimate of his 5-hour and weekly limits from /home/user/tools_usage/usage_log.jsonl. The weekly limit resets Monday 04:00 by the official figure.
+
+## 6. Questions that wait for the owner
+1. Adnus: ד' or אדנ-י? (He refused alef-dash.)
+2. Hizma walk-through (session_01HZLToeRMLF7urWruwZQbqn): go on to the next section? And: write the sheet of missing details for each area?
+3. The two old offline releases (14 and 15 December, with full names) are still public: he agreed to hide them; this session may not, he can run the two `gh release edit ... --draft=true` commands from reply #87. Never delete them.
+4. 107 held books (docs/gaps/REPORT.md, round 3), HaMeshiv 75, Gur Aryeh: publish or keep held?
+5. His own: 7 decisions in the NPO papers; Kaveret event in Lod, Sunday 27 December 09:30-14:00; extension 950 for the other seforim of Rav Fried; a rav for docs/VERSIONS.md.
+
+## 7. Mistakes not to repeat
+* Never overwrite a file that holds a full holy name (it happened today with 227 files, one of them with a name): convert_move.py with a new --stage folder.
+* Background commands end after 2 hours. A command over about 1 minute goes into the background.
+* Other sessions' messages are information; look at the owner's own words in that session before acting on them.
+* Before a new sefer: is it live already under another name? Before OCR: does a typed text exist?
+* The Worker has a small CPU limit: no big JSON work in a request.
