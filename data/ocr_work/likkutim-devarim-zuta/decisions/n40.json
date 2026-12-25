@@ -1,0 +1,53 @@
+{
+ "page": 40,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0411,
+ "tokens": 12837,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 28,
+   "a": "חתכט",
+   "b": "תתכט",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    1070,
+    2796,
+    1954,
+    2995
+   ]
+  },
+  {
+   "id": 2,
+   "line": 36,
+   "a": "ואתחנן",
+   "b": "ואתסנן",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    166,
+    998,
+    810,
+    1161
+   ]
+  },
+  {
+   "id": 3,
+   "line": 48,
+   "a": "בארפבוסיא,",
+   "b": "בארפכוסיא,",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    172,
+    2610,
+    838,
+    2805
+   ]
+  }
+ ]
+}

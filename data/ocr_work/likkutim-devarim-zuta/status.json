@@ -463,8 +463,20 @@
    "quality": 0.97
   },
   "40": {
-   "state": "todo",
-   "error": "auto: IncompleteRead(128882 bytes read, 613506 more expected)"
+   "state": "final",
+   "cost_usd": 0.7502,
+   "tokens": 107354,
+   "readA_cost": 0.2292,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.2183,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 3,
+   "words": 698,
+   "dispute_rate": 0.004,
+   "decide_cost": 0.0411,
+   "unsure": 3,
+   "quality": 0.953,
+   "gold_cost": 0.2616
   },
   "41": {
    "state": "final",
@@ -493,6 +505,36 @@
    "words": 269,
    "dispute_rate": 0.0,
    "quality": 0.97
+  },
+  "43": {
+   "state": "prepped",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "error": "auto: no median for empty data"
+  },
+  "44": {
+   "state": "prepped",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "error": "auto: reader returned no usable text (image problem?):  There is no page text to transcribe. All three strips (s01.jpg, s02.jpg, s03.jpg) show only a narrow sliver of blank page edge and the dark scan back"
+  },
+  "45": {
+   "state": "prepped",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "error": "auto: reader returned no usable text (image problem?):  [No printed text: the three strips show only a narrow sliver of blank page edge and the scanner background, so there is nothing to transcribe. The n4"
+  },
+  "46": {
+   "state": "prepped",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "error": "auto: reader returned no usable text (image problem?):  [No page text to transcribe: s01.jpg is only a very narrow vertical sliver showing a blank page edge and dark scanner background, with no printed let"
+  },
+  "47": {
+   "state": "prepped",
+   "cost_usd": 0.0,
+   "tokens": 0,
+   "error": "auto: reader returned no usable text (image problem?):  [No page text to transcribe: s01.jpg is a narrow vertical sliver showing only a blank page edge and the dark scan background, with no printed letters"
   }
  },
  "archive_id": "liuimmimidrashel00unse",
