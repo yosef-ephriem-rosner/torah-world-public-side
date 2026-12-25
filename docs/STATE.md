@@ -2,7 +2,7 @@
 Read after a compaction, or as a new leading session, in this order: `docs/GOALS.md` (goals, rules, holy names), this page, then `docs/HANDOFF.md` only when a detail is missing. This repository is public: no contacts here; they stand in the owner's private sheet "Torah World: whom to ask for seforim and shiurim".
 
 ## 1. How to answer the owner
-* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#94** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
+* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#95** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
 * His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
 
@@ -49,6 +49,7 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 12. **Held books, details from searcher A:** Meiri 28, Radak on Nach 21, Shita Mekubetzet on Ketubot 1 (no source named), Abarbanel 21, Chomat Anakh 35, Petach Einayim 1 (named prints of 1959-1965). Lowest risk first: Abarbanel, Chomat Anakh, Petach Einayim; Meiri last. Leave out Yad Ramah on Bava Batra (the round 4 copy takes its place).
 13. **Names without vowels:** new rule in names.py (GOALS.md, holy names, 7). Books finished before 15:10 on Friday (first ~107 lines of st2.txt) were done with the old rule: run them once more with a fresh state file and stage. Then a list of the other places for a person, also in older unvowelled books.
 14. **sofer-texts** (CC BY-SA 4.0, allowed by the owner in searcher A's chat): scripts/sofer/import_sofer.py on claude/seforim-finder. 13 new seforim (Aderet Eliyahu on Nach, Birkon Edot HaMizrach): look at samples, then publish. 8 better texts (Chida, Ramchal, Nefesh HaChaim) replace live ones: move the live files first. Credit: Sofer (soferbooks.com).
+15. **Mussar, researcher 1 round 6:** 16 new rows in the private sheet (rounds 5 and 6). First: read the live terms of taamu.co.il (Rav Boaz Shalom: free with source and link, by the index copy) and teachittome.com, then add their series on Mesillas Yesharim and Shaarei Teshuvah. Emunas Yisrael: offer the version without internet first. Not: archive.org musar-and-chasiddus-otzar.
 
 ## 6. Questions that wait for the owner
 1. Adnus: he refused both forms with a dash. Proposed: the word אדנות, and ד' only for the four-letter Name. Also Ekyeh as אקיה?
