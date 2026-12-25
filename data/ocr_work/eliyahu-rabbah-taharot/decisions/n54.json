@@ -1,0 +1,53 @@
+{
+ "page": 54,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.04,
+ "tokens": 12872,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 8,
+   "a": "כנע",
+   "b": "כנגע",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    0,
+    963,
+    1459,
+    1232
+   ]
+  },
+  {
+   "id": 2,
+   "line": 31,
+   "a": "והט טולין",
+   "b": "והטיטולין",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    102,
+    2899,
+    1562,
+    3188
+   ]
+  },
+  {
+   "id": 3,
+   "line": 37,
+   "a": "בתר",
+   "b": "בחר",
+   "choice": "other",
+   "text": "[?]",
+   "sure": false,
+   "box": [
+    739,
+    3371,
+    2199,
+    3694
+   ]
+  }
+ ]
+}
