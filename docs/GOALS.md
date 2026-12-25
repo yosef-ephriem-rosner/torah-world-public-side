@@ -62,7 +62,10 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 | The family of "Elokim" | a kuf in place of the heh: אלקים, אלקינו, אלוק | Elokim, Elokeinu, G-d |
 | The short name | a kuf in place of the alef: קל | Kel |
 | The name with shin | a kuf in place of the dalet: שקי | Shakkai |
-| Adnus, Tzevakos, the two-letter name, "Ekyeh" | **not done yet** in Hebrew (found 25 December): the form is waiting for the owner's word | Hashem, Tzevakos, Kah |
+| Tzevakos | צבקות (decided 25 December 2026; still to be done in the texts) | Tzevakos |
+| The two-letter name | קה (decided 25 December 2026; still to be done) | Kah |
+| Adnus | **form not decided:** the owner did not accept alef, dash, dalet...; ask him | Hashem |
+| "Ekyeh" | form not asked yet | |
 
 **3. Never write a name out**: not in a file, a commit, a test, a log, a chat or a screen. In code the letters stand as code points (`scripts/divine_name/names.py`, `names_en.py`). Tools print counts, not the words.
 
