@@ -72,7 +72,7 @@ async function companions(id, sec, data) {
 const dafHe = s => 'דף ' + gem(parseInt(s, 10)) + (s.endsWith('a') ? ' ע״א' : ' ע״ב');
 function label(id, s, he) {
   const w = WORKS[id], m = META[id]; if (he == null) he = lang === 'he'; if (w.type === 'd') return he ? dafHe(s) : 'Daf ' + s;
-  const r = m && m.lab[s] != null ? m.lab[s] : s; if (/[A-Za-z\u0590-\u05ff]/.test(r)) return r;
+  const r = m && m.lab[s] != null ? m.lab[s] : s; if (he && /^introduction$/i.test(r)) return 'הקדמה'; if (/[A-Za-z\u0590-\u05ff]/.test(r)) return r;
   return he ? ((m && m.word) || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r) : ((m && m.wordEn) || 'Chapter') + ' ' + r;
 }
 const href = (id, s, i) => `#/read/${id}/${encodeURIComponent(s)}${i ? '/' + i : ''}`;
@@ -139,7 +139,7 @@ async function book(id) {
 const credits = src => `<details class="src"><summary>${L('Source and license of these texts', 'המקור והרישיון של הטקסטים האלה')}</summary><ul>${src.map(([w, v, l, s]) => `<li>${w ? '<b>' + esc(w) + '</b>: ' : ''}${esc(v)} · ${esc(l)} · ${esc(s)}</li>`).join('')}</ul></details>`;
 
 // ---------- reading page
-const RANK = w => { const i = TWN.order.indexOf(w); return i < 0 ? 99 : i; };
+const ORDER = [...TWN.order, 'Mishnah Berurah', 'Beit Yosef', 'Maggid Mishneh', 'Kessef Mishneh', 'Magen Avraham', 'Turei Zahav', 'Siftei Kohen', 'Beit Shmuel', 'Chelkat Mechokek', "Me'irat Einayim", 'Lechem Mishneh', "Hasagot HaRa'avad", 'Bach', 'Darkhei Moshe', "Ba'er Hetev", 'Pitchei Teshuva', 'Penei Moshe', 'Korban HaEdah', 'Metzudat David', 'Metzudat Zion'], RANK = w => { const i = ORDER.indexOf(w); return i < 0 ? 99 : i; };
 function shiur(id, sec) { // only when the optional shiurim folder was added
   const x = typeof TWSH !== 'undefined' && TWSH && TWSH[id]; if (!x || !x.secs.includes(sec)) return '';
   return `<div class="shiur"><b>${L('Shiur on this daf', 'שיעור על הדף')}</b> <span class="mut sm">${L('Rav Dovid Grossman, Dafyomi.org, in English. CC BY-NC-ND 3.0', 'הרב דוד גרוסמן, Dafyomi.org, באנגלית. CC BY-NC-ND 3.0')}</span><audio controls preload="none" src="shiurim/${x.item}/${x.pre}_${sec.slice(0, -1).padStart(3, '0')}${sec.slice(-1)}.MP3"></audio></div>`;
@@ -167,7 +167,7 @@ async function read(id, sec, at) {
     $('#rmain').parentElement.className = 'read' + (md === 'side' ? ' two' : '') + (get('rashi', false) ? ' rashi' : '');
     const t = $('#txt'); t.className = 'txt ' + (flow ? 'flow' : 'para'); t.dir = 'rtl';
     const pg = under ? (by.get(0) || []).filter(c => on.has(c.who)) : [];
-    t.innerHTML = data.segments.map(s => { const l = under ? (by.get(s.idx) || []).filter(c => on.has(c.who)) : []; return `<span class="sg" data-idx="${s.idx}" ${md === 'side' && by.has(s.idx) ? 'data-c="1"' : ''}>${w.type === 'd' || data.segments.length === 1 ? '' : `<span class="vn">${num(s.idx)}</span>`}${N(s.he)}</span> ${eng && en[s.idx] ? `<div class="en">${en[s.idx]}</div>` : ''}${l.length ? `<div class="in">${l.map(c => cm(c)).join('')}</div>` : ''}`; }).join('') + (pg.length ? `<h2>${L('On the whole page', 'על כל העמוד')}</h2><div class="in">${pg.map(c => cm(c)).join('')}</div>` : '');
+    t.innerHTML = (data.segments.length ? '' : `<p class="mut">${L('The text of this page is not in this version. The mefarshim are below.', 'נוסח העמוד הזה אינו בגרסה זו. המפרשים מופיעים כאן.')}</p>${md === 'none' ? '' : md === 'under' ? [...by.values()].flat().filter(c => on.has(c.who)).map(c => cm(c)).join('') : ''}`) + data.segments.map(s => { const l = under ? (by.get(s.idx) || []).filter(c => on.has(c.who)) : []; return `<span class="sg" data-idx="${s.idx}" ${md === 'side' && by.has(s.idx) ? 'data-c="1"' : ''}>${w.type === 'd' || data.segments.length === 1 ? '' : `<span class="vn">${num(s.idx)}</span>`}${N(s.he)}</span> ${eng && en[s.idx] ? `<div class="en">${en[s.idx]}</div>` : ''}${l.length ? `<div class="in">${l.map(c => cm(c)).join('')}</div>` : ''}`; }).join('') + (pg.length ? `<h2>${L('On the whole page', 'על כל העמוד')}</h2><div class="in">${pg.map(c => cm(c)).join('')}</div>` : '');
     const p = $('#panel'); p.hidden = md !== 'side'; if (md !== 'side') return;
     const l = [...by.entries()].sort((a, b) => (a[0] || 1e9) - (b[0] || 1e9)).flatMap(x => x[1]).filter(c => on.has(c.who));
     p.innerHTML = l.length ? l.map(c => cm(c, 1)).join('') : `<p class="mut">${L('Choose a mefaresh above.', 'בחרו מפרש מהשורה שלמעלה.')}</p>`; if (S.sel) mark(S.sel);
@@ -245,4 +245,4 @@ async function route() {
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', e => { if (!S || e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (d) { const w = WORKS[S.work], s = w.secs[w.pos.get(S.sec) + d]; if (s) location.hash = href(S.work, s); } });
-function START() { topbar(); route(); }
+function START() { Object.assign(TWN.who, COMPANIONS.NAMES); topbar(); route(); }

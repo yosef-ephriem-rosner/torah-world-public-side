@@ -107,7 +107,7 @@ def one_book_(a):
         if stre and stre.search(t.get('version') or ''):      # a version without Steinsaltz: the other Gemara text
             s2 = alt and alt['secs'].get(sec)
             if s2 and len(s2) == len(seg): seg, t = s2, {**alt, 'segments': s2}; st['alt'] += 1
-            else: st['noalt'] += 1; continue
+            else: seg, t = [''] * len(seg), {'version': '', 'license': '', 'source': ''}; st['noalt'] += 1      # the mefarshim stay, the reader says that the text is missing
         pl = None
         if pix and sec in pix['secs']:
             e = pix['secs'][sec]; f = pix['files'][e[0]]
@@ -120,7 +120,8 @@ def one_book_(a):
         for c, l in comments(d, pl, set(ver['who']) | set(opts['skip']), stre):
             cs.setdefault(c['who'], []).extend([a_, he(h)] for a_, h in l); whos[c['who']] += len(l); heb.setdefault(c['who'], set()).add(c.get('he_title') or ''); credit(c['who'], c)
         if not any(o['s']) and not cs: st['empty'] += 1; continue
-        credit('', t); st['secs'] += 1; st['segs'] += len(o['s']); st['comments'] += sum(map(len, cs.values()))
+        if t.get('version') or t.get('license'): credit('', t)
+        st['secs'] += 1; st['segs'] += len(o['s']); st['comments'] += sum(map(len, cs.values()))
         n = sum(map(len, o['s'])); st['chars'] += n
         if size['t'] and size['t'] + n > T_MAX: flush('t')
         cur['t'][sec] = o; size['t'] += n

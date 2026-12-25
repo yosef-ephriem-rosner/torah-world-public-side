@@ -11,11 +11,12 @@ BASIC = [re.compile(p) for p in (
     r'^halakhah-tur-(%s)$' % SA, r'^halakhah-(beit-yosef|bach|darkhei-moshe)$',
     r'^halakhah-shulchan-arukh-(%s)$' % SA, r'^halakhah-(magen-avraham|mishnah-berurah|beit-shmuel|chelkat-mechokek)$', r'^halakhah-siftei-kohen-on-shulchan-arukh-(%s)$' % SA,
     r'^halakhah-(kitzur-shulchan-arukh|chayyei-adam|chafetz-chaim)$',
-    r'^musar-(mesillat-yesharim|sha-arei-teshuvah|orchot-tzadikim|menorat-hamaor|pele-yoetz|iggeret-haramban|iggeret-hagra|orchot-chaim-l-harosh|tomer-devorah|kav-hayashar|shemirat-halashon|sefer-hayirah|shevet-musar)$',
+    r'^musar-(mesillat-yesharim|sha-arei-teshuvah|orchot-tzadikim|menorat-hamaor|pele-yoetz|iggeret-haramban|iggeret-hagra|orchot-chaim-l-harosh|tomer-devorah|shemirat-halashon|sefer-hayirah)$',
     r'^jewishthought-(duties-of-the-heart|derekh-hashem|nefesh-hachayim|eight-chapters)$')]
 
 # modern works that are not the "main mefarshim" of the small size (the full size follows the version rules only)
 BASIC_WITHOUT = ['Mishnat Eretz Yisrael', 'A New Israeli Commentary', 'Reshimot Shiurim']
+# not in basic: Kav HaYashar (the library has 1 chapter of it) and Shevet Musar (26 chapters, from 4:23)
 def in_basic(b): return b['type'] in ('chumash', 'daf') or any(p.search(b['id']) for p in BASIC)
 
 def catalog(r):
