@@ -483,6 +483,21 @@
    "dispute_rate": 0.0,
    "quality": 0.97,
    "gold_cost": 0.2059
+  },
+  "51": {
+   "state": "final",
+   "cost_usd": 0.332,
+   "tokens": 53749,
+   "readA_cost": 0.1466,
+   "readA_model": "claude-opus-5-6/low",
+   "readB_cost": 0.1511,
+   "readB_model": "claude-opus-5-6/medium",
+   "disputes": 1,
+   "words": 772,
+   "dispute_rate": 0.001,
+   "decide_cost": 0.0343,
+   "unsure": 1,
+   "quality": 0.967
   }
  },
  "archive_id": "baraitadimelekhe00frie",
