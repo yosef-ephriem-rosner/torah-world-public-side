@@ -2,7 +2,7 @@
 Read after a compaction, or as a new leading session, in this order: `docs/GOALS.md` (goals, rules, holy names), this page, then `docs/HANDOFF.md` only when a detail is missing. This repository is public: no contacts here; they stand in the owner's private sheet "Torah World: whom to ask for seforim and shiurim".
 
 ## 1. How to answer the owner
-* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#102** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
+* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#103** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
 * His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
 

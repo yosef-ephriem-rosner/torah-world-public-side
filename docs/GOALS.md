@@ -45,6 +45,7 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 7. **This repository is public:** no contacts, phone numbers, private mail or secrets in it.
 8. Spend no money without the owner's yes, and warn before very heavy use of the AI allowance.
 9. Tell the truth in letters, on the site and to the owner: what is not ready is "in preparation"; what was not tested is "not tested".
+10. **Sessions:** the leading session may add sessions and replace old ones as needed, without asking (the owner, 25 December 2026). Replace one when its memory is nearly full or its work is done; write the new one's number, task and limits in docs/STATE.md, and choose its work by the order of importance above.
 
 ## Holy names: exactly how (the owner's words of 22 December 2026)
 What he asked for: do not copy a file and then edit the original; **move the original by changing only its file location, and make a corrected copy from it, so that a name of G-d is never actually deleted.** Cover all the names, not only the four-letter one. Never spell the names out, so that they are not erased from a screen or from memory when the page changes.
