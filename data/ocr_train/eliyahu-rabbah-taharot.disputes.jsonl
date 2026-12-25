@@ -94,3 +94,5 @@
 {"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "הגאם", "b": "הנאם", "final": "הגאם", "choice": "A", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "ומוכח", "b": "ומונח", "final": "ומונח", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "sefereliyahrabae00elij", "page": 27, "a": "מכחא", "b": "מנחא", "final": "מנחא", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 29, "a": "דטומאות", "b": "רטומאות", "final": "רטומאות", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "sefereliyahrabae00elij", "page": 29, "a": "קני״א", "b": "קניי״א", "final": "קני״א", "choice": "A", "sure": true, "escalated": false}
