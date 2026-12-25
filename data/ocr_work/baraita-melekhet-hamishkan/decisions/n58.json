@@ -1,0 +1,38 @@
+{
+ "page": 58,
+ "model": "claude-opus-5-6/medium",
+ "cost_usd": 0.0379,
+ "tokens": 12396,
+ "decisions": [
+  {
+   "id": 1,
+   "line": 1,
+   "a": "אליקוס",
+   "b": "אליקום",
+   "choice": "B",
+   "text": "אליקום",
+   "sure": false,
+   "box": [
+    912,
+    151,
+    2218,
+    484
+   ]
+  },
+  {
+   "id": 2,
+   "line": 4,
+   "a": "מתוקס",
+   "b": "מתוקם",
+   "choice": "B",
+   "text": "מתוקם",
+   "sure": false,
+   "box": [
+    0,
+    449,
+    1305,
+    706
+   ]
+  }
+ ]
+}
