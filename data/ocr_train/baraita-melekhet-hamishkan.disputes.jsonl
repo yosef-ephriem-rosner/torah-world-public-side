@@ -48,3 +48,4 @@
 {"archive_id": "baraitadimelekhe00frie", "page": 78, "a": "ונעניתי", "b": "ונענתי", "final": "ונעניתי", "choice": "A", "sure": true, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 78, "a": "חוט", "b": "הוט", "final": "הוט", "choice": "B", "sure": false, "escalated": false}
 {"archive_id": "baraitadimelekhe00frie", "page": 78, "a": "מזבח", "b": "מזבה", "final": "מזבה", "choice": "B", "sure": false, "escalated": false}
+{"archive_id": "baraitadimelekhe00frie", "page": 81, "a": "רענן", "b": "רענו", "final": "רענו", "choice": "B", "sure": false, "escalated": false}
