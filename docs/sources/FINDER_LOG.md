@@ -20,3 +20,6 @@
 * Rejected: Otzaria's own files (written permission needed), Yam HaChochmah (all or nothing), Megilat Sefer (held).
 * Not checked: github.com/soferbooks/sofer-texts (this session may not open other repositories without the owner's yes).
 * Next leads: (1) sofer-texts; (2) Torat Emet's own files for works Sefaria lacks; (3) Dicta volumes printed after 1929 by authors who died before 1956; (4) a reader for Radak's Mikhlol on Wikisource.
+
+## 2026-12-25, fourth round (Friday 14:51-15:00)
+* Made data/authors.json (scripts/authors/build_authors.py): author, years, land and explained sefer of the live books, each fact with its source. Run it again after new books go live.
