@@ -31,3 +31,16 @@ python3 scripts/offline/compare_live.py <library> --seforim 10 --each 3     # wo
 * The reader (`scripts/offline/reader/`) uses `public/companions.js` unchanged, so separate seforim such as the Mishnah Berurah stand beside their base text as on the site. Its `fetch` is answered from the folder.
 * `docs/offline_only.json`: list of seforim whose mechaber allowed only this version. Empty now.
 * `scripts/offline/shiurim_addon.py`: optional folder with the daf shiurim of Rav Dovid Grossman (Dafyomi.org, CC BY-NC-ND 3.0, 11.6 GB for all), copied over the library; not part of the zip.
+
+## Result of 25 December 2026
+| | basic | full |
+|---|---|---|
+| Seforim | 331 | 1,887 (with English translations) |
+| Folder / zip | 291 MB / 220 MB | 1,018 MB / 758 MB |
+| Version | Haredi | General |
+| Search in all seforim at once | yes, about 7 seconds | no; by shelf (Tanakh 13 s, Halakhah 30 s) and inside one sefer |
+
+Tested on Linux only: Chromium and Firefox ESR, network off. NOT tested: Windows, Edge, Safari, a real memory stick, an old computer.
+* Left out of basic on purpose: `BASIC_WITHOUT` and the note in `scripts/offline/books.py`. Me'ilah 18b has no text in basic (only a Steinsaltz text exists), its mefarshim are there.
+* `scripts/offline/repairs.json`: ordinary words that the change of the holy Names had changed by mistake; the builder puts them back. When the site's data is corrected, the file does no harm.
+* Next: placing by daf as in the Vilna print, a fast index for searching everything in full, a test on Windows.

@@ -1,0 +1,30 @@
+{
+ "size": "basic",
+ "version": "haredi",
+ "versionHe": "חרדי",
+ "versionEn": "Haredi",
+ "date": "2026-12-25",
+ "seforim": 331,
+ "english": 0,
+ "files": 1173,
+ "folder_mb": 291.4,
+ "texts_changed_by_name_check": 1,
+ "files_with_full_name": 0,
+ "changed_in": {
+  "mishnah-zevachim": 1
+ },
+ "counts": {
+  "repaired": 284,
+  "secs": 22528,
+  "segs": 254563,
+  "comments": 1115325,
+  "chars": 90963794,
+  "cchars": 410245796,
+  "alt": 4850,
+  "noalt": 1
+ },
+ "missing_sections": {},
+ "seconds": 120,
+ "zip_mb": 219.6,
+ "zip_sha256": "f5553d59e693c666daf4a307f98c831f0a5c24468fe44689e193d143f06574f4"
+}
