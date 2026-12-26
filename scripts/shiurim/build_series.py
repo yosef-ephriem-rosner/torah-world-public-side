@@ -122,8 +122,10 @@ out = dict(sorted(out.items(), key=lambda kv: (kv[0].split('-')[0], cat.get(kv[0
 for x in out.values():   # shorter file: folders once, items [title, file, section, folder number]
     x['dirs'] = sorted({i[1].rsplit('/', 1)[0] for i in x['all']}); x['all'] = [[i[0], i[1].rsplit('/', 1)[1], i[2]] + ([x['dirs'].index(i[1].rsplit('/', 1)[0])] if len(x['dirs']) > 1 else []) for i in x['all']]
 D_ = 'public/series'; os.makedirs(D_, exist_ok=True)
-for f in os.listdir(D_): os.remove(os.path.join(D_, f))
-idx = {}
+keep = {k: v for k, v in json.load(open('public/series-index.json')).items() if len(v) > 3}   # series of other speakers (build_klein.py)
+for f in os.listdir(D_):
+    if f[:-5] not in keep: os.remove(os.path.join(D_, f))
+idx = dict(keep)
 for k, x in out.items():   # one small file for each sefer, and an index
     key = k if not k.startswith('_') else 'other-%d' % sum(z.startswith('other-') for z in idx); idx[key] = [x['he'], len(x['all']), x.get('first', '')]
     json.dump({'dirs': x['dirs'], 'all': x['all']}, open(f'{D_}/{key}.json', 'w'), ensure_ascii=False, separators=(',', ':'))

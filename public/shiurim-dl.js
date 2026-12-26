@@ -23,6 +23,14 @@
       }
       return out;
     }
+  }, {
+    id: 'klein', speaker: ['Rabbi Reuven Chaim Klein', 'הרב ראובן חיים קליין'], area: ['Pirkei DeRabbi Eliezer (English)', 'פרקי דרבי אליעזר (באנגלית)'],
+    credit: 'Shiurim of Rabbi Reuven Chaim Klein on Pirkei DeRabbi Eliezer. Source: https://archive.org/details/pirkei-drabbi-eliezer\r\nLicense: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/): pass them on free of charge, unchanged, with his name and the source.\r\n',
+    async load() {
+      const x = await fetch('/series/midrash-pirkei-derabbi-eliezer.json').then(r => r.json()).catch(() => null); if (!x) return [];
+      return [{ id: 'midrash-pirkei-derabbi-eliezer', name: H() ? 'פרקי דרבי אליעזר' : 'Pirkei DeRabbi Eliezer', dir: 'Pirkei DeRabbi Eliezer - Rabbi Klein', group: T('Midrash', 'מדרש'),
+        items: x.all.map((i, n) => ({ id: n, label: i[0].replace('Pirkei DeRabbi Eliezer, ', ''), url: x.base + encodeURI(i[1]), kb: i[3], file: i[1] })) }];
+    }
   }];
   const size = kb => kb > 1048576 ? (kb / 1048576).toFixed(1) + ' GB' : Math.max(1, Math.round(kb / 1024)) + ' MB';
   // ---- small ZIP writer (stored, no compression: MP3 does not get smaller)
