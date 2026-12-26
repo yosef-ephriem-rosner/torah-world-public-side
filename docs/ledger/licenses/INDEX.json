@@ -2,102 +2,102 @@
  "gnu-fdl-1.3": {
   "url": "https://www.gnu.org/licenses/fdl-1.3.txt",
   "error": "<urlopen error [Errno 101] Network is unreachable>",
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "pninim-license": {
   "url": "https://gitlab.com/pninim.org/pninim/-/raw/master/LICENSE",
   "sha256": "6adc7b4f7c74882dbe7564f7b8285ff194d760727ab30036dfe9704039fe32d7",
   "bytes": 22964,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "cc-by-4.0": {
   "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
   "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
   "bytes": 18657,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "cc-by-sa-4.0": {
   "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
   "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
   "bytes": 20138,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "cc-by-nc-4.0": {
   "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
   "sha256": "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0",
   "bytes": 19347,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "cc-by-nc-sa-4.0": {
   "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt",
   "sha256": "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd",
   "bytes": 20850,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "cc-by-nc-nd-4.0": {
   "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.txt",
   "sha256": "38762e3777f4ec00a6f769062a7c3f704fb78ce08303ecff88558da4c49cf9ea",
   "bytes": 19127,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "cc0-1.0": {
   "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
   "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
   "bytes": 7048,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "cc-by-nc-sa-2.5": {
   "url": "https://creativecommons.org/licenses/by-nc-sa/2.5/legalcode",
   "sha256": "f0aa982fea79a95b3f5dd397de5eadc57b9b42ff3806bab4354b4de53076d507",
   "bytes": 40195,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "toratemet-copyrights": {
   "url": "https://www.toratemetfreeware.com/contents/copyrights2.html",
-  "sha256": "1394bc926418c9bb5998d39d1ef311a5431837b12f8806d1615da417fddb89da",
-  "bytes": 12097,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "sha256": "d91538278e486c372649d663bd73c65ffbcd2169647eafbe1ccf4296f657715d",
+  "bytes": 5277,
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "dicta-library-readme": {
   "url": "https://raw.githubusercontent.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/main/README.md",
   "sha256": "fa9940fe3c38b010a4db161bcf7709b257478b853afbd22b76cc8bcecc245729",
   "bytes": 1921,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "dicta-library-books": {
   "url": "https://raw.githubusercontent.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/main/books.json",
   "sha256": "87d8141b6bf8f8a15e3d8f1dc048b63300f3391904ca904413e49c1078447804",
   "bytes": 1235654,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "hebrew-wikisource-copyrights": {
   "url": "https://he.wikisource.org/wiki/%D7%95%D7%99%D7%A7%D7%99%D7%98%D7%A7%D7%A1%D7%98:%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%99%D7%95%D7%A6%D7%A8%D7%99%D7%9D",
-  "sha256": "1ba3c24b50b5e94403302f59863567dcc27a49347497088d003d6697db55dfb7",
-  "bytes": 104268,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "sha256": "3b98745227c15f954d6128c62601a5c3a61730b111a567ce1a6ba11fcf8ccb0c",
+  "bytes": 104269,
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "internet-archive-terms": {
   "url": "https://archive.org/about/terms",
   "sha256": "b6d4b12f3a5685c2b13bb659d58e9a41c1aa4214ccab20e7edca55544309a557",
   "bytes": 2394,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "sefaria-developers-usage": {
   "url": "https://developers.sefaria.org/docs/usage-of-our-name-and-logo",
-  "sha256": "db7585e6032d57a6e5b22b9a96c3bbcedc17c024fe3097ef677d4f8603b836ee",
+  "sha256": "c7155465bdf48e75e810217c16ddd7320b784ea89367a1fe21c6114881165de3",
   "bytes": 210294,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "sefaria-developers-faq": {
   "url": "https://developers.sefaria.org/docs/general-faq",
-  "sha256": "8fbedaf34908b56a6f177562dda4d34159b64cbb0b7c840a7adf794c17f02ae2",
+  "sha256": "ca82a6beb2efbe4045e624dd0c89e3bd8e8483b81eee8161212a8cf2eb219e89",
   "bytes": 241171,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  },
  "sefaria-export-license": {
   "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/LICENSE.md",
   "sha256": "26cf2963e86b2de3038986257bf7ea07e2f198bcf739941d2ee6c556b4e7e46b",
   "bytes": 260,
-  "retrieved": "2026-12-25T12:52:04Z"
+  "retrieved": "2026-12-25T13:28:43Z"
  }
 }

@@ -13,12 +13,36 @@
   const credit = () => `${T('From', 'מתוך')} <a href="https://dafyomi.org" target="_blank" rel="noopener">Dafyomi.org</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/" target="_blank" rel="noopener">CC BY-NC-ND 3.0</a>`;
   window.dafShiurim = dafs;
   window.dafShiur = async function (work, sec) {
+    if (typeof PROFILE !== 'undefined' && PROFILE.pageOut('shiurim')) return;   // versions without shiurim
     if (!/^bavli-/.test(work)) return; const x = (await dafs())[work], box = document.getElementById('rmain');
     if (!x || !box || (x.miss || []).includes(sec) || !location.hash.includes(work + '/' + sec) || document.getElementById('dafsh')) return;
     const m = /^(\d+)([ab])$/.exec(sec); if (!m) return;
     const url = `https://archive.org/download/${x.item}/${x.pre}_${m[1].padStart(3, '0')}${m[2]}.MP3`;
-    box.insertAdjacentHTML('afterbegin', `<details class="card" id="dafsh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${T('Shiur on this page (English)', 'שיעור על העמוד (באנגלית)')} · ${T('Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל')}</summary><audio controls preload="none" src="${url}" style="width:100%;margin-top:8px"></audio><div class="mut" style="font-size:12px">${credit()} · <a href="#/shiurim-download/${work}">${T('Download many at once', 'הורדת הרבה בבת אחת')}</a></div></details>`);
+    box.insertAdjacentHTML('afterbegin', `<details class="card" id="dafsh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${T('Shiur on this page (English)', 'שיעור על העמוד (באנגלית)')}: ${T('Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל')}</summary><audio controls preload="none" src="${url}" style="width:100%;margin-top:8px"></audio><div class="mut" style="font-size:12px">${credit()} · <a href="#/shiurim-download/${work}">${T('Download many at once', 'הורדת הרבה בבת אחת')}</a></div></details>`);
   };
+  // Hebrew shiurim of Rav Boaz Shalom (taamu.co.il), tied to the perek or daf. Free spreading is permitted: unchanged, no payment, source named, direct link (https://taamu.co.il/?p=146923)
+  let SER = null;
+  const series = () => SER || (SER = fetch('/series-shiurim.json').then(r => r.json()).then(d => { for (const x of Object.values(d)) for (const i of x.all) i[1] = x.dirs[i[3] || 0] + '/' + i[1]; return d; }).catch(() => { SER = null; return {}; }));
+  window.seriesShiurim = series; const SB = 'https://upload.taamu.co.il/';
+  const serCredit = () => `${T('From the site', 'מתוך האתר')} <a href="https://taamu.co.il/" target="_blank" rel="noopener">${T('Taamu Uru', 'טעמו וראו')}</a>${T(', free of charge, unchanged', ', בחינם וללא שינוי')}`;
+  const serRow = i => `<div style="margin-top:8px" dir="rtl"><div style="font-size:13px">${esc(i[0])} · <a href="${SB + esc(encodeURI(i[1]))}" target="_blank" rel="noopener noreferrer">${T('open', 'פתיחה')}</a></div><audio controls preload="none" src="${SB + esc(encodeURI(i[1]))}" style="width:100%"></audio></div>`;
+  window.seriesShiur = async function (work, sec) {
+    if (typeof PROFILE !== 'undefined' && PROFILE.pageOut('shiurim')) return;   // versions without shiurim
+    if (!/^(bavli|tanakh|mishnah|musar|jewishthought)-/.test(work)) return; const x = (await series())[work], box = document.getElementById('rmain');
+    if (!x || !box || !location.hash.includes(work + '/' + sec) || document.getElementById('sersh')) return;
+    const here = x.all.filter(i => i[2] && i[2] === parseInt(sec)), byPlace = x.all.some(i => i[2]);
+    box.insertAdjacentHTML('afterbegin', `<details class="card" id="sersh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${here.length ? (/^bavli-/.test(work) ? T('Shiur on this daf (Hebrew)', 'שיעור על הדף (בעברית)') : T('Shiur on this perek (Hebrew)', 'שיעור על הפרק (בעברית)')) : T('Shiurim on this sefer (Hebrew)', 'שיעורים על הספר (בעברית)')}: ${T('Rav Boaz Shalom', 'הרב בועז שלום')}</summary>${here.map(serRow).join('')}
+      <details id="serall" style="margin-top:8px"${byPlace ? '' : ' open'}><summary>${T('All recordings on this sefer', 'כל השיעורים על הספר')} (${x.all.length})</summary><div id="serlist" style="max-height:380px;overflow:auto"></div></details><div class="mut" style="font-size:12px;margin-top:6px">${serCredit()}</div></details>`);
+    const fill = () => { const l = document.getElementById('serlist'); if (!l || l.dataset.ok) return; l.dataset.ok = 1; l.innerHTML = x.all.map((i, n) => `<div dir="rtl" style="padding:4px 0"><a href="#" data-n="${n}">▶ ${esc(i[0])}</a></div>`).join('');
+      l.onclick = e => { const a = e.target.closest('[data-n]'); if (!a) return; e.preventDefault(); const h = document.createElement('div'); h.innerHTML = serRow(x.all[+a.dataset.n]); a.replaceWith(h); h.querySelector('audio').play().catch(() => { }); }; };
+    document.getElementById('sersh').addEventListener('toggle', fill, { once: true });
+  };
+  async function serList() {
+    const d = await series(), el = document.getElementById('shser'); if (!el) return; const ks = Object.keys(d); if (!ks.length) return;
+    const G = [['bavli-', 'גמרא', 'Gemara'], ['tanakh-', 'נ״ך', 'Nach'], ['mishnah-', 'משנה', 'Mishnah'], ['musar-', 'מוסר', 'Mussar'], ['jewishthought-', 'מחשבה', 'Machshavah']];
+    el.innerHTML = `<div class="card"><h3 style="margin:0 0 4px">🎧 ${T('Hebrew shiurim beside the sefer: Rav Boaz Shalom', 'שיעורים בעברית לצד הספר: הרב בועז שלום')}</h3><p class="mut" style="margin:0 0 8px">${T(`${ks.reduce((a, k) => a + d[k].all.length, 0)} recordings on ${ks.length} seforim. Choose a sefer: the shiur stands above the perek or daf.`, `${ks.reduce((a, k) => a + d[k].all.length, 0)} שיעורים על ${ks.length} ספרים. בחרו ספר: השיעור נמצא מעל הפרק או הדף.`)} ${serCredit()}</p>
+      ${G.map(g => { const w = ks.filter(k => k.startsWith(g[0])); return w.length ? `<div style="margin-top:6px"><b>${T(g[2], g[1])}</b><div class="row" style="flex-wrap:wrap">${w.map(k => `<a class="btnlink ghost" style="padding:4px 10px" href="#/read/${k}/${d[k].first}">${esc(d[k].he.replace('משנה ', ''))}</a>`).join('')}</div></div>` : ''; }).join('')}</div>`;
+  }
   async function dafList() {
     const d = await dafs(), el = document.getElementById('shdaf'); if (!el) return; const ks = Object.keys(d); if (!ks.length) return;
     el.innerHTML = `<div class="card"><h3 style="margin:0 0 4px">🎧 ${T('Gemara shiurim, page by page: Rav Dovid Grossman zt"l', 'שיעורי גמרא על כל עמוד: הרב דוד גרוסמן זצ״ל')}</h3>
@@ -30,7 +54,7 @@
     const app = document.getElementById('app'); q = q || '';
     app.innerHTML = `<div class="card"><h2 style="margin:0 0 4px">${T('Shiurim', 'שיעורים')}</h2>
       <p class="mut" style="margin:0 0 10px">${T('Shiurim shared by people who have the right to share them. We link to the audio and never copy it. Transcripts are searchable. Looking for big sites like YUTorah, OU or AllDaf? See', 'שיעורים ששותפו על ידי מי שיש לו רשות לשתף אותם. אנחנו מקשרים לשמע ולא מעתיקים אותו. התמלולים ניתנים לחיפוש. מחפשים אתרים גדולים כמו יוטורה, OU או אול דף? ראו')} <a href="#/links/shiurim">${T('Torah sites & links', 'קישורים לאתרי תורה')}</a>.</p>
-      <div class="row"><input id="shq" placeholder="${T('Search shiurim and transcripts…', 'חיפוש בשיעורים ובתמלולים…')}" value="${esc(q)}" aria-label="${T('Search shiurim', 'חיפוש שיעורים')}"><button id="shs">${T('Search', 'חיפוש')}</button><button class="ghost" id="shadd">+ ${T('Add a shiur', 'הוספת שיעור')}</button></div></div><div id="shdaf"></div><div id="shl">…</div>`; dafList();
+      <div class="row"><input id="shq" placeholder="${T('Search shiurim and transcripts…', 'חיפוש בשיעורים ובתמלולים…')}" value="${esc(q)}" aria-label="${T('Search shiurim', 'חיפוש שיעורים')}"><button id="shs">${T('Search', 'חיפוש')}</button><button class="ghost" id="shadd">+ ${T('Add a shiur', 'הוספת שיעור')}</button></div></div><div id="shser"></div><div id="shdaf"></div><div id="shl">…</div>`; serList(); dafList();
     const run = async () => { const v = document.getElementById('shq').value.trim(); try { const r = await (await fetch('/api/shiurim' + (v ? '?q=' + encodeURIComponent(v) : ''))).json(); document.getElementById('shl').innerHTML = (r.items || []).map(card).join('') || `<p class="mut">${T('No shiurim yet. Be the first to add one!', 'עוד אין שיעורים. היו הראשונים להוסיף!')}</p>`; } catch (e) { document.getElementById('shl').textContent = e.message; } };
     document.getElementById('shs').onclick = run; document.getElementById('shq').onkeydown = e => { if (e.key === 'Enter') run(); };
     document.getElementById('shadd').onclick = () => window.shiurAddModal(); run();

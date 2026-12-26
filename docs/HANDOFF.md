@@ -132,3 +132,6 @@ Guide for both researchers: docs/outreach/RESEARCH_GUIDE.md. Contacts and the st
 **Other tasks:** Motzei Shabbat 18:20 check (trig_01XqPFGBU2TNqKkrEyjTTPMb; it still speaks of two OCR threads: one is right).
 **Waiting for his decision:** 108 held books (docs/gaps/REPORT.md, round 3, section 3); 75 HaMeshiv books and Gur Aryeh; whether to write the detail sheets for each Hizma area (asked twice, no answer; the walk page's slow tour is fixed).
 
+
+
+**25 December, 15:30, importer:** Birkon (Edot HaMizrach) from sofer-texts is live. The 12 Aderet Eliyahu on Nach are held: same text as the live tanakh-dicta-aderet-eliyahu-neviim-ketuvim (details: PROJECT_STATE.md). names.py does not cover, in text imported from outside: the short name after the prefix he, some forms without vowels, the Aramaic form of the Elokim family, and the Name written with two yods (the rules used for the Birkon are in scripts/sofer/import_sofer.py).

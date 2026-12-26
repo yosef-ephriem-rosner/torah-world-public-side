@@ -20,6 +20,21 @@ def almighty(q, on):
     every one is the Name except before the word "his mother" and in Sefer HaHiggayon ('that is enough'), so those stay."""
     return ALM.sub(lambda m: m.group(1) + chr(KUF) + m.group(2), q) if on else q
 ON = [True]
+# Birkon: places that scripts/divine_name leaves alone, each read on 25.12.2026. Code points only, so that no name is written out.
+A, L_, H, Y, D = (chr(c) for c in (0x5d0, 0x5dc, 0x5d4, 0x5d9, 0x5d3))
+S0, E1, GAP = '(?<![\u05d0-\u05ea\u0591-\u05c7])', '(?![\u05d0-\u05ea])', '[ \u05be]'
+W = lambda *c: ''.join(chr(x) for x in c)
+BIRKON = [(8, re.compile(S0 + '(' + H + V + ')' + A + '(\u05b5' + V + L_ + '[\u0591-\u05af\u05bd]*)(?![\u0591-\u05bd\u05bf-\u05c7\u05d0-\u05ea])'), lambda m: m.group(1) + chr(KUF) + m.group(2)),        # "the G-d", with vowels
+          (3, re.compile(S0 + '(' + W(0x5dc) + '?)' + A + L_ + '(?= ' + W(0x5de, 0x5d0, 0x5d5, 0x5d3) + '| ' + W(0x5e2, 0x5dc, 0x5d9, 0x5d5, 0x5df) + ')|(?<=' + W(0x5e2, 0x5d6, 0x5e8, 0x5e0, 0x5d9) + ' )()' + A + L_ + E1), lambda m: (m.group(1) or '') + chr(KUF) + L_),   # piyutim without vowels
+          (1, re.compile(S0 + '(' + W(0x5dc) + '?)' + A + L_ + '(?<=' + W(0x5d0, 0x5e9, 0x5d9, 0x5e8) + ' ' + W(0x5dc, 0x5d0, 0x5dc) + ')' + E1), lambda m: m.group(1) + chr(KUF) + L_),
+          (3, re.compile(S0 + '(' + A + '\u05b1' + V + L_ + V + ')' + H + '(?=' + V + A + '(?![\u05d0-\u05ea])|' + V + '(?![\u0591-\u05c7\u05d0-\u05ea])|' + V + W(0x5d5) + V + W(0x5ea) + ')'), lambda m: m.group(1) + chr(KUF)),  # Aramaic forms and "His G-dliness"
+          (2, re.compile(S0 + Y + '\u05b0' + Y + '\u05b8([\u0591-\u05af]*)' + E1), lambda m: D + m.group(1) + "'")]     # the Name written with two yods
+def birkon(secs):
+    for i, (want, rx, f) in enumerate(BIRKON):
+        n = 0
+        for s in secs:
+            for j, q in enumerate(s['segs']): s['segs'][j], k = rx.subn(f, q); n += k
+        print('birkon rule', i, 'places', n, 'expected', want)
 par = lambda x: [almighty(q.replace('**', ''), ON[0]) for q in (bare(clean(y)) for y in flat(x if isinstance(x, list) else [x])) if letters(q)]
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--src', required=True); ap.add_argument('--out', required=True); ap.add_argument('--set', required=True, choices=['new', 'better']); a = ap.parse_args()
@@ -28,6 +43,8 @@ def main():
         d = rd('sefer-kiddush-edot-hamizrach'); L = {n['key']: n['heTitle'] for n in d['schema']['nodes']}; base = dict(version='Sofer (soferbooks.com)', license='CC-BY-SA', source=URL); secs = []
         for k, x in d['text'].items():
             for i, p in enumerate(cut([(None, y) for y in par(x)])): secs.append(dict(id=k[1:] + (f'-{i + 1}' if i else ''), label=L[k] + (f' ({i + 1})' if i else ''), segs=[y for _, y in p], **base))
+        for x in secs: x['label'] = x['label'].replace(W(0x5e9, 0x5de, 0x5d9, 0x5e6, 0x5d9), W(0x5e9, 0x5de, 0x5d9, 0x5e0, 0x5d9))   # misprint in a heading of the source
+        birkon(secs)
         o.book('liturgy-birkon-edot-hamizrach', 'Birkon (Edot HaMizrach)', d['heTitle'], 'Liturgy', 'Siddur', 9460, ('חלק', 'Part'), secs, 'Text of Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.')
         d = rd('aderet-eliyahu-on-nach'); base = dict(version='Dicta library, print of Vilna 1871, arranged by perek and pasuk by Sofer (soferbooks.com); may contain errors', license='CC-BY-SA', source=URL)
         for en, he in NACH.items():

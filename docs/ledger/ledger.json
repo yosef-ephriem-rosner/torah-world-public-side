@@ -1,14 +1,14 @@
 {
-"generated": "2026-12-25T12:52:04Z",
+"generated": "2026-12-25T13:28:43Z",
 "sefaria_export_head": "b271cadec2cb978599a7742a7626eefc37a41cfa",
 "site": "https://torah-world.yosefrosner39.workers.dev",
-"books": 2522,
-"versions_used": 7010,
+"books": 2523,
+"versions_used": 7011,
 "versions_skipped": 839,
 "manifest_failures": [],
 "section_fetch_failures": 0,
 "by_license": {
-"CC-BY-SA": 1155,
+"CC-BY-SA": 1156,
 "Public Domain": 5027,
 "CC0": 68,
 "CC-BY": 263,
@@ -50921,6 +50921,24 @@
 "share_alike": false,
 "attribution_required": false,
 "manifest_sha256": "d1939fa75395b790da595f64da8664fbeee065cb98620bdbe88a34e446ee7582",
+"flag": ""
+},
+{
+"book_id": "liturgy-birkon-edot-hamizrach",
+"book": "Birkon (Edot HaMizrach)",
+"category": "Liturgy",
+"role": "base",
+"commentator": "",
+"title": "",
+"version": "Sofer (soferbooks.com)",
+"license": "CC-BY-SA",
+"license_note": "",
+"source_url": "https://github.com/soferbooks/sofer-texts",
+"commercial_ok": true,
+"edits_ok": true,
+"share_alike": true,
+"attribution_required": true,
+"manifest_sha256": "d723bda5a2066fc964e0e1c8be0d5f293d74ee3cfb6695d78ecc4da86ec4cafe",
 "flag": ""
 },
 {
