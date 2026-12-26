@@ -19,6 +19,9 @@ const COMPANIONS = (() => {
   const RAMBAM = [['Maggid Mishneh', 'מגיד משנה', 'maggid-mishneh'], ['Kessef Mishneh', 'כסף משנה', 'kessef-mishneh'], ['Lechem Mishneh', 'לחם משנה', 'lechem-mishneh'], ["Hasagot HaRa'avad", 'השגות הראב״ד', 'hasagot-hara-avad'], ['Peirush', 'פירוש', 'peirush']];
   const NAMES = {}; for (const [w, he] of RAMBAM) NAMES[w] = he; for (const f of Object.values(T)) for (const l of Object.values(f)) for (const [w, he] of l) NAMES[w] = he; for (const l of Object.values(FIXED)) for (const [w, he] of l) NAMES[w] = he;
 
+  // the Gra on Nach (Aderet Eliyahu): a section per perek, every comment carries its pasuk (field "at")
+  for (const b of ['joshua', 'i-samuel', 'ii-samuel', 'i-kings', 'ezekiel', 'hosea', 'jonah', 'nahum', 'habakkuk', 'job', 'i-chronicles', 'ii-chronicles']) FIXED['tanakh-' + b] = [['Aderet Eliyahu', 'אדרת אליהו', 'tanakh-aderet-eliyahu-on-' + b]];
+  for (const l of Object.values(FIXED)) for (const [w, he] of l) NAMES[w] = he;
   const raw = (W, s) => { const r = W.secLabels && W.secLabels[s] != null ? String(W.secLabels[s]) : s; return r.trim(); };
   const num = r => { const m = /^0*(\d+)$/.exec(r); return m ? +m[1] : null; };
   function findSec(C, n, part) {
