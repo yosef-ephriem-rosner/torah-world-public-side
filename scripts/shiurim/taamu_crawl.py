@@ -15,8 +15,9 @@ def g(u):
 clean = lambda b: html.unescape(re.sub(r'\s+', ' ', re.sub('<[^>]*>', ' ', b))).strip()
 links = lambda t: [(a, clean(b)) for a, b in re.findall(r'<a[^>]+href="(https://taamu\.co\.il/[^"#]+)"[^>]*>(.*?)</a>', t, re.S)]
 home = g('https://taamu.co.il/?p=146923'); L = {b: a for a, b in links(home)}; menu = set(a for a, _ in links(home))
-START = [k for k in L if re.match('סדרת השיעורים|סדר (זרעים|מועד|נשים|נזיקין|קדשים|טהרות)$|דף היומי –', k)]
-seen, todo, out = set(), [(L[k], k, '') for k in START], []
+# menu words such as 'chumash Shemos' stand under Or HaChaim and Kli Yakar with different addresses: take every address
+START = [k for k in L if re.match(r'סדרת השיעורים|סדר (זרעים|מועד|נשים|נזיקין|קדשים|טהרות)$|דף היומי –|רשי \| חומש|אור החיים חומש|חומש |זרע שמשון \||דרשות על|ריכוז כל', k)]
+seen, todo, out = set(), [(a, b, '') for a, b in links(home) if b in START], []
 def page(x):
     u, name, parent = x; t = g(u); items = []; have = set()
     for m in re.finditer(r'https?://[^"\'<> ]+?\.(?:mp3|MP3)', t):
