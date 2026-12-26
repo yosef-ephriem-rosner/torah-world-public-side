@@ -32,3 +32,8 @@
 
 ## 2026-12-25, sixth round (Friday 15:28-15:35)
 * Ready: Mishnah after the Kaufmann manuscript (63 masechtot, typed, from Sefaria's copy of Rabbi Be'eri's file) and Or HaYashar on Tohorot, Zeraim, Yerushalmi (3, Dicta). Details: docs/gaps/REPORT.md, round 6.
+
+## 2026-12-26 (Motzei Shabbat, 18:00-18:15)
+* Ready: vowelled Tosefta of Rabbi Be'eri, 16 masechtot (Wikisource). Listed: 10 open scans of missing works from the defus index. Details: docs/gaps/REPORT.md, round 7.
+* Searched: crawler (768 requests), 13 web searches, Exa, Nimble, Zenodo, new Sefaria and Dicta texts: no new library.
+* Next leads: Mikraot Gedolot HaKeter and the works of the scan list; a reader for Radak's Mikhlol; permission letters matter more now than searching.

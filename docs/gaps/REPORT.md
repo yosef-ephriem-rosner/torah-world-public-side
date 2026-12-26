@@ -362,3 +362,61 @@ python3 scripts/dicta/import_dicta.py --out r6/hayashar --max-year 1949 --only o
 * **Hillman** died on 1 June 1953 (English Wikipedia, seen through a web search; its page could not be opened from here). The prints are of 1944-1948: free in Israel since 2024, but such prints may still be protected in the United States. That is why the Dicta importer held them until now; the main session asked for these three.
 * Neither is live already. Only Or HaYashar on Bekhorot is.
 
+# Round 7 (2026-12-26, Motzei Shabbat): vowelled Tosefta, open scans, new searches
+
+## 1. Ready: the vowelled Tosefta of Rabbi Dan Be'eri, 16 masechtot
+
+`python3 scripts/gaps/import_tosefta_beeri.py --out r7/tosefta --src hewikisource-latest-pages-articles.xml.bz2`
+
+| Masechet | Perakim | Words |
+|---|---|---|
+| תוספתא ביצה | 4 | 3,466 |
+| תוספתא ברכות | 6 | 6,861 |
+| תוספתא דמאי | 8 | 7,025 |
+| תוספתא הוריות | 2 | 1,379 |
+| תוספתא חגיגה | 3 | 2,933 |
+| תוספתא חולין | 10 | 6,146 |
+| תוספתא ידים | 2 | 1,730 |
+| תוספתא יומא | 4 | 5,086 |
+| תוספתא כלאים | 5 | 3,303 |
+| תוספתא מגילה | 3 | 3,022 |
+| תוספתא מכות | 5 | 3,370 |
+| תוספתא סוכה | 4 | 3,275 |
+| תוספתא פאה | 4 | 3,232 |
+| תוספתא פסחים | 10 | 8,356 |
+| תוספתא ראש השנה | 2 | 2,310 |
+| תוספתא שביעית | 8 | 5,609 |
+| **Total** | **80** | **67,103** |
+
+* Source: Hebrew Wikisource, "תוספתא (בארי)", which says that the text rests on files of Rabbi Dan Be'eri. License CC BY-SA 4.0. Wikisource has only these 16 masechtot with text.
+* Why it helps: the Tosefta seen on the site has no vowels (Berakhot and Chullin looked at). This one has vowels, line by line, with short notes on hard words in ‹ ›.
+* Tests: 0 holy names left (names.py of 26 December); the number of perakim equals the live Tosefta in all but Makkot, where Be'eri divides into 5 perakim and the live text into 4. So **Makkot must not be tied to the live Makkot perek by perek**. Every perek of the other masechtot compared with the live text: the same passage, about 74% to 89% of the letter groups alike (another manuscript text and fuller spelling). Passages read from each masechet.
+
+## 2. Free scans of works that are still missing (page photos without any reading)
+
+From the index openseforim/defus (41,506 editions): 227 works of the checklist still look missing by title; 54 of them have an edition there, but most only at HathiTrust, which blocks automatic reading, or the National Library. Openly readable at the holding library:
+
+| Work | Hebrew | Print | Item | Pages |
+|---|---|---|---|---|
+| Kitzur Piskei HaRosh | קיצור פסקי הרא״ש | 1515 | https://www.digitale-sammlungen.de/en/details/bsb10140164 | 232 |
+| Toldot Adam VeChavah (Rabbeinu Yerucham) | תולדות אדם וחוה | 1553 | https://www.digitale-sammlungen.de/en/details/bsb10140201 | 476 |
+| Yefeh Mareh on the Yerushalmi | יפה מראה | Berlin 1725 | https://www.digitale-sammlungen.de/en/details/bsb10209925 | 430 |
+| Vikuach HaRamban | ויכוח הרמב״ן | 1860 | https://www.digitale-sammlungen.de/en/details/bsb10240030 | 26 |
+| Ginnat Egoz | גינת אגוז | 1615 | https://www.digitale-sammlungen.de/en/details/bsb10140253 | 150 |
+| Maarekhet HaElokut | מערכת האלקות | 1558 | https://www.digitale-sammlungen.de/en/details/bsb10151180 | 416 |
+| Emek HaMelekh | עמק המלך | 1648 | https://www.digitale-sammlungen.de/en/details/bsb10209909 | 354 |
+| Seder Rav Amram Gaon, part 1 | סדר רב עמרם גאון | 1865 | https://www.digitale-sammlungen.de/en/details/bsb10239652 | 110 |
+| Masoret HaMasoret | מסורת המסורת | 1538 | https://www.digitale-sammlungen.de/en/details/bsb00038123 | 87 |
+| Pachad Yitzchak (Lampronti), one volume (5-6) | פחד יצחק | 1864 | https://archive.org/details/seferpaadyitsayi561lamp | 652 |
+
+* Rights as the library states them: bsb00038123 Public Domain Mark; the other Bavarian items "No Copyright, Non-Commercial Use Only" (rightsstatements.org NoC-NC 1.0): fits this site, credit "Bayerische Staatsbibliothek". The archive.org item states no license; printed 1864.
+* Not taken: Chemdat Yamim (disputed), Mevo HaYerushalmi (Frankel: left out by rule).
+* The 31 works with a sure archive.org scan stand in docs/checklist/REPORT.md.
+
+## 3. Searches of this round
+
+* Crawler scripts/sources/discover.py (run here without GitHub): 768 requests, 3 new records, none a new library of seforim. The registry is updated.
+* 13 ordinary web searches, 2 with Exa, 1 Nimble run (8 searches, 38 pages): one site with a written permission, Mikraot Gedolot HaKeter (https://www.mgketer.org/home/rights), and it covers articles and lesson material, not taking over the text: ask.
+* Sefaria and Dicta: no new text since 25 December.
+* Zenodo: automatic readings of the Cairo Geniza (CC BY 4.0, 444 MB). Their makers call them "very preliminary and imperfect": not usable as seforim.
+* Fewer web searches than the 60 planned: the last ones, from new angles, gave nothing. Free typed text is nearly used up; what is left needs permission, scans or OCR.
