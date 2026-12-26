@@ -12,7 +12,7 @@ from import_gaps import Out, Sefaria, SITE, clean, getj, letters, slug  # noqa: 
 VER = "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri"; SRC = 'https://archive.org/details/MishnaCorrectedKaufman00WHOLE'
 # names that scripts/divine_name does not cover, each read on 26.12.2026 (code points only): the Name written with two yods (verses and blessings), and in the list of names of Shevuot 4:13 the hosts-name
 _M = '[\u0591-\u05bd\u05bf-\u05c7]*'
-YY = re.compile('(?<![\u05d0-\u05ea\u0591-\u05bd\u05bf-\u05c7])((?:[' + ''.join(map(chr, (0x5d5, 0x5d1, 0x5dc, 0x5db, 0x5de, 0x5e9, 0x5d4))) + ']' + _M + ')*)' + chr(0x5d9) + _M + chr(0x5d9) + _M + '(?![\u05d0-\u05ea])')
+YY = re.compile('(?<![\u05d0-\u05ea\u0591-\u05bd\u05bf-\u05c7])((?:' + chr(0x5d5) + _M + ')?(?:[' + ''.join(map(chr, (0x5d1, 0x5dc, 0x5db, 0x5de, 0x5e9))) + ']' + _M + ')?)' + chr(0x5d9) + _M + chr(0x5d9) + _M + '(?![\u0591-\u05bd\u05bf-\u05c7\u05d0-\u05ea])(?![ ]+' + _M.join(map(chr, (0x5d1, 0x5e8, 0x5d9, 0x5d4))) + ' )')
 TZ = re.compile('(' + chr(0x5d1) + _M + chr(0x5e6) + _M + chr(0x5d1) + _M + ')' + chr(0x5d0) + '(' + _M + chr(0x5d5) + _M + chr(0x5ea) + _M + '(?=(?:<br/>|[^\u05d0-\u05ea<])+' + _M.join(map(chr, (0x5d1, 0x5d7, 0x5e0))) + '))')
 COUNT = [0, 0]
 def own(x):

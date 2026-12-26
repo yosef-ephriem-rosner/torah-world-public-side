@@ -29,6 +29,23 @@ BIRKON = [(8, re.compile(S0 + '(' + H + V + ')' + A + '(\u05b5' + V + L_ + '[\u0
           (1, re.compile(S0 + '(' + W(0x5dc) + '?)' + A + L_ + '(?<=' + W(0x5d0, 0x5e9, 0x5d9, 0x5e8) + ' ' + W(0x5dc, 0x5d0, 0x5dc) + ')' + E1), lambda m: m.group(1) + chr(KUF) + L_),
           (3, re.compile(S0 + '(' + A + '\u05b1' + V + L_ + V + ')' + H + '(?=' + V + A + '(?![\u05d0-\u05ea])|' + V + '(?![\u0591-\u05c7\u05d0-\u05ea])|' + V + W(0x5d5) + V + W(0x5ea) + ')'), lambda m: m.group(1) + chr(KUF)),  # Aramaic forms and "His G-dliness"
           (2, re.compile(S0 + Y + '\u05b0' + Y + '\u05b8([\u0591-\u05af]*)' + E1), lambda m: D + m.group(1) + "'")]     # the Name written with two yods
+# The eight better texts: places read on 26.12.2026 that scripts/divine_name leaves alone
+_M = '[\u0591-\u05bd\u05bf-\u05c7]*'
+_w = lambda *c: _M.join(map(chr, c))
+HOSTS_AFTER = re.compile('((?:' + _w(0x5e9, 0x5d3, 0x5d9) + '|' + _w(0x5e9, 0x5e7, 0x5d9) + '|' + _w(0x5d0, 0x5d3, 0x5e0, 0x5d5, 0x5ea) + '|' + _w(0x5d0, 0x5d3, 0x5e0, 0x5d9) + ')' + _M + '[ ,\u05be]+' + _w(0x5e6, 0x5d1) + _M + ')' + chr(0x5d0) + '(?=' + _w(0x5d5, 0x5ea) + ')')
+HOSTS_ALL = re.compile('(' + _w(0x5e6, 0x5d1) + _M + ')' + chr(0x5d0) + '(?=' + _M + chr(0x5d5) + _M + chr(0x5ea) + _M + '(?![\u05d0-\u05ea]))')
+ARAM = re.compile('(' + chr(0x5d0) + _M + chr(0x5dc) + _M + ')' + chr(0x5d4) + '(?=' + _M + chr(0x5d0) + _M + '(?![\u05d0-\u05ea]))')
+def better(bid, s):
+    from import_kaufmann import own
+    n = [0, 0, 0, 0]
+    for i, q in enumerate(s['segs']):
+        q = own(q)                                                                   # the Name written with two yods
+        q, k = BIRKON[0][1].subn(BIRKON[0][2], q); n[0] += k                         # "the G-d", with vowels
+        q, k = HOSTS_AFTER.subn(lambda m: m.group(1) + chr(KUF), q); n[1] += k
+        if bid.endswith('nefesh-hachayim') and s['id'] == '4.3': q, k = HOSTS_ALL.subn(lambda m: m.group(1) + chr(KUF), q); n[2] += k   # that section only names the Names
+        if '\u05b1' in q: q, k = ARAM.subn(lambda m: m.group(1) + chr(KUF), q); n[3] += k
+        s['segs'][i] = q
+    return n
 def birkon(secs):
     for i, (want, rx, f) in enumerate(BIRKON):
         n = 0
@@ -79,6 +96,7 @@ def main():
                 if len(live[s]) != len(new[s]): other.append((s, len(live[s]), len(new[s])))
             print('  ', bid, 'sections under 70% alike:', low, '| other number of paragraphs:', other[:12], len(other))
             lab = b.get('secLabels') or {}; secs = [dict(id=s, label=lab.get(s), segs=new[s], version=j['versionTitle'], license='CC-BY-SA', source=URL, new=False) for s in b['secs']]
+            tot = [sum(c) for c in zip(*[better(bid, x) for x in secs])]; print('  ', bid, 'own name rules (the G-d, hosts after a name, hosts in 4.3, Aramaic):', tot)
             o.book(bid, b['title'], b['he'], b['cat'], b['group'], b['order'], (b.get('secWord'), b.get('secWordEn')), secs, 'Text corrected and vowelled by Sofer (soferbooks.com), CC BY-SA 4.0: abbreviations written out, sources added in round brackets. Adapted copies must keep this license.', b.get('author'))
     o.close()
 if __name__ == '__main__': main()
