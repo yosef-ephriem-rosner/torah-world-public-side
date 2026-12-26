@@ -2,12 +2,20 @@
 Read after a compaction, or as a new leading session, in this order: `docs/GOALS.md` (goals, rules, holy names), this page, then `docs/HANDOFF.md` only when a detail is missing. This repository is public: no contacts here; they stand in the owner's private sheet "Torah World: whom to ask for seforim and shiurim".
 
 ## 1. How to answer the owner
-* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#106** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
+* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#107** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
 * His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
 
 ## 2. Done on 25 December
 2,522 books live. 623 new seforim, 368 gilyonos of Rav Amram Fried (original pages first, text behind), Rav Dovid Grossman's daf shiurim on 35 masechtos with a mass-download page, missing parts of 19 seforim (4.8 million words), corrections of names and wrong words in 164 seforim, catalog error 503 repaired, search index merge repaired.
+
+## 0. PAUSED by the owner, Motzei Shabbat 26 December 18:33 ("puase everything that can safly be puased and reumed")
+Go on only when he says so. How to go on:
+1. Names run: 1,272 of 2,511 finished (data/names_run/done.txt). `run_all_books.sh ORDER STATE stage3-20261225 END` with data/names_run/order.txt and a state file that begins as a copy of done.txt; run it as a tracked background command (a container without an active turn is put to sleep and the run stops). Two halves at once with split order files work.
+2. Shiurim list: the crawl of taamu.co.il is complete (data/shiurim/taamu.json, 11,257 files). Run build_series.py on a fresh cache (taamu_crawl.py CACHE_DIR first) to add the rest of Chumash and parsha.
+3. Importer session_01HZLTofr8cfTTZ9cLm1ktHH: tell it to go on.
+4. Scheduled tasks switched off, not deleted; one-time tasks need a new time (update_trigger run_once_at + enabled true): offline version trig_01CfB7FhhyXUPHTRuNHPCduQ, researcher trig_01F9Aw81oGSE11t6fB1KfyKv, letters trig_01AYKnm1CPhZKWfm6NLd8Xr2, trig_01FncoCUtjzVEZWHtUZbCumc, trig_018XKFoLtDgywcFrjdVeGwxP (America, not before Sunday 02:00), Bilvavi trig_01F85BkYjgB3yMzVUoKmRt2y (he wanted Sunday morning), searchers trig_01NXSXXF63atqRyeAUU43XvW and trig_01CMyVfbz8TwChL6pQ5xCp6b.
+Left on: the reminder email for the domain (18:47).
 
 ## 3. Running until 16:20 today
 | What | Where | Look at |
