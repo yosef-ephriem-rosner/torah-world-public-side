@@ -594,6 +594,7 @@ async function readPage(work, sec, sel) {
   $('#opensb').onclick = () => { $('#side').classList.add('open'); $('#bd').hidden = false; };
   $('#bd').onclick = () => { if (S.sel) selectSeg(null); $('#side').classList.remove('open'); $('#bd').hidden = true; };
   applyView();
+  await EDITIONS.load(work, sec, data); if (my !== navId) return;
   await renderText();
   if (my !== navId) return;
   TWX.load(work, sec); COMPANIONS.tie(work, sec);
@@ -615,7 +616,7 @@ function counts() {
 const star = (nc, idx) => nc[idx] ? `<sup class="mk n" title="${nc[idx]} notes">★${nc[idx]}</sup>` : '';
 function segHTML(sg, num, nc, lead) {
   const w = wrapWords(sg.he, 0, S.data && S.data.clauses && S.data.clauses[sg.idx]);
-  return `<span class="sg" data-idx="${sg.idx}">${lead || ''}${num ? `<sup class="vn">${num}</sup>` : ''}${w.html}${star(nc, sg.idx)}</span> `;
+  return `<span class="sg" data-idx="${sg.idx}">${lead || ''}${num ? `<sup class="vn">${num}</sup>` : ''}${EDITIONS.mark(sg.idx, w.html)}${star(nc, sg.idx)}</span> `;
 }
 
 // ---------- Vilna-style layout (tzuras hadaf) for every kind of book, with a live choice of mefarshim
@@ -700,6 +701,7 @@ async function renderText() {
   if (big) { S.vis = S.vis || 120; S.data.segments = full.slice(0, S.vis); }
   try { await renderTextInner(box); } finally { S.data.segments = full; }
   TWX.afterText();
+  EDITIONS.after();
   if (big && S.vis < full.length) {
     const more = h(`<div class="morebar"><button class="ghost" id="showmore">Show the next 120 of ${full.length - S.vis} remaining sections ▾</button></div>`);
     box.append(more); $('#showmore', more).onclick = () => { S.vis += 120; renderText().then(paintHighlights); };
