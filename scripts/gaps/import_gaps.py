@@ -9,6 +9,7 @@
   python3 scripts/gaps/import_gaps.py hameshiv  --out hold --src <checkout of github.com/Otzaria/otzaria-library, folder hameshivToOtzaria>   (license of each book to be settled first: docs/gaps/REPORT.md)
   python3 scripts/gaps/import_gaps.py wikisource --out out --src <hewikisource-latest-pages-articles.xml.bz2>
   python3 scripts/gaps/import_gaps.py wikisource2 --out out --src <the same dump>     Da'at Tevunot, Tikkun Middot HaNefesh
+  python3 scripts/gaps/import_gaps.py wikisource3 --out out --src <the same dump>     15 complete works: Chaim Palagi, Yad Ramah on Bava Batra and others
   python3 scripts/gaps/import_gaps.py unknown --set new --out out     works whose license Sefaria does not state (docs/gaps/unknown_license.json); sets: new, overlap (work is on the site by printed page), hold
 Book files hold the WHOLE book (old + new sections), because upload_pack.py replaces a book's index. Section ids already on the site never change.
 Each run writes <out>/report-<mode>.json: sections added, license, source, holy names left (must be 0), and live sections compared."""
@@ -398,8 +399,57 @@ def unknown(o, a):
         note = {'CC-BY-NC-SA': TE_NOTE, 'CC-BY-SA': 'Text from Hebrew Wikisource (https://he.wikisource.org), CC BY-SA 4.0, through Sefaria. Adapted copies must keep this license.'}.get(base['license'], UNK_NOTE + d['versionTitle'])
         o.book(bid, e['title'], he, cat, group, 9400, sw, secs, note, e['author'], extra=dict(title=e['title'], author_died=e['died'], print=d['versionTitle'], units_with_text=f'{tops[1]} of {tops[0]}'))
 
+# id: (root page, title, Hebrew title, category, group, author, kind, pages to leave out); kinds: list = in the order of the links on the root page, daf = split at the daf headings, verse = one page a verse
+WS3 = {'bavli-yad-ramah-on-bava-batra': ('יד רמ"ה על הש"ס', 'Yad Ramah on Bava Batra', 'יד רמ"ה על בבא בתרא', 'Talmud', 'Rishonim', 'Meir HaLevi Abulafia', 'daf', 'סנהדרין'),
+       'tanakh-nachmias-on-proverbs': ('נחמיאש על משלי', 'Ibn Nachmias on Proverbs', 'אבן נחמיאש על משלי', 'Tanakh', 'Mefarshim', 'Yosef ibn Nachmias', 'verse', None),
+       'bavli-kava-dekushaita': ('קבא דקשייתא', 'Kava DeKushaita', 'קבא דקשייתא', 'Talmud', 'Commentaries', 'Yoav Yehoshua Weingarten', 'list', None),
+       'tanakh-toldot-yosef-on-the-megillot': ('תולדות יוסף', 'Toldot Yosef on the Megillot', 'תולדות יוסף על המגילות', 'Tanakh', 'Mefarshim', 'Yosef of Lyskovo', 'list', None),
+       'tanakh-uvacharta-bachaim': ('ובחרת בחיים', 'UVacharta BaChaim on Rashi', 'ובחרת בחיים על רש"י', 'Tanakh', 'Mefarshim', 'Chaim Palagi', 'list', None),
+       'musar-tochachat-chaim': ('תוכחת חיים', 'Tochachat Chaim', 'תוכחת חיים', 'Musar', 'Acharonim', 'Chaim Palagi', 'list', None),
+       'musar-kaf-hachaim-palagi': ("כף החיים (פאלאג'י)", 'Kaf HaChaim (Palagi)', "כף החיים (פאלאג'י)", 'Musar', 'Acharonim', 'Chaim Palagi', 'list', 'מפתח'),
+       'halakhah-moed-lekol-chai': ('מועד לכל חי', 'Moed LeKol Chai', 'מועד לכל חי', 'Halakhah', 'Halakhah Acharonim', 'Chaim Palagi', 'list', 'מפתחות'),
+       'responsa-chaim-beyad': ('חיים ביד', 'Teshuvot Chaim BeYad', 'שו"ת חיים ביד', 'Responsa', 'Acharonim', 'Chaim Palagi', 'list', None),
+       'musar-saba-eliyahu': ('סבא אליהו', 'Saba Eliyahu', 'סבא אליהו', 'Musar', 'Acharonim', 'Eliyahu HaLevi of Alessandria (Italy)', 'list', None),
+       'musar-keter-rosh': ('ארחות חיים (כתר ראש)', 'Keter Rosh (Orchot Chaim)', 'כתר ראש (ארחות חיים)', 'Musar', 'Acharonim', 'Teachings of Chaim of Volozhin', 'list', None),
+       'musar-mishmeret-hakodesh': ('משמרת הקודש', 'Mishmeret HaKodesh', 'משמרת הקודש', 'Musar', 'Acharonim', 'Moshe ben Yaakov of Satanov', 'list', None),
+       'jewishthought-beit-moed': ('בית מועד', 'Beit Moed', 'בית מועד', 'Jewish Thought', 'Derashot', 'Menachem Rava', 'list', None),
+       'kabbalah-emunat-chachamim': ('אמונת חכמים', 'Emunat Chachamim', 'אמונת חכמים', 'Kabbalah', 'Other Kabbalah Works', 'Aviad Sar Shalom Basilea', 'list', '(כ"י)'),
+       'kabbalah-shushan-sodot': ('שושן סודות (שלם)', 'Shushan Sodot', 'שושן סודות', 'Kabbalah', 'Other Kabbalah Works', 'Moshe ben Yaakov of Kiev', 'list', None)}
+def wikisource3(o, a):
+    """complete works, sections in the order of the root page. The cache file must hold their pages (it is made from the dump when it does not exist)."""
+    from import_ws import clean as wclean, natkey
+    P = dump_pages(a.src, a.cache or os.path.join(a.out, 'wikisource3-pages.json'), tuple(x[0] for x in WS3.values()))
+    def segs(t): return [q for x in (bare(clean(re.sub(r'https?://\S+|\*', '', x)).replace('{', '[').replace('}', ']')) for x in wclean(unwrap(re.sub(r'<nowiki ?/>|</?noinclude>|< ?(?:קטע|דף)[^>]*>', '', re.sub(r'<((?!קטע|דף)[א-ת][^<>]*)>', r'(\1)', t)), P))) for q in tidy(re.sub(r' +([,.:;])', r'\1', x))]
+    for bid, (root, en, he, cat, group, author, kind, skip) in WS3.items():
+        pages = [t for t in P if t.startswith(root) and t != root and t[len(root)] in '/ ' and not re.match(r'\s*#', P[t]) and not (skip and skip in t)]; secs = []; missing = []
+        def add(sid, label, ps, t, at=None):
+            for i, part in enumerate(cut(ps)): secs.append(dict(id=sid if not i else f'{sid}-{i + 1}', label=(f'{label or sid} ({i + 1})' if i else label), segs=[x[1] for x in part], version=f'Hebrew Wikisource contributors ({t})', license='CC-BY-SA', source='https://he.wikisource.org/wiki/' + urllib.parse.quote(t.replace(' ', '_')), **({'at': [x[0] for x in part]} if at else {})))
+        if kind == 'daf':
+            by = {}
+            for t in sorted(pages, key=natkey):
+                cur = None; body = re.split(r'\n=+ *(?:\[\[[^|\]]*\|)?דף ([א-ת]+) עמוד ([אב])(?:\]\])? *=+', '\n' + P[t])
+                for i in range(1, len(body), 3): by.setdefault((sum(G.get(c, 0) for c in body[i]), 'ab'['אב'.index(body[i + 1])]), [t]).extend(segs(body[i + 2]))
+            for (n, side), (t, *x) in sorted(by.items()):
+                if x: add(f'{n}{side}', None, [(None, y) for y in x], t)
+        elif kind == 'verse':
+            by = {}
+            for t in pages:
+                m = re.fullmatch(re.escape(root) + r' ([א-ת]{1,2}) ([א-ת]{1,2})', t)
+                if m:
+                    c, v = (sum(G.get(q, 0) for q in m.group(i)) for i in (1, 2)); x = [y for y in segs(P[t]) if len(letters(y)) > 3]
+                    if x: by.setdefault(c, []).append((v, x))
+            for c, L in sorted(by.items()): add(str(c), None, [(v, y) for v, x in sorted(L) for y in x], root, at=True)
+        else:
+            link = [(root + x.rstrip('/') if x.startswith('/') else x.replace('_', ' ')).strip() for x in re.findall(r'\[\[([^\]|#]+)', P.get(root, ''))]; rank = {x: i for i, x in reversed(list(enumerate(link)))}; norm = {t.strip(): t for t in pages}
+            missing = sorted({x for x in link if (x.startswith(root + '/') or x.startswith(root + ' ')) and x not in norm and not (skip and skip in x)}, key=lambda x: rank[x])
+            for t in sorted(pages, key=lambda t: (rank.get(t.strip(), 10 ** 6), natkey(t))) or [root]:
+                x = segs(P[t])
+                if sum(len(letters(y)) for y in x) > 30: add('%04d' % (len(secs) + 1), t[len(root):].strip('/ ').replace('/', ' · ') or he, [(None, y) for y in x], t)
+        assert bid not in o.live, bid
+        o.book(bid, en, he, cat, group, 9300, ('דף', 'Daf') if kind == 'daf' else ('פרק', 'Chapter') if kind == 'verse' else ('חלק', 'Part'), secs, 'Text from Hebrew Wikisource (https://he.wikisource.org), CC BY-SA 4.0. Adapted copies must keep this license.', author, extra=dict(title=en, pages_missing_at_the_source=missing))
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['tur', 'reference', 'reference2', 'toratemet', 'guraryeh', 'hameshiv', 'wikisource', 'wikisource2', 'unknown']); ap.add_argument('--out', required=True); ap.add_argument('--src'); ap.add_argument('--cache'); ap.add_argument('--set', default='new', choices=['new', 'overlap', 'hold'])
+    ap = argparse.ArgumentParser(); ap.add_argument('mode', choices=['tur', 'reference', 'reference2', 'toratemet', 'guraryeh', 'hameshiv', 'wikisource', 'wikisource2', 'wikisource3', 'unknown']); ap.add_argument('--out', required=True); ap.add_argument('--src'); ap.add_argument('--cache'); ap.add_argument('--set', default='new', choices=['new', 'overlap', 'hold'])
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); o = Out(a.out, a.mode, {b['id']: b for b in getj(SITE + 'catalog')['books']})
     globals()[a.mode](o, a); o.close()
 if __name__ == '__main__': main()

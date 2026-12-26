@@ -109,6 +109,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 scripts/build_search_index.py fetch-partials --out partials
+      - name: Extra swap (the merge needs much memory)
+        run: |
+          sudo swapoff -a || true
+          D=$(df --output=avail,target / /mnt 2>/dev/null | tail -n +2 | sort -n | tail -1 | awk '{print $2}'); sudo rm -f $D/swap.tw
+          sudo fallocate -l 16G ${D%/}/swap.tw && sudo chmod 600 ${D%/}/swap.tw && sudo mkswap ${D%/}/swap.tw && sudo swapon ${D%/}/swap.tw || true
+          free -g; df -h / /mnt || true
       - name: Merge into shards
         run: python3 scripts/build_search_index.py merge --partials partials --out sidx_out
       - name: Upload shards (manifest last)

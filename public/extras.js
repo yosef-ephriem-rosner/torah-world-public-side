@@ -16,7 +16,9 @@ const TWX = (() => {
   }
   const kindKey = k => k + ':' + (S.W.type === 'daf' ? 'daf' : 'text');
   const enOn = () => !!(X && X.en.length && pref.get(kindKey('en'), false));
-  const photoOnly = () => !!(S && S.W && S.W.photo), scOn = () => !!(X && X.scans.length && (photoOnly() || pref.get(kindKey('scan'), false)));
+  // W.orig: leaflets whose original pages are the first view; the text stands behind them (search) and comes up with the button
+  const origKey = () => 'origtext:' + S.work, orig = () => !!(S && S.W && S.W.orig && !pref.get(origKey(), false));
+  const photoOnly = () => !!(S && S.W && (S.W.photo || (orig() && X && X.scans.length))), scOn = () => !!(X && X.scans.length && (photoOnly() || pref.get(kindKey('scan'), false)));
   const isPage = () => !!$('#text #daf');         // Vilna-style layouts have no room for a line under each segment
   const V = () => X.en[Math.min(ver, X.en.length - 1)];
 
@@ -27,9 +29,14 @@ const TWX = (() => {
     if (!S || S.work !== work || S.sec !== sec) return;
     X = { en: PROFILE.english((j && j.en) || []), scans: (j && j.scans) || [], sources: (j && j.sources) || [], clean: !!(j && j.clean) };
     const eb = $('#enbtn'), sb = $('#scbtn'); if (!eb || !sb) return;
-    eb.hidden = !X.en.length; sb.hidden = !X.scans.length || photoOnly(); const rd0 = $('#rd'); if (rd0) rd0.classList.toggle('photoonly', photoOnly());
+    eb.hidden = !X.en.length; sb.hidden = !X.scans.length || !!S.W.photo;
+    const name = () => { if (S.W.orig) sb.textContent = orig() ? (lang === 'he' ? 'טקסט' : 'Text') : (lang === 'he' ? 'הדפים המקוריים' : 'Original pages'); }; name(); const rd0 = $('#rd'); if (rd0) rd0.classList.toggle('photoonly', photoOnly());
     eb.onclick = () => { pref.set(kindKey('en'), !enOn()); sync(true); };
-    sb.onclick = () => { pref.set(kindKey('scan'), !scOn()); sync(true); };
+    sb.onclick = () => {
+      if (S.W.orig) { pref.set(origKey(), orig()); if (!orig()) pref.set(kindKey('scan'), false); name(); if ($('#rd')) $('#rd').classList.toggle('photoonly', photoOnly()); }
+      else pref.set(kindKey('scan'), !scOn());
+      sync(true);
+    };
     sync(enOn() || scOn());
   }
   function sync(redraw) {

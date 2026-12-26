@@ -16,10 +16,12 @@ RULES = {
  'cc-by-sa':      dict(commercial=True, edits=True, share_alike=True,  attribution=True),
  'cc-by-nc':      dict(commercial=False, edits=True, share_alike=False, attribution=True),
  'cc-by-nc-sa':   dict(commercial=False, edits=True, share_alike=True,  attribution=True),
+ 'gnu-fdl':       dict(commercial=True, edits=True, share_alike=True,  attribution=True),   # also: full license text + the notices and kept sections of the source
  'cc-by-nd':      dict(commercial=True, edits=False, share_alike=False, attribution=True),
  'cc-by-nc-nd':   dict(commercial=False, edits=False, share_alike=False, attribution=True),
 }
 LIC_URLS = {
+ 'gnu-fdl-1.3': 'https://www.gnu.org/licenses/fdl-1.3.txt', 'pninim-license': 'https://gitlab.com/pninim.org/pninim/-/raw/master/LICENSE',
  'cc-by-4.0': 'https://creativecommons.org/licenses/by/4.0/legalcode.txt', 'cc-by-sa-4.0': 'https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt',
  'cc-by-nc-4.0': 'https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt', 'cc-by-nc-sa-4.0': 'https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt',
  'cc-by-nc-nd-4.0': 'https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.txt', 'cc0-1.0': 'https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt',
