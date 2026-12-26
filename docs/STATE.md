@@ -2,7 +2,7 @@
 Read after a compaction, or as a new leading session, in this order: `docs/GOALS.md` (goals, rules, holy names), this page, then `docs/HANDOFF.md` only when a detail is missing. This repository is public: no contacts here; they stand in the owner's private sheet "Torah World: whom to ask for seforim and shiurim".
 
 ## 1. How to answer the owner
-* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#108** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
+* Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#111** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
 * His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
 
@@ -11,6 +11,8 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 
 ## 0. Partly paused by the owner, Motzei Shabbat 26 December
 18:33 "puase everything that can safly be puased"; 18:35 "alow all those that togheghter wont use from now until usage refresh more then 25% of my 5h window". At 18:36 the window (18:00 to 23:00) stood at 39%: stop everything at 60% (a guard script watches). On again: names run, importer (three jobs), letters, Bilvavi, searcher B (from Sunday 05:41). Off because heavy: offline version, researcher 1, searcher A (one round took about 15% of a window and found no new library). After 23:00: offline version and researcher first.
+**Sessions from now on are slim** (owner agreed): one job, a short brief, empty memory, Sonnet unless hard, fixed number of lookups, one report; heavy old ones are replaced by a fresh one, not woken.
+**Test, 26 December 18:48, regular session against the app Tavi AI, same goal (free shiurim):** regular session_01HZLTogxzuCrft4wbvP7KBj; Tavi job turns/twshiurim1a (run cse_01HZLTohjCTtYZrRKg3ceJCr); shared board compare/shiurim1 in the app's database. When both are done: compare cost (get_session, external_metadata.usage of both), time, lookups, FREE finds, proven quotes, errors, and tell the owner. **Usage-saving research:** session_01HZLTogFMdEG22GcyAT8rWn (Opus medium), gives a private Google Doc.
 How to go on with each:
 1. Names run: 1,272 of 2,511 finished (data/names_run/done.txt). `run_all_books.sh ORDER STATE stage3-20261225 END` with data/names_run/order.txt and a state file that begins as a copy of done.txt; run it as a tracked background command (a container without an active turn is put to sleep and the run stops). Two halves at once with split order files work.
 2. Shiurim list: the crawl of taamu.co.il is complete (data/shiurim/taamu.json, 11,257 files). Run build_series.py on a fresh cache (taamu_crawl.py CACHE_DIR first) to add the rest of Chumash and parsha.
