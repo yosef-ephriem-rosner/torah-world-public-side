@@ -29,6 +29,23 @@ BIRKON = [(8, re.compile(S0 + '(' + H + V + ')' + A + '(\u05b5' + V + L_ + '[\u0
           (1, re.compile(S0 + '(' + W(0x5dc) + '?)' + A + L_ + '(?<=' + W(0x5d0, 0x5e9, 0x5d9, 0x5e8) + ' ' + W(0x5dc, 0x5d0, 0x5dc) + ')' + E1), lambda m: m.group(1) + chr(KUF) + L_),
           (3, re.compile(S0 + '(' + A + '\u05b1' + V + L_ + V + ')' + H + '(?=' + V + A + '(?![\u05d0-\u05ea])|' + V + '(?![\u0591-\u05c7\u05d0-\u05ea])|' + V + W(0x5d5) + V + W(0x5ea) + ')'), lambda m: m.group(1) + chr(KUF)),  # Aramaic forms and "His G-dliness"
           (2, re.compile(S0 + Y + '\u05b0' + Y + '\u05b8([\u0591-\u05af]*)' + E1), lambda m: D + m.group(1) + "'")]     # the Name written with two yods
+# The eight better texts: places read on 26.12.2026 that scripts/divine_name leaves alone
+_M = '[\u0591-\u05bd\u05bf-\u05c7]*'
+_w = lambda *c: _M.join(map(chr, c))
+HOSTS_AFTER = re.compile('((?:' + _w(0x5e9, 0x5d3, 0x5d9) + '|' + _w(0x5e9, 0x5e7, 0x5d9) + '|' + _w(0x5d0, 0x5d3, 0x5e0, 0x5d5, 0x5ea) + '|' + _w(0x5d0, 0x5d3, 0x5e0, 0x5d9) + ')' + _M + '[ ,\u05be]+' + _w(0x5e6, 0x5d1) + _M + ')' + chr(0x5d0) + '(?=' + _w(0x5d5, 0x5ea) + ')')
+HOSTS_ALL = re.compile('(' + _w(0x5e6, 0x5d1) + _M + ')' + chr(0x5d0) + '(?=' + _M + chr(0x5d5) + _M + chr(0x5ea) + _M + '(?![\u05d0-\u05ea]))')
+ARAM = re.compile('(' + chr(0x5d0) + _M + chr(0x5dc) + _M + ')' + chr(0x5d4) + '(?=' + _M + chr(0x5d0) + _M + '(?![\u05d0-\u05ea]))')
+def better(bid, s):
+    from import_kaufmann import own
+    n = [0, 0, 0, 0]
+    for i, q in enumerate(s['segs']):
+        q = own(q)                                                                   # the Name written with two yods
+        q, k = BIRKON[0][1].subn(BIRKON[0][2], q); n[0] += k                         # "the G-d", with vowels
+        q, k = HOSTS_AFTER.subn(lambda m: m.group(1) + chr(KUF), q); n[1] += k
+        if bid.endswith('nefesh-hachayim') and s['id'] == '4.3': q, k = HOSTS_ALL.subn(lambda m: m.group(1) + chr(KUF), q); n[2] += k   # that section only names the Names
+        if '\u05b1' in q: q, k = ARAM.subn(lambda m: m.group(1) + chr(KUF), q); n[3] += k
+        s['segs'][i] = q
+    return n
 def birkon(secs):
     for i, (want, rx, f) in enumerate(BIRKON):
         n = 0
@@ -46,13 +63,16 @@ def main():
         for x in secs: x['label'] = x['label'].replace(W(0x5e9, 0x5de, 0x5d9, 0x5e6, 0x5d9), W(0x5e9, 0x5de, 0x5d9, 0x5e0, 0x5d9))   # misprint in a heading of the source
         birkon(secs)
         o.book('liturgy-birkon-edot-hamizrach', 'Birkon (Edot HaMizrach)', d['heTitle'], 'Liturgy', 'Siddur', 9460, ('חלק', 'Part'), secs, 'Text of Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.')
-        d = rd('aderet-eliyahu-on-nach'); base = dict(version='Dicta library, print of Vilna 1871, arranged by perek and pasuk by Sofer (soferbooks.com); may contain errors', license='CC-BY-SA', source=URL)
+        d = rd('aderet-eliyahu-on-nach'); base = dict(version='Dicta library, machine-read from the print of Vilna 1871, arranged by perek and pasuk by Sofer (soferbooks.com); may contain errors', license='CC-BY-SA', source=URL)
         for en, he in NACH.items():
             assert 'tanakh-' + slug(en) in o.live, en; secs = []
             for n, ch in enumerate(d['text'][en], 1):
                 ps = [(v, q) for v, x in enumerate(ch, 1) for q in par(x)]
                 for i, p in enumerate(cut(ps)):
                     if p: secs.append(dict(id=str(n) + (f'-{i + 1}' if i else ''), label=f'{n} ({i + 1})' if i else None, segs=[y for _, y in p], at=[v for v, _ in p], **base))
+            if en == 'Joshua':   # the printer's opening line stands only in the Dicta text that was live before (section 3); without it something would be missing
+                q = getj(SITE + 'section?work=tanakh-dicta-aderet-eliyahu-neviim-ketuvim&sec=3')['segments'][0]['he']; q = q.split('(\u05d0)')[0].strip(); assert 100 < len(q) < 300, len(q)
+                secs[0]['segs'].insert(0, q); secs[0]['at'].insert(0, 1)
             o.book('tanakh-aderet-eliyahu-on-' + slug(en), 'Aderet Eliyahu on ' + en, 'אדרת אליהו על ' + he, 'Tanakh', 'Mefarshim', 9460, ('פרק', 'Chapter'), secs, 'Text from the Dicta library, arranged by Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.', 'Elijah of Vilna (Gra)')
     else:
         for bid, d in BETTER.items():
@@ -76,6 +96,7 @@ def main():
                 if len(live[s]) != len(new[s]): other.append((s, len(live[s]), len(new[s])))
             print('  ', bid, 'sections under 70% alike:', low, '| other number of paragraphs:', other[:12], len(other))
             lab = b.get('secLabels') or {}; secs = [dict(id=s, label=lab.get(s), segs=new[s], version=j['versionTitle'], license='CC-BY-SA', source=URL, new=False) for s in b['secs']]
+            tot = [sum(c) for c in zip(*[better(bid, x) for x in secs])]; print('  ', bid, 'own name rules (the G-d, hosts after a name, hosts in 4.3, Aramaic):', tot)
             o.book(bid, b['title'], b['he'], b['cat'], b['group'], b['order'], (b.get('secWord'), b.get('secWordEn')), secs, 'Text corrected and vowelled by Sofer (soferbooks.com), CC BY-SA 4.0: abbreviations written out, sources added in round brackets. Adapted copies must keep this license.', b.get('author'))
     o.close()
 if __name__ == '__main__': main()
