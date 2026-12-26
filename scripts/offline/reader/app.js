@@ -82,7 +82,7 @@ const href = (id, s, i) => `#/read/${id}/${encodeURIComponent(s)}${i ? '/' + i :
 function topbar() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; document.documentElement.dataset.theme = get('theme', window.matchMedia && matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
   document.documentElement.style.setProperty('--fs', get('fs', 21) + 'px');
-  $('#top').innerHTML = `<a class="brand" href="#/">${L('Torah World', 'ספרייה תורנית')}</a><a href="#/">${L('Shelf', 'ספרים')}</a><a href="#/find">${L('Search', 'חיפוש')}</a><a href="#/copy">${L('Copy this on', 'להעתיק הלאה')}</a><a href="#/sources">${L('Sources', 'מקורות')}</a><span class="sp"></span>
+  $('#top').innerHTML = `<a class="brand" href="#/">${L('Torah World', 'ספרייה תורנית')}</a><a href="#/">${L('Shelf', 'ספרים')}</a><a href="#/find">${L('Search', 'חיפוש')}</a><a href="#/authors">${L('Authors', 'מחברים')}</a><a href="#/copy">${L('Copy this on', 'להעתיק הלאה')}</a><a href="#/sources">${L('Sources', 'מקורות')}</a><span class="sp"></span>
     <button data-fs="-2" aria-label="${L('Smaller letters', 'אותיות קטנות יותר')}">${L('A−', 'א−')}</button><button data-fs="2" aria-label="${L('Bigger letters', 'אותיות גדולות יותר')}">${L('A+', 'א+')}</button><button id="th">${document.documentElement.dataset.theme === 'dark' ? L('Light', 'בהיר') : L('Dark', 'כהה')}</button><button id="lg" lang="${L('he', 'en')}">${L('עברית', 'English')}</button>`;
   $$('[data-fs]').forEach(b => b.onclick = () => { const n = Math.min(44, Math.max(13, get('fs', 21) + +b.dataset.fs)); set('fs', n); document.documentElement.style.setProperty('--fs', n + 'px'); });
   $('#th').onclick = () => { set('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); topbar(); };
@@ -145,6 +145,32 @@ async function place(q) { // sefer + daf, chapter, siman, halakhah or pasuk
   }
   return [];
 }
+// ---------- authors (app/finder.js): [Hebrew, English, born, died, lands, other names]
+const AUTH = typeof TWF !== 'undefined' ? TWF : { authors: [], books: {} };
+const nrm = s => String(s || '').toLowerCase().replace(/[\u0591-\u05c7'"׳״”“’`]/g, '').replace(/[ךםןףץ]/g, c => 'כמנפצ'['ךםןףץ'.indexOf(c)]).replace(/[^a-z\u05d0-\u05ea0-9]+/g, ' ').trim();
+const ASTOP = new Set(['רבי', 'רב', 'הרב', 'ר', 'rabbi', 'rav', 'r', 'reb', 'rabbeinu', 'רבינו', 'רבנו', 'ben', 'בנ', 'ב', 'of', 'the']);
+const atoks = s => nrm(s).split(' ').filter(x => x && !ASTOP.has(x));
+const AU = AUTH.authors.map(([he, en, born, died, land, alias], i) => ({ i, he, en, born, died, land, key: ' ' + nrm(he + ' ' + en + ' ' + alias) + ' ', books: [] }));
+for (const id in AUTH.books) if (WORKS[id]) for (const i of AUTH.books[id]) AU[i].books.push(id);
+const aname = a => L(a.en || a.he, a.he || a.en), years = a => a.born || a.died ? ` (${a.born || '?'}–${a.died || '?'})` : '';
+function authorsFor(q) {
+  const t = atoks(q); if (!t.length || t.length > 5 || t.join('').length < 2) return [];
+  return AU.filter(a => a.books.length && t.every(x => a.key.includes(' ' + x) || (x.length > 3 && x[0] === 'ה' && a.key.includes(' ' + x.slice(1))))).sort((x, y) => y.books.length - x.books.length).slice(0, 8);
+}
+const achips = l => l.map(a => `<a href="#/author/${a.i}">${esc(aname(a))}${years(a)} · ${a.books.length}</a>`).join('');
+const byline = id => { const l = (AUTH.books[id] || []).map(i => AU[i]); return l.length ? l.map(a => `<a href="#/author/${a.i}">${esc(aname(a))}</a>${years(a)}`).join(', ') : esc(WORKS[id].author); };
+const sortName = a => aname(a).replace(/^(ר׳|רבי|הרב|רבנו|רבינו|ר') /, '');
+function authorsPage() {
+  title(L('Authors', 'מחברים')); const l = AU.filter(a => a.books.length).sort((x, y) => sortName(x).localeCompare(sortName(y), lang));
+  show(`<h1>${L('Authors', 'מחברים')} <span class="mut">${l.length}</span></h1><input type="search" id="aq" aria-label="${L('Name of an author', 'שם מחבר')}" placeholder="${L('Name of an author, for example: Rambam', 'שם מחבר, למשל: רמב״ם, חיד״א')}" autocomplete="off"><div class="bk" id="al"></div>`);
+  const draw = () => { const v = $('#aq').value.trim(), t = atoks(v); $('#al').innerHTML = achips(t.length ? l.filter(a => t.every(x => a.key.includes(' ' + x))) : l) || `<p>${L('No author with this name.', 'לא נמצא מחבר בשם הזה.')}</p>`; };
+  $('#aq').oninput = draw; draw();
+}
+function authorPage(i) {
+  const a = AU[+i]; if (!a || !a.books.length) return authorsPage(); title(aname(a));
+  const l = a.books.slice().sort((x, y) => WORKS[x].he.localeCompare(WORKS[y].he, 'he'));
+  show(`<p class="mut"><a href="#/authors">${L('All authors', 'כל המחברים')}</a></p><h1>${esc(aname(a))}</h1><p class="mut">${esc([L(a.he, a.en), years(a).trim(), a.land].filter(Boolean).join(' · '))}</p><p>${l.length} ${L('seforim in this folder', 'ספרים בתיקייה הזאת')}</p>${books(l)}<p class="mut sm">${L('Years and places from Sefaria’s index of authors; years can be estimates.', 'השנים והמקומות מתוך רשימת המחברים של ספריא; ייתכן שהשנים משוערות.')}</p>`);
+}
 // what was typed or found stays with its entry in the browser's history, so the back button brings it back
 const FOUND = [], keep = o => { try { history.replaceState(o, ''); } catch (e) { } };
 function home() {
@@ -156,9 +182,9 @@ function home() {
   $$('#cats>details').forEach(d => { const fill = () => { if (d.open && !d.dataset.f) { d.dataset.f = 1; d.insertAdjacentHTML('beforeend', node(tree(d.dataset.c), 1)); } }; fill(); d.ontoggle = () => { fill(); set('open', $$('#cats>details[open]').map(x => x.dataset.c)); }; });
   const q = $('#q'); let hits = [];
   let turn = 0; q.oninput = async () => {
-    const me = ++turn, v = q.value.trim(); keep({ name: v.slice(0, 200) }); $('#cats').hidden = !!v; const p = v ? await place(v) : [], l = v ? match(v) : []; if (me !== turn || !q.isConnected) return;
-    hits = [...p.map(x => href(x[0], x[1], x[2])), ...l.map(id => '#/book/' + id)];
-    $('#res').innerHTML = !v ? '' : p.map(([id, s, n]) => `<a href="${href(id, s, n)}"><b>${esc(bname(WORKS[id]))}, ${esc(label(id, s))}${n ? ', ' + (lang === 'he' ? gem(n) : n) : ''}</b></a>`).join('') + l.slice(0, 60).map(id => { const w = WORKS[id]; return `<a href="#/book/${id}"><b>${esc(bname(w))}</b> <span class="mut sm">${esc(L(w.he, w.en))}${w.author ? ' · ' + esc(w.author) : ''} · ${esc(catName(w.cat))}</span></a>`; }).join('') + (l.length > 60 ? `<p class="mut">${L('and', 'ועוד')} ${l.length - 60}</p>` : '') + (!p.length && !l.length ? `<p>${L('No sefer with this name. To look for words inside the seforim use "Search" above.', 'לא נמצא ספר בשם הזה. לחיפוש מילים בתוך הספרים: "חיפוש", למעלה.')}</p>` : '');
+    const me = ++turn, v = q.value.trim(); keep({ name: v.slice(0, 200) }); $('#cats').hidden = !!v; const p = v ? await place(v) : [], l = v ? match(v) : [], au = v && !p.length ? authorsFor(v) : []; if (me !== turn || !q.isConnected) return;
+    hits = [...p.map(x => href(x[0], x[1], x[2])), ...l.map(id => '#/book/' + id), ...au.map(a => '#/author/' + a.i)];
+    $('#res').innerHTML = !v ? '' : p.map(([id, s, n]) => `<a href="${href(id, s, n)}"><b>${esc(bname(WORKS[id]))}, ${esc(label(id, s))}${n ? ', ' + (lang === 'he' ? gem(n) : n) : ''}</b></a>`).join('') + (au.length ? `<p class="sm mut">${L('Authors with this name', 'מחברים בשם הזה')}</p><div class="bk">${achips(au)}</div>` : '') + l.slice(0, 60).map(id => { const w = WORKS[id]; return `<a href="#/book/${id}"><b>${esc(bname(w))}</b> <span class="mut sm">${esc(L(w.he, w.en))}${w.author ? ' · ' + esc(w.author) : ''} · ${esc(catName(w.cat))}</span></a>`; }).join('') + (l.length > 60 ? `<p class="mut">${L('and', 'ועוד')} ${l.length - 60}</p>` : '') + (!p.length && !l.length && !au.length ? `<p>${L('No sefer with this name. To look for words inside the seforim use "Search" above.', 'לא נמצא ספר בשם הזה. לחיפוש מילים בתוך הספרים: "חיפוש", למעלה.')}</p>` : '');
   };
   q.onkeydown = async e => { if (e.key !== 'Enter') return; await q.oninput(); if (hits[0]) location.hash = hits[0]; };
   if (old && old.name) { q.value = old.name; q.oninput(); } if (innerWidth > 899) q.focus();
@@ -166,7 +192,7 @@ function home() {
 async function book(id) {
   await meta(id); const w = WORKS[id], m = META[id]; title(bname(w)); const last = get('last', []).find(x => x[0] === id), wide = m.secs.some(s => label(id, s).length > 13);
   const same = LIB().filter(([k, x]) => k !== id && x.cat === w.cat && JSON.stringify(x.path) === JSON.stringify(w.path)).map(x => x[0]);
-  show(`<p class="mut">${esc(catName(w.cat))}${w.path.map(p => ' › ' + esc(L(p[0], p[1] || p[0]))).join('')}</p><h1>${esc(bname(w))}</h1><p class="mut">${esc(L(w.he, w.en))}${w.author ? ' · ' + esc(w.author) : ''}</p>
+  show(`<p class="mut">${esc(catName(w.cat))}${w.path.map(p => ' › ' + esc(L(p[0], p[1] || p[0]))).join('')}</p><h1>${esc(bname(w))}</h1><p class="mut">${esc(L(w.he, w.en))}${byline(id) ? ' · ' + byline(id) : ''}</p>
     <div class="bar">${last ? `<a href="${href(id, last[1], last[2])}"><button class="go">${L('Continue at', 'המשך ב')} ${esc(label(id, last[1]))}</button></a>` : ''}<a href="#/find/${id}"><button>${L('Search in this sefer', 'חיפוש בספר הזה')}</button></a></div>
     ${m.who.length ? `<p class="sm">${L('With:', 'עם:')} <span class="he">${m.who.map(x => esc(whoName(x))).join(' · ')}</span></p>` : ''}
     <div class="secs ${wide ? 'wide' : ''}">${m.secs.map(s => `<a href="${href(id, s)}">${esc(label(id, s).replace(wide ? /^$/ : /^(פרק|דף|סימן|Chapter|Daf|Siman) /, ''))}</a>`).join('')}</div>${credits(m.src)}${same.length && same.length < 90 ? `<h2>${L('On the same shelf', 'באותו מדף')}</h2>${books(same)}` : ''}`);
@@ -175,9 +201,13 @@ const credits = src => `<details class="src"><summary>${L('Source and license of
 
 // ---------- reading page
 const ORDER = [...TWN.order, 'Mishnah Berurah', 'Beit Yosef', 'Maggid Mishneh', 'Kessef Mishneh', 'Magen Avraham', 'Turei Zahav', 'Siftei Kohen', 'Beit Shmuel', 'Chelkat Mechokek', "Me'irat Einayim", 'Lechem Mishneh', "Hasagot HaRa'avad", 'Bach', 'Darkhei Moshe', "Ba'er Hetev", 'Pitchei Teshuva', 'Penei Moshe', 'Korban HaEdah', 'Metzudat David', 'Metzudat Zion'], RANK = w => { const i = ORDER.indexOf(w); return i < 0 ? 99 : i; };
+function needsNet(id, sec) { // shiurim that the website has: they are not in this folder, and the page says so plainly
+  const o = typeof TWON !== 'undefined' && TWON[id]; if (!o) return ''; const [miss, nums] = o, here = (miss && /^\d+[ab]$/.test(sec) && !miss.includes(sec)) || (nums && nums.includes(parseInt(sec, 10)));
+  return `<div class="shiur net"><b>🌐 ${here ? L('There is a shiur on this place, on the Torah World website.', 'יש שיעור על המקום הזה באתר Torah World.') : L('There are shiurim on this sefer, on the Torah World website.', 'יש שיעורים על הספר הזה באתר Torah World.')}</b> <span class="mut sm">${L('Shiurim need internet. They are not in this folder.', 'להאזנה לשיעורים צריך אינטרנט. הם אינם בתיקייה הזאת.')}</span></div>`;
+}
 function shiur(id, sec) { // only when the optional shiurim folder was added
-  const x = typeof TWSH !== 'undefined' && TWSH && TWSH[id]; if (!x || !x.secs.includes(sec)) return '';
-  return `<div class="shiur"><b>${L('Shiur on this daf', 'שיעור על הדף')}</b> <span class="mut sm">${L('Rav Dovid Grossman, Dafyomi.org, in English. CC BY-NC-ND 3.0', 'הרב דוד גרוסמן, Dafyomi.org, באנגלית. CC BY-NC-ND 3.0')}</span><audio controls preload="none" src="shiurim/${x.item}/${x.pre}_${sec.slice(0, -1).padStart(3, '0')}${sec.slice(-1)}.MP3"></audio></div>`;
+  const x = typeof TWSH !== 'undefined' && TWSH && TWSH[id]; if (!x || !x.secs.includes(sec)) return needsNet(id, sec);
+  return `<div class="shiur"><b>${L('Shiur on this daf', 'שיעור על הדף')}</b> <span class="mut sm">${L('Rav Dovid Grossman, Dafyomi.org, in English. CC BY-NC-ND 3.0', 'הרב דוד גרוסמן, Dafyomi.org, באנגלית. CC BY-NC-ND 3.0')}</span><audio controls preload="none" src="shiurim/${x.item}/${x.pre}_${sec.slice(0, -1).padStart(3, '0')}${sec.slice(-1)}.MP3" onerror="this.insertAdjacentHTML('afterend', '<p class=mut>' + L('The recording is not on this device. Copy the shiurim folder too, or listen on the website (needs internet).', 'ההקלטה אינה במכשיר הזה. העתיקו גם את תיקיית השיעורים, או האזינו באתר (צריך אינטרנט).') + '</p>'); this.remove()"></audio></div>`;
 }
 async function read(id, sec, at) {
   const me = ++run, w = WORKS[id], m = await meta(id), i = w.pos.get(sec); if (i == null) return book(id);
@@ -329,7 +359,7 @@ const page = k => { title(''); show(`<div class="doc">${ABOUT[k][lang]}${k === '
 async function route() {
   S = null; run++; onscroll = null; const me = run, p = location.hash.replace(/^#\/?/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } });
   try {
-    if (p[0] === 'read' && WORKS[p[1]]) await read(p[1], p[2], p[3]); else if (p[0] === 'book' && WORKS[p[1]]) { await book(p[1]); scrollTo(0, 0); } else if (p[0] === 'find') await find(WORKS[p[1]] ? p[1] : null); else if (p[0] === 'sources') { await sources(); scrollTo(0, 0); } else if (ABOUT[p[0]]) { page(p[0]); scrollTo(0, 0); } else home();
+    if (p[0] === 'read' && WORKS[p[1]]) await read(p[1], p[2], p[3]); else if (p[0] === 'book' && WORKS[p[1]]) { await book(p[1]); scrollTo(0, 0); } else if (p[0] === 'find') await find(WORKS[p[1]] ? p[1] : null); else if (p[0] === 'sources') { await sources(); scrollTo(0, 0); } else if (p[0] === 'authors') { authorsPage(); scrollTo(0, 0); } else if (p[0] === 'author') { authorPage(p[1]); scrollTo(0, 0); } else if (ABOUT[p[0]]) { page(p[0]); scrollTo(0, 0); } else home();
   } catch (e) { if (me === run || p[0] === 'read') show(`<div class="doc"><h1>${L('A file is missing or damaged', 'קובץ חסר או פגום')}</h1><p>${L('Copying was probably not finished. Copy the whole folder again.', 'כנראה ההעתקה לא הושלמה. נא להעתיק שוב את התיקייה כולה.')}</p><p class="mut" dir="ltr">${esc(e.message)}</p></div>`); }
 }
 addEventListener('hashchange', route);

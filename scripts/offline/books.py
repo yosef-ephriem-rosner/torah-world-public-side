@@ -17,6 +17,9 @@ BASIC = [re.compile(p) for p in (
 # modern works that are not the "main mefarshim" of the small size (the full size follows the version rules only)
 BASIC_WITHOUT = ['Mishnat Eretz Yisrael', 'A New Israeli Commentary', 'Reshimot Shiurim']
 # not in basic: Kav HaYashar (the library has 1 chapter of it) and Shevet Musar (26 chapters, from 4:23)
+# held back until the permission says that they may go on a memory card (the owner's rule: unclear = hold). The gilyonos were permitted
+# to be taken from their site; copies passed on from hand to hand were not asked about.
+HOLD = {'halakhah-azamra-lishmecha'}
 def in_basic(b): return b['type'] in ('chumash', 'daf') or any(p.search(b['id']) for p in BASIC)
 
 def catalog(r):
@@ -29,7 +32,7 @@ def catalog(r):
     return out
 
 def choose(cat, size):
-    ids = [i for i, b in cat.items() if not b.get('photo') and b.get('secs')]
+    ids = [i for i, b in cat.items() if not b.get('photo') and b.get('secs') and i not in HOLD]
     first = [i for i in ids if in_basic(cat[i])]
     return first if size == 'basic' else first + [i for i in ids if not in_basic(cat[i])]
 

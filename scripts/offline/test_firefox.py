@@ -45,6 +45,14 @@ try:
         ok(js(D + 'return D.fonts.check("20px \'Frank Ruhl Libre\'", "א")') is True, f'{size[0]}: letters come from the folder')
         js('window.location.hash = "#/find/tanakh-genesis"'); until(D + 'return !!q("#fq")'); js(D + 'q("#fq").value = "ברא"; q("#ff .go").click()'); ok(until(D + 'return /שניות/.test(q("#fs").textContent)'), f'{size[0]}: search: ' + js(D + 'return q("#fs").textContent'))
         js('window.location.hash = "#/find"'); until(D + 'return !!q("#fc")'); js(D + 'q("#fc").value = "*"; q("#fq").value = "ספק ברכות להקל"; q("#ff .go").click()'); ok(until(D + 'return /שניות/.test(q("#fs").textContent) && D.querySelectorAll("#fr a").length > 5', 40), f'{size[0]}: search over everything: ' + js(D + 'return q("#fs").textContent'))
+        for i in ('mishnah-berakhot', 'musar-mesillat-yesharim'):
+            js(f'window.location.hash = "#/book/{i}"')
+            if not until(D + f'return !!q(".secs a") && q(".secs a").getAttribute("href").includes("{i}/")', 8): continue
+            js(D + 'q(".secs a").click()'); ok(until(D + 'return !!q("#sec") && D.querySelectorAll(".sg").length > 0 && q("#txt").textContent.length > 200'), f'{size[0]}: {i} opens'); shot(f'firefox-{size[0]}-{i}')
+        js('window.location.hash = "#/find"'); until(D + 'return !!q("#fc")'); js(D + 'q("#fc").value = "Mishnah"; q("#fq").value = "מאימתי קורין"; q("#ff .go").click()'); ok(until(D + 'return /שניות/.test(q("#fs").textContent) && D.querySelectorAll("#fr a").length > 0', 40), f'{size[0]}: search on one shelf: ' + js(D + 'return q("#fs").textContent'))
+        js('window.location.hash = "#/"'); until(D + 'return !!q("#q")'); js(D + 'q("#q").value = "רמב\\"ם"; q("#q").dispatchEvent(new window.Event("input"))')
+        ok(until(D + 'return !!q("#res a[href^=\'#/author/\']")'), f'{size[0]}: author finder'); js(D + 'q("#res a[href^=\'#/author/\']").click()'); ok(until(D + 'return D.querySelectorAll(".bk a").length > 0 && !q("#q")'), f'{size[0]}: author page lists seforim')
+        js('window.location.hash = "#/read/bavli-berakhot/14b"'); ok(until(D + 'return !!q(".shiur.net") && q(".shiur.net").textContent.includes("אינטרנט")'), f'{size[0]}: the shiur notice says that it needs internet')
 finally:
     p.terminate(); shutil.rmtree(prof, ignore_errors=True)
 print('FAILED' if bad else 'ALL OK'); sys.exit(bool(bad))

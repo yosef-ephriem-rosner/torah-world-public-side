@@ -14,8 +14,9 @@ from r2 import R2, API
 T_MAX, C_MAX = 700_000, 1_600_000          # characters in one text / mefarshim file before packing
 TAG = re.compile(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)[^>]*?(/?)>')
 _M = names.M; _c = lambda *x: _M.join(map(chr, x))
-MAYBE = re.compile('|'.join([names.FOUR.pattern, _c(0x5d0, 0x5dc, 0x5d4, 0x5d9), _c(0x5d0, 0x5dc, 0x5d5, 0x5d4), '\u05d0' + _M + '\u05dc' + _M + '(?![\u05d0-\u05ea])', _c(0x5e9, 0x5d3, 0x5d9)]))
-BR = re.compile(r'<br/?>'); PIECE = re.compile(r'(?:(?!<br/?>)\S)+')
+MAYBE = re.compile('|'.join([names.FOUR.pattern, _c(0x5d0, 0x5dc, 0x5d4, 0x5d9), _c(0x5d0, 0x5dc, 0x5d5, 0x5d4), '\u05d0' + _M + '\u05dc' + _M + '(?![\u05d0-\u05ea])', _c(0x5e9, 0x5d3, 0x5d9),
+                             _c(0x5e6, 0x5d1, 0x5d0, 0x5d5, 0x5ea), _c(0x5d9, 0x5d4) + '(?![\u05d0-\u05ea])', _c(0x5d0, 0x5d3) + _M + '\u05d5?' + _M + _c(0x5e0, 0x5d9)]))
+BR = re.compile(r'<br/?>'); PARTS = re.compile(r'(<br/?>)')
 bare = lambda s: TAG.sub('', BR.sub(' ', s)) if '<' in s else s        # letters only; a new line parts words
 IN = r'(?:<(?!br)[^>]*>)*'                                              # bold or small signs between the letters of one Name
 SPLIT = re.compile((names.M + IN + names.M).join(map(chr, (0x5d9, 0x5d4, 0x5d5, 0x5d4))) + names.M)
@@ -23,7 +24,8 @@ def rewrite(s):
     """names.rewrite, but only where a quick look finds something that could be a holy Name (the full rewrite is slow), and also when the first letter of a Name is bold"""
     if not MAYBE.search(bare(s)): return s
     if '<' in s: s = SPLIT.sub(lambda m: names.four(TAG.sub('', m[0])) + ''.join(TAG.findall(m[0]) and re.findall(r'<[^>]*>', m[0])), s)
-    return PIECE.sub(lambda m: names.rewrite(m[0])[0] if MAYBE.search(bare(m[0])) else m[0], s)
+    # whole lines, not single words: some rules look at the word before or after (names.py)
+    return ''.join(names.rewrite(x)[0] if MAYBE.search(bare(x)) else x for x in PARTS.split(s))
 KEEP = {'b', 'i', 'small', 'big', 'br', 'strong', 'em', 'sup', 'sub', 'u'}
 def clean(s):
     """only plain layout tags, no attributes (so no pictures, links or scripts can hide in a text)"""
@@ -184,6 +186,30 @@ def check_names(out, ex):
     ps = [os.path.join(d, f) for d, _, fs in os.walk(out) for f in fs if f.endswith(('.js', '.html', '.txt', '.css'))]
     return len(ps), [b for l in ex.map(check_file, ps, chunksize=8) for b in l]
 
+def finder(ids):
+    """the authors of the site (public/finder.json), only those with a sefer in this folder"""
+    D = json.load(open(os.path.join(ROOT, 'public', 'finder.json'), encoding='utf-8')); A = []; new = {}; B = {}
+    for i, x in D['books'].items():
+        if i not in ids or not x or not x[0]: continue
+        for k in x[0]:
+            if k not in new: new[k] = len(A); A.append(D['authors'][k])
+        B[i] = [new[k] for k in x[0]]
+    return names.rewrite(J({'authors': A, 'books': B}))[0]
+
+def online(ids):
+    """where the website has shiurim (they need internet and are not in this folder): {sefer: [daf pages without one, or null; numbers of perek/daf/siman, or null]}"""
+    pub = os.path.join(ROOT, 'public'); out = {}
+    for i, x in json.load(open(os.path.join(pub, 'daf-shiurim.json'), encoding='utf-8')).items():
+        if i in ids: out[i] = [x.get('miss') or [], None]
+    for i in json.load(open(os.path.join(pub, 'series-index.json'), encoding='utf-8')):
+        p = os.path.join(pub, 'series', i + '.json')
+        if i not in ids or not os.path.exists(p): continue
+        n = set()
+        for r in json.load(open(p, encoding='utf-8'))['all']:
+            v = r[2]; n.update(range(v[0], v[1] + 1) if isinstance(v, list) else [v] if v else [])
+        out.setdefault(i, [None, None])[1] = sorted(n)
+    return out
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cache'); ap.add_argument('out'); ap.add_argument('--size', default='basic', choices=['basic', 'full']); ap.add_argument('--version', choices=['general', 'haredi', 'strict'])
     ap.add_argument('--english', action='store_true'); ap.add_argument('--zip', action='store_true'); ap.add_argument('--private', default='.'); ap.add_argument('--only', default=''); ap.add_argument('--partial', action='store_true', help='for tests: skip what is not downloaded'); a = ap.parse_args()
@@ -209,6 +235,8 @@ def main():
     w = lambda p, s: open(os.path.join(a.out, p), 'w', encoding='utf-8', newline='\n').write(s)
     w('app/catalog.js', f'var TWI={J(info)};\nvar TWC={names.rewrite(J(C))[0]};\nvar TWN={J({"who": WHO, "cat": X["CAT"], "order": X["ORDER"]})};\n')
     w('app/sources.js', f'TWS({names.rewrite(J(S))[0]});\n')
+    w('app/finder.js', f'var TWF={finder({c[0] for c in C})};\n')
+    w('app/online.js', f'var TWON={J(online({c[0] for c in C}) if version != "strict" else {})};\n')
     A = os.path.join(HERE, 'reader')
     for f in ('app.js', 'inflate.js', 'about.js', 'addons.js'): shutil.copy(os.path.join(A, f), os.path.join(a.out, 'app', f))
     shutil.copy(os.path.join(ROOT, 'public', 'companions.js'), os.path.join(a.out, 'app', 'companions.js')); shutil.copy(os.path.join(A, 'index.html'), a.out)
@@ -220,6 +248,7 @@ def main():
     L = [f'Torah World, library without internet. Sources and licenses of all {len(C)} seforim in this folder ({day}).', 'Keep this file with every copy. License texts: creativecommons.org/licenses', '']
     for i, src in S:
         L += ['', f'{cat[i]["he"]} | {cat[i]["title"]}'] + [f'  {who or "text"}: {v} | {li} | {so}' for who, v, li, so in src]
+    shutil.copy(os.path.join(ROOT, 'docs', 'ledger', 'licenses', 'gnu-fdl-1.3.txt'), os.path.join(a.out, 'licenses', 'GNU-FDL-1.3.txt'))
     w('licenses/SOURCES.txt', names.rewrite('\n'.join(L))[0]); shutil.copy(os.path.join(A, 'READ-ME.txt'), a.out)
     import allindex; word_list = allindex.build(a.out)
     with ProcessPoolExecutor() as ex: n, bad = check_names(a.out, ex)
