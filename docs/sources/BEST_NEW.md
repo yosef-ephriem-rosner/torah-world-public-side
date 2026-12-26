@@ -86,3 +86,11 @@ The existing `docs/shiurim/ia_candidates.json` must be filtered: it also holds m
 ## Do tens of open sites exist?
 
 Tens of free **sites**: yes. Tens of independent, truly open **libraries**: not found. Most open sites reuse the same few sources: Sefaria, Hebrew Wikisource, Dicta, Pninim and Torat Emet. Of these, Dicta, Pninim and the HaMeshiv books are the ones that add many base mefarshim now.
+
+## Added 2026-12-26
+
+| Source | What | License | Status |
+|---|---|---|---|
+| [Tosefta of Rabbi Dan Be'eri, Hebrew Wikisource](https://he.wikisource.org/wiki/%D7%AA%D7%95%D7%A1%D7%A4%D7%AA%D7%90_(%D7%91%D7%90%D7%A8%D7%99)) | Vowelled Tosefta, 16 masechtot | CC BY-SA 4.0 | Prepared: docs/gaps/REPORT.md, round 7 |
+| [defus](https://github.com/openseforim/defus) with the Bavarian State Library | Open scans of works still missing: 9 items there, 1 at archive.org | Index CC BY-SA 4.0; scans mostly non-commercial use only | Listed in round 7, not imported |
+| [Mikraot Gedolot HaKeter](https://www.mgketer.org/home/rights) | Tanakh with corrected mefarshim | Copying allowed for articles and non-commercial study material, with credit | Ask before taking the text |

@@ -416,7 +416,7 @@ From the index openseforim/defus (41,506 editions): 227 works of the checklist s
 ## 3. Searches of this round
 
 * Crawler scripts/sources/discover.py (run here without GitHub): 768 requests, 3 new records, none a new library of seforim. The registry is updated.
-* 13 ordinary web searches, 2 with Exa, 1 Nimble run (8 searches, 38 pages): one site with a written permission, Mikraot Gedolot HaKeter (https://www.mgketer.org/home/rights), and it covers articles and lesson material, not taking over the text: ask.
+* 21 ordinary web searches, 2 with Exa, 1 Nimble run (8 searches, 38 pages): one site with a written permission, Mikraot Gedolot HaKeter (https://www.mgketer.org/home/rights), and it covers articles and lesson material, not taking over the text: ask.
 * Sefaria and Dicta: no new text since 25 December.
 * Zenodo: automatic readings of the Cairo Geniza (CC BY 4.0, 444 MB). Their makers call them "very preliminary and imperfect": not usable as seforim.
-* Fewer web searches than the 60 planned: the last ones, from new angles, gave nothing. Free typed text is nearly used up; what is left needs permission, scans or OCR.
+* Fewer web searches than the 60 planned: the last 8, from new angles, gave no new source. Free typed text is nearly used up; what is left needs permission, scans or OCR.
