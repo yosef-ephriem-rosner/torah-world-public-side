@@ -46,13 +46,16 @@ def main():
         for x in secs: x['label'] = x['label'].replace(W(0x5e9, 0x5de, 0x5d9, 0x5e6, 0x5d9), W(0x5e9, 0x5de, 0x5d9, 0x5e0, 0x5d9))   # misprint in a heading of the source
         birkon(secs)
         o.book('liturgy-birkon-edot-hamizrach', 'Birkon (Edot HaMizrach)', d['heTitle'], 'Liturgy', 'Siddur', 9460, ('חלק', 'Part'), secs, 'Text of Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.')
-        d = rd('aderet-eliyahu-on-nach'); base = dict(version='Dicta library, print of Vilna 1871, arranged by perek and pasuk by Sofer (soferbooks.com); may contain errors', license='CC-BY-SA', source=URL)
+        d = rd('aderet-eliyahu-on-nach'); base = dict(version='Dicta library, machine-read from the print of Vilna 1871, arranged by perek and pasuk by Sofer (soferbooks.com); may contain errors', license='CC-BY-SA', source=URL)
         for en, he in NACH.items():
             assert 'tanakh-' + slug(en) in o.live, en; secs = []
             for n, ch in enumerate(d['text'][en], 1):
                 ps = [(v, q) for v, x in enumerate(ch, 1) for q in par(x)]
                 for i, p in enumerate(cut(ps)):
                     if p: secs.append(dict(id=str(n) + (f'-{i + 1}' if i else ''), label=f'{n} ({i + 1})' if i else None, segs=[y for _, y in p], at=[v for v, _ in p], **base))
+            if en == 'Joshua':   # the printer's opening line stands only in the Dicta text that was live before (section 3); without it something would be missing
+                q = getj(SITE + 'section?work=tanakh-dicta-aderet-eliyahu-neviim-ketuvim&sec=3')['segments'][0]['he']; q = q.split('(\u05d0)')[0].strip(); assert 100 < len(q) < 300, len(q)
+                secs[0]['segs'].insert(0, q); secs[0]['at'].insert(0, 1)
             o.book('tanakh-aderet-eliyahu-on-' + slug(en), 'Aderet Eliyahu on ' + en, 'אדרת אליהו על ' + he, 'Tanakh', 'Mefarshim', 9460, ('פרק', 'Chapter'), secs, 'Text from the Dicta library, arranged by Sofer (soferbooks.com), CC BY-SA 4.0. Adapted copies must keep this license.', 'Elijah of Vilna (Gra)')
     else:
         for bid, d in BETTER.items():
