@@ -4,7 +4,7 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 ## 1. How to answer the owner
 * Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#111** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
-* His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; work until 20 minutes before shkiah (today 16:20), letters never close to Shabbat.
+* His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; automatic work may run on Shabbat (26 December, GOALS rule 3), letters never on or close to Shabbat.
 
 ## 2. Done on 25 December
 2,522 books live. 623 new seforim, 368 gilyonos of Rav Amram Fried (original pages first, text behind), Rav Dovid Grossman's daf shiurim on 35 masechtos with a mass-download page, missing parts of 19 seforim (4.8 million words), corrections of names and wrong words in 164 seforim, catalog error 503 repaired, search index merge repaired.
