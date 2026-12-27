@@ -1,0 +1,4 @@
+# Importer report, 27 December
+- 04:10: group 1 is live and tested (Likutei Tefilot, Hishtapchut HaNefesh). Grossman "Halachos of the Daf": data built, player waits for approval (see "Waits for approval" in WIKISOURCE_SCAN_2026-12-27.md). Going on with list A.
+- Group 2 live, tested at both widths: HaRikmah 55, Maaseh Efod 39, Yikra DeShabbta 30 sections. Held: Alim LiTerufah, Megaleh Amukos (reasons in the scan file). Look at: Likutei Tefilot's source site states no permission.
+- Group 3 live, tested at both widths: Sefer HaPliah 411, Sefer Michlol 45 sections. Seven books of list A are only partly typed and held (list in the scan file); the owner may want some published as partial.

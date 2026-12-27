@@ -69,3 +69,18 @@ Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchec
 **Next, list A** (check section marks and missing pages of each first): עלים לתרופה, רפואה למכה, מגלה צפונות, ספר הפליאה, ספר מכלול, ספר הרקמה, יקרא דשבתא, עשרה מאמרות, מעשה אפוד, מאה שערים, סידור בית יעקב, יוסף תהלות, קרבן מנחה (has a modern editor: check what is his), קונטרס הספיקות, תשובות חכמי צרפת ולותיר, מגלה עמוקות על איוב (R. Moshe David Vali). Probably leave out: ספר השרשים (partial), הליכות עולם (marked להשלים). Not checked yet: ספר המנהיג. Then list B (store the title page words in the ledger). C on hold.
 
 **How:** `scripts/gaps/import_wikisource_scan.py` (usage at its top; group 1 spec: `scripts/gaps/wikisource_scan_g1.json`). Give each group its own mode name (group 1 was `ws4a`), so no catalog file is overwritten.
+
+## Waits for approval (owner, after 19:00)
+- Player and download list for "Halachos of the Daf" (Rabbi Yitzhak Grossman): the command editing public/shiurim.js, public/shiurim-dl.js and docs/shiurim/SOURCES.md waits for approval and was not run. Ready: scripts/shiurim/build_halachos.py and public/halachos-daf.json (83 recordings, 2 uploaded twice left out). The data file is not used by the site yet.
+
+## Progress, group 2 (27 December)
+**Published:** ספר הרקמה (`reference-sefer-harikmah`, 55 sections; about 2% of the words, mostly footnotes, not converted), מעשה אפוד (`reference-maaseh-efod`, 39), יקרא דשבתא (`chasidut-yikra-deshabbta`, 30). Mode `ws4b`, spec `scripts/gaps/wikisource_scan_g2.json`.
+**Held:** עלים לתרופה: the pages hold typesetting junk and file page numbers, so the text was copied from a publisher's computer file; whose vowels and notes these are is not stated. מגלה עמוקות על איוב: 38 of 42 pages are marked as converted OCR and not proofread.
+**Owner to look at:** ליקוטי תפילות (published in group 1) says it was taken from breslev.eip.co.il; no permission of that site is written on the page, and the text is vowelled.
+**Template trap:** the general cleaner drops {{ק}} (source references) and {{נ}} (the main word of a variant). The runner now keeps them; check any older Wikisource import that uses these templates.
+**Next:** עשרה מאמרות, ספר מכלול, רפואה למכה, ספר הפליאה, מגלה צפונות, מאה שערים, סידור בית יעקב, יוסף תהלות, קרבן מנחה, קונטרס הספיקות, תשובות חכמי צרפת; then list B.
+
+## Progress, group 3 (27 December)
+**Published:** ספר הפליאה (`kabbalah-sefer-hapeliah`, 411 sections), ספר מכלול (`reference-sefer-hamichlol`, 45). Mode `ws4c`, spec `wikisource_scan_g3.json`.
+**Held, only part typed:** עשרה מאמרות (יונת אלם and שברי לוחות have no pages), מגלה צפונות (12 parshiyot missing), מאה שערים (7 of 45 gate pages linked from the root exist; check the big pages before deciding), תשובות חכמי צרפת (28 missing), קונטרס הספיקות (kelalim 6-8 missing), קרבן מנחה (about 200 missing), סידור בית יעקב (pages marked להשלים). The owner may decide to publish them as partial, like Be'eri Yerushalmi.
+**Next:** רפואה למכה (order: הקדמה, שיר השירים א/ב/ג, פתיחתא א-מא, איכה רבתי א-א to א-ז; leave out the verse-named duplicates and (ויקיטקסט)); then list B.
