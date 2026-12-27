@@ -72,3 +72,10 @@ Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchec
 
 ## Waits for approval (owner, after 19:00)
 - Player and download list for "Halachos of the Daf" (Rabbi Yitzhak Grossman): the command editing public/shiurim.js, public/shiurim-dl.js and docs/shiurim/SOURCES.md waits for approval and was not run. Ready: scripts/shiurim/build_halachos.py and public/halachos-daf.json (83 recordings, 2 uploaded twice left out). The data file is not used by the site yet.
+
+## Progress, group 2 (27 December)
+**Published:** ספר הרקמה (`reference-sefer-harikmah`, 55 sections; about 2% of the words, mostly footnotes, not converted), מעשה אפוד (`reference-maaseh-efod`, 39), יקרא דשבתא (`chasidut-yikra-deshabbta`, 30). Mode `ws4b`, spec `scripts/gaps/wikisource_scan_g2.json`.
+**Held:** עלים לתרופה: the pages hold typesetting junk and file page numbers, so the text was copied from a publisher's computer file; whose vowels and notes these are is not stated. מגלה עמוקות על איוב: 38 of 42 pages are marked as converted OCR and not proofread.
+**Owner to look at:** ליקוטי תפילות (published in group 1) says it was taken from breslev.eip.co.il; no permission of that site is written on the page, and the text is vowelled.
+**Template trap:** the general cleaner drops {{ק}} (source references) and {{נ}} (the main word of a variant). The runner now keeps them; check any older Wikisource import that uses these templates.
+**Next:** עשרה מאמרות, ספר מכלול, רפואה למכה, ספר הפליאה, מגלה צפונות, מאה שערים, סידור בית יעקב, יוסף תהלות, קרבן מנחה, קונטרס הספיקות, תשובות חכמי צרפת; then list B.

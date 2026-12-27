@@ -15,10 +15,36 @@ G.WS3={k:tuple(v) for k,v in spec.items()}
 live={b['id']:b for b in G.getj(G.SITE+'catalog')['books']}
 o=G.Out(out,sys.argv[3],live)
 from import_kaufmann import own
-_bare=G.bare; G.bare=lambda x: own(_bare(x))
+_bare=G.bare; G.bare=lambda x: own(_bare(re.sub(r'\[\[|\]\]','',x)))      # link brackets left open in the source
 P=json.load(open(sys.argv[4],encoding='utf-8'))
+def keep(w):      # templates that hold text: the general cleaner would drop the source reference or the word itself
+    w=re.sub(r'\[\[נ\|([^|\[\]]*)\|(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]',r'\1',w)      # a variant typed with link brackets
+    w=re.sub(r'\[\[נ\|([^|\[\]{}]*)\|(?:[^\[\]{}]|\[\[[^\[\]]*\]\])*\}\}',r'\1',w)      # the same, closed like a template
+    L=[]
+    def hide(m): L.append(m[0]); return f'\x01{len(L)-1}\x02'
+    w=re.sub(r'\[\[[^\[\]{}]*\]\]',hide,w)      # links stay for the general cleaner; their | must not split a template
+    w=re.sub(r'\{\{\s*סרגל ניווט[^{}\n]*(?:\}\})?','',w)      # navigation bar, sometimes left open
+    w=w.replace('{{=}}','=')
+    T={'ק':lambda x: x if x.startswith('(') else f'({x})','נ':lambda x:x,'צ':lambda x:x,'גדול-מודגש':lambda x:x,'הערה':lambda x:f'[הערה: {x}]','עמוד':lambda x:''}
+    at=0
+    while (m:=re.compile(r'\{\{\s*(%s)\s*\|'%'|'.join(T)).search(w,at)):      # outermost first, braces counted
+        d,i,cut=1,m.end(),None
+        while i<len(w) and d:
+            two=w[i:i+2]
+            if two in('{{','}}'): d+=1 if two=='{{' else -1; i+=2; continue
+            if d==1 and w[i]=='|' and cut is None: cut=i
+            i+=1
+        if d: at=m.end(); continue      # never closed: left for the general cleaner
+        end=i-2 if cut is None or m[1]=='הערה' else cut
+        w=w[:m.start()]+T[m[1]](w[m.end():end].strip())+w[i:]; at=m.start()
+    w=re.sub(r'\{\{?\s*(נ|צ|עמוד|הערה)\s*\|','',w)      # never closed in the source: only the mark goes, the words stay
+    w=w.replace('|דפוס=',' [בדפוס:] ').replace('|}','')
+    w=re.sub(r"\{\{('''[^{}|]*''')\}\}",r'\1',w)      # an emphasized word typed as a template
+    return re.sub(r'\x01(\d+)\x02',lambda m:L[int(m[1])],w)
+P={k:keep(v) for k,v in P.items()}
 for r in [v[0] for v in spec.values()]:      # a book typed on one page with section marks: one page for each mark
-    w=P.get(r+'/הכל')
+    one=r+'/הכל' if r+'/הכל' in P else r+'/הכול'
+    w=P.get(one)
     if not w or '<קטע התחלה' not in w: continue
     part=re.split(r'<\s*קטע\s+התחלה\s*=\s*([^/>]+?)\s*/?>',w)      # to the next start mark: some end marks are missing
     got={}
@@ -26,7 +52,7 @@ for r in [v[0] for v in spec.values()]:      # a book typed on one page with sec
         body=re.sub(r'<\s*קטע\s+סוף\s*=[^>]*>','',part[i+1]); body=re.sub(r'(?m)^=+[^\n]*=+[ \t]*$','',body)
         got[part[i].strip()]=got.get(part[i].strip(),'')+body
     for k,v in got.items(): P[r+'/'+k]=v
-    del P[r+'/הכל']
+    del P[one]
 for k in [k for k in P if k.startswith("ליקוטי תפילות חלק א' -")]: del P[k]      # a second copy of the introduction
 cache=out+'/../pages-'+sys.argv[3]+'.json'; json.dump(P,open(cache,'w'),ensure_ascii=False)
 G.wikisource3(o,argparse.Namespace(out=out,src=None,cache=cache))
