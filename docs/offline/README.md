@@ -44,13 +44,15 @@ Built from the live texts after the holy-names run. Still coming: the list of pl
 
 | File | SHA-256 |
 |---|---|
-| TorahWorld.zip | e7008aabade431cfef3e74f40d0964261f8e3a936efb2f1f214a962092b647ff |
-| TorahWorld-full-1of3.zip | 4aa61c00a88e3c0e306b3f49bcc47076d070f336576b4e104f22342071799f0b |
-| TorahWorld-full-2of3.zip | 713976df695c44db4f56a4b41c8a6dc4a787617843070c8274a3d81d1de91345 |
-| TorahWorld-full-3of3.zip | 3e386180a9deda891b16afb717ebbf9d6892ea3193e46813f3b4d2e84c201ed2 |
+| TorahWorld.zip | 4d790ffeeb84d1d18f6d4ddbfd97faf063327462392f20122ad5a603d1bc088c |
+| TorahWorld-full-1of3.zip | 3030d3ca8531d4137455b9f1c88fd5ab5bf0fbd3af38bdd14e1b5cea8e68381f |
+| TorahWorld-full-2of3.zip | 53ed81ef196c8ad8a2d542525110d01dd71daf0be385fd207d08b69f19b7d0d9 |
+| TorahWorld-full-3of3.zip | b58e302ed2c2e7a74d72dff67f8806b9f17adcd6b0f0a2635985da09001b1be7 |
 
 Tested on Linux, network off, both sizes: test_reader.js (Chromium), test_firefox.py (Firefox ESR), test_search.js 89/89, test_words.js 27/28 (the miss is known, SEARCH_TEST.md), test_use.js, test_all.js (slowest search 4.9 s), compare_live.py (same as the site). NOT tested: Windows, Edge, Safari, a real memory card, an old computer.
 * Held back: the gilyonos `halakhah-azamra-lishmecha` (the permission did not cover copies on memory cards).
+* The reader now has the website design. Split the full zip with `python3 scripts/offline/split.py <zip> 3`; the page says which part is missing.
+* No release yet: releases are refused for the builder's kind of session; the user can publish by hand.
 * No release and no public copy. The zips are handed over as files in the builder's chat.
 
 ## Result of 25 December 2026

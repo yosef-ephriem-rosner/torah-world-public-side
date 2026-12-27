@@ -17,7 +17,7 @@
    "packed_mb": 116.9,
    "folder_mb": 156.0,
    "biggest_file_mb": 1.18,
-   "seconds": 176
+   "seconds": 175
   },
   "c": {
    "chapters": 324466,
@@ -28,12 +28,12 @@
    "packed_mb": 18.9,
    "folder_mb": 25.3,
    "biggest_file_mb": 0.89,
-   "seconds": 62
+   "seconds": 61
   },
   "zip_mb": 135.8
  },
- "files": 8219,
- "folder_mb": 1517.8,
+ "files": 8222,
+ "folder_mb": 1518.0,
  "texts_changed_by_name_check": 91,
  "files_with_full_name": 0,
  "changed_in": {
@@ -61,7 +61,7 @@
   "cchars": 498322110
  },
  "missing_sections": {},
- "seconds": 1854,
- "zip_mb": 1136.0,
- "zip_sha256": "5b7339e9f9107e1c2a7c927cacfbcfe34266d4eb7d1c631c6c2bcae5b71aa293"
+ "seconds": 1900,
+ "zip_mb": 1136.1,
+ "zip_sha256": "23b283727d54cb763142d4275b26952fac37e1caafd67278d2d5c7085b726540"
 }
