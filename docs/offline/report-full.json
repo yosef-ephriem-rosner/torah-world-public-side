@@ -3,19 +3,42 @@
  "version": "general",
  "versionHe": "כללי",
  "versionEn": "General",
- "date": "2026-12-25",
- "seforim": 1887,
+ "date": "2026-12-27",
+ "seforim": 2602,
  "english": 1,
- "files": 6066,
- "folder_mb": 1018.2,
- "texts_changed_by_name_check": 274,
+ "all": 1,
+ "word_list": {
+  "t": {
+   "chapters": 324466,
+   "words": 165031,
+   "entries": 227268,
+   "places": 132020330,
+   "files": 199,
+   "packed_mb": 116.9,
+   "folder_mb": 156.0,
+   "biggest_file_mb": 1.18,
+   "seconds": 176
+  },
+  "c": {
+   "chapters": 324466,
+   "words": 76242,
+   "entries": 138295,
+   "places": 25387348,
+   "files": 35,
+   "packed_mb": 18.9,
+   "folder_mb": 25.3,
+   "biggest_file_mb": 0.89,
+   "seconds": 62
+  },
+  "zip_mb": 135.8
+ },
+ "files": 8219,
+ "folder_mb": 1517.8,
+ "texts_changed_by_name_check": 91,
  "files_with_full_name": 0,
  "changed_in": {
   "tanakh-isaiah": 1,
-  "mishnah-zevachim": 1,
-  "tanakh-abarbanel-on-torah": 1,
-  "tanakh-rabbeinu-bahya": 1,
-  "tanakh-siftei-kohen-on-torah": 2,
+  "chasidut-tiferet-shlomo": 1,
   "tanakh-covenant-and-conversation-hebrew-edition": 1,
   "tanakh-karati-bekhol-lev": 1,
   "musar-leket-yosher": 4,
@@ -26,24 +49,19 @@
   "jewishthought-the-great-partnership-god-science-and-the-search-for-meaning": 18,
   "jewishthought-the-home-we-build-together-recreating-society": 2,
   "jewishthought-to-heal-a-fractured-world-the-ethics-of-responsibility": 4,
-  "kabbalah-recanati-on-the-torah": 69,
-  "liturgy-siddur-edot-hamizrach": 1,
-  "liturgy-siddur-sefard": 1,
-  "liturgy-the-koren-shalem-siddur-ashkenaz": 38,
-  "liturgy-the-koren-rosh-hashana-mahzor-ashkenaz": 52,
-  "liturgy-the-koren-yom-kippur-mahzor-ashkenaz": 43,
-  "liturgy-leshon-chakhamim": 15
+  "liturgy-the-koren-shalem-siddur-ashkenaz": 15,
+  "liturgy-the-koren-rosh-hashana-mahzor-ashkenaz": 18,
+  "liturgy-the-koren-yom-kippur-mahzor-ashkenaz": 7
  },
  "counts": {
-  "repaired": 829,
-  "secs": 220853,
-  "segs": 1885904,
+  "secs": 324466,
+  "segs": 2441518,
   "comments": 1420190,
-  "chars": 1111525540,
-  "cchars": 498322255
+  "chars": 1650314641,
+  "cchars": 498322110
  },
  "missing_sections": {},
- "seconds": 367,
- "zip_mb": 758.3,
- "zip_sha256": "0fa7896896d7e2b1704f21b7475789d0dd57c0cf223ba86484813b8d1e890e5a"
+ "seconds": 1854,
+ "zip_mb": 1136.0,
+ "zip_sha256": "5b7339e9f9107e1c2a7c927cacfbcfe34266d4eb7d1c631c6c2bcae5b71aa293"
 }

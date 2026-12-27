@@ -33,6 +33,26 @@ python3 scripts/offline/compare_live.py <library> --seforim 10 --each 3     # wo
 * `docs/offline_only.json`: list of seforim whose mechaber allowed only this version. Empty now.
 * `scripts/offline/shiurim_addon.py`: optional folder with the daf shiurim of Rav Dovid Grossman (Dafyomi.org, CC BY-NC-ND 3.0, 11.6 GB for all), copied over the library; not part of the zip.
 
+## Trial build of 27 December 2026 (not final)
+Built from the live texts after the holy-names run. Still coming: the list of places without vowels, Bavli page layouts, a newer search index. Test steps for Windows: TEST_WINDOWS.md.
+
+| | basic | full |
+|---|---|---|
+| Seforim | 394 | 2,602 (with English translations) |
+| Folder / zip | 324 MB / 244 MB | 1,518 MB / 1,136 MB (3 parts of 379 MB, extract all to the same place) |
+| Full holy names left, by the builder's check | 0 | 0 |
+
+| File | SHA-256 |
+|---|---|
+| TorahWorld.zip | e7008aabade431cfef3e74f40d0964261f8e3a936efb2f1f214a962092b647ff |
+| TorahWorld-full-1of3.zip | 4aa61c00a88e3c0e306b3f49bcc47076d070f336576b4e104f22342071799f0b |
+| TorahWorld-full-2of3.zip | 713976df695c44db4f56a4b41c8a6dc4a787617843070c8274a3d81d1de91345 |
+| TorahWorld-full-3of3.zip | 3e386180a9deda891b16afb717ebbf9d6892ea3193e46813f3b4d2e84c201ed2 |
+
+Tested on Linux, network off, both sizes: test_reader.js (Chromium), test_firefox.py (Firefox ESR), test_search.js 89/89, test_words.js 27/28 (the miss is known, SEARCH_TEST.md), test_use.js, test_all.js (slowest search 4.9 s), compare_live.py (same as the site). NOT tested: Windows, Edge, Safari, a real memory card, an old computer.
+* Held back: the gilyonos `halakhah-azamra-lishmecha` (the permission did not cover copies on memory cards).
+* No release and no public copy. The zips are handed over as files in the builder's chat.
+
 ## Result of 25 December 2026
 | | basic | full |
 |---|---|---|
