@@ -24,7 +24,6 @@ def table(m):   # daf -> [first halachah, last halachah], as (perek, halachah)
 out = collections.defaultdict(list); last = None; warn = []
 for f in sorted((f for f in json.load(open(F + '/ygb_yerushal.json'))['files'] if f['name'].endswith('.mp3')), key=lambda f: f['name']):
     t = f.get('title', '').replace('Maasros - Siyum - Maaser Sheni 26, 1 - 2', 'Maasros 26, Maaser Sheni 1 - 2').replace('Eruvin 11 -1 2', 'Eruvin 11 - 12')
-    if f['name'] == '473.mp3' and t.startswith('Yevamos'): t = t.replace('Yevamos', 'Kesuvos')   # stands between Kesuvos 31-32 and 35-37
     parts = re.findall('(%s)?((?:[ ,]*(?:-)? *\\d+[ab]?)*)' % '|'.join(sorted(M, key=len, reverse=True)), re.sub(r'\d+ \w{3} \d{4} \d\d:\d\d|Siyum( Seder \w+| Shas Yerushalmi)?|Hashlomos', '|', t)); hit = []
     for name, nums in parts:
         d = [int(x) for x in re.findall(r'\d+', nums)]
@@ -41,7 +40,8 @@ for f in sorted((f for f in json.load(open(F + '/ygb_yerushal.json'))['files'] i
             if span: a, b = min(s[0] for s in span), max(s[1] for s in span); secs = [s for s in cat[w]['secs'] if a <= tuple(map(int, re.match(r'(\d+)\.(\d+)', s).groups())) <= b]
             else: warn.append((t, m, d, max(tb)))
         he = 'Dapim' if len(d) > 1 and d[0] != d[-1] else 'Daf'
-        out[w].append([f"{m.replace('_', ' ')}, {he.lower()} {'-'.join(map(str, sorted({d[0], d[-1]})))}" if d else f"{m.replace('_', ' ')}, recording {f['name'][:3]}", 'ygb_yerushalmi/' + f['name'], secs or 0, 0, round(float(f['length']) / 60), int(f['size']) >> 10])
+        two = ' (this title and %s 33-34 may be exchanged at the source)' % ('Yevamot' if 'ketubot' in w else 'Ketubot') if t in ('Kesuvos 33 - 34', 'Yevamos 33 - 34') else ''   # each stands in the place of the other in the numbering
+        out[w].append([f"{m.replace('_', ' ')}, {he.lower()} {'-'.join(map(str, sorted({d[0], d[-1]})))}" + two if d else f"{m.replace('_', ' ')}, recording {f['name'][:3]}", 'ygb_yerushalmi/' + f['name'], secs or 0, 0, round(float(f['length']) / 60), int(f['size']) >> 10])
 seen = set()
 for f in sorted((f for f in json.load(open(F + '/0001-ygb-tos.json'))['files'] if f['name'].endswith('.mp3')), key=lambda f: f['name']):
     n = re.sub(r'.*tosefta[_ ](?:bava_kamma|bk)[_ ]', '', f['name'])[:-4]; k = (f['length'], )
