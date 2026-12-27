@@ -69,3 +69,6 @@ Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchec
 **Next, list A** (check section marks and missing pages of each first): עלים לתרופה, רפואה למכה, מגלה צפונות, ספר הפליאה, ספר מכלול, ספר הרקמה, יקרא דשבתא, עשרה מאמרות, מעשה אפוד, מאה שערים, סידור בית יעקב, יוסף תהלות, קרבן מנחה (has a modern editor: check what is his), קונטרס הספיקות, תשובות חכמי צרפת ולותיר, מגלה עמוקות על איוב (R. Moshe David Vali). Probably leave out: ספר השרשים (partial), הליכות עולם (marked להשלים). Not checked yet: ספר המנהיג. Then list B (store the title page words in the ledger). C on hold.
 
 **How:** `scripts/gaps/import_wikisource_scan.py` (usage at its top; group 1 spec: `scripts/gaps/wikisource_scan_g1.json`). Give each group its own mode name (group 1 was `ws4a`), so no catalog file is overwritten.
+
+## Waits for approval (owner, after 19:00)
+- Player and download list for "Halachos of the Daf" (Rabbi Yitzhak Grossman): the command editing public/shiurim.js, public/shiurim-dl.js and docs/shiurim/SOURCES.md waits for approval and was not run. Ready: scripts/shiurim/build_halachos.py and public/halachos-daf.json (83 recordings, 2 uploaded twice left out). The data file is not used by the site yet.
