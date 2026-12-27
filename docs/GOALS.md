@@ -33,18 +33,20 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 | Chavrusa: find a partner now or by appointment and learn on the same page | decided | live |
 | AI chavrusa inside the site: explains hard places, knows the library, keeps to learning | idea | not started |
 | Finding on which shelf a sefer stands, by camera, for a beis midrash | idea | not started |
+| A small page about the Hizma idea, as a hope, linked from the footer and small places | decided 27 December 2026 | live: `#/hizma` (public/hizma.js); says plainly: only an idea, land not ours, nothing approved, no money collected |
 | Versions for different publics (General, Haredi, Haredi strict, Lean, without Steinsaltz) | decided | live; a rav should still check docs/VERSIONS.md |
 
 ## Rules that stand above every goal
 1. **Legal only.** Read the license on the source's own page, save the words and the link in the ledger (docs/LICENSE_GUIDE.md, docs/ledger). Unclear = ask or hold. On a "no", the text comes down.
 2. **Holy names:** the exact way is in the next section. It stands above speed, neatness and every other rule here.
-3. **No work on Shabbat or Yom Tov.** Before Shabbat work may go on until 20 minutes before shkiah in Jerusalem, which is about 20 minutes after candle lighting (the owner, 25 December 2026: a need of a mitzvah and of the public); then everything stops, finished or not. Letters to people are still not sent close to Shabbat.
+3. **Automatic work may run on Shabbat** (the owner, 26 December 2026, after asking a rav; this replaces the older rule that everything stops). It must be started or scheduled before Shabbat and need nobody. No letters or messages to people on Shabbat or close to it. Yom Tov was not asked about: until he says so, no work on Yom Tov.
 4. **The owner's standing word:** publish all good seforim without asking. Good = clear license, no holy names left, no duplicate, nothing missing, samples read. Computer-read text gets a warning line.
 5. Leave out Mendelssohn, Frankel, (I.H.) Weiss and missionary material.
 6. If the site ever takes money or shows ads, all texts with a non-commercial license must come off first.
 7. **This repository is public:** no contacts, phone numbers, private mail or secrets in it.
 8. Spend no money without the owner's yes, and warn before very heavy use of the AI allowance.
 9. Tell the truth in letters, on the site and to the owner: what is not ready is "in preparation"; what was not tested is "not tested".
+10. **Sessions:** the leading session may add sessions and replace old ones as needed, without asking (the owner, 25 December 2026). Replace one when its memory is nearly full or its work is done; write the new one's number, task and limits in docs/STATE.md, and choose its work by the order of importance above.
 
 ## Holy names: exactly how (the owner's words of 22 December 2026)
 What he asked for: do not copy a file and then edit the original; **move the original by changing only its file location, and make a corrected copy from it, so that a name of G-d is never actually deleted.** Cover all the names, not only the four-letter one. Never spell the names out, so that they are not erased from a screen or from memory when the page changes.
@@ -64,8 +66,8 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 | The name with shin | a kuf in place of the dalet: שקי | Shakkai |
 | Tzevakos | צבקות (decided 25 December 2026; still to be done in the texts) | Tzevakos |
 | The two-letter name | קה (decided 25 December 2026; still to be done) | Kah |
-| Adnus | **form not decided:** the owner did not accept alef, dash, dalet...; ask him | Hashem |
-| "Ekyeh" | form not asked yet | |
+| Adnus | the word אדנות, and ד' only for the four-letter Name (decided 25 December 2026; being done in the texts). Text without vowels: only where it is certain, right before the four-letter Name or after "the name"; the rest goes on the list for a person | Hashem |
+| "Ekyeh" | proposed: אקיה (same source); not decided | |
 
 **3. Never write a name out**: not in a file, a commit, a test, a log, a chat or a screen. In code the letters stand as code points (`scripts/divine_name/names.py`, `names_en.py`). Tools print counts, not the words.
 
@@ -74,6 +76,8 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 **5. Look again after every import**, also for letters that are parted by bold signs, vowels or a line break, and in headings, cross references and titles.
 
 **6. Photos of old prints** show the print unchanged, behind a warning, until the rav who was asked has answered.
+
+**7. Text without vowels:** the short name and the name with shin look like ordinary words there. Since 25 December names.py changes the name with shin (and the short name before it) also without vowels when it stands right after the short name or after "the name", unless a place name follows. Other places without vowels stay and go on a list for a person; searcher A counted 6,360 of them in the books of rounds 3 and 4. So "0 names left" from the tool does not cover these.
 
 ## What good work looks like
 * A sefer goes live complete: text, headings, author, license, search, mefarshim tied to the page.

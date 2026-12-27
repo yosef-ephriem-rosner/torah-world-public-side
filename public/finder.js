@@ -7,8 +7,8 @@
   const STOP = new Set(['רבי', 'רב', 'הרב', 'ר', 'rabbi', 'rav', 'r', 'reb', 'rabbeinu', 'רבינו', 'רבנו', 'ben', 'בנ', 'ב', 'of', 'the']);
   const toks = s => nrm(s).split(' ').filter(w => w && !STOP.has(w));
   let D = null, DP = null, shiur = {};
-  const load = () => DP || (DP = Promise.all([fetch('/finder.json').then(r => r.json()), window.dafShiurim ? window.dafShiurim() : {}]).then(([d, s]) => {
-    shiur = s || {}; d.a = d.authors.map((a, i) => ({ i, he: a[0], en: a[1], born: a[2], died: a[3], land: a[4], key: ' ' + nrm(a.slice(0, 2).join(' ') + ' ' + a[5]) + ' ', books: [] }));
+  const load = () => DP || (DP = Promise.all([fetch('/finder.json').then(r => r.json()), window.dafShiurim ? window.dafShiurim() : {}, window.seriesShiurim ? window.seriesShiurim() : {}]).then(([d, s, s2]) => {
+    shiur = { ...s, ...s2 }; d.a = d.authors.map((a, i) => ({ i, he: a[0], en: a[1], born: a[2], died: a[3], land: a[4], key: ' ' + nrm(a.slice(0, 2).join(' ') + ' ' + a[5]) + ' ', books: [] }));
     for (const [id, b] of Object.entries(d.books)) for (const i of b[0] || []) d.a[i].books.push(id); return D = d;
   }).catch(e => { DP = null; throw e; }));
   const lib = () => window.TWLIB();                                     // [[id, book], ...] of the version the reader chose

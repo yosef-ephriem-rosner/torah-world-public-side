@@ -19,6 +19,10 @@ on:
         description: 'Optional: comma list of book ids/titles to (re)build (e.g. bavli-berakhot,tanakh-exodus)'
         type: string
         default: ''
+      r2:
+        description: 'Read the chosen books from R2 (what the site serves), not from the Sefaria export'
+        type: boolean
+        default: false
       merge:
         description: 'Run the merge/upload step'
         type: boolean
@@ -46,6 +50,7 @@ jobs:
         run: |
           args=""; { [ "${{ inputs.force }}" = "true" ] || grep -q force .github/search_run.txt; } && args="$args --force"; { [ "${{ inputs.extra }}" = "true" ] || grep -q extra .github/search_run.txt; } && args="$args --extra"
           [ -n "${{ inputs.only }}" ] && args="$args --only ${{ inputs.only }}"
+          [ "${{ inputs.r2 }}" = "true" ] && args="$args --r2"
           # push trigger: .github/search_run.txt may contain  r2  (build chosen books from R2),  only=id1,id2  (rebuild just these),  nomerge
           grep -q '\br2\b' .github/search_run.txt && args="$args --r2"
           only=$(grep -o 'only=[^ ]*' .github/search_run.txt | head -1 | cut -d= -f2); [ -n "$only" ] && args="$args --only $only"
