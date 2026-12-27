@@ -108,3 +108,4 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-27 (importer): Refuah LaMakkah (Tanakh > Mefarshim), catalog/gaps-ws4d.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
 - 2026-12-27 (importer): three books published by their authors' permission on Hebrew Wikisource (Imrei BeMaarava; Neta BeTokhenu; Orah Shel Rut), catalog/gaps-ws4e.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
 - 2026-12-27 (importer): Chevel Nachalato vols. 1-33 (Responsa > Modern), by the author's permission on Hebrew Wikisource, catalog/gaps-ws4f.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
+- 2026-12-27 (importer): Mikra Mevoar (R. David Kochav), 26 books under Tanakh, catalog/gaps-mikra-mevoar.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
