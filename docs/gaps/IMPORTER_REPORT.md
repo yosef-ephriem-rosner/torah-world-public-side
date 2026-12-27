@@ -7,3 +7,4 @@
 - Chevel Nachalato live: 33 volumes, 2,171 sections, by the author's permission written on Wikisource; the source has no footnotes. Next: Mikra Mevoar.
 - Mikra Mevoar live: 26 books, 377 chapters (Yeshayahu only chapters 40-66). List B is done; list C stays held.
 - Yedei Moshe on Midrash Rabbah (Torah) live: 5 books, 217 parashot. Lists A and B are finished; held as partial: Levush, HaManhig and the seven named above.
+- Totals today from the scan: 75 books, 3,858 sections (live catalog 2,694). Search checked by phrase on 11 of the new books: all found; some single phrases are not, and one query answered 503 three times (the known Worker CPU limit).
