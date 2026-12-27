@@ -6,3 +6,4 @@
 - 2026-12-25: Nach/Mishnah/Yerushalmi/mussar: Leiden Ms; Nach audio; 929; open-access books; archive.org license-filtered titles; Be'eri editions. New: 4; Leiden ASK now public domain.
 - 2026-12-25: Be'eri license settled FREE (editor's own words on Commons, CC BY-SA). Typed: Or HaYashar (Dicta, Tohorot, Yerushalmi, Zeraim) not live; Shevet Musar already live. New: 3 volumes.
 - 2026-12-27: other-language PD translations (French/Russian/German Talmud, Yiddish Tanakh); Geniza university data; research-data sites; Yerushalmi digital edition; responsa datasets; code-hosting copies. New: 2 (Yehoash Tanakh free; Katz Yerushalmi ask).
+- 2026-12-27 (2): Italian; Ladino/Spanish; cantillation audio; lexicon/Bible-software data; Library of Congress; Amsterdam Ets Haim. New: 4 (Shadal Italian, Ferrara Bible, OpenScriptures lexicon, Italian Mishnah audio=ask); ph.yhb ASK->allowed.
