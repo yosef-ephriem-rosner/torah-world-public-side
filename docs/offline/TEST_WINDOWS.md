@@ -1,12 +1,12 @@
 # Test on Windows from a memory card (trial build)
 
-About 25 minutes. Basic size: `TorahWorld.zip`. Full size: both `TorahWorld-full-1of2.zip` and `TorahWorld-full-2of2.zip`.
+About 25 minutes. Basic size: `TorahWorld.zip`. Full size: all three of `TorahWorld-full-1of3.zip`, `-2of3.zip`, `-3of3.zip`.
 This is a trial build, not final: the list of places without vowels, the Bavli page layouts and a newer search index are still coming.
 
 | # | Do this | You should see |
 |---|---|---|
-| 1 | Download the zip. Right-click it, "Extract All", and choose the memory card as the destination. For the full size, extract both zips to the same place. Writing to a card can take many minutes. | A folder `TorahWorld` on the card with `index.html` inside. |
-| 2 | Safely remove the card. Turn off Wi-Fi and unplug the network cable. Put the card back and open the folder `TorahWorld`. Double-click `index.html`. | The browser opens a page of seforim in Hebrew. No error. |
+| 1 | Download the zip. Right-click it, "Extract All", and choose the memory card as the destination. For the full size, extract all three zips to the same place (do not join them). Writing to a card can take many minutes. | A folder `TorahWorld` (full size: `TorahWorld-full`) on the card with `index.html` inside. |
+| 2 | Safely remove the card. Turn off Wi-Fi and unplug the network cable. Put the card back and open that folder. Double-click `index.html`. | The browser opens a page of seforim in Hebrew. No error. |
 | 3 | In the box "חיפוש ספר" type `ברכות יד ב` and press Enter. Click a line of the Gemara. | Berakhot 14b. The line is marked and the mefarshim are beside it. |
 | 4 | In the list "מקום המפרשים" choose "מפרשים מתחת לכל שורה". Then press "ניקוד" and "כתב רש״י". | The mefarshim move under each line. Vowels and the script of the mefarshim change. |
 | 5 | Look above the text of the same daf for the shiur notice. | A notice that shiurim need internet. No player that does nothing. |
