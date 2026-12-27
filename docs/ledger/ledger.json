@@ -1,14 +1,14 @@
 {
-"generated": "2026-12-27T07:18:00Z",
+"generated": "2026-12-27T15:56:07Z",
 "sefaria_export_head": "b271cadec2cb978599a7742a7626eefc37a41cfa",
 "site": "https://torah-world.yosefrosner39.workers.dev",
-"books": 2626,
-"versions_used": 7114,
+"books": 2627,
+"versions_used": 7115,
 "versions_skipped": 839,
 "manifest_failures": [],
 "section_fetch_failures": 0,
 "by_license": {
-"CC-BY-SA": 1267,
+"CC-BY-SA": 1268,
 "Public Domain": 5019,
 "CC0": 68,
 "CC-BY": 263,
@@ -52847,6 +52847,24 @@
 "share_alike": true,
 "attribution_required": true,
 "manifest_sha256": "ba7a73d7930311c8ca2020fbc19631e120cf36de2b78590d4bd27fab99c27f3a",
+"flag": ""
+},
+{
+"book_id": "tanakh-refuah-lamakkah",
+"book": "Refuah LaMakkah on Shir HaShirim and Eichah",
+"category": "Tanakh",
+"role": "base",
+"commentator": "",
+"title": "",
+"version": "Hebrew Wikisource contributors (רפואה למכה/איכה רבתי/א-ז)",
+"license": "CC-BY-SA",
+"license_note": "",
+"source_url": "https://he.wikisource.org/wiki/%D7%A8%D7%A4%D7%95%D7%90%D7%94_%D7%9C%D7%9E%D7%9B%D7%94/%D7%90%D7%99%D7%9B%D7%94_%D7%A8%D7%91%D7%AA%D7%99/%D7%90-%D7%96",
+"commercial_ok": true,
+"edits_ok": true,
+"share_alike": true,
+"attribution_required": true,
+"manifest_sha256": "77c6e4921250440520fb22be2e45dc5e31b1369df79ac9613219fd34968f773d",
 "flag": ""
 },
 {
