@@ -33,6 +33,7 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 | Chavrusa: find a partner now or by appointment and learn on the same page | decided | live |
 | AI chavrusa inside the site: explains hard places, knows the library, keeps to learning | idea | not started |
 | Finding on which shelf a sefer stands, by camera, for a beis midrash | idea | not started |
+| A small page about the Hizma idea, as a hope, linked from the footer and small places | decided 27 December 2026 | live: `#/hizma` (public/hizma.js); says plainly: only an idea, land not ours, nothing approved, no money collected |
 | Versions for different publics (General, Haredi, Haredi strict, Lean, without Steinsaltz) | decided | live; a rav should still check docs/VERSIONS.md |
 
 ## Rules that stand above every goal

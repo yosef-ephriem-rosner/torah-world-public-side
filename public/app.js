@@ -477,6 +477,7 @@ function route() {
   }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
   if (p[0] === 'chavrusa') return CHAV.page(p[1], decodeURIComponent(p[2] || ''));
+  if (p[0] === 'hizma') return window.hizmaPage();
   if (p[0] === 'about') return aboutPage(); if (p[0] === 'terms') return textPage('terms'); if (p[0] === 'privacy') return textPage('privacy');
   if (p[0] === 'bookmarks') return bookmarksPage();
   if (p[0] === 'requests') return requestsPage();
@@ -523,7 +524,7 @@ function home() {
   ${recent.length ? `<section class="recent"><h2>Continue reading</h2><div class="chips">${recent.map(r => `<a class="chip" href="#/read/${r.work}/${r.sec}">${esc(secLabel(r.work, r.sec))}</a>`).join('')}</div></section>` : ''}
   <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" data-cat="${esc(c)}" ${i < 3 ? 'open' : ''}><summary><span class="cic">${ico(FAMILY_ICON[c] || 'mishnah')}</span>${title} <span class="count">${n} books</span></summary>${nodeHTML(treeOf(c), 0)}</details>`; }).join('')}</div>
   <h2 style="font-size:18px;margin:18px 0 6px">חברותא</h2><div class="grid"><a class="card tile" href="#/chavrusa"><b>חברותא</b><div class="mut">Find a learning partner — now or scheduled</div></a></div>
-  <details class="card" style="font-size:14px"><summary><b>How it works</b></summary><p>Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.</p><p class="mut">Keyboard: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next section · <kbd>Esc</kbd> close.</p></details>`;
+  <details class="card" style="font-size:14px"><summary><b>How it works</b></summary><p>Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.</p><p class="mut">Keyboard: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next section · <kbd>Esc</kbd> close.</p></details><p class="mut hzlink"><a href="#/hizma">A hope: Hizma</a></p>`;
   applyScheme(localStorage.scheme || 'classic');
   const q = $('#bookq'), chips = $$('#cats .chip'), cats = $$('#cats details.cat');
   q.oninput = () => { const v = q.value.trim().toLowerCase(); chips.forEach(c => c.hidden = !!v && !c.dataset.q.includes(v)); $$('#cats .grpbox').forEach(g => g.hidden = !!v && !$$('.chip:not([hidden])', g).length); $$('#cats details.sub').forEach(d => { d.hidden = !!v && !$$('.chip:not([hidden])', d).length; if (v) d.open = true; }); cats.forEach(d => { if (v) d.open = true; d.hidden = !!v && !$$('.chip:not([hidden])', d).length; }); };
@@ -1046,7 +1047,7 @@ const TEXTS = {
 };
 function textPage(k) {
   const [title, paras] = lang === 'he' && window.HE ? HE.TEXTS[k] : TEXTS[k]; document.title = title + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
-  app.innerHTML = `<h1 style="font-size:30px">${title}</h1><div class="card">${paras.map(p => `<p>${p}</p>`).join('')}<p class="mut"><a href="#/about">${lang === 'he' ? 'אודות ורישיונות' : 'About &amp; licenses'}</a> · <a href="#/terms">${lang === 'he' ? 'תנאי שימוש' : 'Terms'}</a> · <a href="#/privacy">${lang === 'he' ? 'פרטיות' : 'Privacy'}</a></p></div>`;
+  app.innerHTML = `<h1 style="font-size:30px">${title}</h1><div class="card">${paras.map(p => `<p>${p}</p>`).join('')}<p class="mut"><a href="#/about">${lang === 'he' ? 'אודות ורישיונות' : 'About &amp; licenses'}</a> · <a href="#/terms">${lang === 'he' ? 'תנאי שימוש' : 'Terms'}</a> · <a href="#/privacy">${lang === 'he' ? 'פרטיות' : 'Privacy'}</a> · <a href="#/hizma">${lang === 'he' ? 'תקווה: חיזמא' : 'A hope: Hizma'}</a></p></div>`;
 }
 
 // ---------- bookmarks (kept in this browser)
