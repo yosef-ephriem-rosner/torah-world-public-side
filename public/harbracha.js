@@ -4,8 +4,8 @@
   const he = () => document.documentElement.lang === 'he', T = (e, h) => he() ? h : e, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function series(C) {   // C: key, dir, base, out(), credit(), who(), lang, title(n, m), gname
   const B = C.base; let IDX = null; const ONE = {};
-  const idx = () => IDX || (IDX = fetch(`/${C.dir}/index.json`).then(r => r.json()).catch(() => { IDX = null; return {}; }));
-  const one = w => ONE[w] || (ONE[w] = fetch(`/${C.dir}/${w}.json`).then(r => r.json()).catch(() => { delete ONE[w]; return null; }));
+  const idx = () => C.idx ? C.idx() : IDX || (IDX = fetch(`/${C.dir}/index.json`).then(r => r.json()).catch(() => { IDX = null; return {}; }));
+  const one = w => C.one ? C.one(w) : ONE[w] || (ONE[w] = fetch(`/${C.dir}/${w}.json`).then(r => r.json()).catch(() => { delete ONE[w]; return null; }));
   const { out, credit } = C;
   const line = (i, rav) => `${esc(i[0])} <span class="mut">${C.name ? '' : '· ' + esc(rav[i[3]])}${i[4] ? ` · ${i[4]} ${T('min', 'דק׳')}` : ''}</span>`;
   const row = (i, rav) => `<div style="margin-top:8px" dir="auto"><div style="font-size:13px">${line(i, rav)} · <a href="${B + esc(i[1])}" target="_blank" rel="noopener noreferrer">${T('open', 'פתיחה')}</a></div><audio controls preload="none" src="${B + esc(i[1])}" style="width:100%"></audio></div>`;
@@ -40,6 +40,16 @@
     credit: () => `${T('Yeshivat Har Bracha', 'ישיבת הר ברכה')}, <a href="https://yhb.org.il/" target="_blank" rel="noopener">yhb.org.il</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a>`,
     title: () => T('Mishnah, Tanakh and most of Gemara (Hebrew): Yeshivat Har Bracha', 'משנה, תנ״ך ורוב הגמרא: ישיבת הר ברכה'),
     text: (n, m) => T(`${n} short recordings, on ${m} seforim. Choose a sefer: the shiur stands above the perek or daf.`, `${n} שיעורים קצרים, על ${m} ספרים. בחרו ספר: השיעור נמצא מעל הפרק או הדף.`) });
-  window.harbrachaShiur = async (w, s) => { await HB.shiur(w, s); await YGB.shiur(w, s); };
-  const page = window.shiurimPage; window.shiurimPage = async q => { await page(q); await YGB.card(); await HB.card(); };
+  // Rabbi Yitzhak Grossman, "Halachos of the Daf": one file, public/halachos-daf.json {work: [[name, address, from daf, to daf, kb, license], ...]}
+  const HE = { berakhot: 'ברכות', shabbat: 'שבת', eruvin: 'עירובין', pesachim: 'פסחים', shekalim: 'שקלים', yoma: 'יומא', sukkah: 'סוכה' }; let HDL = null;
+  const SHEK = 'bavli-shekalim', site = k => k === SHEK ? 'yerushalmi-shekalim' : k;   // Shekalim stands on the site as Yerushalmi, by halachah: there the list of the whole sefer is shown
+  const hd = () => HDL || (HDL = fetch('/halachos-daf.json').then(r => r.ok ? r.json() : Promise.reject()).catch(() => { HDL = null; return {}; }));
+  const HD = series({ key: 'g', base: '', out: noShiurim, lang: ['English, halachah', 'באנגלית, הלכה'], name: 1, who: () => T('Halachos of the Daf, Rabbi Yitzhak Grossman', 'הלכות הדף, הרב יצחק גרוסמן'),
+    idx: async () => { const d = await hd(), o = {}; for (const [k, l] of Object.entries(d)) o[site(k)] = [HE[k.slice(6)] || k, l.length, k === SHEK ? '1.1' : l[0][2] + 'a']; return o; },
+    one: async w => ((await hd())[w === site(SHEK) ? SHEK : w] || []).map(x => [`${x[0]} · CC ${x[5]} 4.0`, x[1], w === site(SHEK) ? 0 : [x[2], x[3]], 0, 0, x[4]]),
+    credit: () => `${T('Greater Washington Community Kollel, through archive.org. Unchanged files, free of charge.', 'כולל וושינגטון רבתי, דרך archive.org. קבצים ללא שינוי, בחינם.')} <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener">CC BY-NC-ND 4.0</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="license noopener">CC BY-ND 4.0</a>`,
+    title: () => T('Halachos of the Daf, in English: Rabbi Yitzhak Grossman', 'הלכות הדף, באנגלית: הרב יצחק גרוסמן'),
+    text: (n, m) => T(`The halachos that come out of about seven dapim in each shiur, on ${m} masechtos. The shiur stands above the daf.`, `ההלכות היוצאות מכשבעה דפים בכל שיעור, על ${m} מסכתות. השיעור נמצא מעל הדף.`) });
+  window.harbrachaShiur = async (w, s) => { await HB.shiur(w, s); await YGB.shiur(w, s); await HD.shiur(w, s); };
+  const page = window.shiurimPage; window.shiurimPage = async q => { await page(q); await YGB.card(); await HD.card(); await HB.card(); };
 })();
