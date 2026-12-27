@@ -1,11 +1,11 @@
 # License ledger summary
-Generated 2026-12-27T16:48:51Z from https://torah-world.yosefrosner39.workers.dev. Sefaria-Export HEAD at generation time: `b271cadec2cb978599a7742a7626eefc37a41cfa`.
-Books in catalog: 2663. Text versions used: 7151. Versions skipped (not used): 839. Manifests that failed to load: 0. Section fetch failures during enrichment: 0. Rows flagged for review: 2050.
+Generated 2026-12-27T17:23:54Z from https://torah-world.yosefrosner39.workers.dev. Sefaria-Export HEAD at generation time: `b271cadec2cb978599a7742a7626eefc37a41cfa`.
+Books in catalog: 2694. Text versions used: 7182. Versions skipped (not used): 839. Manifests that failed to load: 0. Section fetch failures during enrichment: 0. Rows flagged for review: 2050.
 
 | License | Versions used |
 |---|---|
 | Public Domain | 5019 |
-| CC-BY-SA | 1304 |
+| CC-BY-SA | 1335 |
 | CC-BY-NC | 408 |
 | CC-BY | 263 |
 | CC0 | 68 |
