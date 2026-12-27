@@ -92,3 +92,7 @@ Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchec
 ## Progress, list B, first group (27 December)
 **Published:** אמרי במערבא (`talmud-imrei-bemaarava`, 55), נטע בתוכנו of R. Uriel Spatz (`responsa-neta-betokhenu`, 16; the book of the same name by R. Shmuel Ariel is marked protected and was not taken), אורה של רות (`responsa-orah-shel-rut`, 18). The title-page words of permission are in each section's version line, so the ledger records them. Mode `ws4e`, spec `wikisource_scan_b1.json`, pages from the dump with the root names of list B.
 **Next:** חבל נחלתו (one book per volume), then מקרא מבואר (needs its templates read; credit = link to its page).
+
+## Progress, list B, Chevel Nachalato (27 December)
+**Published:** חבל נחלתו of R. Yaakov Epstein, volumes 1-33 (`responsa-chevel-nachalato-1` to `-33`, 2,171 sections; 99.8% of the typed words). Permission words from the title page are in each version line. The title page also says the books were uploaded to Wikisource without their footnotes. Mode `ws4f`, spec `wikisource_scan_b2.json`.
+**Next:** מקרא מבואר (read its templates first; credit = link to its page).

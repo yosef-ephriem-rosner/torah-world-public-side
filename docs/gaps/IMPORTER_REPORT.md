@@ -4,3 +4,4 @@
 - Group 3 live, tested at both widths: Sefer HaPliah 411, Sefer Michlol 45 sections. Seven books of list A are only partly typed and held (list in the scan file); the owner may want some published as partial.
 - Group 4 live: Refuah LaMakkah, 105 sections. Next: list B.
 - List B, first group live: Imrei BeMaarava 55, Neta BeTokhenu 16, Orah Shel Rut 18 sections; permission words recorded. Next: Chevel Nachalato, Mikra Mevoar.
+- Chevel Nachalato live: 33 volumes, 2,171 sections, by the author's permission written on Wikisource; the source has no footnotes. Next: Mikra Mevoar.
