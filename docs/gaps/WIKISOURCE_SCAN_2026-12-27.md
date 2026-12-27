@@ -58,3 +58,14 @@ Approval to copy to Wikisource means approval under its license, but read each t
 
 ## Left out
 Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchecked: מלאכת שלמה (123 marks), מהר"ם (61), מהר"ם שי"ף (25), מעדני יום טוב, ספר קרניים, ציצים ופרחים.
+
+## Progress (importer, 27 December)
+**Published (group 1):** ליקוטי תפילות (`chasidut-likutei-tefilot`, 213 sections; Wikisource says the text was taken from breslev.eip.co.il) and השתפכות הנפש (`chasidut-hishtapchut-hanefesh`, 106 sections).
+
+**Already live, skip:** לבוש, הגהות רבינו פרץ, ידי משה, חות יאיר, מטה אפרים, באר הגולה, מנורת המאור, מגן אבות, שערי אורה, אמונת חכמים.
+
+**Held:** בני אהובה: completeness not proven (447 of 486 links on the root page lead nowhere in the dump; chapter ח has 628 characters).
+
+**Next, list A** (check section marks and missing pages of each first): עלים לתרופה, רפואה למכה, מגלה צפונות, ספר הפליאה, ספר מכלול, ספר הרקמה, יקרא דשבתא, עשרה מאמרות, מעשה אפוד, מאה שערים, סידור בית יעקב, יוסף תהלות, קרבן מנחה (has a modern editor: check what is his), קונטרס הספיקות, תשובות חכמי צרפת ולותיר, מגלה עמוקות על איוב (R. Moshe David Vali). Probably leave out: ספר השרשים (partial), הליכות עולם (marked להשלים). Not checked yet: ספר המנהיג. Then list B (store the title page words in the ledger). C on hold.
+
+**How:** `scripts/gaps/import_wikisource_scan.py` (usage at its top; group 1 spec: `scripts/gaps/wikisource_scan_g1.json`). Give each group its own mode name (group 1 was `ws4a`), so no catalog file is overwritten.
