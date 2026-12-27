@@ -105,3 +105,4 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-27 (importer): from Hebrew Wikisource (dump of 1 December, CC BY-SA 4.0), Likutei Tefilot (213 sections) and Hishtapchut HaNefesh (106), Chasidut > Breslov (catalog/gaps-ws4a.json, scripts/gaps/import_wikisource_scan.py). Undo: delete that catalog file from R2, run scripts/merge_catalog.py.
 - 2026-12-27 (importer): group 2 of the Wikisource scan: Sefer HaRikmah and Maaseh Efod (Reference > Other), Yikra DeShabbta (Chasidut > Breslov), catalog/gaps-ws4b.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
 - 2026-12-27 (importer): group 3 of the Wikisource scan: Sefer HaPeliah (Kabbalah), Sefer HaMichlol (Reference), catalog/gaps-ws4c.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
+- 2026-12-27 (importer): Refuah LaMakkah (Tanakh > Mefarshim), catalog/gaps-ws4d.json. Undo: delete that file from R2, run scripts/merge_catalog.py.

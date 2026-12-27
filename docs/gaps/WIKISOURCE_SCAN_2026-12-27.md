@@ -84,3 +84,7 @@ Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchec
 **Published:** ספר הפליאה (`kabbalah-sefer-hapeliah`, 411 sections), ספר מכלול (`reference-sefer-hamichlol`, 45). Mode `ws4c`, spec `wikisource_scan_g3.json`.
 **Held, only part typed:** עשרה מאמרות (יונת אלם and שברי לוחות have no pages), מגלה צפונות (12 parshiyot missing), מאה שערים (7 of 45 gate pages linked from the root exist; check the big pages before deciding), תשובות חכמי צרפת (28 missing), קונטרס הספיקות (kelalim 6-8 missing), קרבן מנחה (about 200 missing), סידור בית יעקב (pages marked להשלים). The owner may decide to publish them as partial, like Be'eri Yerushalmi.
 **Next:** רפואה למכה (order: הקדמה, שיר השירים א/ב/ג, פתיחתא א-מא, איכה רבתי א-א to א-ז; leave out the verse-named duplicates and (ויקיטקסט)); then list B.
+
+## Progress, group 4 (27 December)
+**Published:** רפואה למכה (`tanakh-refuah-lamakkah`, 105 sections: the introduction, Shir HaShirim 1:1-3:1, the petichta, Eichah Rabbah 1:1-7; as far as the typed pages of the manuscript go). Mode `ws4d`.
+**Next:** list B (store the title-page words in the ledger).
