@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-scheme="royal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Torah World · ספרייה ללא אינטרנט</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M14 25 22 12H42L50 25 32 54Z' fill='%232f6fd6' stroke='%23d9a93c' stroke-width='4'/%3E%3C/svg%3E">
+<title>עולם התורה · Torah World</title>
+<link rel="icon" href="app/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app/site.css">
 <link rel="stylesheet" href="app/style.css">
 </head>
 <body>
 <header id="top"></header>
 <main id="main" tabindex="-1"><noscript>This library needs JavaScript. · הספרייה צריכה JavaScript פעיל בדפדפן.</noscript></main>
+<div id="help" hidden style="max-width:640px;margin:30px auto;padding:20px;border:3px solid #c9a24a;border-radius:14px;background:#fffdf7;color:#1a1530;font:18px/1.6 Arial,sans-serif">
+<div dir="rtl"><b>הספרייה עדיין לא חולצה.</b><br>סגרו את החלון. לחצו לחיצה ימנית על קובץ ה־ZIP, בחרו "Extract All" (חלץ הכול), ופתחו את index.html מתוך התיקייה החדשה.</div>
+<hr><div dir="ltr"><b>The library is not extracted yet.</b><br>Close this window. Right-click the ZIP file, choose "Extract All", then open index.html from the new folder.</div>
+</div>
 <div id="toast" role="status" hidden></div>
 <script src="app/inflate.js"></script>
 <script src="app/catalog.js"></script>
@@ -17,8 +22,10 @@
 <script src="app/addons.js"></script>
 <script src="app/finder.js"></script>
 <script src="app/online.js"></script>
+<script src="app/parts.js"></script>
+<script src="app/art.js"></script>
 <script src="app/app.js"></script>
 <script src="app/companions.js"></script>
-<script>START();</script>
+<script>if (window.START && window.TWC) START(); else document.getElementById('help').hidden = false;</script>
 </body>
 </html>
