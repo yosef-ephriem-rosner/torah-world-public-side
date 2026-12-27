@@ -100,3 +100,8 @@ Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchec
 ## Progress, list B, Mikra Mevoar (27 December)
 **Published:** מקרא מבואר of R. David Kochav as 26 books (`tanakh-mikra-mevoar-*`, Tanakh > Mikra Mevoar, 377 chapters, one paragraph per verse): Torah, Yehoshua, Shoftim, Yeshayahu (only chapters 40-66 are typed; the title says so), Trei Asar, Rut, Shir HaShirim, Kohelet, Eichah, Esther, Daniel. Every version line credits the link to its Wikisource page and quotes the permission words. Script `scripts/gaps/import_mikra_mevoar.py`.
 **List B is done.** List C stays held.
+
+## Progress, rest of list A (27 December)
+**Published:** ידי משה on Midrash Rabbah, Torah (`midrash-yedei-moshe-on-*-rabbah`, 217 of 222 parashot). Script `scripts/gaps/import_yedei_moshe.py`. The source names no author, so the books carry none.
+**Already live by name, not imported:** חות יאיר, באר הגולה, אמונת חכמים, שערי אורה, מגן אבות, מנורת המאור, מטה אפרים, הגהות רבינו פרץ.
+**Held, only part typed:** לבוש אורח חיים (153 of about 697 simanim), לבוש יורה דעה (75 of about 403), ספר המנהיג (7 of 43 parts).

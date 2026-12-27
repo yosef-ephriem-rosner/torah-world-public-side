@@ -6,3 +6,4 @@
 - List B, first group live: Imrei BeMaarava 55, Neta BeTokhenu 16, Orah Shel Rut 18 sections; permission words recorded. Next: Chevel Nachalato, Mikra Mevoar.
 - Chevel Nachalato live: 33 volumes, 2,171 sections, by the author's permission written on Wikisource; the source has no footnotes. Next: Mikra Mevoar.
 - Mikra Mevoar live: 26 books, 377 chapters (Yeshayahu only chapters 40-66). List B is done; list C stays held.
+- Yedei Moshe on Midrash Rabbah (Torah) live: 5 books, 217 parashot. Lists A and B are finished; held as partial: Levush, HaManhig and the seven named above.
