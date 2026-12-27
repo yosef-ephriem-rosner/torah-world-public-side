@@ -28,8 +28,8 @@ The three parts of "full" hold exactly the 8,219 files of the built folder.
 ## Not tested
 Windows, Edge, Safari, a real memory card, an old computer.
 
-## Needs approval or a decision
-1. **Handing over the zips.** Sending them as files in the builder's chat waits for a click and was not completed. They exist only in the builder's cloud container, which is deleted after a period of inactivity; then they must be built again (about 2 hours with the download).
+## Handed over, and open decisions
+1. **Handing over the zips: done** on 27 December, as files in the builder's chat (basic, then the 3 parts of full). No release, no public link.
 2. **Live data:** `altbase/*.json` (Gemara without Steinsaltz on the site) was not changed by the holy-names run: 22 of 37 files, 64 places by names.py. The offline build changes them in its own copy only. Live data was not touched.
 3. **Gilyonos** `halakhah-azamra-lishmecha` are held back: the permission did not cover copies on memory cards.
 
