@@ -88,3 +88,7 @@ Secular works, laws, and מלחמות ה' of Kapach. Machine-read or much unchec
 ## Progress, group 4 (27 December)
 **Published:** רפואה למכה (`tanakh-refuah-lamakkah`, 105 sections: the introduction, Shir HaShirim 1:1-3:1, the petichta, Eichah Rabbah 1:1-7; as far as the typed pages of the manuscript go). Mode `ws4d`.
 **Next:** list B (store the title-page words in the ledger).
+
+## Progress, list B, first group (27 December)
+**Published:** אמרי במערבא (`talmud-imrei-bemaarava`, 55), נטע בתוכנו of R. Uriel Spatz (`responsa-neta-betokhenu`, 16; the book of the same name by R. Shmuel Ariel is marked protected and was not taken), אורה של רות (`responsa-orah-shel-rut`, 18). The title-page words of permission are in each section's version line, so the ledger records them. Mode `ws4e`, spec `wikisource_scan_b1.json`, pages from the dump with the root names of list B.
+**Next:** חבל נחלתו (one book per volume), then מקרא מבואר (needs its templates read; credit = link to its page).

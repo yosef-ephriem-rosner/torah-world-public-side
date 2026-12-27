@@ -3,3 +3,4 @@
 - Group 2 live, tested at both widths: HaRikmah 55, Maaseh Efod 39, Yikra DeShabbta 30 sections. Held: Alim LiTerufah, Megaleh Amukos (reasons in the scan file). Look at: Likutei Tefilot's source site states no permission.
 - Group 3 live, tested at both widths: Sefer HaPliah 411, Sefer Michlol 45 sections. Seven books of list A are only partly typed and held (list in the scan file); the owner may want some published as partial.
 - Group 4 live: Refuah LaMakkah, 105 sections. Next: list B.
+- List B, first group live: Imrei BeMaarava 55, Neta BeTokhenu 16, Orah Shel Rut 18 sections; permission words recorded. Next: Chevel Nachalato, Mikra Mevoar.
