@@ -135,3 +135,6 @@ Guide for both researchers: docs/outreach/RESEARCH_GUIDE.md. Contacts and the st
 
 
 **25 December, 15:30, importer:** Birkon (Edot HaMizrach) from sofer-texts is live. The 12 Aderet Eliyahu on Nach are held: same text as the live tanakh-dicta-aderet-eliyahu-neviim-ketuvim (details: PROJECT_STATE.md). names.py does not cover, in text imported from outside: the short name after the prefix he, some forms without vowels, the Aramaic form of the Elokim family, and the Name written with two yods (the rules used for the Birkon are in scripts/sofer/import_sofer.py).
+
+
+**28 December 2026, shiurim:** branch claude/grossman-shiurim (not in main, not live): Rabbi Yitzhak Grossman, 929 more items (1,117 recordings) from archive.org, beside perek, parashah, daf, siman and on the Shiurim and download pages. docs/shiurim/SOURCES.md, scripts/shiurim/build_yitzhak.py. Open: 53 items of other uploading accounts (not proven his).
