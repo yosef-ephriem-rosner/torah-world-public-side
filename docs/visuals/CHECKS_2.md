@@ -58,4 +58,4 @@ Read for this part: Shabbos 20b-21a, the places on oils and wicks in 23b-26a and
 
 **Pictures.** All 42 looked at: each one shows what its text says, no people. Licenses: 30 iNaturalist photos compared with their records (license, author and species, all as written), the Met, Wellcome, and the file pages at Commons. Nine of the ten Commons files are as written; the cod liver oil (dagim-oil.jpg) was **not read**, the site refused with "too many requests". For the castor seeds Commons names the source (USDA ARS) but writes "unknown author"; the license, public domain, is right.
 
-Beside the visuals: the name Shmuel is written with a kuf in the vowelled Bavli and Yerushalmi on the site (the maker saw it too).
+Beside the visuals: the maker noted that the name Shmuel is written with a kuf on the site (20b, 21a, 29a, Yerushalmi). In these places I found it written correctly; the note in CHECKS_REALIA.md seems to be out of date.
