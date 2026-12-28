@@ -23,6 +23,32 @@
       }
       return out;
     }
+  }, {
+    id: 'klein', speaker: ['Rabbi Reuven Chaim Klein', 'הרב ראובן חיים קליין'], area: ['Pirkei DeRabbi Eliezer (English)', 'פרקי דרבי אליעזר (באנגלית)'],
+    credit: 'Shiurim of Rabbi Reuven Chaim Klein on Pirkei DeRabbi Eliezer. Source: https://archive.org/details/pirkei-drabbi-eliezer\r\nLicense: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/): pass them on free of charge, unchanged, with his name and the source.\r\n',
+    async load() {
+      const x = await fetch('/series/midrash-pirkei-derabbi-eliezer.json').then(r => r.json()).catch(() => null); if (!x) return [];
+      return [{ id: 'midrash-pirkei-derabbi-eliezer', name: H() ? 'פרקי דרבי אליעזר' : 'Pirkei DeRabbi Eliezer', dir: 'Pirkei DeRabbi Eliezer - Rabbi Klein', group: T('Midrash', 'מדרש'),
+        items: x.all.map((i, n) => ({ id: n, label: i[0].replace('Pirkei DeRabbi Eliezer, ', ''), url: x.base + encodeURI(i[1]), kb: i[3], file: i[1] })) }];
+    }
+  }, {
+    id: 'bechhofer', speaker: ['Rabbi Yosef Gavriel Bechhofer', 'הרב יוסף גבריאל בכהופר'], area: ['Yerushalmi (English)', 'ירושלמי (באנגלית)'],
+    credit: 'Shiurim of Rabbi Yosef Gavriel Bechhofer on the Yerushalmi and on Tosefta Bava Kamma. Source: https://archive.org/details/ygb_yerushalmi\r\nWith the permission of Rabbi Bechhofer.\r\n',
+    async load() {
+      const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), d = await get('/ygb/index.json'); if (!d) return [];
+      const ks = Object.keys(d).filter(k => k !== '_rav'), L = await Promise.all(ks.map(k => get(`/ygb/${k}.json`))); if (L.some(l => !l)) return [];
+      return ks.map((k, n) => { const y = k.startsWith('yerushalmi-');
+        return { id: k, name: d[k][0], dir: 'Rabbi Bechhofer - ' + k, group: y ? T('Yerushalmi', 'ירושלמי') : T('Tosefta', 'תוספתא'),
+          items: L[n].map((i, m) => ({ id: m, label: i[0], url: 'https://archive.org/download/' + encodeURI(i[1]), kb: i[5], file: y ? i[1].split('/').pop().replace('.mp3', ' ' + i[0].replace(/ \(.*/, '').replace(/[\\/:*?<>|]/g, '') + '.mp3') : i[1].split('/').pop() })) }; });
+    }
+  }, {
+    id: 'halachos', speaker: ['Rabbi Yitzhak Grossman', 'הרב יצחק גרוסמן'], area: ['Halachos of the Daf (English)', 'הלכות הדף (באנגלית)'],
+    credit: 'Halachos of the Daf, Rabbi Yitzhak Grossman, Greater Washington Community Kollel. Source: archive.org\r\nLicense: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/), two recordings CC BY-ND 4.0: pass them on free of charge, unchanged, with the name.\r\n',
+    async load() {
+      const d = await fetch('/halachos-daf.json').then(r => r.json()).catch(() => null); if (!d) return [];
+      return Object.entries(d).map(([k, l]) => { const e = k.slice(6), name = e[0].toUpperCase() + e.slice(1); return { id: k, name, dir: 'Halachos of the Daf - ' + name, group: T('Gemara', 'גמרא'),
+        items: l.map((x, n) => ({ id: n, label: x[0], url: x[1], kb: x[4], file: decodeURIComponent(x[1].split('/').pop()) })) }; });
+    }
   }];
   const size = kb => kb > 1048576 ? (kb / 1048576).toFixed(1) + ' GB' : Math.max(1, Math.round(kb / 1024)) + ' MB';
   // ---- small ZIP writer (stored, no compression: MP3 does not get smaller)

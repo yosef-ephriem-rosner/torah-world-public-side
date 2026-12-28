@@ -477,6 +477,7 @@ function route() {
   }
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
   if (p[0] === 'chavrusa') return CHAV.page(p[1], decodeURIComponent(p[2] || ''));
+  if (p[0] === 'hizma') return window.hizmaPage();
   if (p[0] === 'about') return aboutPage(); if (p[0] === 'terms') return textPage('terms'); if (p[0] === 'privacy') return textPage('privacy');
   if (p[0] === 'bookmarks') return bookmarksPage();
   if (p[0] === 'requests') return requestsPage();
@@ -523,7 +524,7 @@ function home() {
   ${recent.length ? `<section class="recent"><h2>Continue reading</h2><div class="chips">${recent.map(r => `<a class="chip" href="#/read/${r.work}/${r.sec}">${esc(secLabel(r.work, r.sec))}</a>`).join('')}</div></section>` : ''}
   <div id="cats">${catList().filter(([c]) => bc[c]).map(([c, title], i) => { const n = Object.values(bc[c]).reduce((a, l) => a + l.length, 0); return `<details class="cat" data-cat="${esc(c)}" ${i < 3 ? 'open' : ''}><summary><span class="cic">${ico(FAMILY_ICON[c] || 'mishnah')}</span>${title} <span class="count">${n} books</span></summary>${nodeHTML(treeOf(c), 0)}</details>`; }).join('')}</div>
   <h2 style="font-size:18px;margin:18px 0 6px">חברותא</h2><div class="grid"><a class="card tile" href="#/chavrusa"><b>חברותא</b><div class="mut">Find a learning partner — now or scheduled</div></a></div>
-  <details class="card" style="font-size:14px"><summary><b>How it works</b></summary><p>Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.</p><p class="mut">Keyboard: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next section · <kbd>Esc</kbd> close.</p></details>`;
+  <details class="card" style="font-size:14px"><summary><b>How it works</b></summary><p>Click any verse or line to open its mefarshim, cross-references and the community notes. Select words to attach a note or a question to exactly those words. Notes can be private, public, professionals-only, or group-only. Anyone can answer, comment and vote. Every text and commentary shows its source and license under the page.</p><p class="mut">Keyboard: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next section · <kbd>Esc</kbd> close.</p></details><p class="mut hzlink"><a href="#/hizma">A hope: Hizma</a></p>`;
   applyScheme(localStorage.scheme || 'classic');
   const q = $('#bookq'), chips = $$('#cats .chip'), cats = $$('#cats details.cat');
   q.oninput = () => { const v = q.value.trim().toLowerCase(); chips.forEach(c => c.hidden = !!v && !c.dataset.q.includes(v)); $$('#cats .grpbox').forEach(g => g.hidden = !!v && !$$('.chip:not([hidden])', g).length); $$('#cats details.sub').forEach(d => { d.hidden = !!v && !$$('.chip:not([hidden])', d).length; if (v) d.open = true; }); cats.forEach(d => { if (v) d.open = true; d.hidden = !!v && !$$('.chip:not([hidden])', d).length; }); };
@@ -594,11 +595,15 @@ async function readPage(work, sec, sel) {
   $('#opensb').onclick = () => { $('#side').classList.add('open'); $('#bd').hidden = false; };
   $('#bd').onclick = () => { if (S.sel) selectSeg(null); $('#side').classList.remove('open'); $('#bd').hidden = true; };
   applyView();
+  await EDITIONS.load(work, sec, data); if (my !== navId) return;
   await renderText();
   if (my !== navId) return;
   TWX.load(work, sec); COMPANIONS.tie(work, sec);
   if (window.dafShiur) window.dafShiur(work, sec);
   if (window.seriesShiur) window.seriesShiur(work, sec);
+  if (window.harbrachaShiur) window.harbrachaShiur(work, sec);
+  if (window.avigdorShiur) window.avigdorShiur(work, sec);
+  if (window.dafDigest) window.dafDigest(work, sec);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book
   if (data.sources) {
@@ -615,7 +620,7 @@ function counts() {
 const star = (nc, idx) => nc[idx] ? `<sup class="mk n" title="${nc[idx]} notes">★${nc[idx]}</sup>` : '';
 function segHTML(sg, num, nc, lead) {
   const w = wrapWords(sg.he, 0, S.data && S.data.clauses && S.data.clauses[sg.idx]);
-  return `<span class="sg" data-idx="${sg.idx}">${lead || ''}${num ? `<sup class="vn">${num}</sup>` : ''}${w.html}${star(nc, sg.idx)}</span> `;
+  return `<span class="sg" data-idx="${sg.idx}">${lead || ''}${num ? `<sup class="vn">${num}</sup>` : ''}${EDITIONS.mark(sg.idx, w.html)}${star(nc, sg.idx)}</span> `;
 }
 
 // ---------- Vilna-style layout (tzuras hadaf) for every kind of book, with a live choice of mefarshim
@@ -700,6 +705,7 @@ async function renderText() {
   if (big) { S.vis = S.vis || 120; S.data.segments = full.slice(0, S.vis); }
   try { await renderTextInner(box); } finally { S.data.segments = full; }
   TWX.afterText();
+  EDITIONS.after();
   if (big && S.vis < full.length) {
     const more = h(`<div class="morebar"><button class="ghost" id="showmore">Show the next 120 of ${full.length - S.vis} remaining sections ▾</button></div>`);
     box.append(more); $('#showmore', more).onclick = () => { S.vis += 120; renderText().then(paintHighlights); };
@@ -1044,7 +1050,7 @@ const TEXTS = {
 };
 function textPage(k) {
   const [title, paras] = lang === 'he' && window.HE ? HE.TEXTS[k] : TEXTS[k]; document.title = title + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
-  app.innerHTML = `<h1 style="font-size:30px">${title}</h1><div class="card">${paras.map(p => `<p>${p}</p>`).join('')}<p class="mut"><a href="#/about">${lang === 'he' ? 'אודות ורישיונות' : 'About &amp; licenses'}</a> · <a href="#/terms">${lang === 'he' ? 'תנאי שימוש' : 'Terms'}</a> · <a href="#/privacy">${lang === 'he' ? 'פרטיות' : 'Privacy'}</a></p></div>`;
+  app.innerHTML = `<h1 style="font-size:30px">${title}</h1><div class="card">${paras.map(p => `<p>${p}</p>`).join('')}<p class="mut"><a href="#/about">${lang === 'he' ? 'אודות ורישיונות' : 'About &amp; licenses'}</a> · <a href="#/terms">${lang === 'he' ? 'תנאי שימוש' : 'Terms'}</a> · <a href="#/privacy">${lang === 'he' ? 'פרטיות' : 'Privacy'}</a> · <a href="#/hizma">${lang === 'he' ? 'תקווה: חיזמא' : 'A hope: Hizma'}</a></p></div>`;
 }
 
 // ---------- bookmarks (kept in this browser)

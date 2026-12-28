@@ -486,3 +486,19 @@ nav a.hasn::after{content:attr(data-n);display:inline-block;min-width:18px;margi
 #tie{margin-top:16px}#tie h2{font-size:19px;margin:0 0 4px}#tie details{border-top:1px solid var(--line)}#tie summary{padding:10px 4px;cursor:pointer;font-size:17px}.tiec{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px;background:var(--paper);line-height:1.8}.tiec p{margin:4px 0}.tiec a{font-size:13px}
 .nameswarn{border:2px solid var(--acc2);border-radius:12px;background:var(--card);color:var(--ink);padding:16px 18px;line-height:1.6}.nameswarn h2{font-size:19px;margin:0 0 6px}
 .reader.photoonly .xsplit{grid-template-columns:minmax(0,1fr)}.reader.photoonly #scanpane{position:static;max-width:900px;margin-inline:auto;width:100%}.reader.photoonly .xtext,.reader.photoonly #side,.reader.photoonly .scbar [data-s=close]{display:none}.photopill{display:inline-block;margin-inline-start:6px;padding:0 8px;border:1px solid var(--line);border-radius:10px;font-size:12px}
+
+/* editions of one sefer: choice of edition, marks at the differences (public/editions.js) */
+#edbar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:8px 0;font-size:14px}#edbar .edcur{font-weight:700;border-bottom:2px solid var(--acc2)}
+.edn,.edbig{all:unset;cursor:pointer;user-select:none;font-family:system-ui,sans-serif}.edn{color:var(--bad);font-weight:700;font-size:1.05em;line-height:0;padding:0 3px}.edn.edsp{color:var(--mut)}
+.edbig{display:inline-block;margin:0 5px;padding:1px 8px;border-radius:6px;border:1.5px solid var(--acc2);background:color-mix(in srgb,var(--acc2) 16%,transparent);color:var(--ink);font-size:max(.62em,11px);font-weight:700;line-height:1.5;vertical-align:middle}
+.edn:focus-visible,.edbig:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-radius:4px}
+.edcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:rtl}.edcmp section{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--paper)}.edcmp h4{margin:0 0 6px}.edcmp .he{font-size:19px;line-height:1.7}.edcmp mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}.edgap{color:var(--bad);font-weight:700}
+#edlist{margin:10px 0;font-size:15px}#edlist summary{cursor:pointer;padding:8px 0}#edlist li{margin:4px 0}
+@media(max-width:560px){.edcmp{grid-template-columns:1fr}}
+
+/* ===== page "A hope: Hizma" ===== */
+.hizma{max-width:920px;margin:0 auto}.hizma h1{font-size:30px;margin:6px 0 10px}.hzlead{font-size:18px;line-height:1.6}
+.hznote{border:1px solid var(--line);border-radius:12px;padding:12px 16px;line-height:1.6}
+.hzpics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.hzpics figure{margin:0}.hzpics img{width:100%;height:auto;border-radius:12px;display:block}.hzpics figcaption{font-size:14px;margin-top:6px;color:var(--mut)}
+.hzlink{text-align:center;font-size:13px;margin-top:16px}
+@media(max-width:640px){.hzpics{grid-template-columns:1fr}}

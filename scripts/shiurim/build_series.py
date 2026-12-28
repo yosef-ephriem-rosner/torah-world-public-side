@@ -122,8 +122,25 @@ out = dict(sorted(out.items(), key=lambda kv: (kv[0].split('-')[0], cat.get(kv[0
 for x in out.values():   # shorter file: folders once, items [title, file, section, folder number]
     x['dirs'] = sorted({i[1].rsplit('/', 1)[0] for i in x['all']}); x['all'] = [[i[0], i[1].rsplit('/', 1)[1], i[2]] + ([x['dirs'].index(i[1].rsplit('/', 1)[0])] if len(x['dirs']) > 1 else []) for i in x['all']]
 D_ = 'public/series'; os.makedirs(D_, exist_ok=True)
-for f in os.listdir(D_): os.remove(os.path.join(D_, f))
-idx = {}
+# a recording that is live stays, also when a crawl does not find its page again (26.12.2026: 38 were missed)
+have = {x['dirs'][i[3] if len(i) > 3 else 0] + '/' + i[1] for x in out.values() for i in x['all']}
+keys, n_other = {}, 0
+for k in out: keys['other-%d' % n_other if k.startswith('_') else k] = k; n_other += k.startswith('_')
+old_index = json.load(open('public/series-index.json'))
+for key, v in old_index.items():
+    if len(v) > 3: continue
+    o = json.load(open(f'{D_}/{key}.json')); k = next((k for k, x in out.items() if x['he'] == v[0]), None)
+    for i in o['all']:
+        d = o['dirs'][i[3] if len(i) > 3 else 0]
+        if d + '/' + i[1] in have: continue
+        x = out.setdefault(k or key, {'he': v[0], 'dirs': [], 'all': []})
+        if v[2]: x['first'] = v[2]
+        if d not in x['dirs']: x['dirs'].append(d)
+        x['all'].append([i[0], i[1], i[2], x['dirs'].index(d)]); have.add(d + '/' + i[1])
+keep = {k: v for k, v in json.load(open('public/series-index.json')).items() if len(v) > 3}   # series of other speakers (build_klein.py)
+for f in os.listdir(D_):
+    if f[:-5] not in keep: os.remove(os.path.join(D_, f))
+idx = dict(keep)
 for k, x in out.items():   # one small file for each sefer, and an index
     key = k if not k.startswith('_') else 'other-%d' % sum(z.startswith('other-') for z in idx); idx[key] = [x['he'], len(x['all']), x.get('first', '')]
     json.dump({'dirs': x['dirs'], 'all': x['all']}, open(f'{D_}/{key}.json', 'w'), ensure_ascii=False, separators=(',', ':'))

@@ -33,12 +33,13 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 | Chavrusa: find a partner now or by appointment and learn on the same page | decided | live |
 | AI chavrusa inside the site: explains hard places, knows the library, keeps to learning | idea | not started |
 | Finding on which shelf a sefer stands, by camera, for a beis midrash | idea | not started |
+| A small page about the Hizma idea, as a hope, linked from the footer and small places | decided 27 December 2026 | live: `#/hizma` (public/hizma.js); says plainly: only an idea, land not ours, nothing approved, no money collected |
 | Versions for different publics (General, Haredi, Haredi strict, Lean, without Steinsaltz) | decided | live; a rav should still check docs/VERSIONS.md |
 
 ## Rules that stand above every goal
 1. **Legal only.** Read the license on the source's own page, save the words and the link in the ledger (docs/LICENSE_GUIDE.md, docs/ledger). Unclear = ask or hold. On a "no", the text comes down.
 2. **Holy names:** the exact way is in the next section. It stands above speed, neatness and every other rule here.
-3. **No work on Shabbat or Yom Tov.** Before Shabbat work may go on until 20 minutes before shkiah in Jerusalem, which is about 20 minutes after candle lighting (the owner, 25 December 2026: a need of a mitzvah and of the public); then everything stops, finished or not. Letters to people are still not sent close to Shabbat.
+3. **Automatic work may run on Shabbat** (the owner, 26 December 2026, after asking a rav; this replaces the older rule that everything stops). It must be started or scheduled before Shabbat and need nobody. No letters or messages to people on Shabbat or close to it. Yom Tov was not asked about: until he says so, no work on Yom Tov.
 4. **The owner's standing word:** publish all good seforim without asking. Good = clear license, no holy names left, no duplicate, nothing missing, samples read. Computer-read text gets a warning line.
 5. Leave out Mendelssohn, Frankel, (I.H.) Weiss and missionary material.
 6. If the site ever takes money or shows ads, all texts with a non-commercial license must come off first.
