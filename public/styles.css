@@ -537,3 +537,4 @@ html[lang=he] .vzp .en,html:not([lang=he]) .vzp .he{display:none}
 @media print{html.vzprinting body>*:not(#vzprint){display:none!important}html.vzprinting #vzprint{display:block;color:#000;background:#fff}#vzprint .vzv{border:1px solid #bbb;margin:0 0 10px;overflow:visible}#vzprint .vzviews{display:block}#vzprint .vzt tr,#vzprint .vzbr{break-inside:avoid}#vzprint i,#vzprint svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 .vzcap{font-size:12.5px;margin:2px 0 8px;text-align:center}.vzalso{margin-top:8px}.vzalso summary{cursor:pointer;font-size:14px}.vzv h3 small{font:400 13px Inter,sans-serif}
+.mish:has(.pdfonly),.sg:has(.pdfonly){display:none} /* gilyonos: words taken from the PDF's text layer, kept for search only; the page picture shows them */
