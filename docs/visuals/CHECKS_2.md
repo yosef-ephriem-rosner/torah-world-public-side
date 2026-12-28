@@ -83,3 +83,34 @@ What was added in the corrections is quoted word for word (check.py: 0 not found
 | ex-bein-haarbayim (12:6) | agrees | Zevachim 11b opened for Ben Beseira |
 
 For a talmid chacham, not a reason to hold: Kessef Mishneh finds the wording of the Rambam in Pesulei HaMukdashin 4:3 and 4:8 in doubt; the visual uses only what does not depend on it.
+
+## Sukkah 40a-46b and Mishnah Berurah 453:4-455:4 (28 December 2026, 22: 6 agree, 15 corrected, 1 held)
+Made by "Visuals check 3", an AI session that did not make them. A rav or talmid chacham has not looked at them.
+Opened on the live site: the Gemara of the places with Rashi, and Tosafos and Ritva where a visual names them or where they touch the question; the Rambam named (on chametz and matzah also Maggid Mishneh); the Mishnah Berurah s.k. with Shulchan Aruch and Biur Halacha in full, Biur HaGra on simanim 454-455, Tur 453 and 455. All drawings looked at.
+**Not compared: Shaar HaTziyun.** It is not on our site and not on Sefaria, and Hebrew Wikisource refused with "too many requests". Also not: Pri Megadim, Shulchan Aruch HaRav, Aruch HaShulchan, Kaf HaChaim; on Sukkah: Rosh, Ran, Raavad.
+What was added in the corrections is quoted word for word where it is a quotation (check.py: 0 not found), but nobody else has read it after me.
+
+| Visual | Result | What was found |
+|---|---|---|
+| mb-shemirah (453, s.k. 22) | corrected | **Worst mistake.** "Flour from the market, in a time of need: yes" stood without a condition. The Mishnah Berurah s.k. 24 says that with the custom of his time, to wash the wheat and leave it in water, it is forbidden even in need and for all of Pesach. That stood only as a separate row, and the timeline showed the leniency alone. Also added: it must be sifted; Ritva's teachers forbid that of a non-Jew even in need; the Vilna Gaon's strictness |
+| mb-lesisah (453, s.k. 27) | corrected | The Rambam stood only with the definition; he writes himself that all Israel have the custom not to do it |
+| mb-kemach (453, s.k. 34) | corrected | A mill that was not picked clean: the sifting (s.k. 39) was missing. Ground on erev Pesach: "some say one may not knead that day" (453:9) was missing. New sacks are better |
+| mb-kelavim (454, s.k. 10) | agrees | |
+| mb-gezulah (454, s.k. 15) | corrected | Berachah on matzah from stolen wheat stood as a plain "no"; Biur Halacha brings those who say yes and decides by doubt. The unpaid matzah stood without its conditions |
+| mb-mayim-zman (455, s.k. 4) | corrected | Shaarei Teshuvah (s.k. 10), strict on even slightly warmed water, was missing. Said now that no permission is stated for water drawn after midnight |
+| mb-shemesh (455, s.k. 2) | corrected | The table said "drawn at sunset, allowed at once" (Rabbi Eliezer of Metz) without the halacha. Added: Shulchan Aruch, not before the whole night has passed |
+| mb-pesach-yom-alef (455, s.k. 15) | corrected | It is all for the Rema; for the Shulchan Aruch himself one may draw at any hour of the day (Biur Halacha, Biur HaGra). That this reaches Friday too is concluded from them and marked "following" |
+| mb-bor (455, s.k. 26) | corrected | Added: even in need, water that stood overnight is better (s.k. 28); the pipe is one that always pours |
+| mb-mayim-dieved (455, s.k. 36) | **held** | Corrected, but not shown. Hot or sun-warmed water by mistake stood as "one relies on those who permit" and not as "forbidden, except in need when he has no other dough" (s.k. 35). The Bach, who is strict, was missing, and that the Ritz Gias and Baal HaIttur forbid only guarded matzah (Tur). Why held: it splits one sentence of the Shulchan Aruch into "by mistake" and "on purpose", and the cooled water into a column that the Mishnah Berurah does not name. Which leniency goes with which case is for a talmid chacham, with Shaar HaTziyun open |
+| suk-sheviis-shimush (40a) | agrees | Firewood follows Rashi's reading; the text says so |
+| suk-sheviis-damim (40b) | agrees | |
+| suk-yom-hanef (41a) | corrected | Tosafos stood as only bringing "some explain"; they answer it and uphold Rashi |
+| suk-katan (42a) | agrees | |
+| suk-lulav-shabbos (42b) | corrected | Outside the Mikdash in its time stood as a plain "yes"; Rashi 44a and Rambam 7:16: only where the day was known |
+| suk-hakafos (43b) | corrected | Rav Yosef is refuted ("teyuvta"), it is not an open question. Rabbi Yochanan's question on Reish Lakish (44a) was missing |
+| suk-aravah-din (44b) | corrected | "They beat it": Rashi explains "chavit" as shaking; the Rambam writes beating, the Rema has both. The length in Shulchan Aruch 664:4 was missing: it is not Rashi's "any length" |
+| suk-kishkush (44b) | agrees | |
+| suk-aravah-mizbeach (45a) | corrected | The drawing agrees with Rashi: over two amos of the branch above the top, one bends, more than one below the bend. That sentence and quotation added; for Tosafos too the horns are not drawn inward |
+| suk-brachos (45b) | corrected | The Rambam was missing: sukkah, whenever he goes in to sit; lulav, each day |
+| suk-esrog-muktzah (46b) | corrected | Tosafos' reason for Levi (a decree because of the sukkah) was missing, and Shabbos right after Yom Tov (667:1) |
+| suk-shmini-safek (46b) | agrees | |

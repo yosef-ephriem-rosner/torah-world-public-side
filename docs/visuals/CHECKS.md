@@ -30,8 +30,8 @@ Read by a second session, results in CHECKS_2.md. The maker's own pass: every qu
 For the reader, places to look at first: tem-vlados (six korbanos in one table), tem-nekeva (what the Mishnah does not say of the female for an olah), tem-tachas (the drawing takes the four animals of chullin in Rav Ashi's question as whole, as in the question before; the Gemara does not say it).
 Not compared by the maker: Rabbeinu Gershom place by place, Shitah Mekubetzes, Tur and Shulchan Aruch (they have no laws of these korbanos), Raavad and Kessef Mishneh on the Rambam.
 
-## Sukkah 40a-46b (made 28 December 2026, not shown yet)
-All 12 are `"checked": false` until a second session has read them. The maker's own pass: 146 quotations compared by script with the live text, tables written from the Gemara, Rashi, Tosafos, Rambam and Shulchan Aruch named in them. Generator: `scripts/visuals/make_sukkah.py`.
+## Sukkah 40a-46b (made 28 December 2026)
+Read by a second session, results in CHECKS_2.md: all 12 shown. The maker's own pass: 146 quotations compared by script with the live text, tables written from the Gemara, Rashi, Tosafos, Rambam and Shulchan Aruch named in them. Generator: `scripts/visuals/make_sukkah.py`.
 For the reader, places to look at first:
 * suk-aravah-mizbeach: the measures are Rashi's; the slant of the branch is calculated from them (11 amos long, over the corner of the sovev). Whether "over 2 amos" and "under 2 amos" say what Rashi means.
 * suk-hakafos: the plan has no measures and no ramp; the row "Rabbi Elazar: how the aravah is done, not stated here".
@@ -40,8 +40,8 @@ For the reader, places to look at first:
 * suk-esrog-muktzah: on the bar of Rabbi Yochanan the twilight before the eighth is not drawn apart.
 Not compared: Rosh, Ran, Rabbeinu Chananel place by place, Reshimos Shiurim, Raavad. Not made: 43a-b "yamim" (the derivation), the double colonnade of 45a (no measures in the sources), "derech gedilasan" 45b.
 
-## Mishnah Berurah 453:4-455:4 (made 28 December 2026, not shown yet)
-All 10 are `"checked": false`. The maker's own pass: 82 quotations compared by script with the live text (Mishnah Berurah, Shulchan Aruch, Biur Halacha, Tur, Biur HaGra, Rambam, Pesachim with Rashi). Every one says that a rav should be asked. Generator: `scripts/visuals/make_mb.py`.
+## Mishnah Berurah 453:4-455:4 (made 28 December 2026)
+Read by a second session, results in CHECKS_2.md: 9 shown, mb-mayim-dieved held. The maker's own pass: 82 quotations compared by script with the live text (Mishnah Berurah, Shulchan Aruch, Biur Halacha, Tur, Biur HaGra, Rambam, Pesachim with Rashi). Every one says that a rav should be asked. Generator: `scripts/visuals/make_mb.py`.
 For the reader, places to look at first:
 * mb-mayim-zman: the hours are drawn roughly; "the whole night, twelve hours" for water drawn at twilight is put together from s.k. 4 and 6.
 * mb-pesach-yom-alef: "night of the 13th" is read as Thursday evening; the row of Shabbos twilight follows from the reason in s.k. 15 and is marked so.
