@@ -11,9 +11,10 @@ def run(*a): subprocess.run(a, check=True)
 if '--refresh' in sys.argv:
     for f in ('search.json', 'catalog.json', 'reading-responsa.xml', 'parashah-explorations.xml'):
         if os.path.exists(f'{C}/{f}'): os.replace(f'{C}/{f}', f'{C}/{f}.old')
+if not os.path.exists(C + '/catalog.json'):      # first, so that a refusal shows before the long part; the site refuses Python's own name
+    b = urllib.request.urlopen(urllib.request.Request('https://torah-world.yosefrosner39.workers.dev/api/catalog', headers={'User-Agent': 'tw-importer5'}), timeout=120).read(); json.loads(b)
+    open(C + '/catalog.json', 'wb').write(b)
 run(sys.executable, 'scripts/shiurim/fetch_yitzhak.py', C)
-if not os.path.exists(C + '/catalog.json'):
-    open(C + '/catalog.json', 'wb').write(urllib.request.urlopen('https://torah-world.yosefrosner39.workers.dev/api/catalog', timeout=120).read())
 run(sys.executable, 'scripts/shiurim/build_yitzhak.py', C, C + '/catalog.json')
 for f in ('public/yg.js', 'public/shiurim-dl.js', 'public/app.js', 'public/sw.js'): run('node', '--check', f)
 x = json.load(open('public/yg/all.json'))
