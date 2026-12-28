@@ -98,3 +98,5 @@ Left on: the reminder email for the domain (18:47).
 28. **27 December, 19:35:** live from the Wikisource scan, list B: Chevel Nachalato (33 volumes), Mikra Mevoar (26 books), Imrei BeMaarava, Neta BeTokhenu, Orah Shel Rut; also Yedei Moshe on Midrash Rabbah of the Torah (5 books, 217 of 222 parashot): its import script and notes are committed and its search index was started. List B is done, list C stays held. **Allowed next:** links to the shiurim of Real Clear Daf, only to their own pages, no hosting.
 
 29. **28 December:** everything above the page (shiurim, booklets) now shares one closed box: `window.abovePage` in `public/shiurim.js`. A new player or booklet must call it instead of inserting its own box. A single item still stands alone.
+
+30. **28 December: visuals.** The owner ordered a "mefaresh" of charts, dates, maps, photos and drawings. Contract, rules and first round: `docs/VISUALS.md`. Three sessions work on it.
