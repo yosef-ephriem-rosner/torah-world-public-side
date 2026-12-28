@@ -25,7 +25,7 @@ Who checked: the builder session in a separate pass, not a second person. A rav 
 
 Open: Mizrachi, Kli Yakar, Or HaChaim, Malbim and Haamek Davar were searched by key words for these subjects, not read from end to end.
 
-## Temurah 14-27 (made 28 December 2026, not shown yet)
-All 11 are `"checked": false` until a second session has read them. The maker's own pass: every quotation compared by script with the live text; each table read against the Gemara, Rashi and the Rambam named in it. Two corrections: the wording on Rabbi Akiva and the bechor (21a-b), and the eighth case of the Mishnah 22b, which was missing.
+## Temurah 14-27 (made 28 December 2026)
+Read by a second session, results in CHECKS_2.md. The maker's own pass: every quotation compared by script with the live text; each table read against the Gemara, Rashi and the Rambam named in it. Two corrections: the wording on Rabbi Akiva and the bechor (21a-b), and the eighth case of the Mishnah 22b, which was missing.
 For the reader, places to look at first: tem-vlados (six korbanos in one table), tem-nekeva (what the Mishnah does not say of the female for an olah), tem-tachas (the drawing takes the four animals of chullin in Rav Ashi's question as whole, as in the question before; the Gemara does not say it).
-Not compared: Rabbeinu Gershom place by place, Shitah Mekubetzes, Tur and Shulchan Aruch (they have no laws of these korbanos), Raavad and Kessef Mishneh on the Rambam.
+Not compared by the maker: Rabbeinu Gershom place by place, Shitah Mekubetzes, Tur and Shulchan Aruch (they have no laws of these korbanos), Raavad and Kessef Mishneh on the Rambam.
