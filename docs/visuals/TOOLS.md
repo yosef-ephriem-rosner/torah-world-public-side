@@ -11,7 +11,7 @@ Tested on 28 December 2026 with one real example: the doorway of Shemos 12:7 wit
 | **Blender** (bpy 5) | a picture, 2 KB as webp, 539 KB as png | 25 seconds | 1 GB of packages | Looks like a photo, but cannot be turned, and every correction is a new picture. Here it says nothing that the SVG does not say |
 
 ## Recommendation
-1. Table or bars first. 9 of the 14 visuals of Vaera and Bo need nothing more.
+1. Table or bars first. 11 of the 14 visuals of Vaera and Bo need nothing more.
 2. SVG by script for trees, plans, sections and the order of things.
 3. three.js only where the learner must see behind or inside: the Mishkan, the parts of the mizbeach, a sukkah. One small file with the boxes, loaded after a tap. Not needed in the first round, so it is not on the site.
 4. OpenSCAD only where exact amos and tefachim must fit together; its model then goes into three.js.
