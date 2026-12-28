@@ -65,6 +65,24 @@ def good_sources(path, limit=25):
     return [f"- {r['name'][:80]}: {r['url']} ({'checked by hand' if r.get('manual') else 'automatic match only'})" for r in ok[:limit]]
 
 
+def section_faults(doc):
+    """-> (faults of one section, its text); also used by lead_check.py"""
+    t, bad = doc.get('text') or {}, []
+    if not t.get('license') or not t.get('source'):
+        bad.append('no license or source')
+    text = '\n'.join(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False) for x in t.get('segments') or [])
+    if re.search(r'\{\{|\}\}|\[\[|\]\]|<[^>]*>', text):
+        bad.append('wiki markup left in the text')
+    if not re.search('[א-תA-Za-z]', text):
+        bad.append('empty section')
+    if CONTACT.search(text):
+        bad.append('a mail address or phone number in the text')
+    hold, look = screen(text)
+    if hold or look:
+        bad.append('content screen: ' + ', '.join(f'{k} x{n}' for k, n in {**hold, **look}.items()))
+    return bad, text
+
+
 def check(work_dir, work, live_titles):
     """-> (problems, number of sections, sample lines)"""
     problems, texts, sample = [], [], []
@@ -80,16 +98,8 @@ def check(work_dir, work, live_titles):
             problems.append(f'{f}: broken JSON')
             texts.append(f'(broken file {f})')
             continue
-        t = doc.get('text') or {}
-        if not t.get('license') or not t.get('source'):
-            problems.append(f'{f}: no license or source')
-        text = '\n'.join(t.get('segments') or [])
-        if re.search(r'\{\{|\}\}|\[\[|\]\]|<[^>]*>', text):
-            problems.append(f'{f}: wiki markup left in the text')
-        if not re.search('[א-תA-Za-z]', text):
-            problems.append(f'{f}: empty section')
-        if CONTACT.search(text):
-            problems.append(f'{f}: a mail address or phone number in the text')
+        faults, text = section_faults(doc)
+        problems += [f'{f}: {x}' for x in faults if not x.startswith('content screen')]      # the word screen runs on the whole sefer below
         texts.append(text)
     if len(set(texts)) < len(texts):
         problems.append(f'{len(texts) - len(set(texts))} sections repeat another section word for word')

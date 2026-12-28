@@ -6,7 +6,7 @@ on:
     - cron: '17 1 * * 0-4'
   push:
     branches: [claude/youthful-gates-7v1g1k]
-    paths: ['scripts/auto_prep.py', 'scripts/screen.json', 'scripts/wikisource/**', 'scripts/outreach/**', '.github/workflows/torah_all.yml']
+    paths: ['scripts/auto_prep.py', 'scripts/screen.json', 'scripts/lead_check.py', 'scripts/wikisource/**', 'scripts/outreach/**', '.github/workflows/torah_all.yml']
 permissions: { contents: read }
 jobs:
   tests:
@@ -31,11 +31,18 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: auto-prep-report, path: "auto_out/report.md\nauto_out/samples.txt", if-no-files-found: ignore }
-  ledger:
+  site-and-branches:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: python3 scripts/ledger/check.py
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Site, license ledger, GitHub runs, waiting branches (code 1 = something waits for a person)
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+        run: |
+          code=0; python3 scripts/lead_check.py --state "$RUNNER_TEMP/s.json" || code=$?
+          [ "$code" -le 1 ]
