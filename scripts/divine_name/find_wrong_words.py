@@ -1,7 +1,7 @@
 """Read only: finds ordinary words that an older holy-names run changed by mistake (kuf in the name Shmuel, "asks", "throws" and the like).
 Reads the copy that scripts/offline/fetch.py made. Usage: find_wrong_words.py CACHE repairs.json OUT.jsonl ; prints counts only."""
 import json,re,sys,os,collections
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import names as N
 CACHE=sys.argv[1]   # the folder of scripts/offline/fetch.py: no network here
 def ls(p): return [os.path.relpath(os.path.join(d,f),CACHE) for d,_,fs in os.walk(os.path.join(CACHE,p)) for f in fs if not f.endswith(('.none','.part'))]
@@ -54,8 +54,8 @@ if __name__=='__main__':
     ks=ls('packs/'); jobs=[(pack,k.split('/')[1]) for k in ks if k.endswith('/index.json')]
     sk=[k for k in ls('sections/') if k.endswith('.json') and not k.startswith('sections/_dont-use')]; jobs+=[(single,k) for k in sk]
     print(len(jobs)-len(sk),'packs',len(sk),'files',flush=True); c=collections.Counter(); n=0
-    with open(sys.argv[3],'w') as fo, ThreadPoolExecutor(10) as ex:
-        for r in ex.map(safe,jobs):
+    with open(sys.argv[3],'w') as fo, ProcessPoolExecutor(3) as ex:
+        for r in ex.map(safe,jobs,chunksize=4):
             n+=1
             for h in r: fo.write(json.dumps(h,ensure_ascii=False)+'\n'); c[h[3] if h[0]!='ERR' else 'ERR']+=1
             if n%500==0: print(n,dict(c),flush=True)
