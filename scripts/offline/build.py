@@ -226,6 +226,7 @@ def online(ids, ver):
     folder('ygb', ['הרב יוסף גבריאל בכהופר, באנגלית', 'Rabbi Yosef Gavriel Bechhofer, in English', 1])
     for i, l in load('halachos-daf.json').items(): add(['הלכות הדף, הרב יצחק גרוסמן, באנגלית', 'Halachos of the Daf, Rabbi Yitzhak Grossman, in English', 1], 'yerushalmi-shekalim' if i == 'bavli-shekalim' else i, 0 if i == 'bavli-shekalim' else nums([x[2:4] for x in l]))
     for i, x in load('daf-digest.json').items(): add(['Daf Digest, באנגלית', 'Daf Digest, in English', 2], i, sorted(map(int, x[2])) if i.startswith('bavli-') else 0)
+    for i, x in load('real-clear-daf.json').items(): add(['Rabbi Shmuel Wise, Real Clear Daf, באנגלית', 'Rabbi Shmuel Wise, Real Clear Daf, in English', 1], i, sorted(map(int, x[2])) if i.startswith('bavli-') else 0)
     av = {}
     for x in load('toras-avigdor.json').values(): av.setdefault(x[1], []).append([x[2], x[3]])
     for i, l in av.items(): add(['תורת אביגדור (הרב אביגדור מילר זצ״ל) על הפרשה', 'Toras Avigdor (Rav Avigdor Miller zt"l) on the parsha', 2], i, nums(l))
