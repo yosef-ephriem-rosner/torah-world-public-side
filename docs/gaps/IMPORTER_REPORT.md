@@ -26,3 +26,4 @@
 - Names Shmuel / Lemuel / Shevuel: the 23 books imported or filled today hold none spelled with a kuf.
 - Next, given by lead 3: the free recordings of R. Yitzhak Grossman's archive.org account (branch claude/researcher, docs/research/researcher2, round 1).
 - public/app.js (partial notice), public/finder.json and data/authors.json are in main.
+- Lead 3's later order (19:41 UTC), not started: (1) more gaps in base seforim and mefarshim from docs/gaps, not Ben Sira, in groups; (2) other partly typed seforim, same label and care (no OCR, no modern editors). No second search index run on 28 December.
