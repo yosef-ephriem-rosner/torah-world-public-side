@@ -213,9 +213,19 @@ const modeKey = id => 'mode.' + pageKind(id);
 function pageCfg(id, data) { // which mefarshim stand on which side: the reader's choice, or the same as on the site
   const c = {}; data.comments.forEach(x => { if (x.idx) c[x.who] = (c[x.who] || 0) + 1; }); const av = Object.entries(c).sort((a, b) => b[1] - a[1]).map(x => x[0]), kind = pageKind(id), own = get('page.' + kind, null), d = own || TZ_DEFAULT[kind] || { inner: [], outer: [] }, keep = l => l.filter(x => av.includes(x));
   const o = { inner: keep(d.inner), outer: keep(d.outer), av, own: !!own }; if (own) return o;
+  if (kind === 'daf' && !o.inner.length && av.includes('Rashbam')) o.inner = ['Rashbam'];   // Bava Batra from daf 29: Rashbam stands in Rashi's place
   if (!o.inner.length && !o.outer.length) { o.inner = av.slice(0, 1); o.outer = av.slice(1, 3); }
   else if ((!o.inner.length || !o.outer.length) && kind !== 'daf') { const f = av.find(x => !o.inner.includes(x) && !o.outer.includes(x)); if (f) (o.inner.length ? o.outer : o.inner).push(f); }
   return o;
+}
+function parted(r, line) { // the renderer reckons the heights from areas; on a few pages the last line of the text then lies on the wide lines under it: move those down
+  const c = r.containers, h = { ...r.spacerHeights }, rects = (el, q) => [...el.querySelectorAll(q)].flatMap(x => [...x.getClientRects()]).filter(x => x.width > 2); let moved = false;
+  for (let n = 0; n < 8; n++) {
+    const m = rects(c.main.el, '.sg'), hit = ['inner', 'outer'].filter(k => rects(c[k].el, '.cs').some(y => m.some(x => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > Math.min(x.height, y.height) * .3)));
+    if (!hit.length) break; const both = Math.abs(h.inner - h.outer) < 1; moved = true;
+    for (const k of both ? ['inner', 'outer'] : hit) { h[k] += line / 3; c.el.style.setProperty('--spacerHeights-' + k, h[k] + 'px'); }
+  }
+  if (moved) { c.el.style.height = 'auto'; c.el.style.height = Math.max(...['main', 'inner', 'outer'].map(k => c[k].el.offsetHeight)) + 'px'; }
 }
 function drawPage(box, id, sec, data, cfg, N, num) { // false: this page cannot be shown in this shape (too few mefarshim)
   const w = WORKS[id], daf = w.type === 'd', rs = get('rashipage', true), st = getComputedStyle(box), inW = box.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - 2, z = get('fs', 21) / 21;
@@ -226,6 +236,7 @@ function drawPage(box, id, sec, data, cfg, N, num) { // false: this page cannot 
   // the page is drawn once for this width; the file's own listener would go on measuring pages that are gone
   try { console.log = console.error = () => { }; window.addEventListener = () => { }; r = dafRenderer(hold, { contentWidth: width + 'px', mainWidth: '46%', padding: { vertical: px(8), horizontal: px(14) }, innerPadding: px(4), outerPadding: px(4), fontFamily: { main: F, inner: F, outer: F }, fontSize: { main: px(19), side: px(13) }, lineHeight: { main: px(27), side: px(17) } }); r.amud = ''; r.render(main, side(cfg.inner), side(cfg.outer), daf && sec.endsWith('b') ? 'b' : 'a'); }
   finally { console.log = log; console.error = er; window.addEventListener = add; }
+  if (!(r.spacerHeights instanceof Error)) parted(r, 27 * k);
   S.page = { spacers: r.spacerHeights, width: inW, k }; return !(r.spacerHeights instanceof Error);
 }
 
