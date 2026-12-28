@@ -9,8 +9,8 @@
     "en": "Bameh Madlikin: what is permitted, what is forbidden, and why"
    },
    "text": {
-    "he": "כל הפתילות והשמנים של הפרק בטבלה אחת, עם הטעם שנותנת הגמרא ועם הדעות החולקות. טעם האיסור הכללי ברש\"י: \"ואתי להטות\", שמא יטה את הנר בשבת; ברמב\"ם בפירוש המשנה: שמא יניח את הנר ויצא.",
-    "en": "All wicks and oils of the chapter in one table, with the reason given by the Gemara and with the opinions that differ. The general reason, in Rashi: he may come to tilt the lamp on Shabbos; in the Rambam's commentary on the Mishnah: he may leave the lamp and go out."
+    "he": "כל הפתילות והשמנים של הפרק בטבלה אחת, עם הטעם שנותנת הגמרא ועם הדעות החולקות. טעם האיסור הכללי ברש\"י: \"ואתי להטות\", שמא יטה את הנר בשבת, וכן ברמב\"ם בהלכות שבת ה, ח; בפירוש המשנה כתב הרמב\"ם: שמא יניח את הנר ויצא.",
+    "en": "All wicks and oils of the chapter in one table, with the reason given by the Gemara and with the opinions that differ. The general reason, in Rashi: he may come to tilt the lamp on Shabbos, and so the Rambam in Hilchos Shabbos 5:8; in his commentary on the Mishnah the Rambam writes: he may leave the lamp and go out."
    },
    "views": [
     {
@@ -60,6 +60,14 @@
        },
        "source": "Rambam, commentary on Mishnah Shabbat 2:1",
        "quote": "ובכן יהיה אור הנר חלוש וחשוך ויניחנו ויצא"
+      },
+      {
+       "who": {
+        "he": "רמב\"ם",
+        "en": "Rambam"
+       },
+       "source": "Rambam, Hilchot Shabbat 5:8",
+       "quote": "גְּזֵרָה שֶׁמָּא יִהְיֶה אוֹר הַנֵּר אָפֵל וְיַטֶּה אוֹתָהּ"
       },
       {
        "who": {
@@ -640,8 +648,8 @@
      "source": "Shabbat 20b",
      "quote": "כּוּלְכָא שְׁמֵיהּ. רַב יִצְחָק בַּר זְעֵירָא אָמַר: גּוּשְׁקְרָא",
      "text": {
-      "he": "שמואל: \"כולכא\"; רב יצחק בר זעירא: \"גושקרא\"; רבין: \"מטכסא\"; אביי: \"שירא פרנדא\". בירושלמי \"אגבין קיסריי\". מינים אלה אינם מזוהים כאן במין מסוים של טוואי.",
-      "en": "Shmuel: \"kulcha\"; Rav Yitzchak bar Zeira: \"gushkera\"; Ravin: \"metachsa\"; Abaye: \"shira peranda\". The Yerushalmi: \"agvin of Caesarea\". Which silk moth each name means is not settled here."
+      "he": "שמואל: \"כולכא\"; רב יצחק בר זעירא: \"גושקרא\"; רבין: \"מטכסא\", והגמרא מקשה עליו מברייתא (\"תיובתא\"), ומתרצת: \"שירא לחוד, ושירא פרנדא לחוד\"; אביי קורא לאותו בגד \"שירא פרנדא\". בירושלמי \"אגבין קיסריי\". מינים אלה אינם מזוהים כאן במין מסוים של טוואי.",
+      "en": "Shmuel: \"kulcha\"; Rav Yitzchak bar Zeira: \"gushkera\"; Ravin: \"metachsa\", which the Gemara refutes from a baraisa, and then answers: \"shira is one thing and shira peranda another\"; Abaye calls the same garment \"shira peranda\". The Yerushalmi: \"agvin of Caesarea\". Which silk moth each name means is not settled here."
      },
      "status": {
       "he": "לא ידוע",
@@ -799,8 +807,8 @@
      "source": "Rambam, commentary on Mishnah Shabbat 2:1",
      "quote": "פתילת האידן כמין צמר המתהוה במין ממיני העץ",
      "text": {
-      "he": "צמר של מין עץ, בלי שם. אין תמונה, כי המין לא נאמר.",
-      "en": "Wool of a kind of tree, not named. No picture, because the kind is not stated."
+      "he": "צמר של מין עץ, בלי שם. אין תמונה, כי המין לא נאמר. ברמב\"ם יש נוסח אחר, \"במין ממיני העשבים\", ולפיו הוא צמר של עשב (אלבוים).",
+      "en": "Wool of a kind of tree, not named. No picture, because the kind is not stated. The Rambam has another text, \"a kind of herbs\", and by it this is the wool of a herb (Elbaum)."
      },
      "status": {
       "he": "לא ידוע",
@@ -836,8 +844,8 @@
     "en": "The wick of the desert"
    },
    "text": {
-    "he": "הגמרא: \"שברא\". זהו הצמח שנחלקו בו ביותר: חמישה זיהויים, וכל אחד כאן לבדו. ברטנורא ורמב\"ם אומרים רק: עלי עשב ארוך שגודלים אותם לפתילה.",
-    "en": "The Gemara: \"shavra\". The most disputed plant of the chapter: five identifications, each by itself. The Bartenura and the Rambam say only: leaves of a long herb that are twisted into a wick."
+    "he": "הגמרא: \"שברא\". זהו הצמח שנחלקו בו ביותר: חמישה זיהויים, וכל אחד כאן לבדו. ברטנורא ורמב\"ם אומרים רק: עלי עשב (ברטנורא: \"ארוך\") שגודלים אותם לפתילה.",
+    "en": "The Gemara: \"shavra\". The most disputed plant of the chapter: five identifications, each by itself. The Bartenura and the Rambam say only: leaves of a herb (Bartenura: \"long\") that are twisted into a wick."
    },
    "status": {
     "he": "במחלוקת",
@@ -1248,8 +1256,8 @@
     "en": "Pitch"
    },
    "text": {
-    "he": "\"זפת, זיפתא\". חומר שחור ודביק היוצא מן העץ על ידי האש. מכאן מתחילים השמנים הפסולים: אסור לשים חתיכת זפת בנר במקום שמן.",
-    "en": "\"Zefes, zifta\". A black, sticky material that comes out of wood through fire. Here the list of forbidden oils begins: a piece of pitch may not be put in the lamp in place of oil."
+    "he": "\"זפת, זיפתא\". חומר שחור ודביק היוצא מן העץ; מה שזב אחריו על ידי האש הוא העטרן (רש\"י). מכאן מתחילים השמנים הפסולים: אסור לשים חתיכת זפת בנר במקום שמן.",
+    "en": "\"Zefes, zifta\". A black, sticky material that comes out of wood; what drips out after it through fire is itran (Rashi). Here the list of forbidden oils begins: a piece of pitch may not be put in the lamp in place of oil."
    },
    "status": {
     "he": "ודאי",
@@ -1294,7 +1302,7 @@
         "en": "Rashi"
        },
        "source": "Rashi, Shabbat 20b",
-       "quote": "לאחר שיוצא הזפת מן העץ זב ממנו על ידי האור"
+       "quote": "לאחר שיוצא הזפת מן העץ זב ממנו על ידי האור פסולת צלול כשמן והוא עיטרן"
       },
       {
        "who": {
@@ -1998,8 +2006,8 @@
     "en": "Itran (tar)"
    },
    "text": {
-    "he": "הנוזל היוצא מעץ הזפת אחרי הזפת. הוא דק מן הזפת ונמשך אחר הפתילה, אבל ריחו רע מאוד. רבי ישמעאל אוסר מפני כבוד השבת, חכמים מתירים; הרמב\"ם והשולחן ערוך אוסרים.",
-    "en": "The liquid that comes out of the pitch wood after the pitch. It is thinner than pitch and is drawn after the wick, but smells very bad. Rabbi Yishmael forbids it for the honour of Shabbos, the Sages permit it; the Rambam and the Shulchan Aruch forbid it."
+    "he": "הנוזל היוצא מעץ הזפת אחרי הזפת. הוא דק מן הזפת ונמשך אחר הפתילה, אבל ריחו רע מאוד. רבי ישמעאל אוסר מפני כבוד השבת, חכמים מתירים; הרמב\"ם בהלכות שבת ה, י והשולחן ערוך אוסרים. בפירוש המשנה כתב הרמב\"ם שהלכה כחכמים.",
+    "en": "The liquid that comes out of the pitch wood after the pitch. It is thinner than pitch and is drawn after the wick, but smells very bad. Rabbi Yishmael forbids it for the honour of Shabbos, the Sages permit it; the Rambam in Hilchos Shabbos 5:10 and the Shulchan Aruch forbid it. In his commentary on the Mishnah the Rambam writes that the halachah follows the Sages."
    },
    "status": {
     "he": "קרוב לוודאי",
@@ -2053,6 +2061,22 @@
        },
        "source": "Rambam, commentary on Mishnah Shabbat 2:2",
        "quote": "עטרן ידוע והוא יוצא מן העץ שיוצא ממנו הזפת"
+      },
+      {
+       "who": {
+        "he": "רמב\"ם",
+        "en": "Rambam"
+       },
+       "source": "Rambam, Hilchot Shabbat 5:10",
+       "quote": "אֵין מַדְלִיקִין בְּעִטְרָן מִפְּנֵי שֶׁרֵיחוֹ רַע שֶׁמָּא יַנִּיחֶנּוּ וְיֵצֵא"
+      },
+      {
+       "who": {
+        "he": "רמב\"ם",
+        "en": "Rambam"
+       },
+       "source": "Rambam, commentary on Mishnah Shabbat 2:2",
+       "quote": "והלכה כחכמים אלא בשני שמנים שאסור להדליק בהם בשבת"
       },
       {
        "who": {
@@ -2638,14 +2662,14 @@
     },
     {
      "who": {
-      "he": "לעף (חוקר); רבי ברוך יצחק בפירוש הערוך",
-      "en": "Löw (researcher); Rabbi Baruch Yitzchak explaining the Aruch"
+      "he": "רמב\"ם, לפי השם הערבי; רבי ברוך יצחק בפירוש הערוך; לעף (חוקר)",
+      "en": "Rambam, by the Arabic name; Rabbi Baruch Yitzchak explaining the Aruch; Löw (researcher)"
      },
      "source": "Yachin, Shabbat 2:2",
      "quote": "ועל שם שפוקעין בנגיעה קטנה. ומשליכין גרעיני הזרע שבתוכן. נקראו פקועות",
      "text": {
-      "he": "ירוקת החמור (Ecballium elaterium): הפרי מתפקע במגע וזורק את זרעיו. אלבוים מעיר שמצמח זה אין מפיקים שמן. השם הערבי שכתב הרמב\"ם, עלקם, מזוהה בדרך כלל עם צמח זה.",
-      "en": "Squirting cucumber (Ecballium elaterium): the fruit bursts when touched and shoots out its seeds. Elbaum remarks that no oil is made from this plant. The Arabic name written by the Rambam, alqam, is usually this plant."
+      "he": "ירוקת החמור (Ecballium elaterium): הפרי מתפקע במגע וזורק את זרעיו. אלבוים מעיר שמצמח זה אין מפיקים שמן. השם הערבי שכתב הרמב\"ם, עלקם, מזוהה בדרך כלל עם צמח זה, וכך מונה אותו אלבוים.",
+      "en": "Squirting cucumber (Ecballium elaterium): the fruit bursts when touched and shoots out its seeds. Elbaum remarks that no oil is made from this plant. The Arabic name written by the Rambam, alqam, is usually this plant, and so Elbaum counts him."
      },
      "file": "/visuals/img/pakua-squirting.jpg",
      "made": "photo",
@@ -2680,8 +2704,8 @@
     },
     {
      "who": {
-      "he": "רש\"י, ברטנורא",
-      "en": "Rashi, Bartenura"
+      "he": "רש\"י, ברטנורא; ערוך, פירוש שני",
+      "en": "Rashi, Bartenura; Aruch, second explanation"
      },
      "source": "Rashi, Shabbat 24b",
      "quote": "פקועות - דלעת מדברי",
@@ -2701,6 +2725,14 @@
        },
        "source": "Bartenura, Shabbat 2:2",
        "quote": "פקועות. דלעת מדברית"
+      },
+      {
+       "who": {
+        "he": "ערוך",
+        "en": "Aruch"
+       },
+       "source": "Aruch, s.v. פקועות",
+       "quote": "ויש מפרשים דילועי מדבריות"
       }
      ]
     }
@@ -2809,7 +2841,7 @@
      "quote": "צֳרִי אֵינוֹ אֶלָּא שְׂרָף מֵעֲצֵי הַקְּטָף",
      "text": {
       "he": "שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis; התמונה מן הגן הבוטני בעין גדי. רב יוסף מזכיר מלקטי אפרסמון מעין גדי עד רמתא.",
-      "en": "The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis; the picture is from the botanical garden of Ein Gedi. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramasa."
+      "en": "The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis; the picture is from the botanical garden of Ein Gedi. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramsa."
      },
      "file": "/visuals/img/tzori-balsam.jpg",
      "made": "photo",
@@ -2980,8 +3012,8 @@
     "en": "A wick of cloth, twisted and not singed"
    },
    "text": {
-    "he": "חתיכת בגד של ג' על ג' אצבעות בדיוק, שגדלו אותה לפתילה ולא חרכו אותה באש. האם היא עדיין \"בגד\"?",
-    "en": "A piece of cloth of exactly 3 by 3 fingers, twisted into a wick and not singed in fire. Is it still a \"garment\"?"
+    "he": "חתיכת בגד של ג' על ג' אצבעות בדיוק, שגדלו אותה לפתילה ולא חרכו אותה באש. האם היא עדיין \"בגד\"? השיעור הזה הוא לפי רב אושעיא ורב אדא בר אהבה (כח ע\"ב); רב המנונא (כט ע\"א): המחלוקת היא בפחות משלושה על שלושה, ורש\"י: טפחים, ולענין טומאה.",
+    "en": "A piece of cloth of exactly 3 by 3 fingers, twisted into a wick and not singed in fire. Is it still a \"garment\"? This measure is that of Rav Oshaya and Rav Ada bar Ahavah (28b); Rav Hamnuna (29a): the dispute is about less than three by three, and Rashi: handbreadths, and about impurity."
    },
    "views": [
     {
@@ -3029,6 +3061,14 @@
        },
        "source": "Rambam, commentary on Mishnah Shabbat 2:3",
        "quote": "היא ג' אצבעות על ג' אצבעות מצומצמות"
+      },
+      {
+       "who": {
+        "he": "רב המנונא",
+        "en": "Rav Hamnuna"
+       },
+       "source": "Shabbat 29a",
+       "quote": "הָכָא בְּפָחוֹת מִשְּׁלֹשָׁה עַל שְׁלֹשָׁה עָסְקִינַן"
       }
      ]
     },

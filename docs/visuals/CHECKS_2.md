@@ -1,5 +1,5 @@
 # Second check of the visuals, by an independent reader (28 December 2026)
-Made by "Visuals 4", an AI session that did not make them. A rav or talmid chacham has not looked at them.
+Also `mishnah-shabbat`, at the end. Made by "Visuals 4", an AI session that did not make them. A rav or talmid chacham has not looked at them.
 How: every source opened on the live site and the whole comment on the place read, plus other mefarshim on the same pasuk. "Corrected" = a small mistake, put right with its source in the generator and the data. "Held" = `"checked": false`; the maker adds what is missing.
 
 ## Shemos, Vaera and Bo (14: 6 agree, 5 corrected, 3 held; two of the held ones were also corrected in part)
@@ -21,3 +21,41 @@ How: every source opened on the live site and the whole comment on the place rea
 | ex-pesach-doros (12:11) | agrees | | Pesachim 9:5 with its mefarshim; Rashi 12:3; Ramban 12:24 |
 
 Beside the visuals: on the site, Tur Orach Chaim, section 34, shows a text about grinding spices on Yom Tov, not tefillin. The numbers of that work seem to be shifted.
+
+## Bameh Madlikin, Mishnah Shabbat 2 (27: 18 agree, 9 corrected, 0 held)
+Read for this part: Shabbos 20b-21a, the places on oils and wicks in 23b-26a and 27b-29b, with Rashi and Tosafos on them; the whole of Bartenura, Rambam and Yachin on Mishnah 2:1-2:4 and Meleches Shlomo on 2:3-2:4; the named entries of the Aruch; Yerushalmi 2:1 with Korban HaEidah and Pnei Moshe; Rambam, Shabbos 5:5-13; Shulchan Aruch O.C. 264:1-8; Elbaum's dissertation (asif.co.il), entries idan, midbar, kik, shumshemin, pakuos.
+**Not read:** Löw, Krauss, Jastrow, Hareuveni, Chizhik, Feliks, Feldman, Amar and Shwiky in their own books. What Elbaum brings from them was compared; the rest of what stands in their names was not checked again (mullein in Löw 1881 and Jastrow, walnut in Löw, duckweed in Krauss, pelican and ivy in Jastrow, balsam in Amar and Shwiky).
+
+| Item | Result | What was found |
+|---|---|---|
+| sh-2-chart | corrected | It set Rashi (he may tilt the lamp) against the Rambam (he may leave and go out). That is only the Rambam's commentary; in Hilchos Shabbos 5:8 he himself writes "he may tilt it". Added. Both tables read row by row: right |
+| sh-2-1-ner | agrees | The Met: Roman, 1st century CE, public domain |
+| sh-2-1-lekhesh | agrees | |
+| sh-2-1-chosen | agrees | |
+| sh-2-1-kalach | corrected | Ravin's "metachsa" stood as a plain name; the Gemara refutes it from a baraisa (20b) and then gives an answer. Now said |
+| sh-2-1-idan | corrected | The Rambam on our site reads "a kind of tree"; Elbaum has the text "a kind of herbs", so he is not simply one with the Aruch. Now said |
+| sh-2-1-midbar | corrected | "Long herb" was given to Bartenura and the Rambam; the Rambam has no "long" |
+| sh-2-1-yeroka | agrees | |
+| sh-2-1-zefet | corrected | **Real mistake.** Rashi 20b was cut in the middle, so that pitch seemed to come out "through fire". Rashi says this of the itran that drips after the pitch. The source of the photo does not say if this pitch is of wood |
+| sh-2-1-shaava | agrees | |
+| sh-2-1-kik | agrees | |
+| sh-2-1-serefah | agrees | |
+| sh-2-1-alya | agrees | |
+| sh-2-1-chelev | agrees | |
+| sh-2-2-itran | corrected | "The Rambam forbids" had no place, and the only Rambam quoted was the commentary, which says the opposite (the halachah follows the Sages). Now both: Hilchos Shabbos 5:10 forbids, the commentary permits |
+| sh-2-2-neft | agrees | |
+| sh-2-2-shumshemin | agrees | |
+| sh-2-2-egozim | agrees | |
+| sh-2-2-tznonot | agrees | |
+| sh-2-2-dagim | agrees | |
+| sh-2-2-pakuot | corrected | The Rambam was missing from the names of the opinion that Elbaum gives him (squirting cucumber), and the second explanation of the Aruch (wild gourds) was left out. For the maker: Elbaum explains the Tiferes Yisrael's own word as Bryonia, and brings further opinions |
+| sh-2-2-zayit | agrees | |
+| sh-2-2-tzori | corrected | Spelling: Ramsa, not Ramasa |
+| sh-2-3-pishtan | agrees | |
+| sh-2-3-beged | corrected | "Exactly 3 by 3 fingers" was given as a fact of the Mishnah. It is one explanation (28b); Rav Hamnuna (29a) explains less than 3 by 3. Now said |
+| sh-2-4-shefoferet | agrees | |
+| sh-2-4-keara | agrees | |
+
+**Pictures.** All 42 looked at: each one shows what its text says, no people. Licenses: 30 iNaturalist photos compared with their records (license, author and species, all as written), the Met, Wellcome, and the file pages at Commons. Nine of the ten Commons files are as written; the cod liver oil (dagim-oil.jpg) was **not read**, the site refused with "too many requests". For the castor seeds Commons names the source (USDA ARS) but writes "unknown author"; the license, public domain, is right.
+
+Beside the visuals: the name Shmuel is written with a kuf in the vowelled Bavli and Yerushalmi on the site (the maker saw it too).
