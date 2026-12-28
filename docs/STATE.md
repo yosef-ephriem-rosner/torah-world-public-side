@@ -3,6 +3,7 @@ Read after a compaction, or as a new leading session, in this order: `docs/GOALS
 
 ## 1. How to answer the owner
 * Every reply starts with `Reply #N` alone on its line, N = number of his messages. Last one counted: **#111** ("it looks like a few sessions of this workflow stoped ... resume the ones that still have use"). System and background notices do not raise N.
+* **Few messages (the owner, 28 December 2026):** he gets too many and leaves most unread. Work silently; write only when a job is finished, something is broken, or a decision is his. One message for a whole job, no progress reports.
 * Short, plain, result first, no idioms, truth over comfort. His rule "fast-replies": about 60 words when he writes quickly; repeat an unread question in one line.
 * His standing words: publish all good seforim without asking; permission letters without asking ("no need to ask"), each made for its receiver and true; searchers and importers before OCR; no money without his yes; automatic work may run on Shabbat (26 December, GOALS rule 3), letters never on or close to Shabbat.
 
@@ -104,3 +105,5 @@ Left on: the reminder email for the domain (18:47).
 31. **28 December: lead 3 leads.** Round the clock by the owner's word: importer 3 (branch `claude/importer`), researcher 2 (branch `claude/researcher`), searcher B as scheduled, visuals 2 and 3, offline version 3 (branch `claude/offline-version`), and a check by the lead every three hours. Pause at 90% of the five-hour window.
 
 33. **28 December, visuals live:** 11 of 14 for Vaera and Bo, 27 for Bameh Madlikin (Mishnah Shabbos 2), each read a second time by another session (`docs/visuals/CHECKS_2.md`); three are held (`"checked": false`) until the maker adds what the checker found. Photos: sources in `public/visuals/img/*.jpg`, shown from R2 (`scripts/visuals/upload_photos.py`; run it after every new photo). The "helped me" button waits for a vote table (no mail for every click).
+
+34. **28 December, checks without AI:** `.github/workflows/torah_all.yml` runs Sunday to Thursday 01:17 UTC and uploads nothing: tests, `scripts/auto_prep.py` (new Wikisource works: prepare and check), `scripts/lead_check.py` (site, 26 places, license ledger, runs on main, waiting branches). Compared with the versions the sessions wrote: `docs/replacement/COMPARISON.md`. Licenses, reading samples, merging and visuals stay with a person or an AI session.

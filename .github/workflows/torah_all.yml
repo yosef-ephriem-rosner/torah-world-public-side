@@ -4,9 +4,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 1 * * 0-4'
-  push:
-    branches: [claude/youthful-gates-7v1g1k]
-    paths: ['scripts/auto_prep.py', 'scripts/screen.json', 'scripts/lead_check.py', 'scripts/wikisource/**', 'scripts/outreach/**', '.github/workflows/torah_all.yml']
 permissions: { contents: read }
 jobs:
   tests:

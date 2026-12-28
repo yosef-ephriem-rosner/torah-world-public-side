@@ -608,6 +608,7 @@ async function readPage(work, sec, sel) {
   if (window.dafShiur) window.dafShiur(work, sec);
   if (window.seriesShiur) window.seriesShiur(work, sec);
   if (window.harbrachaShiur) window.harbrachaShiur(work, sec);
+  if (window.ygShiur) window.ygShiur(work, sec);
   if (window.avigdorShiur) window.avigdorShiur(work, sec);
   if (window.dafDigest) window.dafDigest(work, sec);
   if (window.realClearDaf) window.realClearDaf(work, sec);

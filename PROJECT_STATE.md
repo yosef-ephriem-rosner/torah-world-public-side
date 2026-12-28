@@ -114,3 +114,7 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-28: scripts/auto_prep.py and workflow "Auto prep": research, prepare, check and upload Wikisource seforim in one run without AI. On branch claude/youthful-gates-7v1g1k, not on main; not run against Wikisource or R2 yet. Undo: delete the two files.
 - 2026-12-28 (branch claude/hilchata, pictures and text of ten in R2, catalog not live): leaflets "Omek HaPshat" of Machon Hilchata. Text checked against the PDF text layer; the catalog part is in data/catalog/ and the deploy publishes it (scripts/publish_catalog.py), so the ten show after a merge to main.
 - 2026-12-28: Omek HaPshat of Machon Hilchata: ten merged and live; group 1 (438-538, newest first) published, 109 leaflets live; short title. Branch claude/hilchata.
+- 2026-12-28 (branch claude/hilchata, 513 of 540 live): leaflets "Omek HaPshat" of Machon Hilchata. Text checked against the PDF text layer; the catalog part is published by hand (scripts/publish_catalog.py).
+
+## 28 December 2026 (shiurim of Rabbi Yitzhak Grossman, live)
+- Shiurim of Rabbi Yitzhak Grossman other than Halachos of the Daf: 1,117 recordings, links to archive.org (public/yg.js, public/yg/); in mass download.

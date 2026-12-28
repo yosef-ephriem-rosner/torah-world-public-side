@@ -38,19 +38,3 @@ jobs:
         run: |
           code=0; time python3 scripts/replacement/lead/lead_check.py --state "$RUNNER_TEMP/s.json" || code=$?
           echo "exit code $code"; [ "$code" -le 1 ]
-  importer5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: claude/grossman-shiurim }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
-        with: { node-version: '22' }
-      - name: Everything from an empty cache, then compare with the committed result
-        run: |
-          time python3 scripts/replacement/importer5/run.py "$RUNNER_TEMP/cache" --heads
-          echo "--- difference from the committed output:"
-          git status --short | cat
-          git diff --stat | cat
