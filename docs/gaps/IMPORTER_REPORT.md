@@ -8,3 +8,8 @@
 - Mikra Mevoar live: 26 books, 377 chapters (Yeshayahu only chapters 40-66). List B is done; list C stays held.
 - Yedei Moshe on Midrash Rabbah (Torah) live: 5 books, 217 parashot. Lists A and B are finished; held as partial: Levush, HaManhig and the seven named above.
 - Totals today from the scan: 75 books, 3,858 sections (live catalog 2,694). Search checked by phrase on 11 of the new books: all found; some single phrases are not, and one query answered 503 three times (the known Worker CPU limit).
+
+# Importer 3, 28 December
+- Live, tested at computer and phone width: Esther Rabbah (11 parashot), Kohelet Rabbah (12), Shir HaShirim Rabbah (8), full Torat Emet text (CC BY-NC) with 16 public-domain mefarshim (Etz Yosef, Matnot Kehunah, Maharzu, Yedei Moshe, Yefeh Anaf / Kol / To'ar, Mishnat DeRabbi Eliezer). The live Wikisource books of the three are partial and stay. Script: scripts/gaps/import_rabbah_te.py. Undo in its head.
+- Not yet in the search index, the author pages and the finder.
+- coverage.py run again: the large gaps were filled on 25 December. Open with open licenses: Bekhor Shor, Netivot Olam, Peri HaAretz, Ben Sira and smaller ones.
