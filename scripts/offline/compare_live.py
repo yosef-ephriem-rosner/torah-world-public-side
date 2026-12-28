@@ -2,7 +2,7 @@
 """python3 scripts/offline/compare_live.py <library folder> [--seforim 10] [--each 3] [--seed 1]   Random chapters of random seforim: is every word the same as on the live site?"""
 import argparse, base64, json, os, random, re, sys, time, urllib.parse, urllib.request, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import clean, en_name, rewrite, repair, FIXES
+from build import clean, en_name, rewrite, repair, undo, FIXES
 SITE = 'https://torah-world.yosefrosner39.workers.dev'
 ap = argparse.ArgumentParser(); ap.add_argument('dir'); ap.add_argument('--seforim', type=int, default=10); ap.add_argument('--each', type=int, default=3); ap.add_argument('--seed', type=int, default=1); a = ap.parse_args()
 def live(path):
@@ -28,7 +28,7 @@ for b in pick:
         for x in L['comments']: P.setdefault(en_name(x['who']), []).append([x['idx'], clean(x['he'])])
         out = sorted(set(P) - set(c)); same = T == mine and all(sorted(P.get(w, [])) == sorted(l) for w, l in c.items()); fixed = ''
         if not same:      # words that the builder corrects (full Names, and ordinary words changed by mistake)
-            fx = FIXES.get(i, set()); cor = lambda x: repair(rewrite(x), fx) if fx else rewrite(x); same = {k: cor(x) for k, x in T.items()} == mine and all(sorted([[k, cor(x)] for k, x in P.get(w, [])]) == sorted(l) for w, l in c.items()); fixed = ' (after correcting words, see repairs.json)' if same else ''
+            fx = FIXES.get(i, set()); cor = lambda x: repair(rewrite(undo(x)), fx) if fx else rewrite(undo(x)); same = {k: cor(x) for k, x in T.items()} == mine and all(sorted([[k, cor(x)] for k, x in P.get(w, [])]) == sorted(l) for w, l in c.items()); fixed = ' (after correcting words, see repairs.json)' if same else ''
         bad += not same
         res.append(f'{sec}: {"same" if same else "DIFFERENT"}{fixed}, {len(mine)} lines, {sum(map(len, c.values()))} comments{note}{"; left out: " + ", ".join(out) if out else ""}')
     print(i + '\n   ' + '\n   '.join(res), flush=True)

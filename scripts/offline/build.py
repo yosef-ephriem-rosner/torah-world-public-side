@@ -26,6 +26,10 @@ def rewrite(s):
     if '<' in s: s = SPLIT.sub(lambda m: names.four(TAG.sub('', m[0])) + ''.join(TAG.findall(m[0]) and re.findall(r'<[^>]*>', m[0])), s)
     # whole lines, not single words: some rules look at the word before or after (names.py)
     return ''.join(names.rewrite(x)[0] if MAYBE.search(bare(x)) else x for x in PARTS.split(s))
+# Personal names (Shmuel, Lemuel, Shevuel) in which an older names run had put a kuf by mistake: only with vowels, tsere under the kuf ("she-mukal", made lenient, is another word)
+WRONG_NAME = re.compile('(?<![\u05d0-\u05ea])((?:[\u05d5\u05d1\u05d4\u05db\u05dc\u05de\u05e9\u05d3]' + _M + '){0,3}(?:\u05e9' + _M + '[\u05de\u05d1]|\u05dc' + _M + '\u05de)' + _M + '\u05d5' + _M + ')\u05e7(?=[\u0591-\u05c7]*\u05b5[\u0591-\u05c7]*\u05dc' + _M + '(?![\u05d0-\u05ea]))')
+SHMU = re.compile('(?<![\u05d0-\u05ea])[\u05d5\u05d1\u05d4\u05db\u05dc\u05de\u05e9\u05d3]{0,3}\u05e9\u05de\u05d5\u05e7\u05dc(?![\u05d0-\u05ea])')
+undo = lambda s: WRONG_NAME.sub('\\1\u05d0', s) if '\u05e7' in s else s
 KEEP = {'b', 'i', 'small', 'big', 'br', 'strong', 'em', 'sup', 'sub', 'u'}
 def clean(s):
     """only plain layout tags, no attributes (so no pictures, links or scripts can hide in a text)"""
@@ -106,7 +110,7 @@ def one_book_(a):
     alt = r.json(f'altbase/{i}.json') if stre and b['type'] == 'daf' else None
     def he(s):
         nonlocal fix
-        c = clean(s); s2 = rewrite(c)
+        c0 = clean(s); c = undo(c0); st['wrong_name'] += c != c0; s2 = rewrite(c)
         if re.search('[A-Za-z]', re.sub('<[^>]*>', '', s2)): s2 = names_en.rewrite_en(s2)
         if s2 != c: fix += 1
         if fx and '\u05e7' in s2:
@@ -180,6 +184,7 @@ def check_file(p):
     if s.startswith('TWD('): s = zlib.decompress(base64.b64decode(s.split('","')[2][:-2]), -15).decode()
     if names.FOUR.search(bare(s)): bad.append((p, 'four letters'))
     for x in re.findall(r'"((?:[^"\\]|\\.)*)"', s) if text else [s]:
+        if WRONG_NAME.search(x): bad.append((p, 'Shmuel with a kuf')); break
         if rewrite(x) != x: bad.append((p, x[:80])); break
     if f'{os.sep}english{os.sep}' in p and names_en.scan(s): bad.append((p, 'English'))
     return bad
