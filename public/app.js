@@ -638,7 +638,7 @@ const CHUMASH = ['tanakh-genesis', 'tanakh-exodus', 'tanakh-leviticus', 'tanakh-
 const tzKind = () => S.W.type === 'daf' ? 'daf' : /^mishnah-/.test(S.work) ? 'mishnah' : CHUMASH.includes(S.work) ? 'chumash' : /^tanakh-/.test(S.work) ? 'tanakh' : /^yerushalmi-/.test(S.work) ? 'yerushalmi' : /^tosefta-/.test(S.work) ? 'tosefta' : (TZ_BOOKS.find(([re]) => re.test(S.work)) || [0, 'other'])[1];
 function tzAvail() { const c = {}; S.data.comments.forEach(x => c[x.who] = (c[x.who] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([who, n]) => ({ who, n })); }
 function tzCfg() {
-  const av = new Set(tzAvail().map(x => x.who)), kind = tzKind(), d = TZ_DEFAULT[kind] || { inner: [], outer: [] };
+  const av = new Set(tzAvail().map(x => x.who)), kind = tzKind(), d = S.work === 'bavli-bava-batra' ? { inner: ['Rashi', 'Rashbam'], outer: ['Tosafot'] } : TZ_DEFAULT[kind] || { inner: [], outer: [] };   // Bava Batra from daf 29: Rashbam stands in Rashi's place
   let saved = null; try { saved = JSON.parse(localStorage.getItem('tzcfg:' + kind)); } catch { }
   const raw = saved || d, keep = l => (l || []).filter(w => av.has(w));
   const out = { inner: keep(raw.inner), outer: keep(raw.outer), custom: !!saved };
@@ -755,6 +755,18 @@ function renderSimple(box, nc) {
   box.innerHTML = '<div class="mut dafkey" style="text-align:center;font-size:12px">Simple text · tap a line for Rashi, Tosafot and the other mefarshim</div><div class="flow simple">' + S.data.segments.map(sg => segHTML({ idx: sg.idx, he: strip(sg.he) }, S.W.num(sg.idx), nc)).join('') + '</div>';
   window.__dafDone = { work: S.work, sec: S.sec, nikud, view: 'simple', stored: false, scale: 1, spacers: null, height: 0 };
 }
+// the renderer reckons the heights from areas; on a few pages one last line then lies on the wide lines under it: move those down
+function tzApart(r, line) {
+  const c = r.containers, h = { ...r.spacerHeights }, rects = (el, q) => [...el.querySelectorAll(q)].flatMap(x => [...x.getClientRects()]).filter(x => x.width > 2); let moved = false;
+  const on = (A, B) => A.some(x => B.some(y => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > Math.min(x.height, y.height) * .3));
+  for (let n = 0; n < 8; n++) {
+    const m = rects(c.main.el, '.sg'), i = rects(c.inner.el, '.cs'), o = rects(c.outer.el, '.cs'), hit = [...(on(m, i) ? ['inner'] : []), ...(on(m, o) ? ['outer'] : [])], end = !hit.length && h.end > 0 && on(i, o);
+    if (!hit.length && !end) break; moved = true;
+    for (const x of end ? ['end'] : Math.abs(h.inner - h.outer) < 1 ? ['inner', 'outer'] : hit) { h[x] += line / 3; c.el.style.setProperty('--spacerHeights-' + x, h[x] + 'px'); }
+  }
+  if (moved) { c.el.style.height = 'auto'; c.el.style.height = Math.max(...['main', 'inner', 'outer'].map(x => c[x].el.offsetHeight)) + 'px'; }
+  return moved;
+}
 async function renderDaf(box, nc) {
   const { data, sec } = S, isDaf = S.W.type === 'daf', amud = isDaf ? (sec.endsWith('a') ? 'a' : 'b') : 'a';
   const cfg = tzCfg(), isDefault = isDaf && !cfg.custom;
@@ -771,7 +783,7 @@ async function renderDaf(box, nc) {
   const bcs = getComputedStyle(box), inW = box.clientWidth - (parseFloat(bcs.paddingLeft) || 0) - (parseFloat(bcs.paddingRight) || 0), fixed = view === 'page', avail = inW - 2; box.classList.add('tz');
   const s = window.__PRECOMPUTE ? 1 : (fixed ? Math.max(document.querySelector('.reader.xscan') ? 0.54 : PAGE_MIN, Math.min(1.15, avail / PAGE_W)) : 1);
   const width = fixed ? Math.round(PAGE_W * s) : Math.max(Math.min(520, inW), Math.min(960, inW - 2));
-  const stored = fixed && isDefault && rs && !data.alt && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
+  const stored = fixed && isDefault && !cfg.inner.includes('Rashbam') && rs && !data.alt && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
   const k = fixed ? s : 1, px = v => (v * k) + 'px';
   const opts = {
     contentWidth: width + 'px', mainWidth: '46%', padding: { vertical: px(8), horizontal: px(14) }, innerPadding: px(4), outerPadding: px(4),
@@ -784,6 +796,7 @@ async function renderDaf(box, nc) {
   if (!holder.isConnected) return;
   r.amud = '';   // always set the sides: the style is shared, and going from amud b to amud a kept Rashi on the wrong side
   r.render(main, side(cfg.inner), side(cfg.outer), amud);
+  if (!(r.spacerHeights instanceof Error)) tzApart(r, 27 * k);
   window.__lastDaf = r;
   if (fixed) { wrap.classList.add('fixedpage'); S.fitW = avail; }
   window.__dafDone = { work: S.work, sec, nikud, view, spacers: r.spacerHeights, height: holder.offsetHeight, stored: !!stored, scale: k };
