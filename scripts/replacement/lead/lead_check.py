@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""The mechanical part of the leading session, without AI. It reads and reports; it changes, merges, uploads and sends nothing.
+Usage: python3 scripts/replacement/lead/lead_check.py [--out report.md] [--state state.json] [--days 3] [--only branches,live,actions]
+Exit code 0 = nothing wrong, 1 = something needs a person. A person (or a paid AI session) decides about merging: see docs/replacement/lead.md.
+1 branches: which claude/* branches hold work that main lacks; does it merge; is there private data, a full holy name, a broken script or a changed workflow in it; do the tests pass on the merged state
+2 live: is the site up, did the catalog lose a sefer, do sample places and searches answer, are names spoiled by an old run back
+3 actions: failed or hanging GitHub runs
+Counts and places are printed, never the words of a holy name."""
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
+SITE = os.environ.get('TW_SITE', 'https://torah-world.yosefrosner39.workers.dev'); REPO = 'yosef-ephriem-rosner/torah-world-public-side'
+PRIVATE = [('mail address', re.compile(r'[\w.+-]{3,}@(?:gmail|walla|yahoo|hotmail|outlook|bezeqint)\.[a-z.]{2,6}', re.I)), ('mobile number', re.compile(r'(?<![\d.])05\d[- ]?\d{7}(?!\d)')), ('key', re.compile(r'(?:ghp_|github_pat_|sk-ant-|AKIA)[A-Za-z0-9_-]{12,}'))]
+PLACES = ['tanakh-genesis/1', 'bavli-berakhot/2a', 'bavli-bava-batra/29b', 'yerushalmi-berakhot/9.2', 'tanakh-i-samuel/3', 'tanakh-proverbs/31']
+SEARCHES = [('ויקרא שמואל', 'tanakh-i-samuel'), ('דברי למואל מלך', 'tanakh-proverbs')]
+QOF_NAMES = re.compile('(?:ש[\u0591-\u05c7]*מ|ל[\u0591-\u05c7]*מ|ש[\u0591-\u05c7]*ב)[\u0591-\u05c7]*ו[\u0591-\u05c7]*ק[\u0591-\u05b4]*\u05b5[\u0591-\u05c7]*ל(?![\u05d0-\u05ea])')   # Shmuel, Lemuel, Shevuel with a kuf: an old mistake
+
+def git(*a, cwd=ROOT, ok=False):
+    r = subprocess.run(['git', *a], cwd=cwd, capture_output=True, text=True)
+    if r.returncode and not ok: raise RuntimeError(' '.join(a[:3]) + ': ' + r.stderr.strip()[:300])
+    return r.stdout if not ok else r
+def get(url, t=40, tries=2):
+    for n in range(tries):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (site check)'}), timeout=t).read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if n + 1 == tries: raise
+            time.sleep(3)
+
+def scan(tree, files):
+    """the changed files of a branch, as they stand after the merge"""
+    sys.path.insert(0, os.path.join(ROOT, 'scripts/divine_name')); import names
+    bad = []
+    for f in files:
+        p = os.path.join(tree, f)
+        if f.startswith('.github/workflows/'): bad.append(f'{f}: a workflow changed or is new, a person must read it')
+        if not os.path.isfile(p) or os.path.getsize(p) > 8e6: continue
+        try: s = open(p, encoding='utf-8').read()
+        except UnicodeDecodeError: continue
+        added = '\n'.join(l[1:] for l in git('diff', 'origin/main', 'HEAD', '--', f, cwd=tree).splitlines() if l.startswith('+') and not l.startswith('+++'))
+        for name, rx in PRIVATE:
+            n = len(rx.findall(added))
+            if n: bad.append(f'{f}: {n} x {name}')
+        if f.startswith(('public/', 'data/', 'docs/')) and re.search('[\u05d0-\u05ea]', added):
+            n = sum(names.rewrite(added)[1].values())
+            if n: bad.append(f'{f}: {n} places with a full holy name')
+            if QOF_NAMES.search(added): bad.append(f'{f}: Shmuel, Lemuel or Shevuel with a kuf')
+        if f.endswith('.json'):
+            try: json.loads(s)
+            except ValueError as e: bad.append(f'{f}: no valid JSON ({e})')
+        if f.endswith('.js') and f.startswith('public/') and shutil.which('node') and subprocess.run(['node', '--check', p], capture_output=True).returncode: bad.append(f'{f}: does not parse')
+        if f.endswith('.py'):
+            try: compile(s, f, 'exec')
+            except SyntaxError as e: bad.append(f'{f}: {e}')
+    return bad
+
+TESTS = [['python3', 'scripts/divine_name/test_shmuel.py'], ['node', '--experimental-sqlite', 'tests/visual_votes.mjs']]
+def branches(days):
+    git('fetch', '-q', 'origin'); out, todo = [], 0; since = time.time() - days * 86400
+    for l in git('for-each-ref', '--sort=-committerdate', '--format=%(refname:short) %(committerdate:unix)', 'refs/remotes/origin/claude').splitlines():
+        b, t = l.split()
+        if int(t) < since: continue
+        n = int(git('rev-list', '--count', '--no-merges', f'origin/main..{b}')); short = b.replace('origin/', '')
+        if not n: continue
+        d = tempfile.mkdtemp(prefix='lead-'); 
+        try:
+            git('worktree', 'add', '-q', '--detach', d, 'origin/main'); m = git('-c', 'user.name=check', '-c', 'user.email=check@example.invalid', 'merge', '--no-edit', b, cwd=d, ok=True)
+            if m.returncode: out.append(f'* **{short}**: {n} commits, CONFLICT in ' + ', '.join(git('diff', '--name-only', '--diff-filter=U', cwd=d).split()[:6])); todo += 1; continue
+            files = git('diff', '--name-only', 'origin/main', 'HEAD', cwd=d).split('\n')[:-1]
+            if not files: continue
+            bad = scan(d, files)
+            for c in TESTS:
+                if shutil.which(c[0]) and os.path.exists(os.path.join(d, c[-1])):
+                    r = subprocess.run(c, cwd=d, capture_output=True, text=True, timeout=120)
+                    if r.returncode: bad.append('test failed: ' + c[-1])
+            site = [f for f in files if f.startswith(('public/', 'worker/'))]; todo += 1
+            out.append(f'* **{short}**: {n} commits, {len(files)} files, {len(site)} of them change the site; last: {git("log", "-1", "--format=%s", b).strip()[:110]}' + ''.join(f'\n  * LOOK: {x}' for x in bad[:12]) + ('' if bad else '\n  * mechanical checks passed; the content still needs a reader'))
+        finally: git('worktree', 'remove', '--force', d, ok=True); shutil.rmtree(d, ignore_errors=True)
+    return out or ['* nothing new'], todo
+
+def live(state):
+    out, bad = [], 0
+    try: ids = sorted(b['id'] for b in json.loads(get(SITE + '/api/catalog'))['books'])
+    except Exception as e: return [f'* **the catalog does not answer**: {type(e).__name__}'], 1
+    old = state.get('ids') or ids; gone, new = sorted(set(old) - set(ids)), sorted(set(ids) - set(old)); bad += bool(gone)
+    out.append(f'* {len(ids)} seforim' + (f', new: {", ".join(new[:12])}' if new else '') + (f', **GONE: {", ".join(gone[:12])}**' if gone else ''))
+    def place(p):
+        w, s = p.split('/')
+        try: t = json.dumps(json.loads(get(f'{SITE}/api/section?work={w}&sec={s}')), ensure_ascii=False)
+        except Exception as e: return f'{p}: no answer ({type(e).__name__})'
+        return f'{p}: almost empty' if len(t) < 500 else f'{p}: Shmuel, Lemuel or Shevuel with a kuf' if QOF_NAMES.search(t) else ''
+    def search(q):
+        try: r = json.loads(get(SITE + '/api/search?q=' + urllib.parse.quote(q[0])))
+        except Exception as e: return f'search {q[1]}: no answer ({type(e).__name__})'
+        return '' if any(x.get('work') == q[1] for x in r.get('text', [])) else f'search: {q[1]} not on the first page'
+    with ThreadPoolExecutor(4) as ex: f = [x for x in [*ex.map(place, PLACES), *ex.map(search, SEARCHES)] if x]
+    out += [f'* **{x}**' for x in f] or [f'* {len(PLACES)} places and {len(SEARCHES)} searches answer rightly']; state['ids'] = ids if not gone else old
+    return out, bad + len(f)
+
+def actions():
+    h = {'User-Agent': 'site-check', **({'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN']} if os.environ.get('GITHUB_TOKEN') else {})}
+    try: runs = json.load(urllib.request.urlopen(urllib.request.Request(f'https://api.github.com/repos/{REPO}/actions/runs?per_page=40', headers=h), timeout=30))['workflow_runs']
+    except Exception as e: return [f'* could not read the runs ({type(e).__name__})'], 0
+    last = {}; [last.setdefault(r['name'], r) for r in runs]; f = [r for r in last.values() if r['conclusion'] in ('failure', 'timed_out', 'startup_failure')]
+    return [f'* **{r["name"]} failed**, {r["created_at"]}: {r["html_url"]}' for r in f] or [f'* the last run of each of {len(last)} workflows did not fail'], len(f)
+
+def main():
+    a = argparse.ArgumentParser(); a.add_argument('--out'); a.add_argument('--state', default='lead_state.json'); a.add_argument('--days', type=int, default=3); a.add_argument('--only', default='branches,live,actions'); a = a.parse_args()
+    state = json.load(open(a.state)) if os.path.exists(a.state) else {}; txt, wrong = [f'# Torah World check, {time.strftime("%Y-%m-%d %H:%M", time.gmtime())} UTC'], 0
+    for name, title, f in (('live', 'The live site', lambda: live(state)), ('actions', 'GitHub runs', actions), ('branches', 'Work waiting for a decision', lambda: branches(a.days))):
+        if name in a.only.split(','):
+            try: l, n = f()
+            except Exception as e: l, n = [f'* **the check itself failed**: {type(e).__name__}: {str(e)[:200]}'], 1
+            txt += ['', f'## {title}', *l]; wrong += n
+    s = '\n'.join(txt) + '\n'; print(s); json.dump(state, open(a.state, 'w'))
+    if a.out: open(a.out, 'w', encoding='utf-8').write(s)
+    if os.environ.get('GITHUB_STEP_SUMMARY'): open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8').write(s)
+    sys.exit(1 if wrong else 0)
+if __name__ == '__main__': main()
