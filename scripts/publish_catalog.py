@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Put the catalog parts kept in the repository (data/catalog/*.json) into R2 as catalog/<name>, so that books appear on the site with the merge to main.
-The deploy workflow runs it. A part that is already there unchanged is left alone; after a change the merged catalog is made again."""
+Run it by hand after the merge. A part that is already there unchanged is left alone; after a change the merged catalog is made again."""
 import glob, json, os, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import upload_r2 as u, merge_catalog
