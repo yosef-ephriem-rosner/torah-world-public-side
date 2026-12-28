@@ -53,7 +53,7 @@ window.VISUALS = (() => {
   // ---- drawing one view
   const src = s => s ? `<div class="vzsrc">${esc(L(s))}</div>` : '';
   const cell = c => { const o = c && typeof c === 'object' ? c : null; return `${o && o.c ? `<span class="vzc vzc-${esc(o.c)}">` : ''}${esc(L(c))}${o && o.c ? '</span>' : ''}${o && o.src ? `<small class="vzat">${esc(L(o.src))}</small>` : ''}`; };
-  const table = t => `<div class="vztw"><table class="vzt${t.wide ? ' wide' : ''}"><thead><tr>${t.cols.map(c => `<th scope="col">${esc(L(c))}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-l="${esc(L(t.cols[i]))}">${cell(c)}</td>` : `<th scope="row">${cell(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const table = t => `<div class="vztw"><table class="vzt${t.cols.length > 3 ? ' c4' : ''}"><thead><tr>${t.cols.map(c => `<th scope="col">${esc(L(c))}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-l="${esc(L(t.cols[i]))}">${cell(c)}</td>` : `<th scope="row">${cell(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   // bars on one scale; the line of time runs from right to left in Hebrew
   function bars(b) {
     const p = x => ((x - b.min) / (b.max - b.min) * 100).toFixed(2);

@@ -9,3 +9,18 @@ Who checked: the builder session in a separate pass, not a second person. A rav 
 | Visual | Sources opened | Result |
 |---|---|---|
 | ex-makkos (7:14) | Shemos 7:15-10:23, 11:4-8, 12:13, 12:29; Rashi 7:19, 8:12; Ibn Ezra 8:12 | Corrected: pestilence, 9:6 "all the livestock" added. Now agrees. Shown |
+| ex-hasraah (7:26) | Rashbam 7:26, Sforno 8:12, Chizkuni 8:15, Rabbeinu Bachya 10:1, Ramban 8:15 | Agrees. Shown |
+| ex-makkah-yamim (7:25) | Rashi, Daas Zekenim, Ibn Ezra, Rashbam, Rabbeinu Bachya 7:25; Ibn Ezra 9:10; Lekach Tov 8:10; Shemos Rabbah 9 | Agrees. The midrash does not say which Tanna said which; written so. Shown |
+| ex-makkos-chodesh (10:4) | Seder Olam 3, Eduyos 2:10, Rabbeinu Bachya 10:5, Ramban 10:4, Lekach Tov 8:10 and 10:24, Tur HaAroch 9:32, Ibn Ezra 9:10 | Agrees. Months that a mefaresh gives only by his order are marked "follows from the order". Shown |
+| ex-makkos-yisrael (7:24) | Ibn Ezra 7:24, Shemos Rabbah 9, Ramban 8:18, Tur HaAroch 7:25 | Agrees. Shown |
+| ex-lev-paroh (7:3) | All pesukim named in it; Rashi and Ramban 7:3 | Agrees. Shown |
+| ex-levi-tree (6:16) | Shemos 6:16-25, 7:7; Rashi, Rashbam, Ibn Ezra, Chizkuni, Daas Zekenim, Ramban on them | Corrected: Ramban 6:23 does speak of Yocheved ("daughter of Levi"); it was marked "not stated". Shown |
+| ex-levi-shanim (6:18) | Rashi 6:16, 6:18, 12:40; Seder Olam 3; Seder Olam Zuta 1; Seder HaDoros (years 2195-2448) | Corrected: the opinion of Shalsheles HaKabbalah on Kehos added, which Seder HaDoros rejects. The years of Kehos and Amram are marked as in doubt. Shown |
+| ex-430 (12:40) | Rashi, Rashbam, Ibn Ezra, Sforno, Ramban 12:40-42; Seder Olam 1, 3 | Agrees. Of Ramban only the explanation that he calls the clearest is drawn; the text says that he brings others too. Shown |
+| ex-nisan (12:3) | Shabbos 87b with Tosafos; Seder Olam 5 | Agrees. Days that no source names are marked "calculated". Shown |
+| ex-bein-haarbayim (12:6) | Rashi, Ramban, Ibn Ezra 12:6 | Corrected: Ramban's reason for "evenings" was too free; now his words, and that he also allows Rashi's. Shown |
+| ex-dam (12:7) | Mechilta on 12:7 and 12:22; Rashi 12:13, 12:22; Ibn Ezra 12:7; Rashbam, Chizkuni, Sforno 12:22 | Corrected: Rabbi Yonasan and Sforno's order added. The form of the door is not from a source; the text says so. Shown |
+| ex-pesach-doros (12:11) | Pesachim 9:5 with Bartenura; Rashi 12:3; Ramban 12:24 | Corrected: a view taken out, because Ibn Ezra 12:3 brings it only in the name of Yefes, a Karaite. Shown |
+| ex-tefillin (13:16) | Menachos 34b with Rashi and Tosafos | Agrees. Shown. Left out on purpose: Rashbam 13:9 "by the depth of the pshat", which is not about the order; the lead decides |
+
+Open: Mizrachi, Kli Yakar, Or HaChaim, Malbim and Haamek Davar were searched by key words for these subjects, not read from end to end.

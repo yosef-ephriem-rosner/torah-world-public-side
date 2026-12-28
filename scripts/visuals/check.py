@@ -13,6 +13,16 @@ def quotes(o):
         for x in o.values(): yield from quotes(x)
     elif isinstance(o, list):
         for x in o: yield from quotes(x)
+def window(ref, qs, n=260):
+    """the source in full when short, else what stands before and after each quotation"""
+    out = []
+    from vlib import norm
+    for t in texts(ref):
+        if len(t) < 700: out.append(t); continue
+        for q in qs:
+            a, b = norm(q.split('…')[0]), norm(q.split('…')[-1]); i = t.find(a)
+            if i >= 0: out.append('…' + t[max(0, i - n):i] + '⟦' + t[i:t.find(b, i) + len(b)] + '⟧' + t[t.find(b, i) + len(b):][:n] + '…')
+    return '\n '.join(out)
 Q = {v['id']: list(quotes(v)) for v in vis}
 with ThreadPoolExecutor(8) as ex: list(ex.map(lambda r: section(*r, fresh=True), {tuple(q['ref'].split('/')[:2]) for L in Q.values() for q in L}))
 bad = 0
@@ -24,5 +34,5 @@ for v in vis:
             if isinstance(o, dict) and 'he' in o and 'en' in o: print('  ' * d + o['he'] + ' | ' + o['en'] + (f"  [{o['src']['he']}]" if isinstance(o.get('src'), dict) else ''))
             elif isinstance(o, dict): [show(x, d) for k, x in o.items() if k not in ('q', 'ref', 'src', 'credit')]
             elif isinstance(o, list): [show(x, d + 1) for x in o]
-        show(v); [print('\nSOURCE', r, '\n', '\n '.join(texts(r))) for r in dict.fromkeys(q['ref'] for q in Q[v['id']])]
+        show(v); [print('\nSOURCE', r, '\n', window(r, [q['q'] for q in Q[v['id']] if q['ref'] == r])) for r in dict.fromkeys(q['ref'] for q in Q[v['id']])]
 sys.exit(1 if bad else 0)
