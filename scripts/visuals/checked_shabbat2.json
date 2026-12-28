@@ -22,12 +22,11 @@
   "sh-2-3-pishtan": true,
   "sh-2-3-beged": true,
   "sh-2-4-shefoferet": true,
-  "sh-2-4-keara": true
+  "sh-2-4-keara": true,
+  "sh-2-1-chelev": true,
+  "sh-2-2-itran": true,
+  "sh-2-2-dagim": true,
+  "sh-2-2-tzori": true
  },
- "held": {
-  "sh-2-1-chelev": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at",
-  "sh-2-2-itran": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at",
-  "sh-2-2-dagim": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at",
-  "sh-2-2-tzori": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
- }
+ "held": {}
 }

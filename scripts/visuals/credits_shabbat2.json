@@ -4,251 +4,313 @@
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/606047760",
   "obs": "https://www.inaturalist.org/observations/333804496",
-  "taxon": "Ricinus communis"
+  "taxon": "Ricinus communis",
+  "read": "2026-12-28"
  },
  "qiq-castor-capsules.jpg": {
   "author": "Piermario Maculan / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/353863633",
   "obs": "https://www.inaturalist.org/observations/200553693",
-  "taxon": "Ricinus communis"
+  "taxon": "Ricinus communis",
+  "read": "2026-12-28"
  },
  "qiq-cotton.jpg": {
   "author": "葉子 / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/31409846",
   "obs": "https://www.inaturalist.org/observations/20342097",
-  "taxon": "Gossypium herbaceum"
+  "taxon": "Gossypium herbaceum",
+  "read": "2026-12-28"
  },
  "qiq-ivy.jpg": {
   "author": "Gianni Del Bufalo bygdb / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/602973179",
   "obs": "https://www.inaturalist.org/observations/332272583",
-  "taxon": "Hedera helix"
+  "taxon": "Hedera helix",
+  "read": "2026-12-28"
  },
  "qiq-pelican.jpg": {
   "author": "Sunny Zhang 张迎新 / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/480324062",
   "obs": "https://www.inaturalist.org/observations/267288002",
-  "taxon": "Pelecanus onocrotalus"
+  "taxon": "Pelecanus onocrotalus",
+  "read": "2026-12-28"
  },
  "qiq-castor-seeds.jpg": {
   "author": "Agricultural Research Service, U.S. Department of Agriculture",
   "license": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:Castor_beans.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Castor_beans.jpg",
+  "read": "2026-12-28"
  },
  "qiq-cotton-plate.jpg": {
   "author": "After M. A. Burnett, c. 1853; Wellcome Collection",
   "license": "Public domain",
   "url": "https://wellcomecollection.org/works/w84d5w88",
-  "old": 1
+  "old": 1,
+  "read": "2026-12-28"
  },
  "lekhesh-cedar.jpg": {
   "author": "Sam J. Thomas / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/61712263",
   "obs": "https://www.inaturalist.org/observations/38794344",
-  "taxon": "Cedrus libani"
+  "taxon": "Cedrus libani",
+  "read": "2026-12-28"
  },
  "lekhesh-lichen.jpg": {
   "author": "David Glenny / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/36929443",
   "obs": "https://www.inaturalist.org/observations/23866364",
-  "taxon": "Usnea rubicunda"
+  "taxon": "Usnea rubicunda",
+  "read": "2026-12-28"
  },
  "idan-willow.jpg": {
   "author": "M. B. / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/667947611",
   "obs": "https://www.inaturalist.org/observations/365831239",
-  "taxon": "Salix alba"
+  "taxon": "Salix alba",
+  "read": "2026-12-28"
  },
  "idan-fluff.jpg": {
   "author": "Douglas Goldman / iNaturalist",
   "license": "cc-by-sa",
   "url": "https://www.inaturalist.org/photos/593063219",
   "obs": "https://www.inaturalist.org/observations/327363039",
-  "taxon": "Salix nigra"
+  "taxon": "Salix nigra",
+  "read": "2026-12-28"
  },
  "midbar-harmala.jpg": {
   "author": "Mehdi Chetibi / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/296688547",
   "obs": "https://www.inaturalist.org/observations/171006877",
-  "taxon": "Peganum harmala"
+  "taxon": "Peganum harmala",
+  "read": "2026-12-28"
  },
  "midbar-harmala-seeds.jpg": {
   "author": "Юрий Данилевский (Yuriy Danilevsky) / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/58818570",
   "obs": "https://www.inaturalist.org/observations/37134522",
-  "taxon": "Peganum harmala"
+  "taxon": "Peganum harmala",
+  "read": "2026-12-28"
  },
  "midbar-nettle.jpg": {
   "author": "Stephen James McWilliam / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/638140776",
   "obs": "https://www.inaturalist.org/observations/349799192",
-  "taxon": "Urtica dioica"
+  "taxon": "Urtica dioica",
+  "read": "2026-12-28"
  },
  "midbar-calotropis.jpg": {
   "author": "carnifex / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/9512792",
   "obs": "https://www.inaturalist.org/observations/7340482",
-  "taxon": "Calotropis procera"
+  "taxon": "Calotropis procera",
+  "read": "2026-12-28"
  },
  "midbar-calotropis-open.jpg": {
   "author": "Josh Hedley / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/567759142",
   "obs": "https://www.inaturalist.org/observations/314342921",
-  "taxon": "Calotropis procera"
+  "taxon": "Calotropis procera",
+  "read": "2026-12-28"
  },
  "midbar-mullein.jpg": {
   "author": "Nachman bones / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/405678277",
   "obs": "https://www.inaturalist.org/observations/228604746",
-  "taxon": "Verbascum sinaiticum"
+  "taxon": "Verbascum sinaiticum",
+  "read": "2026-12-28"
  },
  "midbar-mullein-leaves.jpg": {
   "author": "Alison Westwood / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/378973128",
   "obs": "https://www.inaturalist.org/observations/214401420",
-  "taxon": "Verbascum sinaiticum"
+  "taxon": "Verbascum sinaiticum",
+  "read": "2026-12-28"
  },
  "midbar-gomphocarpus.jpg": {
   "author": "Matthew Fainman / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/110377399",
   "obs": "https://www.inaturalist.org/observations/68205009",
-  "taxon": "Gomphocarpus fruticosus"
+  "taxon": "Gomphocarpus fruticosus",
+  "read": "2026-12-28"
  },
  "yeroka-algae.jpg": {
   "author": "Анна Митрошенкова / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/346821981",
   "obs": "https://www.inaturalist.org/observations/196990016",
-  "taxon": "Cladophora glomerata"
+  "taxon": "Cladophora glomerata",
+  "read": "2026-12-28"
  },
  "yeroka-pond.jpg": {
   "author": "Cristian Riquelme / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/464512633",
   "obs": "https://www.inaturalist.org/observations/258845172",
-  "taxon": "Spirogyra"
+  "taxon": "Spirogyra",
+  "read": "2026-12-28"
  },
  "yeroka-duckweed.jpg": {
   "author": "zebedeugalinha / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/684318540",
   "obs": "https://www.inaturalist.org/observations/374396791",
-  "taxon": "Lemna minor"
+  "taxon": "Lemna minor",
+  "read": "2026-12-28"
  },
  "sumsum-plant.jpg": {
   "author": "renjus box / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/673371819",
   "obs": "https://www.inaturalist.org/observations/368668417",
-  "taxon": "Sesamum indicum"
+  "taxon": "Sesamum indicum",
+  "read": "2026-12-28"
  },
  "egoz-tree.jpg": {
   "author": "Gianni Del Bufalo bygdb / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/561405638",
   "obs": "https://www.inaturalist.org/observations/311020984",
-  "taxon": "Juglans regia"
+  "taxon": "Juglans regia",
+  "read": "2026-12-28"
  },
  "egoz-nut.jpg": {
   "author": "Markus Krieger / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/245254076",
   "obs": "https://www.inaturalist.org/observations/143013354",
-  "taxon": "Juglans regia"
+  "taxon": "Juglans regia",
+  "read": "2026-12-28"
  },
  "tznon-pods.jpg": {
   "author": "Al Kordesch / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/74377345",
   "obs": "https://www.inaturalist.org/observations/46898649",
-  "taxon": "Raphanus raphanistrum sativus"
+  "taxon": "Raphanus raphanistrum sativus",
+  "read": "2026-12-28"
  },
  "pakua-colocynth.jpg": {
   "author": "Mitch Van Dyke / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/332622779",
   "obs": "https://www.inaturalist.org/observations/189818837",
-  "taxon": "Citrullus colocynthis"
+  "taxon": "Citrullus colocynthis",
+  "read": "2026-12-28"
  },
  "pakua-colocynth-open.jpg": {
   "author": "portioid / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/447014130",
   "obs": "https://www.inaturalist.org/observations/250000080",
-  "taxon": "Citrullus colocynthis"
+  "taxon": "Citrullus colocynthis",
+  "read": "2026-12-28"
  },
  "pakua-squirting.jpg": {
   "author": "nbasargin / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/597705550",
   "obs": "https://www.inaturalist.org/observations/329706894",
-  "taxon": "Ecballium elaterium"
+  "taxon": "Ecballium elaterium",
+  "read": "2026-12-28"
  },
  "zayit-olives.jpg": {
   "author": "Anne Parsons / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/99728246",
   "obs": "https://www.inaturalist.org/observations/62259208",
-  "taxon": "Olea europaea"
+  "taxon": "Olea europaea",
+  "read": "2026-12-28"
  },
  "ner-lamp.jpg": {
   "author": "The Metropolitan Museum of Art",
   "license": "CC0",
-  "url": "https://www.metmuseum.org/art/collection/search/246270"
+  "url": "https://www.metmuseum.org/art/collection/search/246270",
+  "read": "2026-12-28"
  },
  "chosen-flax.jpg": {
   "author": "Aamiri77 / Wikimedia Commons",
   "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG"
+  "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG",
+  "read": "2026-12-28"
  },
  "shaava-wax.jpg": {
   "author": "Mauro Cateb / Wikimedia Commons",
   "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Beeswax_blocks.JPG"
+  "url": "https://commons.wikimedia.org/wiki/File:Beeswax_blocks.JPG",
+  "read": "2026-12-28"
  },
  "zefet-pitch.jpg": {
   "author": "Mats Halldin / Wikimedia Commons",
   "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Beckholmen_Bucket_of_pitch.JPG"
+  "url": "https://commons.wikimedia.org/wiki/File:Beckholmen_Bucket_of_pitch.JPG",
+  "read": "2026-12-28"
  },
  "neft-crude.jpg": {
   "author": "Glasbruch2007 / Wikimedia Commons",
   "license": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Crude_oil.JPG"
+  "url": "https://commons.wikimedia.org/wiki/File:Crude_oil.JPG",
+  "read": "2026-12-28"
  },
  "kalach-cocoon.jpg": {
   "author": "Ametsak / iNaturalist",
   "license": "cc0",
   "url": "https://www.inaturalist.org/photos/460123573",
   "obs": "https://www.inaturalist.org/observations/256605061",
-  "taxon": "Bombyx mori"
+  "taxon": "Bombyx mori",
+  "read": "2026-12-28"
  },
  "kalach-silk.jpg": {
   "author": "Igor Balashov / iNaturalist",
   "license": "cc-by",
   "url": "https://www.inaturalist.org/photos/663064439",
   "obs": "https://www.inaturalist.org/observations/363257196",
-  "taxon": "Bombyx mori"
+  "taxon": "Bombyx mori",
+  "read": "2026-12-28"
  },
  "alya-sheep.jpg": {
   "author": "Description de l’Égypte, Mammifères, pl. 7 (E. Geoffroy Saint-Hilaire); New York Public Library",
   "license": "Public domain",
   "old": 1,
-  "url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammifères._1._Bélier_à_large_queue;_2._Moufflon_à_manchettes_(NYPL_b14212718-1268471).jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammifères._1._Bélier_à_large_queue;_2._Moufflon_à_manchettes_(NYPL_b14212718-1268471).jpg",
+  "read": "2026-12-28"
+ },
+ "itran-tar.jpg": {
+  "author": "PrzemekL / Wikimedia Commons",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Wood_tar.jpg",
+  "read": "2026-12-28"
+ },
+ "chelev-suet.jpg": {
+  "author": "FotoosvanRobin / Wikimedia Commons",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beef_suet-01.jpg",
+  "read": "2026-12-28"
+ },
+ "tzori-balsam.jpg": {
+  "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Commiphora_gileadensis_kz01.jpg",
+  "read": "2026-12-28"
+ },
+ "dagim-oil.jpg": {
+  "author": "Jacek Halicki, Michał Ski / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cod-liver_oil.jpg",
+  "read": "2026-12-28"
  }
 }

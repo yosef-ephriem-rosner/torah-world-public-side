@@ -146,7 +146,7 @@ def rest(L):
     L.append(item('sh-2-1-chelev', '2:1', 'photo', ('חלב', 'Cheilev (hard fat)'),
         ('השומן הקשה של הבהמה. מהותך הוא נמשך אחר הפתילה, וחכמים גזרו עליו משום חלב שאינו מהותך.', 'The hard fat of the animal. Melted, it is drawn after the wick, and the Sages forbade it because of cheilev that is not melted.'),
         [view(('תנא קמא וחכמים', 'The first Tanna and the Sages'), 'Shabbat 21a', Q(G('21a'), 'וּגְזַרוּ רַבָּנַן עַל חֵלֶב מְהוּתָּךְ מִשּׁוּם חֵלֶב שֶׁאֵינוֹ מְהוּתָּךְ'), O('chelev-suet.jpg'),
-              ('אסור, מבושל או שאינו מבושל. מה בין תנא קמא לחכמים: אם מותר בתערובת מעט שמן, והגמרא אומרת שלא ידוע מי מתיר ומי אוסר.', 'Forbidden, cooked or not. The difference between the first Tanna and the Sages is whether a little oil mixed in permits it; the Gemara says it is not known who permits and who forbids.'),
+              ('אסור, מבושל או שאינו מבושל. מה בין תנא קמא לחכמים: אם מותר בתערובת מעט שמן, והגמרא אומרת שלא ידוע מי מתיר ומי אוסר. בתמונה חלב הכליות של עגל.', 'Forbidden, cooked or not. The difference between the first Tanna and the Sages is whether a little oil mixed in permits it; the Gemara says it is not known who permits and who forbids. The picture: the fat around the kidneys of a calf.'),
               also=[('גמרא', 'Gemara', 'Shabbat 24b', Q(G('24b'), 'אִיכָּא בֵינַיְיהוּ דְּרַב בְּרוֹנָא אָמַר רַב. וְלָא מְסַיְּימִי'))], status='certain'),
          view(('נחום המדי', 'Nachum HaMadi'), 'Rashi, Shabbat 20b', Q(R('20b'), 'נחום אומר מדליקין בחלב מבושל - והוא מהותך'), None, ('מותר כשהוא מבושל, כלומר מהותך.', 'Permitted when cooked, that is, melted.')),
          view(('רב ברונא בשם רב; שולחן ערוך', 'Rav Beruna in the name of Rav; Shulchan Aruch'), 'Shabbat 21a', Q(G('21a'), 'חֵלֶב מְהוּתָּךְ וְקִרְבֵי דָגִים שֶׁנִּמּוֹחוּ, אָדָם נוֹתֵן לְתוֹכָן שֶׁמֶן כׇּל שֶׁהוּא וּמַדְלִיק'), None,
@@ -156,7 +156,7 @@ def rest(L):
         ('הנוזל היוצא מעץ הזפת אחרי הזפת. הוא דק מן הזפת ונמשך אחר הפתילה, אבל ריחו רע מאוד. רבי ישמעאל אוסר מפני כבוד השבת, חכמים מתירים; הרמב"ם והשולחן ערוך אוסרים.',
          'The liquid that comes out of the pitch wood after the pitch. It is thinner than pitch and is drawn after the wick, but smells very bad. Rabbi Yishmael forbids it for the honour of Shabbos, the Sages permit it; the Rambam and the Shulchan Aruch forbid it.'),
         [view(('רש"י, ברטנורא', 'Rashi, Bartenura'), 'Rashi, Shabbat 20b', Q(R('20b'), 'לאחר שיוצא הזפת מן העץ זב ממנו על ידי האור פסולת צלול כשמן והוא עיטרן'), O('itran-tar.jpg'),
-              ('פסולת הזפת, צלולה כשמן. בתמונה זפת עץ נוזלית (wood tar).', 'The refuse of the pitch, liquid like oil. The picture: liquid wood tar.'),
+              ('פסולת הזפת, צלולה כשמן. בתמונה עטרן עץ (wood tar) בבקבוק; התמונה חתוכה.', 'The refuse of the pitch, liquid like oil. The picture: wood tar in a bottle (cropped).'),
               also=[('רמי בר אבין', 'Rami bar Avin', 'Shabbat 20b', Q(G('20b'), 'עִטְרָנָא — פְּסוּלְתָּא דְזִיפְתָּא')), BA('2:2', 'פסולת של זפת וריחו רע ביותר, ומיהו נמשך אחר הפתילה יותר מן הזפת מפני שהוא רך'), RA('2:2', 'עטרן ידוע והוא יוצא מן העץ שיוצא ממנו הזפת'),
                     ('רבא', 'Rava', 'Shabbat 25b', Q(G('25b'), 'מִתּוֹךְ שֶׁרֵיחוֹ רַע גְּזֵרָה שֶׁמָּא יַנִּיחֶנָּה וְיֵצֵא')), ('שולחן ערוך', 'Shulchan Aruch', 'Orach Chayim 264:3', Q(SA, 'וכן אין מדליקין בעטרן מפני שריחו רע ויניחנו ויצא'))], status='probable')], 'probable'))
     L.append(item('sh-2-2-neft', '2:2', 'photo', ('נפט', 'Naphtha (petroleum)'),
@@ -210,7 +210,7 @@ def rest(L):
     L.append(item('sh-2-2-tzori', '2:2', 'photo', ('צרי (אפרסמון)', 'Tzori (balsam)'),
         ('לא במשנה אלא בברייתא: שמן בושם יקר. אסור מפני שריחו נודף ויסתפק ממנו, ועוד מפני שהוא עף ודולק.', 'Not in the Mishnah but in a baraisa: a costly perfume oil. Forbidden because its scent spreads and he may use some of it, and also because it flies up and burns.'),
         [view(('רבי שמעון בן אלעזר', 'Rabbi Shimon ben Elazar'), 'Shabbat 26a', Q(G('26a'), 'צֳרִי אֵינוֹ אֶלָּא שְׂרָף מֵעֲצֵי הַקְּטָף'), O('tzori-balsam.jpg'),
-              ('שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis. רב יוסף מזכיר מלקטי אפרסמון מעין גדי עד רמתא.', 'The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramasa.'),
+              ('שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis; התמונה מן הגן הבוטני בעין גדי. רב יוסף מזכיר מלקטי אפרסמון מעין גדי עד רמתא.', 'The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis; the picture is from the botanical garden of Ein Gedi. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramasa.'),
               also=[('רבה', 'Rabbah', 'Shabbat 25b', Q(G('25b'), 'מִתּוֹךְ שֶׁרֵיחוֹ נוֹדֵף גְּזֵרָה שֶׁמָּא יִסְתַּפֵּק מִמֶּנּוּ')), ('רב יוסף', 'Rav Yosef', 'Shabbat 26a', Q(G('26a'), 'אֵלּוּ מְלַקְּטֵי אֲפַרְסְמוֹן מֵעֵין גֶּדִי וְעַד רָמְתָא')), AR('0278', 'צרי', 'שרף היוצא מן העץ'),
                     RES('Z. Amar and A. Shwiky, Bameh Madlikin (Elkana 2003), introduction')], status='probable')], 'probable'))
     # ------------------------------------------------ mishnah 3

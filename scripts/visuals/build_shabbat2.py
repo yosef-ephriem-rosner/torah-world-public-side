@@ -22,7 +22,7 @@ B, RM, YK, MS = M('Bartenura'), M('Rambam'), M('Yachin'), M('Melekhet Shelomoh')
 LIC = {'cc0': 'CC0', 'cc-by': 'CC BY 4.0', 'cc-by-sa': 'CC BY-SA 4.0'}
 def credit(f):
     c = CR[f]
-    return {'author': c['author'], 'url': c['url'], 'license': LIC.get(c['license'], c['license'])}
+    return {'author': c['author'], 'url': c['url'], 'license': LIC.get(c['license'], c['license']), 'read': c['read']}
 def made(f):
     if f.endswith('.svg'): return 'ai-drawing'
     return 'old-drawing' if CR[f].get('old') else 'photo'

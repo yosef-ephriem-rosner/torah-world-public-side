@@ -271,14 +271,16 @@
      "credit": {
       "author": "The Metropolitan Museum of Art",
       "url": "https://www.metmuseum.org/art/collection/search/246270",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      }
     }
    ],
    "credit": {
     "author": "The Metropolitan Museum of Art",
     "url": "https://www.metmuseum.org/art/collection/search/246270",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -316,7 +318,8 @@
      "credit": {
       "author": "Sam J. Thomas / iNaturalist",
       "url": "https://www.inaturalist.org/photos/61712263",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -389,7 +392,8 @@
      "credit": {
       "author": "David Glenny / iNaturalist",
       "url": "https://www.inaturalist.org/photos/36929443",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -416,7 +420,8 @@
    "credit": {
     "author": "Sam J. Thomas / iNaturalist",
     "url": "https://www.inaturalist.org/photos/61712263",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -454,7 +459,8 @@
      "credit": {
       "author": "Aamiri77 / Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -511,7 +517,8 @@
    "credit": {
     "author": "Aamiri77 / Wikimedia Commons",
     "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG",
-    "license": "CC BY-SA 4.0"
+    "license": "CC BY-SA 4.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -549,7 +556,8 @@
      "credit": {
       "author": "Ametsak / iNaturalist",
       "url": "https://www.inaturalist.org/photos/460123573",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -606,7 +614,8 @@
      "credit": {
       "author": "Igor Balashov / iNaturalist",
       "url": "https://www.inaturalist.org/photos/663064439",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -653,7 +662,8 @@
    "credit": {
     "author": "Ametsak / iNaturalist",
     "url": "https://www.inaturalist.org/photos/460123573",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -691,7 +701,8 @@
      "credit": {
       "author": "M. B. / iNaturalist",
       "url": "https://www.inaturalist.org/photos/667947611",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -748,7 +759,8 @@
      "credit": {
       "author": "Douglas Goldman / iNaturalist",
       "url": "https://www.inaturalist.org/photos/593063219",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -771,7 +783,8 @@
      "credit": {
       "author": "Josh Hedley / iNaturalist",
       "url": "https://www.inaturalist.org/photos/567759142",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -808,7 +821,8 @@
    "credit": {
     "author": "M. B. / iNaturalist",
     "url": "https://www.inaturalist.org/photos/667947611",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -846,7 +860,8 @@
      "credit": {
       "author": "Stephen James McWilliam / iNaturalist",
       "url": "https://www.inaturalist.org/photos/638140776",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -903,7 +918,8 @@
      "credit": {
       "author": "Mehdi Chetibi / iNaturalist",
       "url": "https://www.inaturalist.org/photos/296688547",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -920,7 +936,8 @@
        "credit": {
         "author": "Юрий Данилевский (Yuriy Danilevsky) / iNaturalist",
         "url": "https://www.inaturalist.org/photos/58818570",
-        "license": "CC BY 4.0"
+        "license": "CC BY 4.0",
+        "read": "2026-12-28"
        }
       }
      ],
@@ -951,7 +968,8 @@
      "credit": {
       "author": "carnifex / iNaturalist",
       "url": "https://www.inaturalist.org/photos/9512792",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -968,7 +986,8 @@
        "credit": {
         "author": "Josh Hedley / iNaturalist",
         "url": "https://www.inaturalist.org/photos/567759142",
-        "license": "CC BY 4.0"
+        "license": "CC BY 4.0",
+        "read": "2026-12-28"
        }
       }
      ]
@@ -989,7 +1008,8 @@
      "credit": {
       "author": "Nachman bones / iNaturalist",
       "url": "https://www.inaturalist.org/photos/405678277",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -1006,7 +1026,8 @@
        "credit": {
         "author": "Alison Westwood / iNaturalist",
         "url": "https://www.inaturalist.org/photos/378973128",
-        "license": "CC0"
+        "license": "CC0",
+        "read": "2026-12-28"
        }
       }
      ]
@@ -1027,7 +1048,8 @@
      "credit": {
       "author": "Matthew Fainman / iNaturalist",
       "url": "https://www.inaturalist.org/photos/110377399",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -1038,7 +1060,8 @@
    "credit": {
     "author": "Stephen James McWilliam / iNaturalist",
     "url": "https://www.inaturalist.org/photos/638140776",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -1076,7 +1099,8 @@
      "credit": {
       "author": "Анна Митрошенкова / iNaturalist",
       "url": "https://www.inaturalist.org/photos/346821981",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -1125,7 +1149,8 @@
      "credit": {
       "author": "Cristian Riquelme / iNaturalist",
       "url": "https://www.inaturalist.org/photos/464512633",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "also": [
       {
@@ -1196,7 +1221,8 @@
      "credit": {
       "author": "zebedeugalinha / iNaturalist",
       "url": "https://www.inaturalist.org/photos/684318540",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -1207,7 +1233,8 @@
    "credit": {
     "author": "Анна Митрошенкова / iNaturalist",
     "url": "https://www.inaturalist.org/photos/346821981",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -1245,7 +1272,8 @@
      "credit": {
       "author": "Mats Halldin / Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Beckholmen_Bucket_of_pitch.JPG",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -1290,7 +1318,8 @@
    "credit": {
     "author": "Mats Halldin / Wikimedia Commons",
     "url": "https://commons.wikimedia.org/wiki/File:Beckholmen_Bucket_of_pitch.JPG",
-    "license": "CC BY-SA 3.0"
+    "license": "CC BY-SA 3.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -1328,7 +1357,8 @@
      "credit": {
       "author": "Mauro Cateb / Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Beeswax_blocks.JPG",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -1381,7 +1411,8 @@
    "credit": {
     "author": "Mauro Cateb / Wikimedia Commons",
     "url": "https://commons.wikimedia.org/wiki/File:Beeswax_blocks.JPG",
-    "license": "CC BY-SA 3.0"
+    "license": "CC BY-SA 3.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -1419,7 +1450,8 @@
      "credit": {
       "author": "Cecilia Fer Díaz / iNaturalist",
       "url": "https://www.inaturalist.org/photos/606047760",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -1436,7 +1468,8 @@
        "credit": {
         "author": "Piermario Maculan / iNaturalist",
         "url": "https://www.inaturalist.org/photos/353863633",
-        "license": "CC0"
+        "license": "CC0",
+        "read": "2026-12-28"
        }
       },
       {
@@ -1449,7 +1482,8 @@
        "credit": {
         "author": "Agricultural Research Service, U.S. Department of Agriculture",
         "url": "https://commons.wikimedia.org/wiki/File:Castor_beans.jpg",
-        "license": "Public domain"
+        "license": "Public domain",
+        "read": "2026-12-28"
        }
       }
      ],
@@ -1520,7 +1554,8 @@
      "credit": {
       "author": "葉子 / iNaturalist",
       "url": "https://www.inaturalist.org/photos/31409846",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -1537,7 +1572,8 @@
        "credit": {
         "author": "After M. A. Burnett, c. 1853; Wellcome Collection",
         "url": "https://wellcomecollection.org/works/w84d5w88",
-        "license": "Public domain"
+        "license": "Public domain",
+        "read": "2026-12-28"
        }
       }
      ],
@@ -1600,7 +1636,8 @@
      "credit": {
       "author": "Sunny Zhang 张迎新 / iNaturalist",
       "url": "https://www.inaturalist.org/photos/480324062",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "לא ידוע",
@@ -1649,7 +1686,8 @@
      "credit": {
       "author": "Gianni Del Bufalo bygdb / iNaturalist",
       "url": "https://www.inaturalist.org/photos/602973179",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -1678,7 +1716,8 @@
    "credit": {
     "author": "Cecilia Fer Díaz / iNaturalist",
     "url": "https://www.inaturalist.org/photos/606047760",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -1716,7 +1755,8 @@
      "credit": {
       "author": "Anne Parsons / iNaturalist",
       "url": "https://www.inaturalist.org/photos/99728246",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -1779,7 +1819,8 @@
    "credit": {
     "author": "Anne Parsons / iNaturalist",
     "url": "https://www.inaturalist.org/photos/99728246",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -1817,7 +1858,8 @@
      "credit": {
       "author": "Description de l’Égypte, Mammifères, pl. 7 (E. Geoffroy Saint-Hilaire); New York Public Library",
       "url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammifères._1._Bélier_à_large_queue;_2._Moufflon_à_manchettes_(NYPL_b14212718-1268471).jpg",
-      "license": "Public domain"
+      "license": "Public domain",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -1846,7 +1888,8 @@
    "credit": {
     "author": "Description de l’Égypte, Mammifères, pl. 7 (E. Geoffroy Saint-Hilaire); New York Public Library",
     "url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammifères._1._Bélier_à_large_queue;_2._Moufflon_à_manchettes_(NYPL_b14212718-1268471).jpg",
-    "license": "Public domain"
+    "license": "Public domain",
+    "read": "2026-12-28"
    },
    "made": "old-drawing",
    "checked": true
@@ -1876,8 +1919,16 @@
      "source": "Shabbat 21a",
      "quote": "וּגְזַרוּ רַבָּנַן עַל חֵלֶב מְהוּתָּךְ מִשּׁוּם חֵלֶב שֶׁאֵינוֹ מְהוּתָּךְ",
      "text": {
-      "he": "אסור, מבושל או שאינו מבושל. מה בין תנא קמא לחכמים: אם מותר בתערובת מעט שמן, והגמרא אומרת שלא ידוע מי מתיר ומי אוסר.",
-      "en": "Forbidden, cooked or not. The difference between the first Tanna and the Sages is whether a little oil mixed in permits it; the Gemara says it is not known who permits and who forbids."
+      "he": "אסור, מבושל או שאינו מבושל. מה בין תנא קמא לחכמים: אם מותר בתערובת מעט שמן, והגמרא אומרת שלא ידוע מי מתיר ומי אוסר. בתמונה חלב הכליות של עגל.",
+      "en": "Forbidden, cooked or not. The difference between the first Tanna and the Sages is whether a little oil mixed in permits it; the Gemara says it is not known who permits and who forbids. The picture: the fat around the kidneys of a calf."
+     },
+     "file": "/visuals/img/chelev-suet.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "FotoosvanRobin / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Beef_suet-01.jpg",
+      "license": "CC BY-SA 2.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -1930,13 +1981,13 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "FotoosvanRobin / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Beef_suet-01.jpg",
+    "license": "CC BY-SA 2.0",
+    "read": "2026-12-28"
    },
-   "made": "ai-drawing",
-   "checked": false,
-   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-2-itran",
@@ -1963,8 +2014,16 @@
      "source": "Rashi, Shabbat 20b",
      "quote": "לאחר שיוצא הזפת מן העץ זב ממנו על ידי האור פסולת צלול כשמן והוא עיטרן",
      "text": {
-      "he": "פסולת הזפת, צלולה כשמן. בתמונה זפת עץ נוזלית (wood tar).",
-      "en": "The refuse of the pitch, liquid like oil. The picture: liquid wood tar."
+      "he": "פסולת הזפת, צלולה כשמן. בתמונה עטרן עץ (wood tar) בבקבוק; התמונה חתוכה.",
+      "en": "The refuse of the pitch, liquid like oil. The picture: wood tar in a bottle (cropped)."
+     },
+     "file": "/visuals/img/itran-tar.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "PrzemekL / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Wood_tar.jpg",
+      "license": "Public domain",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -2015,13 +2074,13 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "PrzemekL / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Wood_tar.jpg",
+    "license": "Public domain",
+    "read": "2026-12-28"
    },
-   "made": "ai-drawing",
-   "checked": false,
-   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-2-neft",
@@ -2056,7 +2115,8 @@
      "credit": {
       "author": "Glasbruch2007 / Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Crude_oil.JPG",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -2135,7 +2195,8 @@
    "credit": {
     "author": "Glasbruch2007 / Wikimedia Commons",
     "url": "https://commons.wikimedia.org/wiki/File:Crude_oil.JPG",
-    "license": "CC BY-SA 3.0"
+    "license": "CC BY-SA 3.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -2173,7 +2234,8 @@
      "credit": {
       "author": "renjus box / iNaturalist",
       "url": "https://www.inaturalist.org/photos/673371819",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -2236,7 +2298,8 @@
    "credit": {
     "author": "renjus box / iNaturalist",
     "url": "https://www.inaturalist.org/photos/673371819",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -2274,7 +2337,8 @@
      "credit": {
       "author": "Markus Krieger / iNaturalist",
       "url": "https://www.inaturalist.org/photos/245254076",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -2291,7 +2355,8 @@
        "credit": {
         "author": "Gianni Del Bufalo bygdb / iNaturalist",
         "url": "https://www.inaturalist.org/photos/561405638",
-        "license": "CC BY 4.0"
+        "license": "CC BY 4.0",
+        "read": "2026-12-28"
        }
       }
      ],
@@ -2318,7 +2383,8 @@
    "credit": {
     "author": "Markus Krieger / iNaturalist",
     "url": "https://www.inaturalist.org/photos/245254076",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -2356,7 +2422,8 @@
      "credit": {
       "author": "Al Kordesch / iNaturalist",
       "url": "https://www.inaturalist.org/photos/74377345",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -2409,7 +2476,8 @@
    "credit": {
     "author": "Al Kordesch / iNaturalist",
     "url": "https://www.inaturalist.org/photos/74377345",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -2439,8 +2507,16 @@
      "source": "Rashi, Shabbat 24b",
      "quote": "שמן דגים - מקרבי דגים שנימוחו",
      "text": {
-      "he": "שמן מקרבי הדגים שנמסו.",
-      "en": "Oil from the melted innards of fish."
+      "he": "שמן מקרבי הדגים שנמסו. בתמונה שמן כבד דגים של ימינו, כדוגמה.",
+      "en": "Oil from the melted innards of fish. The picture: cod liver oil of today, as an example."
+     },
+     "file": "/visuals/img/dagim-oil.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Jacek Halicki, Michał Ski / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cod-liver_oil.jpg",
+      "license": "CC BY-SA 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -2485,13 +2561,13 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Jacek Halicki, Michał Ski / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Cod-liver_oil.jpg",
+    "license": "CC BY-SA 4.0",
+    "read": "2026-12-28"
    },
-   "made": "ai-drawing",
-   "checked": false,
-   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-2-pakuot",
@@ -2526,7 +2602,8 @@
      "credit": {
       "author": "Mitch Van Dyke / iNaturalist",
       "url": "https://www.inaturalist.org/photos/332622779",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -2543,7 +2620,8 @@
        "credit": {
         "author": "portioid / iNaturalist",
         "url": "https://www.inaturalist.org/photos/447014130",
-        "license": "CC BY 4.0"
+        "license": "CC BY 4.0",
+        "read": "2026-12-28"
        }
       }
      ],
@@ -2574,7 +2652,8 @@
      "credit": {
       "author": "nbasargin / iNaturalist",
       "url": "https://www.inaturalist.org/photos/597705550",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -2629,7 +2708,8 @@
    "credit": {
     "author": "Mitch Van Dyke / iNaturalist",
     "url": "https://www.inaturalist.org/photos/332622779",
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -2667,7 +2747,8 @@
      "credit": {
       "author": "Anne Parsons / iNaturalist",
       "url": "https://www.inaturalist.org/photos/99728246",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "ודאי",
@@ -2696,7 +2777,8 @@
    "credit": {
     "author": "Anne Parsons / iNaturalist",
     "url": "https://www.inaturalist.org/photos/99728246",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
@@ -2726,8 +2808,16 @@
      "source": "Shabbat 26a",
      "quote": "צֳרִי אֵינוֹ אֶלָּא שְׂרָף מֵעֲצֵי הַקְּטָף",
      "text": {
-      "he": "שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis. רב יוסף מזכיר מלקטי אפרסמון מעין גדי עד רמתא.",
-      "en": "The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramasa."
+      "he": "שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis; התמונה מן הגן הבוטני בעין גדי. רב יוסף מזכיר מלקטי אפרסמון מעין גדי עד רמתא.",
+      "en": "The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis; the picture is from the botanical garden of Ein Gedi. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramasa."
+     },
+     "file": "/visuals/img/tzori-balsam.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Commiphora_gileadensis_kz01.jpg",
+      "license": "CC BY-SA 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -2770,13 +2860,13 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Krzysztof Ziarnek, Kenraiz / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Commiphora_gileadensis_kz01.jpg",
+    "license": "CC BY-SA 4.0",
+    "read": "2026-12-28"
    },
-   "made": "ai-drawing",
-   "checked": false,
-   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-3-pishtan",
@@ -2811,7 +2901,8 @@
      "credit": {
       "author": "葉子 / iNaturalist",
       "url": "https://www.inaturalist.org/photos/31409846",
-      "license": "CC0"
+      "license": "CC0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -2844,7 +2935,8 @@
      "credit": {
       "author": "Aamiri77 / Wikimedia Commons",
       "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "read": "2026-12-28"
      },
      "status": {
       "he": "במחלוקת",
@@ -2873,7 +2965,8 @@
    "credit": {
     "author": "葉子 / iNaturalist",
     "url": "https://www.inaturalist.org/photos/31409846",
-    "license": "CC0"
+    "license": "CC0",
+    "read": "2026-12-28"
    },
    "made": "photo",
    "checked": true
