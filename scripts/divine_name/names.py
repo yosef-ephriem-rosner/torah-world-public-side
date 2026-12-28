@@ -55,6 +55,8 @@ def adnus(s):
         return m.group(1) + ADNUT + ''.join(TROPE.findall(pts))
     return ADNUS.sub(f, s), n[0]
 
+ASKS = re.compile(L(SHIN) + M + r'\(' + L(VAV) + M + r'\)$')
+
 def four(s): return FOUR.sub(lambda m: chr(DALET) + ''.join(TROPE.findall(m.group(0))) + "'", s)
 
 def rewrite(s):
@@ -89,6 +91,7 @@ def rewrite(s):
             if core[:4] == L(ALEF, LAMED, HE, YOD) and len(core) >= 4: out[pos[letters[p + 2][2]]] = chr(KUF); cnt['god'] += 1; break
             if core[:4] == L(ALEF, LAMED, VAV, HE): out[pos[letters[p + 3][2]]] = chr(KUF); cnt['god'] += 1; break
             if p > 1 and sk[p - 1] == chr(VAV) and re.search('[' + HOLAM + '\u05bc]', letters[p - 1][1] + letters[p - 2][1].replace('\u05bc', '')): continue   # a vav with holam belongs to the word ("asks"), it is no prefix
+            if p > 1 and sk[p - 1] == chr(VAV) and core == L(ALEF, LAMED) and not VOWEL.search(letters[p - 1][1]): continue   # a vav without a vowel after another letter is part of the word too (Shmuel, Lemuel, Shevuel printed without the dot in the vav)
             if core == L(YOD, HE) and re.search('[\u05b8\u05c7]', letters[p][1]) and '\u05bc' in letters[p + 1][1]: out[pos[letters[p][2]]] = chr(KUF); cnt['yah'] += 1; break
             if core == L(ALEF, LAMED) and TSERE in letters[p][1] and not re.search('[\u05b0-\u05bb\u05c7]', letters[p + 1][1]) and L(HE) not in sk[:p]:
                 out[pos[letters[p][2]]] = chr(KUF); cnt['short'] += 1; break
