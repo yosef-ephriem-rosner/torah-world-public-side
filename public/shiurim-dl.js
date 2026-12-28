@@ -49,6 +49,17 @@
       return Object.entries(d).map(([k, l]) => { const e = k.slice(6), name = e[0].toUpperCase() + e.slice(1); return { id: k, name, dir: 'Halachos of the Daf - ' + name, group: T('Gemara', 'גמרא'),
         items: l.map((x, n) => ({ id: n, label: x[0], url: x[1], kb: x[4], file: decodeURIComponent(x[1].split('/').pop()) })) }; });
     }
+  }, {
+    id: 'yg', speaker: ['Rabbi Yitzhak Grossman', 'הרב יצחק גרוסמן'], area: ['Parashah, Yehoshua, haburos, responsa (English)', 'פרשה, יהושע, חבורות, שו״ת (באנגלית)'],
+    credit: 'Shiurim of Rabbi Yitzhak Grossman. Source: archive.org. Each file name ends with the name of the recording on archive.org, where its item page is found.\r\nEach recording has its own license, written on its item page: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/), CC BY-NC-ND 3.0 (https://creativecommons.org/licenses/by-nc-nd/3.0/), a few CC BY-ND (https://creativecommons.org/licenses/by-nd/4.0/).\r\nPass them on free of charge, unchanged, with his name, the source and the license.\r\n',
+    async load() {
+      const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), [x, d] = await Promise.all([get('/yg/all.json'), get('/yg/index.json')]); if (!x || !d) return [];
+      const G = { parashah: ['Parashah', 'פרשה'], yehoshua: ['Yehoshua', 'יהושע'], gemara: ['Gemara', 'גמרא'], haburah: ['Haburah', 'חבורות'], responsa: ['Responsa', 'שו״ת'], other: ['Other subjects', 'נושאים נוספים'] }, books = new Map();
+      for (const r of x) { const [title, item, file, date, , , kb, kind, work] = r, id = kind + (work ? '-' + work : ''), g = T(...G[kind]);
+        if (!books.has(id)) books.set(id, { id, name: work ? d[work][0] : g, dir: ('Rabbi Y Grossman - ' + G[kind][0] + (work ? ' - ' + work : '')), group: g, items: [] });
+        books.get(id).items.push({ id: item, label: `${title}${date && !title.includes(date) ? ` (${date})` : ''}`, url: `https://archive.org/download/${item}/${encodeURIComponent(file)}`, kb, file: `${title.replace(/[\\/:*?"<>|]/g, '').slice(0, 80).trim()} - ${file.replace(/\.mp3$/i, '').slice(-60)}.mp3` }); }
+      return Object.keys(G).flatMap(k => [...books.values()].filter(b => b.id === k || b.id.startsWith(k + '-')));
+    }
   }];
   const size = kb => kb > 1048576 ? (kb / 1048576).toFixed(1) + ' GB' : Math.max(1, Math.round(kb / 1024)) + ' MB';
   // ---- small ZIP writer (stored, no compression: MP3 does not get smaller)
