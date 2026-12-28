@@ -638,7 +638,7 @@ const CHUMASH = ['tanakh-genesis', 'tanakh-exodus', 'tanakh-leviticus', 'tanakh-
 const tzKind = () => S.W.type === 'daf' ? 'daf' : /^mishnah-/.test(S.work) ? 'mishnah' : CHUMASH.includes(S.work) ? 'chumash' : /^tanakh-/.test(S.work) ? 'tanakh' : /^yerushalmi-/.test(S.work) ? 'yerushalmi' : /^tosefta-/.test(S.work) ? 'tosefta' : (TZ_BOOKS.find(([re]) => re.test(S.work)) || [0, 'other'])[1];
 function tzAvail() { const c = {}; S.data.comments.forEach(x => c[x.who] = (c[x.who] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([who, n]) => ({ who, n })); }
 function tzCfg() {
-  const av = new Set(tzAvail().map(x => x.who)), kind = tzKind(), d = TZ_DEFAULT[kind] || { inner: [], outer: [] };
+  const av = new Set(tzAvail().map(x => x.who)), kind = tzKind(), d = S.work === 'bavli-bava-batra' ? { inner: ['Rashi', 'Rashbam'], outer: ['Tosafot'] } : TZ_DEFAULT[kind] || { inner: [], outer: [] };   // Bava Batra from daf 29: Rashbam stands in Rashi's place
   let saved = null; try { saved = JSON.parse(localStorage.getItem('tzcfg:' + kind)); } catch { }
   const raw = saved || d, keep = l => (l || []).filter(w => av.has(w));
   const out = { inner: keep(raw.inner), outer: keep(raw.outer), custom: !!saved };
@@ -755,6 +755,18 @@ function renderSimple(box, nc) {
   box.innerHTML = '<div class="mut dafkey" style="text-align:center;font-size:12px">Simple text · tap a line for Rashi, Tosafot and the other mefarshim</div><div class="flow simple">' + S.data.segments.map(sg => segHTML({ idx: sg.idx, he: strip(sg.he) }, S.W.num(sg.idx), nc)).join('') + '</div>';
   window.__dafDone = { work: S.work, sec: S.sec, nikud, view: 'simple', stored: false, scale: 1, spacers: null, height: 0 };
 }
+// the renderer reckons the heights from areas; on a few pages one last line then lies on the wide lines under it: move those down
+function tzApart(r, line) {
+  const c = r.containers, h = { ...r.spacerHeights }, rects = (el, q) => [...el.querySelectorAll(q)].flatMap(x => [...x.getClientRects()]).filter(x => x.width > 2); let moved = false;
+  const on = (A, B) => A.some(x => B.some(y => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > Math.min(x.height, y.height) * .3));
+  for (let n = 0; n < 8; n++) {
+    const m = rects(c.main.el, '.sg'), i = rects(c.inner.el, '.cs'), o = rects(c.outer.el, '.cs'), hit = [...(on(m, i) ? ['inner'] : []), ...(on(m, o) ? ['outer'] : [])], end = !hit.length && h.end > 0 && on(i, o);
+    if (!hit.length && !end) break; moved = true;
+    for (const x of end ? ['end'] : Math.abs(h.inner - h.outer) < 1 ? ['inner', 'outer'] : hit) { h[x] += line / 3; c.el.style.setProperty('--spacerHeights-' + x, h[x] + 'px'); }
+  }
+  if (moved) { c.el.style.height = 'auto'; c.el.style.height = Math.max(...['main', 'inner', 'outer'].map(x => c[x].el.offsetHeight)) + 'px'; }
+  return moved;
+}
 async function renderDaf(box, nc) {
   const { data, sec } = S, isDaf = S.W.type === 'daf', amud = isDaf ? (sec.endsWith('a') ? 'a' : 'b') : 'a';
   const cfg = tzCfg(), isDefault = isDaf && !cfg.custom;
@@ -771,7 +783,7 @@ async function renderDaf(box, nc) {
   const bcs = getComputedStyle(box), inW = box.clientWidth - (parseFloat(bcs.paddingLeft) || 0) - (parseFloat(bcs.paddingRight) || 0), fixed = view === 'page', avail = inW - 2; box.classList.add('tz');
   const s = window.__PRECOMPUTE ? 1 : (fixed ? Math.max(document.querySelector('.reader.xscan') ? 0.54 : PAGE_MIN, Math.min(1.15, avail / PAGE_W)) : 1);
   const width = fixed ? Math.round(PAGE_W * s) : Math.max(Math.min(520, inW), Math.min(960, inW - 2));
-  const stored = fixed && isDefault && rs && !data.alt && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
+  const stored = fixed && isDefault && !cfg.inner.includes('Rashbam') && rs && !data.alt && !window.__PRECOMPUTE && window.DAF_LAYOUTS ? window.DAF_LAYOUTS[S.work + '|' + sec + '|' + (nikud ? 1 : 0) + '|f3'] : null;
   const k = fixed ? s : 1, px = v => (v * k) + 'px';
   const opts = {
     contentWidth: width + 'px', mainWidth: '46%', padding: { vertical: px(8), horizontal: px(14) }, innerPadding: px(4), outerPadding: px(4),
@@ -784,6 +796,7 @@ async function renderDaf(box, nc) {
   if (!holder.isConnected) return;
   r.amud = '';   // always set the sides: the style is shared, and going from amud b to amud a kept Rashi on the wrong side
   r.render(main, side(cfg.inner), side(cfg.outer), amud);
+  if (!(r.spacerHeights instanceof Error)) tzApart(r, 27 * k);
   window.__lastDaf = r;
   if (fixed) { wrap.classList.add('fixedpage'); S.fitW = avail; }
   window.__dafDone = { work: S.work, sec, nikud, view, spacers: r.spacerHeights, height: holder.offsetHeight, stored: !!stored, scale: k };
@@ -1051,7 +1064,7 @@ async function aboutPage() {
 }
 const TEXTS = {
   terms: ['Terms of use (draft)', ['These terms are a draft and not legal advice; they will be finalized before a public launch.', 'Torah World is free and non-commercial. Do not use it, or its texts, for commercial purposes.', 'The texts come from Sefaria and keep their own licenses and credits (see About &amp; licenses). You may use them only as those licenses allow.', 'Notes, questions and answers are written by users. They are opinions of their authors, labelled with a self-declared level, and are not rabbinic rulings (psak). For a halachic question ask your rav.', 'By posting a public note you allow other users to read it on this site. You can delete your own notes at any time. Private notes are visible only to you.', 'Do not post unlawful, abusive or misleading content, spam, or other people\'s private information. We may remove content or accounts that break these rules.', 'The site is provided as is, without any warranty.']],
-  privacy: ['Privacy (draft)', ['This page is a draft and not legal advice.', 'What we store: your chosen username, your self-declared level, a salted hash of your passcode (we cannot read your passcode), your notes, questions, answers, votes, groups you join, your chavrusa posts and messages, and, if you fill it in, your chavrusa details: man or woman, languages, what you want to learn and your free times. People who fit see these details with your name and level.', 'Chavrusa calls go directly between the two browsers. The site does not carry or record them, but the other side\'s browser learns your internet (IP) address, as in most direct calls.', 'We do not ask for your email or real name and we use no advertising or tracking cookies. One sign-in cookie keeps you logged in (90 days). Your reading preferences (text size, dark mode, recent pages, bookmarks) are stored only in your own browser.', 'Cloudflare hosts the site and processes the web requests, which can include technical data such as IP addresses.', 'Private notes are visible only to you; public notes are visible to everyone; "professionals only" and "group only" notes are visible to the people those labels allow.', 'To delete an account or notes, delete your notes in the site or ask the site owner.']]
+  privacy: ['Privacy (draft)', ['This page is a draft and not legal advice.', 'What we store: your chosen username, your self-declared level, a salted hash of your passcode (we cannot read your passcode), your notes, questions, answers, votes, groups you join, your chavrusa posts and messages, and, if you fill it in, your chavrusa details: man or woman, languages, what you want to learn and your free times. People who fit see these details with your name and level.', 'Chavrusa calls go directly between the two browsers. The site does not carry or record them, but the other side\'s browser learns your internet (IP) address, as in most direct calls.', 'We do not ask for your email or real name and we use no advertising or tracking cookies. One sign-in cookie keeps you logged in (90 days). Your reading preferences (text size, dark mode, recent pages, bookmarks) are stored only in your own browser.', 'Cloudflare hosts the site and processes the web requests, which can include technical data such as IP addresses.', 'If you press "Helped me" on a visual, your browser makes a random number and keeps it. We store only a code made from that number and that one visual, the name of the visual and the time, so that one browser counts once. It is not linked to your account, and each visual gets a different code. Press again to take the vote back.', 'Private notes are visible only to you; public notes are visible to everyone; "professionals only" and "group only" notes are visible to the people those labels allow.', 'To delete an account or notes, delete your notes in the site or ask the site owner.']]
 };
 function textPage(k) {
   const [title, paras] = lang === 'he' && window.HE ? HE.TEXTS[k] : TEXTS[k]; document.title = title + ' — ' + (lang === 'he' ? 'עולם התורה' : 'Torah World');
