@@ -13,6 +13,7 @@ def c(he, en, src=None, col=None): d = B(he, en); d.update({'src': src} if src e
 def V(he, en, source, tab=None, **k): d = {'who': B(he, en), 'source': source}; d.update({'tab': B(*tab)} if tab else {}); d.update(k); return d
 def TB(cols, rows): return {'cols': [B(*x) for x in cols], 'rows': rows}
 def add(id, sec, idx, kind, title, text, views, made='ai-chart', also=()):
+    if any('שולחן ערוך' in v['source']['he'] for v in views): text = (text[0] + ' למעשה יש לשאול רב.', text[1] + ' For practice, ask a rav.')
     D[sec].append({'id': id, 'at': f'{sec}:{idx}', 'kind': kind, 'title': B(*title), 'text': B(*text), 'views': views, 'credit': {'author': 'Torah World', 'url': '', 'license': 'CC0'}, 'made': made, 'checked': id in CHECKED})
     for a in also: D[a.split(':')[0]].append({'same': id, 'at': a})
 def yes(s=None): return c('כן', 'yes', s, 'c')

@@ -39,3 +39,13 @@ For the reader, places to look at first:
 * suk-lulav-shabbos: the third view sets the start of the sugya (43a) beside its conclusion (44a).
 * suk-esrog-muktzah: on the bar of Rabbi Yochanan the twilight before the eighth is not drawn apart.
 Not compared: Rosh, Ran, Rabbeinu Chananel place by place, Reshimos Shiurim, Raavad. Not made: 43a-b "yamim" (the derivation), the double colonnade of 45a (no measures in the sources), "derech gedilasan" 45b.
+
+## Mishnah Berurah 453:4-455:4 (made 28 December 2026, not shown yet)
+All 10 are `"checked": false`. The maker's own pass: 82 quotations compared by script with the live text (Mishnah Berurah, Shulchan Aruch, Biur Halacha, Tur, Biur HaGra, Rambam, Pesachim with Rashi). Every one says that a rav should be asked. Generator: `scripts/visuals/make_mb.py`.
+For the reader, places to look at first:
+* mb-mayim-zman: the hours are drawn roughly; "the whole night, twelve hours" for water drawn at twilight is put together from s.k. 4 and 6.
+* mb-pesach-yom-alef: "night of the 13th" is read as Thursday evening; the row of Shabbos twilight follows from the reason in s.k. 15 and is marked so.
+* mb-mayim-dieved: "on purpose" and "by mistake" are set apart from one sentence of Shulchan Aruch 455:3 with s.k. 33-37.
+* mb-bor and mb-shemesh: the drawings show the idea; no source gives the form.
+* mb-gezulah: "no berachah" for the thief in every case follows s.k. 18.
+Not compared: Kaf HaChaim, Pri Megadim, Shulchan Aruch HaRav, Aruch HaShulchan. Not made: 453:1 (the five grains need a researcher as source), 454:1 (bran: the names are disputed), 454:3, 455:5-6 (salt, spices).
