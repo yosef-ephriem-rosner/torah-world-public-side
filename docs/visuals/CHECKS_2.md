@@ -2,7 +2,7 @@
 Made by "Visuals 4", an AI session that did not make them. A rav or talmid chacham has not looked at them.
 How: every source opened on the live site and the whole comment on the place read, plus other mefarshim on the same pasuk. "Corrected" = a small mistake, put right with its source in the generator and the data. "Held" = `"checked": false`; the maker adds what is missing.
 
-## Shemos, Vaera and Bo (14: 5 agree, 6 corrected, 3 held)
+## Shemos, Vaera and Bo (14: 6 agree, 5 corrected, 3 held; two of the held ones were also corrected in part)
 | Visual | Result | What was found | Opened |
 |---|---|---|---|
 | ex-lev-paroh (7:3) | **held** | 1. Sforno 4:21 and 7:3 is left out, and he differs from Ramban's first reason: if Pharaoh had wanted to do true teshuvah nothing would have stopped him; the hardening only gave him strength to bear the makkos. 2. Chizkuni 7:3 is left out: he asks how the hail (9:35, "ויחזק לב פרעה") fits Rashi's rule of the last five, and answers from 10:1. 3. The table goes from the darkness to "Pharaoh sent them out" without 11:10 "ויחזק ד׳ את לב פרעה". Corrected: Rashi's first reason (he did evil and defied) had been dropped | all pesukim named, and 7:13, 11:10, 14:4-5; Rashi, Sforno, Ibn Ezra, Chizkuni, Rabbeinu Bachya, Ramban 7:3; Sforno 4:21, 10:1 |
