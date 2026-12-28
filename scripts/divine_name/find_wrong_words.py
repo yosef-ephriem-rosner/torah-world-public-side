@@ -9,7 +9,7 @@ obj=lambda k:open(os.path.join(CACHE,k),'rb').read()
 K,AL,D,LM,Y='\u05e7','\u05d0','\u05d3','\u05dc','\u05d9'
 LET=re.compile('[\u05d0-\u05ea]'); TAG=re.compile('<[^>]*>'); W=re.compile('[^\\s\u05be]+')
 P='[\u05d5\u05d1\u05d4\u05db\u05dc\u05de\u05e9\u05d3]{0,4}'
-NAMES=re.compile('^'+P+'(\u05e9\u05de\u05d5|\u05d9\u05e9\u05e8|\u05d1\u05e6\u05dc|\u05e8\u05e4|\u05d2\u05d1\u05e8\u05d9|\u05de\u05d9\u05db|\u05d3\u05e0\u05d9|\u05d9\u05d7\u05d6\u05e7|\u05d9\u05e9\u05de\u05e2|\u05e0\u05ea\u05e0|\u05d0\u05d5\u05e8\u05d9|\u05d9\u05d5|\u05d4\u05d5)'+K+LM+'$')   # Shmu-, Yisra-, Betzal-, ... + kuf lamed
+NAMES=re.compile('^'+P+'(\u05e9\u05de\u05d5|\u05d9\u05e9\u05e8|\u05d1\u05e6\u05dc|\u05e8\u05e4|\u05d2\u05d1\u05e8\u05d9|\u05de\u05d9\u05db|\u05d3\u05e0\u05d9|\u05d9\u05d7\u05d6\u05e7|\u05d9\u05e9\u05de\u05e2|\u05e0\u05ea\u05e0|\u05d0\u05d5\u05e8\u05d9)'+K+LM+'$')   # Shmu-, Yisra-, Betzal-, ... + kuf lamed
 SHORT=re.compile('^'+P+K+LM+'$'); ALM=re.compile('^'+P+'\u05e9'+K+Y+'$')
 FX={}
 for b,*k in json.load(open(sys.argv[2]))['words']: FX.setdefault(b,set()).add(tuple(k))
