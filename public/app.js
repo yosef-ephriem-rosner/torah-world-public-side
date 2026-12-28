@@ -201,7 +201,7 @@ async function loadCatalog() {
     for (const b of cat.books) {
       if (PROFILE.bookOut(b.id)) continue;
       const daf = b.type === 'daf';
-      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, photo: b.photo, orig: b.orig, he: (daf ? 'גמרא ' : '') + b.he + (b.photo ? ' (צילום)' : ''), en: (daf ? 'Gemara ' : '') + b.title + (b.photo ? ' (photos)' : ''), type: b.type, secs: b.secs,
+      WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, photo: b.photo, orig: b.orig, partial: b.partial, he: (daf ? 'גמרא ' : '') + b.he + (b.photo ? ' (צילום)' : ''), en: (daf ? 'Gemara ' : '') + b.title + (b.photo ? ' (photos)' : ''), type: b.type, secs: b.secs,
         label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels, hid: !PROFILE.inLean(b) };
     }
   } catch { /* keep the built-in books */ }
@@ -606,6 +606,7 @@ async function readPage(work, sec, sel) {
   if (window.avigdorShiur) window.avigdorShiur(work, sec);
   if (window.dafDigest) window.dafDigest(work, sec);
   if (window.realClearDaf) window.realClearDaf(work, sec);
+  if (WORKS[work] && WORKS[work].partial) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote"><span dir="rtl">${esc(WORKS[work].partial.he)}</span><br><span dir="ltr">${esc(WORKS[work].partial.en)}</span></p>`);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book
   if (data.sources) {

@@ -59,3 +59,27 @@ Read for this part: Shabbos 20b-21a, the places on oils and wicks in 23b-26a and
 **Pictures.** All 42 looked at: each one shows what its text says, no people. Licenses: 30 iNaturalist photos compared with their records (license, author and species, all as written), the Met, Wellcome, and the file pages at Commons. Nine of the ten Commons files are as written; the cod liver oil (dagim-oil.jpg) was **not read**, the site refused with "too many requests". For the castor seeds Commons names the source (USDA ARS) but writes "unknown author"; the license, public domain, is right.
 
 Beside the visuals: the maker noted that the name Shmuel is written with a kuf on the site (20b, 21a, 29a, Yerushalmi). In these places I found it written correctly; the note in CHECKS_REALIA.md seems to be out of date.
+
+## Temurah 14a-27a, and the three of Shemos that were held (28 December 2026, 14: 3 agree, 11 corrected, 0 held)
+Made by "Visuals check 2", an AI session that did not make them. A rav or talmid chacham has not looked at them.
+Opened on the live site: the Gemara of the places with Rashi, Tosafos and Rabbeinu Gershom on them (on 15b, 21a from the Mishnah on, 21b, 22a, 24a and 25a before the Mishnah not all three); the Rambam named, with Raavad and Kessef Mishneh; Mishnah Shekalim 6:5 with Bartenura and the Rambam. **Shitah Mekubetzes is not on the site and was not compared.**
+What was added in the corrections is quoted word for word (check.py: 0 not found), but nobody else has read it after me.
+
+| Visual | Result | What was found |
+|---|---|---|
+| tem-nekeva (18b) | corrected | **Worst mistake.** Rabbi Shimon ben Yehudah stood as "not stated" for Pesach and asham; he says "not even (אף) for his olah", so all three are "no". Also: Rabbi Elazar on a Pesach stood without the dispute of Rava and Abaye and without Ravina (19a); "there is a female olah of birds" is Rashi's reason, Tosafos 19b give another; the female for an olah grazes (Rashi 20a) |
+| tem-shofaros (23b) | corrected | The Rambam (Shekalim 2:2-3) was missing: he gives each of the last six boxes its own use |
+| tem-bechor-maaser (21a) | corrected | The Rambam was missing: he rules as Rabbi Akiva, against the Mishnah here (Bechoros 1:5, with Raavad). Not said who is as whom (Rashi 21b). The reason of Rabbi Shimon stood as the words of the Mishnah |
+| tem-kodashim-temurah (16b) | corrected | Rava's first answer does not fit a treifah, whose kind does have a korban; his second (not eaten) was left out. Added: Rambam 1:2 and Raavad on temurah by mistake |
+| tem-vlados (17b) | corrected | On the olah only Rabbah bar bar Chanah stood, not Rava who differs. Bechor: it is about temurah and its young, and the kohen eats it. Raavad on Rambam 4:4 added |
+| tem-chamesh-chataos (16a) | corrected | Added: how the possible is learned from the impossible (Reish Lakish, Rabbi Nasan, 16b); the source of the Rambam on "its year has passed" (22a) |
+| tem-maarimin (24b) | corrected | Tumtum stood as "not stated"; the Gemara 25a speaks of it. Added: why only "olah" for a bechor |
+| tem-shnei-shemos (25a) | corrected | Added: why "half chatas" dies, a dispute of Rashi, Tosafos and the Rambam |
+| tem-tachas (27a) | corrected | Drawings right. Now said: that the four of chullin are whole is not in the Gemara; Rashi and Tosafos differ on blemished against blemished; the value must be made up |
+| tem-yachid-tzibbur (14a) | corrected | Left out: the young, a dispute of Rabbi Yehudah and the Sages |
+| tem-avudah (22b) | agrees | |
+| ex-lev-paroh (7:3) | agrees | Sforno, Chizkuni and 11:10 now stand there |
+| ex-430 (12:40) | corrected | Rabbeinu Chananel is right. Ibn Ezra in the short commentary also accepts the count of the Gaon, 400 from the day of the covenant; added |
+| ex-bein-haarbayim (12:6) | agrees | Zevachim 11b opened for Ben Beseira |
+
+For a talmid chacham, not a reason to hold: Kessef Mishneh finds the wording of the Rambam in Pesulei HaMukdashin 4:3 and 4:8 in doubt; the visual uses only what does not depend on it.
