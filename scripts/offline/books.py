@@ -19,7 +19,11 @@ BASIC_WITHOUT = ['Mishnat Eretz Yisrael', 'A New Israeli Commentary', 'Reshimot 
 # not in basic: Kav HaYashar (the library has 1 chapter of it) and Shevet Musar (26 chapters, from 4:23)
 # held back until the permission says that they may go on a memory card (the owner's rule: unclear = hold). The gilyonos were permitted
 # to be taken from their site; copies passed on from hand to hand were not asked about.
-HOLD = {'halakhah-azamra-lishmecha'}
+HOLD = {'halakhah-azamra-lishmecha',
+        'chasidut-likutei-tefilot',      # Wikisource says the text was taken from a Breslev site; no permission of that site was seen (docs/gaps/WIKISOURCE_SCAN_2026-12-27.md)
+        'talmud-imrei-bemaarava'}        # the title page says only "by the courtesy of" the living author, not what may be done with it
+# Allowed: Chevel Nachalato, Neta BeTokhenu, Orah Shel Rut (copied to Wikisource "with the author's approval", so under its license CC BY-SA, which lets everybody copy on);
+# Mikra Mevoar ("belongs to everybody, please use it freely").
 def in_basic(b): return b['type'] in ('chumash', 'daf') or any(p.search(b['id']) for p in BASIC)
 
 def catalog(r):

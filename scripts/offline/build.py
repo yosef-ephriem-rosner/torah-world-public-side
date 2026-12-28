@@ -124,7 +124,10 @@ def one_book_(a):
         chunks[k].append(len(raw)); bounds[k].append(len(secs)); cur[k] = {}; size[k] = 0
     eix = (r.json(f'enpacks/{i}/index.json') if opts['english'] else None) or {}; ebin = r.get(f'enpacks/{i}/{eix["file"]}') if eix.get('secs') else None
     for sec in b['secs']:
-        d = private.get(sec) if private else section(r, i, sec, ix, bins)
+        try: d = private.get(sec) if private else section(r, i, sec, ix, bins)
+        except FileNotFoundError:
+            if not opts['partial']: raise
+            d = None
         if not d: st['missing'] += 1; st['miss:' + i] += 1; continue
         t = d['text']; seg = t['segments']
         if stre and stre.search(t.get('version') or ''):      # a version without Steinsaltz: the other Gemara text
@@ -196,19 +199,41 @@ def finder(ids):
         B[i] = [new[k] for k in x[0]]
     return names.rewrite(J({'authors': A, 'books': B}))[0]
 
-def online(ids):
-    """where the website has shiurim (they need internet and are not in this folder): {sefer: [daf pages without one, or null; numbers of perek/daf/siman, or null]}"""
-    pub = os.path.join(ROOT, 'public'); out = {}
-    for i, x in json.load(open(os.path.join(pub, 'daf-shiurim.json'), encoding='utf-8')).items():
-        if i in ids: out[i] = [x.get('miss') or [], None]
-    for i in json.load(open(os.path.join(pub, 'series-index.json'), encoding='utf-8')):
-        p = os.path.join(pub, 'series', i + '.json')
-        if i not in ids or not os.path.exists(p): continue
+def online(ids, ver):
+    """what the website has beside these seforim and what needs internet: {names: [[Hebrew, English, 1 shiurim / 2 leaflets], ...], at: {sefer: [[name number, places], ...]}}
+    places: 0 = the sefer as a whole; [numbers of perek, daf or siman]; ["1.1", ...] = names of chapters; {"no": [...]} = every daf but these"""
+    pub = os.path.join(ROOT, 'public'); load = lambda f: json.load(open(os.path.join(pub, f), encoding='utf-8')); names_, at = [], {}
+    def add(name, i, places):
+        if i not in ids: return
+        if name not in names_: names_.append(name)
+        at.setdefault(i, []).append([names_.index(name), places])
+    def nums(l):
         n = set()
-        for r in json.load(open(p, encoding='utf-8'))['all']:
-            v = r[2]; n.update(range(v[0], v[1] + 1) if isinstance(v, list) else [v] if v else [])
-        out.setdefault(i, [None, None])[1] = sorted(n)
-    return out
+        for v in l: n.update(v if isinstance(v, list) and v and isinstance(v[0], str) else range(v[0], v[1] + 1) if isinstance(v, list) and v else [v] if v else [])
+        return sorted(n, key=lambda x: (isinstance(x, str), x)) or 0
+    for i, x in load('daf-shiurim.json').items(): add(['הרב דוד גרוסמן, באנגלית', 'Rav Dovid Grossman, in English', 1], i, {'no': x.get('miss') or []})
+    for i, x in load('series-index.json').items():
+        if i in ids: add(['הרב ראובן חיים קליין, באנגלית', 'Rabbi Reuven Chaim Klein, in English', 1] if x[3:] == ['klein'] else ['הרב בועז שלום, בעברית', 'Rav Boaz Shalom, in Hebrew', 1], i, nums([r[2] for r in load(f'series/{i}.json')['all']]))
+    def folder(d, name):
+        for i in load(d + '/index.json'):
+            if i in ids: add(name, i, nums([r[2] for r in load(f'{d}/{i}.json')]))
+    if not any(re.search(p, 'halakhah-peninei-halakhah-berakhot') for p in ver['ids']): folder('hb', ['ישיבת הר ברכה, בעברית', 'Yeshivat Har Bracha, in Hebrew', 1])      # as on the site (public/harbracha.js)
+    folder('ygb', ['הרב יוסף גבריאל בכהופר, באנגלית', 'Rabbi Yosef Gavriel Bechhofer, in English', 1])
+    for i, l in load('halachos-daf.json').items(): add(['הלכות הדף, הרב יצחק גרוסמן, באנגלית', 'Halachos of the Daf, Rabbi Yitzhak Grossman, in English', 1], 'yerushalmi-shekalim' if i == 'bavli-shekalim' else i, 0 if i == 'bavli-shekalim' else nums([x[2:4] for x in l]))
+    for i, x in load('daf-digest.json').items(): add(['Daf Digest, באנגלית', 'Daf Digest, in English', 2], i, sorted(map(int, x[2])) if i.startswith('bavli-') else 0)
+    av = {}
+    for x in load('toras-avigdor.json').values(): av.setdefault(x[1], []).append([x[2], x[3]])
+    for i, l in av.items(): add(['תורת אביגדור (הרב אביגדור מילר זצ״ל) על הפרשה', 'Toras Avigdor (Rav Avigdor Miller zt"l) on the parsha', 2], i, nums(l))
+    return {'names': names_, 'at': at}
+
+FREE = re.compile(r'^(public domain|pd|cc0|cc[- ]by(-nc)?(-sa)?( \d\.\d)?|gnu fdl 1\.3)$', re.I)      # licenses that let everybody copy the text on, free of charge
+def not_free(S):
+    """every license in the finished folder that is not one of these: such a sefer has to be looked at and held (books.HOLD) or cleared"""
+    out = {}
+    for i, src in S:
+        for who, v, li, so in src:
+            if not FREE.match((li or '').strip()): out.setdefault(li or '(empty)', set()).add(i)
+    return {k: sorted(v) for k, v in out.items()}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('cache'); ap.add_argument('out'); ap.add_argument('--size', default='basic', choices=['basic', 'full']); ap.add_argument('--version', choices=['general', 'haredi', 'strict'])
@@ -236,7 +261,7 @@ def main():
     w('app/catalog.js', f'var TWI={J(info)};\nvar TWC={names.rewrite(J(C))[0]};\nvar TWN={J({"who": WHO, "cat": X["CAT"], "order": X["ORDER"]})};\n')
     w('app/sources.js', f'TWS({names.rewrite(J(S))[0]});\n')
     w('app/finder.js', f'var TWF={finder({c[0] for c in C})};\n')
-    w('app/online.js', f'var TWON={J(online({c[0] for c in C}) if version != "strict" else {})};\n')
+    w('app/online.js', f'var TWON={J(online({c[0] for c in C}, ver) if version != "strict" else {"names": [], "at": {}})};\n')
     A = os.path.join(HERE, 'reader')
     for f in ('app.js', 'inflate.js', 'about.js', 'addons.js'): shutil.copy(os.path.join(A, f), os.path.join(a.out, 'app', f))
     shutil.copy(os.path.join(ROOT, 'public', 'companions.js'), os.path.join(a.out, 'app', 'companions.js')); shutil.copy(os.path.join(A, 'index.html'), a.out)
@@ -249,19 +274,23 @@ def main():
     js = open(os.path.join(ROOT, 'public', 'app.js'), encoding='utf-8').read()
     w('app/art.js', js[js.index('const ICONS = {'):js.index('function libraryTiles')])
     shutil.copy(os.path.join(ROOT, 'public', 'logo-mark.svg'), os.path.join(a.out, 'app', 'logo.svg'))
+    w('app/page.js', '/* The printed-page view: taken from public/app.js at build time (scripts/offline/extract.js) */\n' + X['PAGE'] + '\n'); shutil.copy(os.path.join(ROOT, 'public', 'daf-renderer.js'), os.path.join(a.out, 'app', 'daf-renderer.js'))
     w('app/parts.js', 'var TWPARTS=1;\n')
     w('app/style.css', re.sub(r'url\(([\w-]+\.woff2)\)', lambda m: f'url({b64(m[1])})', css))
+    lic = not_free(S)
+    if lic: print('LICENSE to look at:', J(lic)[:3000])
     os.makedirs(os.path.join(a.out, 'licenses'))
     for f in ('OFL-FrankRuhlLibre.txt', 'OFL-NotoRashiHebrew.txt'): shutil.copy(os.path.join(F, f), os.path.join(a.out, 'licenses', f))
     L = [f'Torah World, library without internet. Sources and licenses of all {len(C)} seforim in this folder ({day}).', 'Keep this file with every copy. License texts: creativecommons.org/licenses', '']
     for i, src in S:
         L += ['', f'{cat[i]["he"]} | {cat[i]["title"]}'] + [f'  {who or "text"}: {v} | {li} | {so}' for who, v, li, so in src]
     shutil.copy(os.path.join(ROOT, 'docs', 'ledger', 'licenses', 'gnu-fdl-1.3.txt'), os.path.join(a.out, 'licenses', 'GNU-FDL-1.3.txt'))
+    shutil.copy(os.path.join(ROOT, 'NOTICE'), os.path.join(a.out, 'licenses', 'NOTICE.txt'))      # daf-renderer (MIT) and the others
     w('licenses/SOURCES.txt', names.rewrite('\n'.join(L))[0]); shutil.copy(os.path.join(A, 'READ-ME.txt'), a.out)
     import allindex; word_list = allindex.build(a.out)
     with ProcessPoolExecutor() as ex: n, bad = check_names(a.out, ex)
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(a.out) for f in fs)
-    rep = {**info, 'word_list': word_list, 'files': n, 'folder_mb': round(size / 1e6, 1), 'texts_changed_by_name_check': fixes, 'files_with_full_name': len(bad), 'changed_in': changed, 'counts': {k: v for k, v in st.items() if not k.startswith('miss:')}, 'missing_sections': {k[5:]: v for k, v in st.items() if k.startswith('miss:')}, 'seconds': round(time.time() - t0)}
+    rep = {**info, 'license_to_look_at': lic, 'held': sorted(books.HOLD),  'word_list': word_list, 'files': n, 'folder_mb': round(size / 1e6, 1), 'texts_changed_by_name_check': fixes, 'files_with_full_name': len(bad), 'changed_in': changed, 'counts': {k: v for k, v in st.items() if not k.startswith('miss:')}, 'missing_sections': {k[5:]: v for k, v in st.items() if k.startswith('miss:')}, 'seconds': round(time.time() - t0)}
     if bad: print(J(rep)); print('STOP, full Name in:', bad[:10]); sys.exit(2)
     if a.zip:
         z = a.out.rstrip('/') + '.zip'

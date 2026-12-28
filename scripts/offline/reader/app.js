@@ -86,7 +86,7 @@ function topbar() {
   $('#top').innerHTML = `<a class="brand" href="#/"><img class="logo" src="app/logo.svg" alt="" width="30" height="30"><span>עולם התורה</span> <small>Torah World</small></a>
     <nav><a href="#/">${L('Library', 'ספרים')}</a><a href="#/find">${L('Search', 'חיפוש')}</a><a href="#/authors">${L('Authors', 'מחברים')}</a><a href="#/copy">${L('Copy this on', 'להעתיק הלאה')}</a><a href="#/sources">${L('Sources', 'מקורות')}</a></nav>
     <div class="right"><button class="ghost" data-fs="-2" aria-label="${L('Smaller letters', 'אותיות קטנות יותר')}">${L('A−', 'א−')}</button><button class="ghost" data-fs="2" aria-label="${L('Bigger letters', 'אותיות גדולות יותר')}">${L('A+', 'א+')}</button><button class="ghost" id="th">${dark ? L('Light', 'בהיר') : L('Dark', 'כהה')}</button><button class="ghost" id="lg" lang="${L('he', 'en')}">${L('עברית', 'English')}</button></div>`;
-  $$('[data-fs]').forEach(b => b.onclick = () => { const n = Math.min(44, Math.max(13, get('fs', 21) + +b.dataset.fs)); set('fs', n); document.documentElement.style.setProperty('--fs', n + 'px'); });
+  $$('[data-fs]').forEach(b => b.onclick = () => { const n = Math.min(44, Math.max(13, get('fs', 21) + +b.dataset.fs)); set('fs', n); document.documentElement.style.setProperty('--fs', n + 'px'); if (S && S.redraw) { S.wide = -99; S.redraw(); } });
   $('#th').onclick = () => { set('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); topbar(); };
   $('#lg').onclick = () => { lang = lang === 'he' ? 'en' : 'he'; set('lang', lang); topbar(); route(); };
 }
@@ -207,11 +207,36 @@ async function book(id) {
 }
 const credits = src => `<details class="src"><summary>${L('Source and license of these texts', 'המקור והרישיון של הטקסטים האלה')}</summary><ul>${src.map(([w, v, l, s]) => `<li>${w ? '<b>' + esc(w) + '</b>: ' : ''}${esc(v)} · ${esc(l)} · ${esc(s)}</li>`).join('')}</ul></details>`;
 
+// ---------- the printed page (the shape of the Vilna Shas), with the site's own files: app/daf-renderer.js and app/page.js
+const pageKind = id => { const w = WORKS[id]; return w.type === 'd' ? 'daf' : /^mishnah-/.test(id) ? 'mishnah' : CHUMASH.includes(id) ? 'chumash' : /^tanakh-/.test(id) ? 'tanakh' : /^yerushalmi-/.test(id) ? 'yerushalmi' : /^tosefta-/.test(id) ? 'tosefta' : (TZ_BOOKS.find(([re]) => re.test(id)) || [0, 'other'])[1]; };
+const modeKey = id => 'mode.' + pageKind(id);
+function pageCfg(id, data) { // which mefarshim stand on which side: the reader's choice, or the same as on the site
+  const c = {}; data.comments.forEach(x => { if (x.idx) c[x.who] = (c[x.who] || 0) + 1; }); const av = Object.entries(c).sort((a, b) => b[1] - a[1]).map(x => x[0]), kind = pageKind(id), own = get('page.' + kind, null), d = own || TZ_DEFAULT[kind] || { inner: [], outer: [] }, keep = l => l.filter(x => av.includes(x));
+  const o = { inner: keep(d.inner), outer: keep(d.outer), av, own: !!own }; if (own) return o;
+  if (!o.inner.length && !o.outer.length) { o.inner = av.slice(0, 1); o.outer = av.slice(1, 3); }
+  else if ((!o.inner.length || !o.outer.length) && kind !== 'daf') { const f = av.find(x => !o.inner.includes(x) && !o.outer.includes(x)); if (f) (o.inner.length ? o.outer : o.inner).push(f); }
+  return o;
+}
+function drawPage(box, id, sec, data, cfg, N, num) { // false: this page cannot be shown in this shape (too few mefarshim)
+  const w = WORKS[id], daf = w.type === 'd', rs = get('rashipage', true), st = getComputedStyle(box), inW = box.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight) - 2, z = get('fs', 21) / 21;
+  const k = daf ? Math.max(.62, Math.min(1.15, inW / 1000)) * z : z, width = daf ? Math.round(1000 * k) : Math.max(Math.min(520, inW), Math.min(960 * Math.max(1, z), inW)), px = v => v * k + 'px', F = '"Frank Ruhl Libre",serif';
+  const side = l => data.comments.map((c, n) => [c, n]).filter(([c]) => l.includes(c.who)).sort(([a, x], [b, y]) => ((a.pos || a.idx) - (b.pos || b.idx)) || l.indexOf(a.who) - l.indexOf(b.who) || x - y).map(([c]) => `<span class="cs" data-idx="${c.idx || 0}" data-who="${esc(c.who)}">${l.length > 1 ? `<span class="cn">${esc(whoName(c.who))}</span> ` : ''}${dhBold(N(c.he), c.who)}</span>`).join(' ');
+  const main = data.segments.map(x => `<span class="sg" data-idx="${x.idx}">${daf || data.segments.length === 1 ? '' : `<sup class="vn">${num(x.idx)}</sup>`}${N(x.he)}</span>`).join(' ');
+  box.innerHTML = `<div class="pagewrap"><div id="daf"${rs ? ' class="rs"' : ''}></div></div>`; const hold = $('#daf'), log = console.log, er = console.error, add = window.addEventListener; let r;
+  // the page is drawn once for this width; the file's own listener would go on measuring pages that are gone
+  try { console.log = console.error = () => { }; window.addEventListener = () => { }; r = dafRenderer(hold, { contentWidth: width + 'px', mainWidth: '46%', padding: { vertical: px(8), horizontal: px(14) }, innerPadding: px(4), outerPadding: px(4), fontFamily: { main: F, inner: F, outer: F }, fontSize: { main: px(19), side: px(13) }, lineHeight: { main: px(27), side: px(17) } }); r.amud = ''; r.render(main, side(cfg.inner), side(cfg.outer), daf && sec.endsWith('b') ? 'b' : 'a'); }
+  finally { console.log = log; console.error = er; window.addEventListener = add; }
+  S.page = { spacers: r.spacerHeights, width: inW, k }; return !(r.spacerHeights instanceof Error);
+}
+
 // ---------- reading page
 const ORDER = [...TWN.order, 'Mishnah Berurah', 'Beit Yosef', 'Maggid Mishneh', 'Kessef Mishneh', 'Magen Avraham', 'Turei Zahav', 'Siftei Kohen', 'Beit Shmuel', 'Chelkat Mechokek', "Me'irat Einayim", 'Lechem Mishneh', "Hasagot HaRa'avad", 'Bach', 'Darkhei Moshe', "Ba'er Hetev", 'Pitchei Teshuva', 'Penei Moshe', 'Korban HaEdah', 'Metzudat David', 'Metzudat Zion'], RANK = w => { const i = ORDER.indexOf(w); return i < 0 ? 99 : i; };
-function needsNet(id, sec) { // shiurim that the website has: they are not in this folder, and the page says so plainly
-  const o = typeof TWON !== 'undefined' && TWON[id]; if (!o) return ''; const [miss, nums] = o, here = (miss && /^\d+[ab]$/.test(sec) && !miss.includes(sec)) || (nums && nums.includes(parseInt(sec, 10)));
-  return `<div class="shiur net"><b>🌐 ${here ? L('There is a shiur on this place, on the Torah World website.', 'יש שיעור על המקום הזה באתר Torah World.') : L('There are shiurim on this sefer, on the Torah World website.', 'יש שיעורים על הספר הזה באתר Torah World.')}</b> <span class="mut sm">${L('Shiurim need internet. They are not in this folder.', 'להאזנה לשיעורים צריך אינטרנט. הם אינם בתיקייה הזאת.')}</span></div>`;
+function needsNet(id, sec) { // shiurim and leaflets that the website has: they are not in this folder, and the page says so plainly
+  const o = typeof TWON !== 'undefined' && TWON.at && TWON.at[id]; if (!o) return ''; const n = parseInt(sec, 10);
+  const on = p => p && (p.no ? !p.no.includes(sec) : p.includes(n) || p.includes(sec) || p.includes(String(sec).split('-')[0]));
+  const all = o.map(([k, p]) => [TWON.names[k], on(p)]), here = all.filter(x => x[1]), l = here.length ? here : all, nm = t => l.filter(x => x[0][2] === t).map(x => esc(L(x[0][1], x[0][0]))).join(' · ');
+  const row = (t, en, he) => nm(t) ? `<div>${L(en, he)}: ${nm(t)}</div>` : '';
+  return `<div class="shiur net"><b>🌐 ${here.length ? L('The Torah World website has more on this place. It needs internet and is not in this folder:', 'באתר Torah World יש עוד על המקום הזה. צריך אינטרנט, וזה אינו בתיקייה הזאת:') : L('The Torah World website has more on this sefer. It needs internet and is not in this folder:', 'באתר Torah World יש עוד על הספר הזה. צריך אינטרנט, וזה אינו בתיקייה הזאת:')}</b><div class="mut sm">${row(1, 'Shiurim', 'שיעורים')}${row(2, 'Leaflets', 'דפים ועלונים')}</div></div>`;
 }
 function shiur(id, sec) { // only when the optional shiurim folder was added
   const x = typeof TWSH !== 'undefined' && TWSH && TWSH[id]; if (!x || !x.secs.includes(sec)) return needsNet(id, sec);
@@ -219,23 +244,42 @@ function shiur(id, sec) { // only when the optional shiurim folder was added
 }
 async function read(id, sec, at) {
   const me = ++run, w = WORKS[id], m = await meta(id), i = w.pos.get(sec); if (i == null) return book(id);
-  const data = await section(id, sec); if (!data) throw new Error(id + ' ' + sec); await companions(id, sec, data); if (me !== run) return;
+  const data = await section(id, sec); if (!data) throw new Error(id + ' ' + sec); await companions(id, sec, data); await Promise.all(['19px "Frank Ruhl Libre"', '700 19px "Frank Ruhl Libre"', '13px "Noto Rashi Hebrew"'].map(f => document.fonts.load(f, 'א'))).catch(() => { }); if (me !== run) return;
   const en = m.eb.length ? await part(id, 'e', sec).catch(() => null) : null; if (me !== run) return;
   S = { work: id, sec, data, sel: 0 }; title(bname(w) + ' ' + label(id, sec));
   const whos = [...new Set(data.comments.map(c => c.who))].map((x, k) => [x, k]).sort((a, b) => RANK(a[0]) - RANK(b[0]) || a[1] - b[1]).map(x => x[0]), key = 'who.' + w.cat + (w.cat === 'Halakhah' ? '.' + (/^halakhah-(mishneh-torah|tur|shulchan-arukh)/.exec(id) || [''])[0] : '');
   let on = new Set(get(key, whos.slice(0, w.type === 'd' ? 2 : 1)).filter(x => whos.includes(x)));
   if (!on.size && whos.length && !get(key, null)) on.add(whos[0]);
-  const mode = () => !whos.length ? 'none' : get('mode', innerWidth > 899 ? 'side' : 'under'), first = data.segments.length ? data.segments[0].idx : 1;
+  const kind = pageKind(id), mk = modeKey(id), nk = w.type === 'd' ? 'nikdaf' : 'nik', nd = w.type !== 'd'; let cfg = pageCfg(id, data), noPage = data.segments.length === 0 || (w.type !== 'd' && data.segments.length > 250) || !data.comments.some(c => c.idx);
+  const mode = () => { const v = !whos.length ? 'none' : get(mk, kind !== 'other' && innerWidth >= 760 ? 'page' : innerWidth > 899 ? 'side' : 'under'); return v === 'page' && noPage ? (innerWidth > 899 ? 'side' : 'under') : v; }, first = data.segments.length ? data.segments[0].idx : 1;
   const nav = (d, t) => { const s = m.secs[i + d]; return `<a ${s ? `href="${href(id, s)}"` : ''}><button ${s ? '' : 'disabled'}>${t}</button></a>`; };
   show(`<nav class="crumbs"><a href="#/">${L('Home', 'ראשי')}</a> › <span>${esc(catName(w.cat))}</span> › <a href="#/book/${id}">${esc(bname(w))}</a></nav><div class="rbar" id="rbar"><h1 class="he">${esc(bname(w))} · ${esc(label(id, sec))}</h1>${nav(-1, L('‹ Previous', '› הקודם'))}<select id="sec" aria-label="${L('Go to', 'מעבר אל')}">${m.secs.map(s => `<option value="${esc(s)}" ${s === sec ? 'selected' : ''}>${esc(label(id, s))}</option>`).join('')}</select>${nav(1, L('Next ›', 'הבא ‹'))}<span class="sp"></span>
-    ${whos.length ? `<select id="mode" aria-label="${L('Where to show the mefarshim', 'מקום המפרשים')}"><option value="side">${L('Mefarshim beside the text', 'מפרשים לצד הטקסט')}</option><option value="under">${L('Mefarshim under each line', 'מפרשים מתחת לכל שורה')}</option><option value="none">${L('Text only', 'טקסט בלבד')}</option></select><button id="rashi" aria-pressed="${get('rashi', false)}">${L('Rashi script', 'כתב רש״י')}</button>` : ''}<button id="nik" aria-pressed="${get('nik', true)}">${L('Nikkud', 'ניקוד')}</button>${en ? `<button id="eng" aria-pressed="${get('eng', false)}">${L('English translation', 'תרגום לאנגלית')}</button>` : ''}<a href="#/find/${id}"><button>${L('Search in this sefer', 'חיפוש בספר')}</button></a></div>
-    <div class="whos" role="group" aria-label="${L('Mefarshim', 'מפרשים')}">${whos.map(x => `<button data-w="${esc(x)}">${esc(whoName(x))}</button>`).join('')}</div>${shiur(id, sec)}<div class="read"><div id="rmain"><div class="txt" id="txt"></div></div><div class="panel" id="panel"></div></div>
+    ${whos.length ? `<select id="mode" aria-label="${L('Where to show the mefarshim', 'מקום המפרשים')}">${noPage ? '' : `<option value="page">${L('Printed page (Vilna style)', 'צורת הדף')}</option>`}<option value="side">${L('Mefarshim beside the text', 'מפרשים לצד הטקסט')}</option><option value="under">${L('Mefarshim under each line', 'מפרשים מתחת לכל שורה')}</option><option value="none">${L('Text only', 'טקסט בלבד')}</option></select><button id="rashi" aria-pressed="false">${L('Rashi script', 'כתב רש״י')}</button>` : ''}<button id="nik" aria-pressed="${get(nk, nd)}">${L('Nikkud', 'ניקוד')}</button>${en ? `<button id="eng" aria-pressed="${get('eng', false)}">${L('English translation', 'תרגום לאנגלית')}</button>` : ''}<a href="#/find/${id}"><button>${L('Search in this sefer', 'חיפוש בספר')}</button></a></div>
+    <div class="whos" role="group" aria-label="${L('Mefarshim', 'מפרשים')}">${whos.map(x => `<button data-w="${esc(x)}">${esc(whoName(x))}</button>`).join('')}</div><details id="tzd" hidden><summary>⚙ ${L('Choose the mefarshim on the page', 'בחירת המפרשים שעל הדף')}</summary><div class="tzl"></div></details>${shiur(id, sec)}<div class="read"><div id="rmain"><div class="txt" id="txt"></div></div><div class="panel" id="panel"></div></div>
     <div class="bar" style="margin-top:14px">${nav(-1, L('‹ Previous', '› הקודם'))}${nav(1, L('Next ›', 'הבא ‹'))}</div>${credits([['', data.sources.text.version, data.sources.text.license, data.sources.text.source], ...data.sources.commentary.map(c => [c.who, c.version, c.license, c.source])])}`);
-  const N = s => get('nik', true) ? s : s.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, ''), by = new Map();
+  const N = s => get(nk, nd) ? s : s.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, ''), by = new Map();
   data.comments.slice().sort((a, b) => ((a.pos || a.idx) - (b.pos || b.idx)) || RANK(a.who) - RANK(b.who)).forEach(c => { const k = c.idx || 0; if (!by.has(k)) by.set(k, []); by.get(k).push(c); });
   const num = x => w.type === 'c' || w.type === 'm' ? gem(x) : x, cm = (c, ln) => `<p class="cm" data-l="${c.idx || 0}"><span class="w">${esc(whoName(c.who))}</span>${ln && c.idx && w.type !== 'd' ? `<span class="ln">${num(c.idx)}</span>` : ''}<span class="tx">${N(c.he)}</span></p>`;
+  // beside the printed page: everything on the line that was clicked, or on the whole page
+  const beside = who => {
+    const n = S.sel, l = by.get(n) || [], g = {}; l.forEach(c => (g[c.who] = g[c.who] || []).push(c)); const ws = Object.keys(g).sort((a, b) => RANK(a) - RANK(b)), p = $('#panel'), open = who ? [who] : n ? get('open.' + kind, ws.slice(0, 1)) : [];
+    p.innerHTML = `<div class="ph"><b>${n ? L('Mefarshim on this line', 'המפרשים על השורה') : by.has(0) ? L('Mefarshim on the whole page', 'מפרשים על כל העמוד') : ''}</b>${n ? `<button id="px" aria-label="${L('Close', 'סגירה')}">✕</button>` : ''}</div>${n && en && en[n] && get('eng', false) ? `<div class="en">${en[n]}</div>` : ''}${ws.map(x => `<details class="pw" data-w="${esc(x)}" ${open.includes(x) ? 'open' : ''}><summary>${esc(whoName(x))} <span class="mut sm">${g[x].length}</span></summary>${g[x].map(c => `<p class="cm" data-l="${n}"><span class="tx">${N(c.he)}</span></p>`).join('')}</details>`).join('')}${n ? (ws.length ? '' : `<p class="mut">${L('No mefarshim on this line.', 'אין מפרשים על השורה הזאת.')}</p>`) : `<p class="mut">${L('Click a line on the page to see all its mefarshim here.', 'לחצו על שורה בדף, וכל המפרשים שעליה יופיעו כאן.')}</p>`}`;
+    p.classList.toggle('sheet', !!n); if ($('#px')) $('#px').onclick = () => { S.sel = 0; $$('.on').forEach(x => x.classList.remove('on')); beside(); };
+    $$('.pw', p).forEach(d => d.querySelector('summary').onclick = () => setTimeout(() => { const o = new Set(get('open.' + kind, ws.slice(0, 1))); d.open ? o.add(d.dataset.w) : o.delete(d.dataset.w); set('open.' + kind, [...o]); })); p.scrollTop = 0;
+  };
+  const chooser = () => {
+    const at = x => cfg.inner.includes(x) ? 'inner' : cfg.outer.includes(x) ? 'outer' : ''; $('#tzd .tzl').innerHTML = cfg.av.map(x => `<label><span class="he">${esc(whoName(x))}</span> <select data-w="${esc(x)}">${[['', L('Not on the page', 'לא על הדף')], ['inner', L('Inner side', 'צד פנימי')], ['outer', L('Outer side', 'צד חיצוני')]].map(([v, t]) => `<option value="${v}" ${at(x) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('') + `<button id="tzr">${L('As at first', 'כמו בהתחלה')}</button>`;
+    const again = () => { cfg = pageCfg(id, data); draw(); }; $$('#tzd select').forEach(x => x.onchange = () => { const o = { inner: [], outer: [] }; $$('#tzd select').forEach(y => y.value && o[y.value].push(y.dataset.w)); set('page.' + kind, o); again(); }); $('#tzr').onclick = () => { set('page.' + kind, null); again(); };
+  };
   function draw() {
-    const md = mode(), under = md === 'under', eng = en && get('eng', false), flow = !under && !eng && w.type !== 'm';
+    let md = mode(); $('#tzd').hidden = md !== 'page'; if ($('#rashi')) $('#rashi').setAttribute('aria-pressed', md === 'page' ? get('rashipage', true) : get('rashi', false));
+    if (md === 'page') {
+      if ($('#mode')) $('#mode').value = md; $('.whos').hidden = true; $('#rmain').parentElement.className = 'read pg'; const t = $('#txt'); t.className = 'txt pgv'; t.dir = 'rtl'; $('#panel').hidden = false; chooser();
+      if (cfg.inner.length + cfg.outer.length && drawPage(t, id, sec, data, cfg, N, num)) { beside(); if (S.sel) mark(S.sel); return; }
+      if (cfg.own) { t.innerHTML = `<p class="mut">${L('Too few mefarshim are chosen for this shape. Choose another one above.', 'נבחרו מעט מדי מפרשים לצורת הדף. נא לבחור מפרש נוסף למעלה.')}</p>`; beside(); return; }
+      noPage = true; const o = $('#mode option[value=page]'); if (o) o.remove(); md = mode(); $('#tzd').hidden = true; $('#rashi').setAttribute('aria-pressed', get('rashi', false));   // too few mefarshim on this page for the printed shape
+    }
+    const under = md === 'under', eng = en && get('eng', false), flow = !under && !eng && w.type !== 'm';
     if ($('#mode')) $('#mode').value = md; $$('.whos button').forEach(b => b.setAttribute('aria-pressed', on.has(b.dataset.w))); $('.whos').hidden = md === 'none';
     $('#rmain').parentElement.className = 'read' + (md === 'side' ? ' two' : '') + (get('rashi', false) ? ' rashi' : '');
     const t = $('#txt'); t.className = 'txt ' + (flow ? 'flow' : 'para'); t.dir = 'rtl';
@@ -245,7 +289,10 @@ async function read(id, sec, at) {
     const l = [...by.entries()].sort((a, b) => (a[0] || 1e9) - (b[0] || 1e9)).flatMap(x => x[1]).filter(c => on.has(c.who));
     p.innerHTML = l.length ? l.map(c => cm(c, 1)).join('') : `<p class="mut">${L('Choose a mefaresh above.', 'בחרו מפרש מהשורה שלמעלה.')}</p>`; if (S.sel) mark(S.sel);
   }
-  function mark(n, move) {
+  function mark(n, move, who) {
+    if (mode() === 'page') {
+      S.sel = n; $$('.on').forEach(x => x.classList.remove('on')); $$(`#daf [data-idx="${n}"]`).forEach(x => x.classList.add('on')); const s = $(`#daf .sg[data-idx="${n}"]`); if (s && move) s.scrollIntoView({ block: 'center' }); beside(who); remember(n); return;
+    }
     S.sel = n; $$('.on').forEach(x => x.classList.remove('on')); const s = $(`.sg[data-idx="${n}"]`); if (s) s.classList.add('on'); if (s && move) s.scrollIntoView({ block: 'center' });
     const l = $$(`#panel .cm[data-l="${n}"]`), p = $('#panel'); l.forEach(x => x.classList.add('on')); if (l[0] && !p.hidden && innerWidth > 899) p.scrollTop += l[0].getBoundingClientRect().top - p.getBoundingClientRect().top - 12;
     remember(n);
@@ -253,10 +300,11 @@ async function read(id, sec, at) {
   const remember = n => set('last', [[id, sec, n > first ? n : 0, label(id, sec, true), label(id, sec, false)], ...get('last', []).filter(x => x[0] !== id)].slice(0, 12));
   draw(); remember(0);
   $('#sec').onchange = e => { location.hash = href(id, e.target.value); };
-  if ($('#mode')) $('#mode').onchange = e => { set('mode', e.target.value); draw(); };
-  const tog = (b, k, d) => { if ($(b)) $(b).onclick = () => { set(k, !get(k, d)); $(b).setAttribute('aria-pressed', get(k, d)); draw(); }; }; tog('#rashi', 'rashi', false); tog('#nik', 'nik', true); tog('#eng', 'eng', false);
+  if ($('#mode')) $('#mode').onchange = e => { set(mk, e.target.value); draw(); };
+  const tog = (b, k, d) => { if ($(b)) $(b).onclick = () => { set(k, !get(k, d)); $(b).setAttribute('aria-pressed', get(k, d)); draw(); }; }; if ($('#rashi')) $('#rashi').onclick = () => { const p = mode() === 'page'; set(p ? 'rashipage' : 'rashi', !get(p ? 'rashipage' : 'rashi', p)); draw(); if (!p) $('#rashi').setAttribute('aria-pressed', get('rashi', false)); }; tog('#nik', nk, nd); tog('#eng', 'eng', false);
   $$('.whos button').forEach(b => b.onclick = () => { const x = b.dataset.w; on.has(x) ? on.delete(x) : on.add(x); set(key, [...on]); draw(); });
-  $('#txt').onclick = e => { const s = e.target.closest('.sg'); if (s && !String(getSelection())) mark(+s.dataset.idx); };
+  $('#txt').onclick = e => { const s = e.target.closest('.sg,.cs'); if (s && +s.dataset.idx && !String(getSelection())) mark(+s.dataset.idx, false, s.dataset.who); };
+  S.redraw = () => { if (mode() === 'page' && S.page && Math.abs($('#txt').clientWidth - S.wide) > 24) { S.wide = $('#txt').clientWidth; draw(); } }; S.wide = $('#txt').clientWidth;
   scrollTo(0, 0); if (at) mark(+at, true);
   let tm = 0; onscroll = () => { clearTimeout(tm); tm = setTimeout(() => { if (me !== run || !S) return; const s = $$('.sg').find(x => x.getBoundingClientRect().bottom > 90); if (s) remember(+s.dataset.idx); }, 300); };
   if (m.tie) COMPANIONS.tie(id, sec);
@@ -311,7 +359,7 @@ async function find(id) {
       if (me !== run) return; const l = [...hits[0], ...hits[1]].slice(0, 300);
       st.textContent = (done ? '' : L('Searching… ', 'מחפש… ') + (ids.length > 1 ? bk + '/' + (nb || ids.length) + ' · ' : '')) + tot + ' ' + L('places found', 'מקומות נמצאו') + (tot > l.length ? ', ' + L('showing', 'מוצגים') + ' ' + l.length : '') + (done ? ' · ' + ((performance.now() - t0) / 1000).toFixed(1) + ' ' + L('seconds', 'שניות') : '');
       if (done || l.length !== box.childElementCount) box.innerHTML = l.map(([b, s, x, who, t]) => `<a href="${href(b, s, x)}" ${who ? `data-w="${esc(who)}" data-b="${b}"` : ''}><b>${esc(w ? label(b, s) : bname(WORKS[b]) + ', ' + label(b, s))}</b>${who ? ' · ' + esc(whoName(who)) : ''}<br><span class="he">…${esc(t).replace('\u0001', '<mark>').replace('\u0002', '</mark>')}…</span></a>`).join('');
-      $$('[data-w]', box).forEach(a => a.onclick = () => { const x = WORKS[a.dataset.b], k = 'who.' + x.cat + (x.cat === 'Halakhah' ? '.' + (/^halakhah-(mishneh-torah|tur|shulchan-arukh)/.exec(a.dataset.b) || [''])[0] : ''), v = get(k, []); if (!v.includes(a.dataset.w)) set(k, [...v, a.dataset.w]); if (get('mode', '') === 'none') set('mode', 'under'); });
+      $$('[data-w]', box).forEach(a => a.onclick = () => { const x = WORKS[a.dataset.b], k = 'who.' + x.cat + (x.cat === 'Halakhah' ? '.' + (/^halakhah-(mishneh-torah|tur|shulchan-arukh)/.exec(a.dataset.b) || [''])[0] : ''), v = get(k, []); if (!v.includes(a.dataset.w)) set(k, [...v, a.dataset.w]); if (get(modeKey(a.dataset.b), '') === 'none') set(modeKey(a.dataset.b), 'under'); });
     };
     quick: if (!w && TWI.all) { // the whole library or one shelf, by the word list
       const on = c === '*' ? null : new Set(ids);
@@ -371,6 +419,7 @@ async function route() {
   } catch (e) { if (me === run || p[0] === 'read') show(`<div class="doc"><h1>${L('A file is missing or damaged', 'קובץ חסר או פגום')}</h1><p>${L('Copying was probably not finished. Copy the whole folder again.', 'כנראה ההעתקה לא הושלמה. נא להעתיק שוב את התיקייה כולה.')}</p><p class="mut" dir="ltr">${esc(e.message)}</p></div>`); }
 }
 addEventListener('hashchange', route);
+let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => S && S.redraw && S.redraw(), 250); });
 addEventListener('keydown', e => { if (!S || e.ctrlKey || e.altKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (d) { const w = WORKS[S.work], s = w.secs[w.pos.get(S.sec) + d]; if (s) location.hash = href(S.work, s); } });
 async function parts() { // a library that came as several ZIP files: each one brings one small mark
   const gone = []; for (let k = 1; TWPARTS > 1 && k <= TWPARTS; k++) await script('app/part' + k + '.js').catch(() => gone.push(k));
