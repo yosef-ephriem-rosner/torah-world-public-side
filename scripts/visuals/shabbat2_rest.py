@@ -48,8 +48,8 @@ def rest(L):
     L.append(item('sh-2-1-chosen', '2:1', 'photo', ('חוסן', 'Chosen'),
         ('פשתן שנכתש ועדיין לא נופץ: לא הוציאו ממנו את הנעורת, ולכן השמן אינו נמשך אחריו. מפשתן מנופץ מותר לעשות פתילה (משנה ג).',
          'Flax that was crushed but not yet hackled: the tow was not taken out, so the oil is not drawn after it. A wick of hackled flax is permitted (mishnah 3).'),
-        [view(('אביי; כל המפרשים', 'Abaye; all the mefarshim'), 'Shabbat 20b', Q(G('20b'), 'אָמַר אַבָּיֵי: כִּיתָּנָא דִּדְיִיק וְלָא נְפִיץ'), O('chosen-flax.jpg'),
-              ('בתמונה סיבי פשתן בצורות שונות: משמאל סיבים סרוקים בסרט, מימין סיבים באגודות.', 'The picture: flax fibre in different forms: left, combed fibre in a band; right, fibre in bundles.'),
+        [view(('אביי; רש"י, רמב"ם, ברטנורא', 'Abaye; Rashi, Rambam, Bartenura'), 'Shabbat 20b', Q(G('20b'), 'אָמַר אַבָּיֵי: כִּיתָּנָא דִּדְיִיק וְלָא נְפִיץ'), O('chosen-flax.jpg'),
+              ('בתמונה סיבי פשתן מעובדים בצורות שונות. חוסן הוא השלב שלפני הניפוץ, והוא עצמו אינו בתמונה.', 'The picture: worked flax fibre in different forms. Chosen is the stage before the hackling, and is itself not in the picture.'),
               more=[(O('chosen-stalks.jpg'), 'גבעולי פשתן בשרייה בשדה, לפני הכתישה', 'Flax stalks retting in the field, before crushing')],
               also=[RS('20b', 'כיתנא דדייק ולא נפיץ - דכיון דלא נפיץ אין שמן נמשך אחריו'), BA('2:1', 'פשתן שאינו מנופץ'), RA('2:1', 'חוסן הפשתן שאינו מנופץ'),
                     ('ירושלמי', 'Yerushalmi', 'Yerushalmi Shabbat 2:1', Q(Y('2.1'), 'פִּשְׁתָּן שֶׁלֹּא נִנְעָרָה'))], status='certain'),
@@ -59,11 +59,11 @@ def rest(L):
     L.append(item('sh-2-1-kalach', '2:1', 'photo', ('כלך', 'Kalach'),
         ('מין משי. בגמרא עצמה נחלקו מהו, והמפרשים נחלקו אם הוא פסולת המשי או המשי עצמו.', 'A kind of silk. The Gemara itself brings several names, and the mefarshim differ whether it is the waste of silk or silk itself.'),
         [view(('רש"י, ברטנורא, תפארת ישראל', 'Rashi, Bartenura, Tiferes Yisrael'), 'Rashi, Shabbat 20b', Q(R('20b'), 'פסולת של משי העשוי ככובעים והוא בית התולעת'), O('kalach-cocoon.jpg'),
-              ('פסולת המשי, העשויה ככובעים: בית התולעת (פקעת). בתמונה פקעת של טוואי המשי חתוכה.', 'Silk waste, shaped like caps: the house of the worm, the cocoon. The picture: a silk cocoon cut open.'),
+              ('פסולת המשי, העשויה ככובעים: בית התולעת (פקעת). בתמונה פקעות של טוואי המשי, וסביבן החוטים הפרועים.', 'Silk waste, shaped like caps: the house of the worm, the cocoon. The picture: cocoons of the silkworm, with the loose threads around them.'),
               also=[BA('2:1', 'בכלך. פסולת של משי'), YA('2:1', 'ולא בכלך פסולת משי'), AR('0149', 'כלך', 'ויש מפרשים כלך פסולת של משי אותן קליפות שנשארו מן המשי שמוציאין התולעין'),
                     ('פני משה', 'Pnei Moshe', 'Pnei Moshe, Yerushalmi Shabbat 2:1', Q(Y('2.1', 'Penei Moshe'), 'הנשאר בבית התולעת קוקאנ"י בלע"ז'))], status='disputed'),
          view(('רמב"ם', 'Rambam'), JB + '2:1', Q(RM, 'וכלך הוא המשי'), O('kalach-silk.jpg'),
-              ('המשי עצמו. כך גם בהלכות שבת ה, ה: "צמר ושער ומשי".', 'Silk itself. So also in Hilchos Shabbos 5:5: "wool, hair and silk".'),
+              ('המשי עצמו. כך גם בהלכות שבת ה, ה: "צמר ושער ומשי". בתמונה פקעת משי שלמה, שממנה מוציאים את החוט.', 'Silk itself. So also in Hilchos Shabbos 5:5: "wool, hair and silk". The picture: a whole silk cocoon, from which the thread is drawn.'),
               also=[('רמב"ם', 'Rambam', 'Rambam, Hilchot Shabbat 5:5', Q(RMB, 'כְּגוֹן צֶמֶר וְשֵׂעָר וּמֶשִׁי וְצֶמֶר הָאֶרֶז'))], status='disputed'),
          view(('שמות בגמרא ובירושלמי', 'Names in the Gemara and the Yerushalmi'), 'Shabbat 20b', Q(G('20b'), 'כּוּלְכָא שְׁמֵיהּ. רַב יִצְחָק בַּר זְעֵירָא אָמַר: גּוּשְׁקְרָא'), None,
               ('שמואל: "כולכא"; רב יצחק בר זעירא: "גושקרא"; רבין: "מטכסא"; אביי: "שירא פרנדא". בירושלמי "אגבין קיסריי". מינים אלה אינם מזוהים כאן במין מסוים של טוואי.',
@@ -71,14 +71,16 @@ def rest(L):
               also=[('ערוך', 'Aruch', 'Aruch, s.v. כלך', Q(A('0149'), 'כולן ממין שירא פרדנא הן אלא משונין באריגתן'))], status='unknown')], 'disputed'))
     # ------------------------------------------------ idan
     L.append(item('sh-2-1-idan', '2:1', 'photo', ('פתילת האידן', 'The wick of idan'),
-        ('הגמרא מזהה את האידן עם הערבה: אביי קילף את הענף והראה צמר "דביני ביני". כל החוקרים מסכימים על הערבה, אך נחלקו איזה חלק ממנה.',
-         'The Gemara identifies idan with the willow: the branch was peeled and the "wool in between" was shown. All researchers agree on the willow, but they differ about the part of it.'),
+        ('הגמרא מזהה את האידן עם הערבה: רבין הראה לאביי ערבות, קילף והראה לו צמר "דביני ביני". החוקרים מסכימים על הערבה, אך נחלקו איזה חלק ממנה.',
+         'The Gemara identifies idan with the willow: Ravin showed Abaye willows, peeled one and showed him the "wool in between". Researchers agree on the willow, but they differ about the part of it.'),
         [view(('גמרא; רש"י, ברטנורא, תפארת ישראל', 'Gemara; Rashi, Bartenura, Tiferes Yisrael'), 'Shabbat 20b', Q(G('20b'), 'קְלַף וְאַחְוִי לֵיהּ עַמְרָנִיתָא דְּבֵינֵי בֵּינֵי'), O('idan-willow.jpg'),
               ('כמין צמר בין הקליפה לעץ של הערבה. בתמונה ענפי ערבה (Salix alba); הסיב שמתחת לקליפה אינו נראה בה.', 'A kind of wool between the bark and the wood of the willow. The picture: willow branches (Salix alba); the fibre under the bark is not seen in it.'),
               also=[RS('20b', 'ערבה ויש כמין צמר בין קליפה לעץ'), BA('2:1', 'בין הקליפה לעץ'), YA('2:1', 'אידן הוא ערבה'), RES('S. Krauss, Talmudische Archäologie I (1910), p. 142 ("willow bast"); ' + ELB + 'no. 88 (there also Chizhik)')], status='probable'),
          view(('לעף, פליקס (חוקרים)', 'Löw, Feliks (researchers)'), ELB + 'no. 88', '', O('idan-fluff.jpg'),
-              ('הציציות הלבנות של זרעי הערבה, היוצאות מן הפרי. אלבוים מעיר שמתחת לקליפת הערבה אין סיבים הראויים לפתילה. לשון הגמרא "קלף" אינה מתפרשת כך בנקל. בתמונה ערבה ממין אחר (Salix nigra).',
-               'The white tufts on the seeds of the willow, which come out of the fruit. Elbaum remarks that under the bark of the willow there are no fibres fit for a wick. The Gemara\'s word "peeled" does not fit this easily. The picture: another willow species (Salix nigra).'), status='disputed'),
+              ('הציציות הלבנות של זרעי הערבה, היוצאות מן הפרי. אלבוים מעיר שמתחת לקליפת הערבה אין סיבים הראויים לפתילה. בתמונה ערבה ממין אחר (Salix nigra).',
+               'The white tufts on the seeds of the willow, which come out of the fruit. Elbaum remarks that under the bark of the willow there are no fibres fit for a wick. The picture: another willow species (Salix nigra).'), status='disputed'),
+         view(('רבי נתן אב הישיבה, דעה שנייה', 'Rabbi Nassan Av HaYeshivah, second opinion'), ELB + 'no. 88', '', O('midbar-calotropis-open.jpg'),
+              ('"ויש אומרים אלעשר": פתילת המדבר הגדולה (Calotropis procera), הצמח שהחוקרים מזהים עם "פתילת המדבר" שבאותה משנה. מובא לפי אלבוים; הספר עצמו אינו באתר.', '"Some say al-ushar": Calotropis procera, the plant that researchers identify with the "wick of the desert" in the same mishnah. Given after Elbaum; the sefer itself is not on our site.'), status='disputed'),
          view(('רמב"ם; ערוך', 'Rambam; Aruch'), JB + '2:1', Q(RM, 'פתילת האידן כמין צמר המתהוה במין ממיני העץ'), None,
               ('צמר של מין עץ, בלי שם. אין תמונה, כי המין לא נאמר.', 'Wool of a kind of tree, not named. No picture, because the kind is not stated.'),
               also=[AR('0007', 'אידן', 'פירוש כמין צמר המתהוה במין ממיני העץ')], status='unknown')], 'disputed'))
@@ -114,17 +116,17 @@ def rest(L):
               ('"פשתן של מים". קרבן העדה: פשתן הגדל על מים; פני משה: כמין פשתן הגדל במים סביבות הספינה. הצמח לא נאמר.', '"Flax of water". Korban HaEidah: flax that grows on water; Pnei Moshe: a kind of flax that grows in the water around the ship. The plant is not named.'),
               also=[('קרבן העדה', 'Korban HaEidah', 'Korban HaEidah, Yerushalmi Shabbat 2:1', Q(Y('2.1', 'Korban HaEdah'), 'פשתן הגדל על מים')), ('פני משה', 'Pnei Moshe', 'Pnei Moshe, Yerushalmi Shabbat 2:1', Q(Y('2.1', 'Penei Moshe'), 'כמין פשתן הגדל במים סביבות הספינה'))], status='unknown'),
          view(('ג\' בר (חוקר)', 'G. Beer (researcher)'), 'S. Krauss, Talmudische Archäologie I (1910), p. 403, quoting Beer 1908 ("Wasserlinse")', '', O('yeroka-duckweed.jpg'),
-              ('עדשת המים (Lemna). זיהוי זה אינו מתאים לגמרא, המדברת בצמר שעל דופן הספינה.', 'Duckweed (Lemna). This does not fit the Gemara, which speaks of a growth on the side of a ship.'), status='disputed')], 'probable'))
+              ('עדשת המים (Lemna), צמח קטן הצף על פני המים. הגמרא מדברת בצמיחה שעל הספינה.', 'Duckweed (Lemna), a small plant that floats on the water. The Gemara speaks of a growth on a ship.'), status='disputed')], 'probable'))
     # ------------------------------------------------ pitch, wax
     L.append(item('sh-2-1-zefet', '2:1', 'photo', ('זפת', 'Pitch'),
         ('"זפת, זיפתא". חומר שחור ודביק היוצא מן העץ על ידי האש. מכאן מתחילים השמנים הפסולים: אסור לשים חתיכת זפת בנר במקום שמן.', '"Zefes, zifta". A black, sticky material that comes out of wood through fire. Here the list of forbidden oils begins: a piece of pitch may not be put in the lamp in place of oil.'),
-        [view(('גמרא; רש"י', 'Gemara; Rashi'), 'Rashi, Shabbat 20b', Q(R('20b'), 'שלא יתן חתיכה זפת או שעוה בנר במקום שמן'), O('zefet-pitch.jpg'), ('בתמונה דלי של זפת בנמל תיקון אניות.', 'The picture: a bucket of pitch in a dockyard.'),
+        [view(('גמרא; רש"י', 'Gemara; Rashi'), 'Rashi, Shabbat 20b', Q(R('20b'), 'שלא יתן חתיכה זפת או שעוה בנר במקום שמן'), O('zefet-pitch.jpg'), ('בתמונה דלי של זפת במספנה (התמונה חתוכה).', 'The picture: a bucket of pitch in a dockyard (cropped).'),
               also=[('גמרא', 'Gemara', 'Shabbat 20b', Q(G('20b'), 'זֶפֶת — זִיפְתָּא')), RS('20b', 'לאחר שיוצא הזפת מן העץ זב ממנו על ידי האור'), RA('2:1', 'זפת ידוע'), YA('2:1', 'ולא בזפת (פעך)')], status='certain')], 'certain'))
     L.append(item('sh-2-1-shaava', '2:1', 'photo', ('שעווה', 'Wax'),
         ('שעוות דבורים. אסור להתיך אותה ולתת אותה בנר במקום שמן; נר ארוך של שעווה ופתילה בתוכו מותר, וכן כתבו רש"י, ברטנורא ושולחן ערוך רסד, ז.', 'Beeswax. It may not be put, melted, in the lamp in place of oil; a long wax candle with a wick inside is permitted: Rashi, Bartenura and Shulchan Aruch 264:7.'),
         [view(('רמי בר אבין', 'Rami bar Avin'), 'Shabbat 20b', Q(G('20b'), 'שַׁעֲוָה — פְּסוּלְתָּא דְּדוּבְשָׁא'), O('shaava-wax.jpg'), ('מה שנשאר מן הדבש. בתמונה גושי שעוות דבורים.', 'What is left of the honey. The picture: blocks of beeswax.'),
               also=[('גמרא', 'Gemara', 'Shabbat 20b', Q(G('20b'), 'שַׁעֲוָה — קִירוּתָא')), RA('2:1', 'שעוה ג"כ ידוע והוא הדונג'), BA('2:1', 'אבל לעשות כמין פתילה ארוכה שרגילין לעשות משעוה שרי'),
-                    ('שולחן ערוך', 'Shulchan Aruch', 'Orach Chayim 264:7', Q(SA, 'כרך זפת או שעוה או חלב סביב הפתילה מדליקים בהם')), ('תוספות', 'Tosafos', 'Tosafot, Shabbat 20b', Q(T('20b'), 'בני נרבונא אוסרין נר שעוה שלנו'))], status='certain')], 'certain'))
+                    ('שולחן ערוך', 'Shulchan Aruch', 'Orach Chayim 264:7', Q(SA, 'כרך זפת או שעוה או חלב סביב הפתילה מדליקים בהם')), ('תוספות, מביאים ודוחים', 'Tosafos, quoted and refuted', 'Tosafot, Shabbat 20b', Q(T('20b'), 'בני נרבונא אוסרין נר שעוה שלנו'))], status='certain')], 'certain'))
     L.append(kik)
     # ------------------------------------------------ serefah
     L.append(item('sh-2-1-serefah', '2:1', 'photo', ('שמן שריפה', 'Oil that must be burned'),
@@ -139,7 +141,7 @@ def rest(L):
     L.append(item('sh-2-1-alya', '2:1', 'photo', ('אליה', 'Tail fat'),
         ('השומן שבזנב הרחב של הכבש. בארץ ישראל ובמזרח מגדלים עד היום כבשים בעלי אליה גדולה.', 'The fat in the broad tail of the sheep. In Eretz Yisrael and the East, sheep with a large fat tail are kept to this day.'),
         [view(('משנה; פני משה, תפארת ישראל', 'Mishnah; Pnei Moshe, Tiferes Yisrael'), 'Pnei Moshe, Yerushalmi Shabbat 2:1', Q(Y('2.1', 'Penei Moshe'), 'לא באליה. בשומן שלו'), O('alya-sheep.jpg'),
-              ('השומן של האליה, שאינו נמשך אחר הפתילה.', 'The fat of the tail, which is not drawn after the wick.'), more=[(O('alya-fat.jpg'), 'שומן האליה', 'The fat of the tail')],
+              ('השומן של האליה, שאינו נמשך אחר הפתילה. ציור ישן ממצרים של איל בעל אליה; הזנב הרחב נראה מימין.', 'The fat of the tail, which is not drawn after the wick. An old drawing from Egypt of a ram with a fat tail; the broad tail is seen at the right.'), more=[(O('alya-fat.jpg'), 'שומן האליה', 'The fat of the tail')],
               also=[YA('2:1', 'ולא באליה שכשנתיבש מדליקו כאבוקה'), RES('M. Jastrow, Dictionary, s.v. אליה ("fat-tail")')], status='certain')], 'certain'))
     L.append(item('sh-2-1-chelev', '2:1', 'photo', ('חלב', 'Cheilev (hard fat)'),
         ('השומן הקשה של הבהמה. מהותך הוא נמשך אחר הפתילה, וחכמים גזרו עליו משום חלב שאינו מהותך.', 'The hard fat of the animal. Melted, it is drawn after the wick, and the Sages forbade it because of cheilev that is not melted.'),
@@ -202,13 +204,13 @@ def rest(L):
          view(('רש"י, ברטנורא', 'Rashi, Bartenura'), 'Rashi, Shabbat 24b', Q(R('24b'), 'פקועות - דלעת מדברי'), None, ('דלעת מדברית, בלי סימן נוסף. אין תמונה, כי המין לא נאמר.', 'A wild gourd, with no further sign. No picture, because the kind is not stated.'),
               also=[BA('2:2', 'פקועות. דלעת מדברית')], status='unknown')], 'disputed'))
     L.append(item('sh-2-2-zayit', '2:2', 'photo', ('שמן זית', 'Olive oil'),
-        ('לרבי טרפון זהו השמן היחיד המותר. להלכה כל השמנים הנמשכים מותרים, ושמן זית מצוה מן המובחר.', 'For Rabbi Tarfon it is the only permitted oil. In practice all oils that are drawn are permitted, and olive oil is the best way of the mitzvah.'),
+        ('לרבי טרפון זהו השמן היחיד המותר. להלכה מותרים שאר השמנים, חוץ מאלה שנאסרו, ושמן זית מצוה מן המובחר.', 'For Rabbi Tarfon it is the only permitted oil. In practice the other oils are permitted, except those that were forbidden, and olive oil is the best way of the mitzvah.'),
         [view(('רבי טרפון; שולחן ערוך', 'Rabbi Tarfon; Shulchan Aruch'), 'Shabbat 24b', Q(G('24b'), 'רַבִּי טַרְפוֹן אוֹמֵר: אֵין מַדְלִיקִין אֶלָּא בְּשֶׁמֶן זַיִת בִּלְבַד'), O('zayit-olives.jpg'), ('זיתים על העץ (Olea europaea).', 'Olives on the tree (Olea europaea).'), more=[(O('oil-olive.jpg'), 'שמן זית', 'Olive oil')],
               also=[('שולחן ערוך', 'Shulchan Aruch', 'Orach Chayim 264:6', Q(SA, 'ומכל מקום שמן זית מצוה מן המובחר')), YA('2:2', 'דהוא הדולק יותר יפה ובהיר')], status='certain')], 'certain'))
     L.append(item('sh-2-2-tzori', '2:2', 'photo', ('צרי (אפרסמון)', 'Tzori (balsam)'),
         ('לא במשנה אלא בברייתא: שמן בושם יקר. אסור מפני שריחו נודף ויסתפק ממנו, ועוד מפני שהוא עף ודולק.', 'Not in the Mishnah but in a baraisa: a costly perfume oil. Forbidden because its scent spreads and he may use some of it, and also because it flies up and burns.'),
         [view(('רבי שמעון בן אלעזר', 'Rabbi Shimon ben Elazar'), 'Shabbat 26a', Q(G('26a'), 'צֳרִי אֵינוֹ אֶלָּא שְׂרָף מֵעֲצֵי הַקְּטָף'), O('tzori-balsam.jpg'),
-              ('שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis. הגמרא מספרת שגידלו אפרסמון מעין גדי עד רמתא.', 'The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis. The Gemara tells of balsam gathered from Ein Gedi to Ramasa.'),
+              ('שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis. רב יוסף מזכיר מלקטי אפרסמון מעין גדי עד רמתא.', 'The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramasa.'),
               also=[('רבה', 'Rabbah', 'Shabbat 25b', Q(G('25b'), 'מִתּוֹךְ שֶׁרֵיחוֹ נוֹדֵף גְּזֵרָה שֶׁמָּא יִסְתַּפֵּק מִמֶּנּוּ')), ('רב יוסף', 'Rav Yosef', 'Shabbat 26a', Q(G('26a'), 'אֵלּוּ מְלַקְּטֵי אֲפַרְסְמוֹן מֵעֵין גֶּדִי וְעַד רָמְתָא')), AR('0278', 'צרי', 'שרף היוצא מן העץ'),
                     RES('Z. Amar and A. Shwiky, Bameh Madlikin (Elkana 2003), introduction')], status='probable')], 'probable'))
     # ------------------------------------------------ mishnah 3

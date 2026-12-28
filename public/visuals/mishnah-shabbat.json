@@ -78,7 +78,7 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false,
+   "checked": true,
    "table": {
     "he": {
      "title": "במה מדליקין: פתילות ושמנים לנר שבת",
@@ -281,7 +281,7 @@
     "license": "CC0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-1-lekhesh",
@@ -419,7 +419,7 @@
     "license": "CC BY 4.0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-1-chosen",
@@ -440,14 +440,21 @@
    "views": [
     {
      "who": {
-      "he": "אביי; כל המפרשים",
-      "en": "Abaye; all the mefarshim"
+      "he": "אביי; רש\"י, רמב\"ם, ברטנורא",
+      "en": "Abaye; Rashi, Rambam, Bartenura"
      },
      "source": "Shabbat 20b",
      "quote": "אָמַר אַבָּיֵי: כִּיתָּנָא דִּדְיִיק וְלָא נְפִיץ",
      "text": {
-      "he": "בתמונה סיבי פשתן בצורות שונות: משמאל סיבים סרוקים בסרט, מימין סיבים באגודות.",
-      "en": "The picture: flax fibre in different forms: left, combed fibre in a band; right, fibre in bundles."
+      "he": "בתמונה סיבי פשתן מעובדים בצורות שונות. חוסן הוא השלב שלפני הניפוץ, והוא עצמו אינו בתמונה.",
+      "en": "The picture: worked flax fibre in different forms. Chosen is the stage before the hackling, and is itself not in the picture."
+     },
+     "file": "/visuals/img/chosen-flax.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Aamiri77 / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG",
+      "license": "CC BY-SA 4.0"
      },
      "status": {
       "he": "ודאי",
@@ -502,12 +509,12 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Aamiri77 / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG",
+    "license": "CC BY-SA 4.0"
    },
-   "made": "ai-drawing",
-   "checked": false
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-1-kalach",
@@ -534,8 +541,15 @@
      "source": "Rashi, Shabbat 20b",
      "quote": "פסולת של משי העשוי ככובעים והוא בית התולעת",
      "text": {
-      "he": "פסולת המשי, העשויה ככובעים: בית התולעת (פקעת). בתמונה פקעת של טוואי המשי חתוכה.",
-      "en": "Silk waste, shaped like caps: the house of the worm, the cocoon. The picture: a silk cocoon cut open."
+      "he": "פסולת המשי, העשויה ככובעים: בית התולעת (פקעת). בתמונה פקעות של טוואי המשי, וסביבן החוטים הפרועים.",
+      "en": "Silk waste, shaped like caps: the house of the worm, the cocoon. The picture: cocoons of the silkworm, with the loose threads around them."
+     },
+     "file": "/visuals/img/kalach-cocoon.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Ametsak / iNaturalist",
+      "url": "https://www.inaturalist.org/photos/460123573",
+      "license": "CC0"
      },
      "status": {
       "he": "במחלוקת",
@@ -584,8 +598,15 @@
      "source": "Rambam, commentary on Mishnah Shabbat 2:1",
      "quote": "וכלך הוא המשי",
      "text": {
-      "he": "המשי עצמו. כך גם בהלכות שבת ה, ה: \"צמר ושער ומשי\".",
-      "en": "Silk itself. So also in Hilchos Shabbos 5:5: \"wool, hair and silk\"."
+      "he": "המשי עצמו. כך גם בהלכות שבת ה, ה: \"צמר ושער ומשי\". בתמונה פקעת משי שלמה, שממנה מוציאים את החוט.",
+      "en": "Silk itself. So also in Hilchos Shabbos 5:5: \"wool, hair and silk\". The picture: a whole silk cocoon, from which the thread is drawn."
+     },
+     "file": "/visuals/img/kalach-silk.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Igor Balashov / iNaturalist",
+      "url": "https://www.inaturalist.org/photos/663064439",
+      "license": "CC BY 4.0"
      },
      "status": {
       "he": "במחלוקת",
@@ -630,12 +651,12 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Ametsak / iNaturalist",
+    "url": "https://www.inaturalist.org/photos/460123573",
+    "license": "CC0"
    },
-   "made": "ai-drawing",
-   "checked": false
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-1-idan",
@@ -646,8 +667,8 @@
     "en": "The wick of idan"
    },
    "text": {
-    "he": "הגמרא מזהה את האידן עם הערבה: אביי קילף את הענף והראה צמר \"דביני ביני\". כל החוקרים מסכימים על הערבה, אך נחלקו איזה חלק ממנה.",
-    "en": "The Gemara identifies idan with the willow: the branch was peeled and the \"wool in between\" was shown. All researchers agree on the willow, but they differ about the part of it."
+    "he": "הגמרא מזהה את האידן עם הערבה: רבין הראה לאביי ערבות, קילף והראה לו צמר \"דביני ביני\". החוקרים מסכימים על הערבה, אך נחלקו איזה חלק ממנה.",
+    "en": "The Gemara identifies idan with the willow: Ravin showed Abaye willows, peeled one and showed him the \"wool in between\". Researchers agree on the willow, but they differ about the part of it."
    },
    "status": {
     "he": "במחלוקת",
@@ -719,8 +740,8 @@
      "source": "H. Z. Elbaum, Masoret Tzimchei HaMishnah (dissertation, Bar-Ilan 2013), no. 88",
      "quote": "",
      "text": {
-      "he": "הציציות הלבנות של זרעי הערבה, היוצאות מן הפרי. אלבוים מעיר שמתחת לקליפת הערבה אין סיבים הראויים לפתילה. לשון הגמרא \"קלף\" אינה מתפרשת כך בנקל. בתמונה ערבה ממין אחר (Salix nigra).",
-      "en": "The white tufts on the seeds of the willow, which come out of the fruit. Elbaum remarks that under the bark of the willow there are no fibres fit for a wick. The Gemara's word \"peeled\" does not fit this easily. The picture: another willow species (Salix nigra)."
+      "he": "הציציות הלבנות של זרעי הערבה, היוצאות מן הפרי. אלבוים מעיר שמתחת לקליפת הערבה אין סיבים הראויים לפתילה. בתמונה ערבה ממין אחר (Salix nigra).",
+      "en": "The white tufts on the seeds of the willow, which come out of the fruit. Elbaum remarks that under the bark of the willow there are no fibres fit for a wick. The picture: another willow species (Salix nigra)."
      },
      "file": "/visuals/img/idan-fluff.jpg",
      "made": "photo",
@@ -728,6 +749,29 @@
       "author": "Douglas Goldman / iNaturalist",
       "url": "https://www.inaturalist.org/photos/593063219",
       "license": "CC BY-SA 4.0"
+     },
+     "status": {
+      "he": "במחלוקת",
+      "en": "disputed"
+     }
+    },
+    {
+     "who": {
+      "he": "רבי נתן אב הישיבה, דעה שנייה",
+      "en": "Rabbi Nassan Av HaYeshivah, second opinion"
+     },
+     "source": "H. Z. Elbaum, Masoret Tzimchei HaMishnah (dissertation, Bar-Ilan 2013), no. 88",
+     "quote": "",
+     "text": {
+      "he": "\"ויש אומרים אלעשר\": פתילת המדבר הגדולה (Calotropis procera), הצמח שהחוקרים מזהים עם \"פתילת המדבר\" שבאותה משנה. מובא לפי אלבוים; הספר עצמו אינו באתר.",
+      "en": "\"Some say al-ushar\": Calotropis procera, the plant that researchers identify with the \"wick of the desert\" in the same mishnah. Given after Elbaum; the sefer itself is not on our site."
+     },
+     "file": "/visuals/img/midbar-calotropis-open.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Josh Hedley / iNaturalist",
+      "url": "https://www.inaturalist.org/photos/567759142",
+      "license": "CC BY 4.0"
      },
      "status": {
       "he": "במחלוקת",
@@ -767,7 +811,7 @@
     "license": "CC0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-1-midbar",
@@ -997,7 +1041,7 @@
     "license": "CC0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-1-yeroka",
@@ -1144,8 +1188,8 @@
      "source": "S. Krauss, Talmudische Archäologie I (1910), p. 403, quoting Beer 1908 (\"Wasserlinse\")",
      "quote": "",
      "text": {
-      "he": "עדשת המים (Lemna). זיהוי זה אינו מתאים לגמרא, המדברת בצמר שעל דופן הספינה.",
-      "en": "Duckweed (Lemna). This does not fit the Gemara, which speaks of a growth on the side of a ship."
+      "he": "עדשת המים (Lemna), צמח קטן הצף על פני המים. הגמרא מדברת בצמיחה שעל הספינה.",
+      "en": "Duckweed (Lemna), a small plant that floats on the water. The Gemara speaks of a growth on a ship."
      },
      "file": "/visuals/img/yeroka-duckweed.jpg",
      "made": "photo",
@@ -1166,7 +1210,7 @@
     "license": "CC BY 4.0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-1-zefet",
@@ -1193,8 +1237,15 @@
      "source": "Rashi, Shabbat 20b",
      "quote": "שלא יתן חתיכה זפת או שעוה בנר במקום שמן",
      "text": {
-      "he": "בתמונה דלי של זפת בנמל תיקון אניות.",
-      "en": "The picture: a bucket of pitch in a dockyard."
+      "he": "בתמונה דלי של זפת במספנה (התמונה חתוכה).",
+      "en": "The picture: a bucket of pitch in a dockyard (cropped)."
+     },
+     "file": "/visuals/img/zefet-pitch.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Mats Halldin / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Beckholmen_Bucket_of_pitch.JPG",
+      "license": "CC BY-SA 3.0"
      },
      "status": {
       "he": "ודאי",
@@ -1237,12 +1288,12 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Mats Halldin / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Beckholmen_Bucket_of_pitch.JPG",
+    "license": "CC BY-SA 3.0"
    },
-   "made": "ai-drawing",
-   "checked": false
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-1-shaava",
@@ -1271,6 +1322,13 @@
      "text": {
       "he": "מה שנשאר מן הדבש. בתמונה גושי שעוות דבורים.",
       "en": "What is left of the honey. The picture: blocks of beeswax."
+     },
+     "file": "/visuals/img/shaava-wax.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Mauro Cateb / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Beeswax_blocks.JPG",
+      "license": "CC BY-SA 3.0"
      },
      "status": {
       "he": "ודאי",
@@ -1311,8 +1369,8 @@
       },
       {
        "who": {
-        "he": "תוספות",
-        "en": "Tosafos"
+        "he": "תוספות, מביאים ודוחים",
+        "en": "Tosafos, quoted and refuted"
        },
        "source": "Tosafot, Shabbat 20b",
        "quote": "בני נרבונא אוסרין נר שעוה שלנו"
@@ -1321,12 +1379,12 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Mauro Cateb / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Beeswax_blocks.JPG",
+    "license": "CC BY-SA 3.0"
    },
-   "made": "ai-drawing",
-   "checked": false
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-1-kik",
@@ -1724,7 +1782,7 @@
     "license": "CC0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-1-alya",
@@ -1751,8 +1809,15 @@
      "source": "Pnei Moshe, Yerushalmi Shabbat 2:1",
      "quote": "לא באליה. בשומן שלו",
      "text": {
-      "he": "השומן של האליה, שאינו נמשך אחר הפתילה.",
-      "en": "The fat of the tail, which is not drawn after the wick."
+      "he": "השומן של האליה, שאינו נמשך אחר הפתילה. ציור ישן ממצרים של איל בעל אליה; הזנב הרחב נראה מימין.",
+      "en": "The fat of the tail, which is not drawn after the wick. An old drawing from Egypt of a ram with a fat tail; the broad tail is seen at the right."
+     },
+     "file": "/visuals/img/alya-sheep.jpg",
+     "made": "old-drawing",
+     "credit": {
+      "author": "Description de l’Égypte, Mammifères, pl. 7 (E. Geoffroy Saint-Hilaire); New York Public Library",
+      "url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammifères._1._Bélier_à_large_queue;_2._Moufflon_à_manchettes_(NYPL_b14212718-1268471).jpg",
+      "license": "Public domain"
      },
      "status": {
       "he": "ודאי",
@@ -1779,12 +1844,12 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Description de l’Égypte, Mammifères, pl. 7 (E. Geoffroy Saint-Hilaire); New York Public Library",
+    "url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammifères._1._Bélier_à_large_queue;_2._Moufflon_à_manchettes_(NYPL_b14212718-1268471).jpg",
+    "license": "Public domain"
    },
-   "made": "ai-drawing",
-   "checked": false
+   "made": "old-drawing",
+   "checked": true
   },
   {
    "id": "sh-2-1-chelev",
@@ -1870,7 +1935,8 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false
+   "checked": false,
+   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
   },
   {
    "id": "sh-2-2-itran",
@@ -1954,7 +2020,8 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false
+   "checked": false,
+   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
   },
   {
    "id": "sh-2-2-neft",
@@ -1983,6 +2050,13 @@
      "text": {
       "he": "נפט גולמי, \"פטרוליאו\". מוסף הערוך: שמן הנוטף מבין הסלעים. בירושלמי: השחור מותר והלבן סכנה.",
       "en": "Crude oil, \"petroleo\". Musaf HaAruch: oil that drips from between the rocks. The Yerushalmi: the black is permitted, the white is dangerous."
+     },
+     "file": "/visuals/img/neft-crude.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Glasbruch2007 / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Crude_oil.JPG",
+      "license": "CC BY-SA 3.0"
      },
      "status": {
       "he": "ודאי",
@@ -2059,12 +2133,12 @@
     }
    ],
    "credit": {
-    "author": "Torah World",
-    "url": "",
-    "license": ""
+    "author": "Glasbruch2007 / Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Crude_oil.JPG",
+    "license": "CC BY-SA 3.0"
    },
-   "made": "ai-drawing",
-   "checked": false
+   "made": "photo",
+   "checked": true
   },
   {
    "id": "sh-2-2-shumshemin",
@@ -2165,7 +2239,7 @@
     "license": "CC BY 4.0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-2-egozim",
@@ -2247,7 +2321,7 @@
     "license": "CC BY 4.0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-2-tznonot",
@@ -2338,7 +2412,7 @@
     "license": "CC0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-2-dagim",
@@ -2416,7 +2490,8 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false
+   "checked": false,
+   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
   },
   {
    "id": "sh-2-2-pakuot",
@@ -2557,7 +2632,7 @@
     "license": "CC BY 4.0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-2-zayit",
@@ -2568,8 +2643,8 @@
     "en": "Olive oil"
    },
    "text": {
-    "he": "לרבי טרפון זהו השמן היחיד המותר. להלכה כל השמנים הנמשכים מותרים, ושמן זית מצוה מן המובחר.",
-    "en": "For Rabbi Tarfon it is the only permitted oil. In practice all oils that are drawn are permitted, and olive oil is the best way of the mitzvah."
+    "he": "לרבי טרפון זהו השמן היחיד המותר. להלכה מותרים שאר השמנים, חוץ מאלה שנאסרו, ושמן זית מצוה מן המובחר.",
+    "en": "For Rabbi Tarfon it is the only permitted oil. In practice the other oils are permitted, except those that were forbidden, and olive oil is the best way of the mitzvah."
    },
    "status": {
     "he": "ודאי",
@@ -2624,7 +2699,7 @@
     "license": "CC0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-2-tzori",
@@ -2651,8 +2726,8 @@
      "source": "Shabbat 26a",
      "quote": "צֳרִי אֵינוֹ אֶלָּא שְׂרָף מֵעֲצֵי הַקְּטָף",
      "text": {
-      "he": "שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis. הגמרא מספרת שגידלו אפרסמון מעין גדי עד רמתא.",
-      "en": "The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis. The Gemara tells of balsam gathered from Ein Gedi to Ramasa."
+      "he": "שרף של עץ הקטף. זיהוי עמר ושוויקי: Commiphora gileadensis. רב יוסף מזכיר מלקטי אפרסמון מעין גדי עד רמתא.",
+      "en": "The resin of the ketaf tree. Amar and Shwiky identify it as Commiphora gileadensis. Rav Yosef speaks of gatherers of balsam from Ein Gedi to Ramasa."
      },
      "status": {
       "he": "קרוב לוודאי",
@@ -2700,7 +2775,8 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false
+   "checked": false,
+   "held": "text and quotations are checked; no picture yet with an open license that could be downloaded and looked at"
   },
   {
    "id": "sh-2-3-pishtan",
@@ -2763,6 +2839,13 @@
       "he": "צמר גפן וקנבוס הם מיני זרע ומותרים. גם הפשתן (בתמונה) הוא זרע, והוצרך להיאמר רק מפני שהפסוק קורא לו עץ.",
       "en": "Cotton and hemp are kinds of seed and permitted. Flax (in the picture) too is a seed; it had to be mentioned only because the verse calls it a tree."
      },
+     "file": "/visuals/img/chosen-flax.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Aamiri77 / Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG",
+      "license": "CC BY-SA 4.0"
+     },
      "status": {
       "he": "במחלוקת",
       "en": "disputed"
@@ -2793,7 +2876,7 @@
     "license": "CC0"
    },
    "made": "photo",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-3-beged",
@@ -2885,7 +2968,7 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-4-shefoferet",
@@ -2991,7 +3074,7 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false
+   "checked": true
   },
   {
    "id": "sh-2-4-keara",
@@ -3045,7 +3128,7 @@
     "license": ""
    },
    "made": "ai-drawing",
-   "checked": false
+   "checked": true
   }
  ]
 }

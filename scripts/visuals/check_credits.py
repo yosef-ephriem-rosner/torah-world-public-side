@@ -21,8 +21,8 @@ def one(kv):
             r.append('GBIF: ' + (m[0] if m else 'no record'))
             ok = p['license_code'] == c['license'] and o['taxon']['name'].startswith(c['taxon'].split(' ')[0])
         elif 'commons.wikimedia' in u:
-            h = g(u).replace('&#95;', '_'); r = re.findall(r'class="licensetpl_short"[^>]*>([^<]+)<', h)
-            ok = any(c['license'].lower().replace('-', ' ') == html.unescape(x).lower().replace('-', ' ') for x in r)
+            h = g(urllib.parse.quote(u, safe=":/(),;'")).replace('&#95;', '_'); r = re.findall(r'class="licensetpl_short"[^>]*>([^<]+)<', h)
+            ok = any(c['license'].lower().replace('-', ' ') == html.unescape(x).strip().lower().replace('-', ' ') for x in r)
         elif 'wellcomecollection' in u:
             d = json.loads(g('https://api.wellcomecollection.org/catalogue/v2/works/' + u.split('/')[-1] + '?include=items'))
             r = [l['license']['id'] for i in d['items'] for l in i['locations'] if l.get('license')]; ok = ('pdm' in r) == (c['license'] == 'Public domain')
@@ -36,7 +36,7 @@ def one(kv):
 if __name__ == '__main__':
     d = json.load(open(os.path.join(HERE, 'credits_shabbat2.json'), encoding='utf8')); bad = 0
     want = sys.argv[1:]
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(6) as ex:
         for ok, f, l, r, u in ex.map(one, [x for x in d.items() if not want or any(x[0].startswith(w) for w in want)]):
             bad += not ok; print('OK ' if ok else 'BAD', f, '|', l, '|', r, '|', u)
     print('not in order:', bad)

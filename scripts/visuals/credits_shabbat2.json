@@ -210,5 +210,45 @@
   "author": "The Metropolitan Museum of Art",
   "license": "CC0",
   "url": "https://www.metmuseum.org/art/collection/search/246270"
+ },
+ "chosen-flax.jpg": {
+  "author": "Aamiri77 / Wikimedia Commons",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Flax_Fiber.JPG"
+ },
+ "shaava-wax.jpg": {
+  "author": "Mauro Cateb / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beeswax_blocks.JPG"
+ },
+ "zefet-pitch.jpg": {
+  "author": "Mats Halldin / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beckholmen_Bucket_of_pitch.JPG"
+ },
+ "neft-crude.jpg": {
+  "author": "Glasbruch2007 / Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Crude_oil.JPG"
+ },
+ "kalach-cocoon.jpg": {
+  "author": "Ametsak / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/460123573",
+  "obs": "https://www.inaturalist.org/observations/256605061",
+  "taxon": "Bombyx mori"
+ },
+ "kalach-silk.jpg": {
+  "author": "Igor Balashov / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/663064439",
+  "obs": "https://www.inaturalist.org/observations/363257196",
+  "taxon": "Bombyx mori"
+ },
+ "alya-sheep.jpg": {
+  "author": "Description de l’Égypte, Mammifères, pl. 7 (E. Geoffroy Saint-Hilaire); New York Public Library",
+  "license": "Public domain",
+  "old": 1,
+  "url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammifères._1._Bélier_à_large_queue;_2._Moufflon_à_manchettes_(NYPL_b14212718-1268471).jpg"
  }
 }
