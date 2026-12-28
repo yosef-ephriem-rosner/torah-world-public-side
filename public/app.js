@@ -29,7 +29,7 @@ function heTr(str) {
   for (const [re, f] of HE.P) { const m = re.exec(t); if (m) return f(m); }
   return null;
 }
-const TR_SKIP = 'script,style,#daf,.sg,.cmt,.cs,.cn,.he,.quote,.w';
+const TR_SKIP = 'script,style,#vzdlg,#vzprint,#vzbox,.vzside,#daf,.sg,.cmt,.cs,.cn,.he,.quote,.w';
 function trDom(root) {
   root = root || document.body; if (!root || !root.nodeType) return;
   const he = lang === 'he';

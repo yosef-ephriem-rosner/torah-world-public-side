@@ -1,3 +1,8 @@
+def lines(c):
+    """a line of the drawing that begins a new opinion ("Rashi: ...") begins a new line in the table too; the others are only wrapped"""
+    out = c[0] if c else ''
+    for x in c[1:]: out += ('\n' if ':' in x.split('(')[0] and not out.endswith((',', ':')) else ' ') + x
+    return out
 """Mishnah Shabbat chapter 2, all items after shemen kik."""
 JB = 'Rambam, commentary on Mishnah Shabbat '
 ELB = 'H. Z. Elbaum, Masoret Tzimchei HaMishnah (dissertation, Bar-Ilan 2013), '
@@ -19,7 +24,7 @@ def rest(L):
               'madlikin-chart-he.svg', ('הטבלה בעברית.', 'The chart in Hebrew.'), more=[('madlikin-chart-en.svg', 'הטבלה באנגלית', 'The chart in English')],
               also=[RS('21a', 'שאין נמשכין - ואתי להטות'), RS('21a', 'שאין אורו זקוף ונוח במקום אחד אלא נדעך וקופץ'), RA('2:1', 'ובכן יהיה אור הנר חלוש וחשוך ויניחנו ויצא'), ('רמב"ם', 'Rambam', 'Rambam, Hilchot Shabbat 5:8', Q(RMB, 'גְּזֵרָה שֶׁמָּא יִהְיֶה אוֹר הַנֵּר אָפֵל וְיַטֶּה אוֹתָהּ')),
                     ('שולחן ערוך', 'Shulchan Aruch', 'Orach Chayim 264:1', Q(SA, 'אלא מדבר שהאור נתלה בו כגון פשתה נפוצה ובגד שש וצמר גפן וקנבוס וכיוצא בהן'))])], None)
-    ch['table'] = {k: {'title': v[0], 'sub': v[1], 'head': list(v[2]), 'rows': [r[1] if r[0] == 'H' else [' '.join(c) for c in r[1:]] for r in v[3]]} for k, v in TABLE.items()}
+    ch['table'] = {k: {'title': v[0], 'sub': v[1], 'head': list(v[2]), 'rows': [r[1] if r[0] == 'H' else [lines(c) for c in r[1:]] for r in v[3]]} for k, v in TABLE.items()}
     L.append(ch)
     # ------------------------------------------------ the lamp
     L.append(item('sh-2-1-ner', '2:1', 'photo', ('הנר של ימי המשנה', 'The lamp in the time of the Mishnah'),
