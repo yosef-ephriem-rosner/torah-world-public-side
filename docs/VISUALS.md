@@ -38,7 +38,7 @@ A page must stay fast on a phone: a picture up to 150 KB, 3D loads only after a 
 ## Files
 `public/visuals/<work>.json`, pictures in `public/visuals/img/`:
 ```
-{ "<sec>": [ { "id": "ex-7-9-tanin", "at": "7:9", "kind": "chart|tree|timeline|map|plan|photo|drawing|numbers|3d",
+{ "<sec>": [ { "id": "ex-7-9-tanin", "at": "7:9", "label": {"he": "", "en": ""} (only if "at" is not the printed place), "kind": "chart|tree|timeline|map|plan|photo|drawing|numbers|3d",
   "title": {"he": "", "en": ""}, "text": {"he": "", "en": ""},
   "views": [ { "who": {"he": "", "en": ""}, "source": "Rashi, Exodus 7:9", "quote": "", "file": "/visuals/img/x.svg", "text": {"he": "", "en": ""} } ],
   "credit": {"author": "", "url": "", "license": ""}, "made": "ai-drawing|photo|old-drawing", "checked": false } ] }
