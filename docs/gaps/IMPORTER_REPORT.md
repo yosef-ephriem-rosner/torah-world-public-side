@@ -19,3 +19,10 @@
 - Search: per-book indexes of the 19 books started on GitHub; the merge step is still to run. Author and finder data rebuilt; needs a merge into main to go live.
 - Partly typed seforim (the owner, 28 December, to importer 3: judge the worth yourself). Live, labelled "(חלקי)", tested at both widths: HaManhig 6 sections (7 of 43 parts), Megaleh Tzefunot 88 (12 parshiyot missing), Asarah Maamarot 302, Teshuvot Chakhmei Tzarfat 76. Levush Orach Chaim (152 of about 697) and Yoreh Deah (75 of about 403) were already live in halakhah-levush-malchut: labelled partial. The notice under the title needs public/app.js of this branch in main. Undo: delete catalog/zz-zz-importer3-wspart.json and -partial.json, run scripts/merge_catalog.py.
 - Still held: Kuntres HaSfeikot (marked as OCR conversion), Me'ah She'arim (a modern editor's additions, no clear permission), Korban Minchah (modern editor to check), Siddur Beit Yaakov (16 of 16 linked parts missing, pages unfinished).
+
+## Where importer 3 stands, 28 December evening (for a fresh session)
+- Jobs 1 and 2 of the task are used up: the open-licensed gaps found by coverage.py are filled or held, the live free finds are in. Held items: see above.
+- Search index with today's books: run 52370778206 finished (merge included). Phrases found for HaManhig, Megaleh Tzefunot, Tzarfat; two phrases from Asarah Maamarot were not found although its partial index was built: look again.
+- Names Shmuel / Lemuel / Shevuel: the 23 books imported or filled today hold none spelled with a kuf.
+- Next, given by lead 3: the free recordings of R. Yitzhak Grossman's archive.org account (branch claude/researcher, docs/research/researcher2, round 1).
+- public/finder.json and data/authors.json were rebuilt after the four partial books: they need a merge into main.
