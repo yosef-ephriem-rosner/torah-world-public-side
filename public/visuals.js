@@ -6,7 +6,7 @@ window.VISUALS = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const L = x => x == null ? '' : typeof x === 'object' ? (he() ? x.he || x.en : x.en || x.he) || '' : String(x);
   const drafts = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]drafts=1/.test(location.search);
-  const okFile = f => /^\/visuals\/img\/[\w.-]+\.(svg|webp|png)$/.test(f || ''), okUrl = u => /^https:\/\//.test(u || '');
+  const okFile = f => /^(\/visuals\/img\/[\w.-]+\.(svg|webp|png)|\/img\/visuals-photos\/[\w.-]+\.webp)$/.test(f || ''), okUrl = u => /^https:\/\//.test(u || '');
   const HEB = /[\u05d0-\u05ea]/, dir = s => HEB.test(String(s).replace(/<[^>]*>/g, '')) ? 'rtl' : 'ltr';
   const ICON = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>';
   let index = null, cur = { work: '', sec: '', items: [] }; const DOC = {}, SVGS = {};
@@ -65,7 +65,12 @@ window.VISUALS = (() => {
       d.querySelectorAll('script,foreignObject,style').forEach(x => x.remove()); el.replaceChildren(document.importNode(d, true));   // our own files; the colours come from the page
     } catch { delete SVGS[f]; el.innerHTML = `<p class="mut">${T('The picture could not be loaded.', 'התמונה לא נטענה.')}</p>`; }
   }
-  const view = (w, v) => `<section class="vzv">${L(w.who) ? `<h3>${esc(L(w.who))}</h3>` : ''}${src(w.source)}${okFile(w.file) ? (/\.svg$/.test(w.file) ? `<div class="vzp" data-svg="${esc(w.file)}" role="img" aria-label="${esc(L(w.alt) || L(v.title))}"></div>` : `<div class="vzp"><img src="${esc(w.file)}" alt="${esc(L(w.alt) || L(v.title))}" loading="lazy"></div>`) : ''}${w.bars ? bars(w.bars) : ''}${w.table ? table(w.table) : ''}${L(w.text) ? `<p class="vzx" dir="${dir(L(w.text))}">${esc(L(w.text))}</p>` : ''}${(w.quotes || (w.quote ? [{ q: w.quote }] : [])).map(q => `<blockquote dir="${dir(q.q)}" lang="${HEB.test(q.q) ? 'he' : 'en'}">${esc(q.q)}${q.src ? `<cite dir="${dir(L(q.src))}">${esc(L(q.src))}</cite>` : ''}</blockquote>`).join('')}</section>`;
+  const pic = (f, alt) => !okFile(f) ? '' : /\.svg$/.test(f) ? `<div class="vzp" data-svg="${esc(f)}" role="img" aria-label="${esc(alt)}"></div>` : `<div class="vzp"><img src="${esc(f)}" alt="${esc(alt)}" loading="lazy"></div>`;
+  const cap = m => { const c = L(m.caption), k = m.credit ? credit(m) : ''; return c || k ? `<p class="mut vzcap">${esc(c)}${c && k ? ' · ' : ''}${k}</p>` : ''; };
+  const quote = q => `<blockquote dir="${dir(q.q)}" lang="${HEB.test(q.q) ? 'he' : 'en'}">${esc(q.q)}${q.src ? `<cite dir="${dir(L(q.src))}">${esc(L(q.src))}</cite>` : ''}</blockquote>`;
+  // the credit stands under each picture; "also" = further mefarshim on the same view; a source without a quotation is only named
+  const also = a => a && a.length ? `<details class="vzalso"><summary>${T('More mefarshim', 'מפרשים נוספים')} (${a.length})</summary>${a.map(x => x.quote ? quote({ q: x.quote, src: L(x.who) && !L(x.source).startsWith(L(x.who)) ? `${L(x.who)}: ${L(x.source)}` : x.source }) : `<p class="vzsrc">${esc(L(x.who))}: ${esc(L(x.source))}</p>`).join('')}</details>` : '';
+  const view = (w, v) => `<section class="vzv">${L(w.who) ? `<h3>${esc(L(w.who))}${w.status ? ` <small class="mut">· ${T('identification: ', 'הזיהוי: ')}${esc(L(w.status))}</small>` : ''}</h3>` : ''}${src(w.source)}${pic(L(w.file), L(w.alt) || L(v.title))}${w.file ? cap(w) : ''}${w.bars ? bars(w.bars) : ''}${w.table ? table(w.table) : ''}${L(w.text) ? `<p class="vzx" dir="${dir(L(w.text))}">${esc(L(w.text))}</p>` : ''}${(w.quotes || (w.quote ? [{ q: w.quote }] : [])).map(quote).join('')}${(w.more || []).map(m => pic(L(m.file), L(m.caption) || L(v.title)) + cap(m)).join('')}${also(w.also)}</section>`;
   const credit = v => { const c = v.credit || {}, a = [c.author && esc(c.author), okUrl(c.url) && `<a href="${esc(c.url)}" target="_blank" rel="noopener">${T('source', 'מקור')}</a>`, c.license && esc(c.license)].filter(Boolean).join(' · ');
     return `${v.made === 'ai-drawing' ? T('Drawing made with AI, from the sources named here.', 'ציור שנעשה בעזרת בינה מלאכותית, לפי המקורות הרשומים כאן.') : v.made === 'photo' ? T('Photo', 'צילום') : v.made === 'old-drawing' ? T('Old drawing', 'ציור ישן') : T('Chart made with AI, from the sources named here.', 'טבלה שנעשתה בעזרת בינה מלאכותית, לפי המקורות הרשומים כאן.')}${a ? ' ' + a : ''}`; };
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
@@ -77,14 +82,13 @@ window.VISUALS = (() => {
     d.innerHTML = `<div class="vzhead"><h2 id="vztitle">${esc(L(v.title))}</h2><span class="vztools"><button type="button" class="ghost icon sm" data-a="out" aria-label="${T('Smaller', 'הקטנה')}">−</button><button type="button" class="ghost icon sm" data-a="in" aria-label="${T('Larger', 'הגדלה')}">+</button><button type="button" class="ghost sm" data-a="print">${T('Print', 'הדפסה')}</button><button type="button" class="ghost icon sm" data-a="close" aria-label="${T('Close', 'סגירה')}">✕</button></span></div>
       <div class="vzbody"><p class="mut vzplace">${esc(place(v.at))}${v.checked === true ? '' : ` · <b class="vzdraft">${T('NOT CHECKED', 'לא נבדק')}</b>`}</p>${L(v.text) ? `<p dir="${dir(L(v.text))}">${esc(L(v.text))}</p>` : ''}
       ${n > 1 ? `<div class="vztabs" role="group" aria-label="${T('Views', 'דעות')}">${v.views.map((w, i) => `<button type="button" class="ghost sm" data-k="${i}">${esc(L(w.tab) || L(w.who))}</button>`).join('')}<button type="button" class="ghost sm" data-k="all">${T('All, side by side', 'הכול זה לצד זה')}</button></div>` : ''}
-      <div class="vzviews"></div><p class="mut vzcr">${credit(v)}</p>
-      <div class="vzfb"><button type="button" class="ghost sm" data-a="good">👍 ${T('Helped me', 'עזר לי')}</button><button type="button" class="ghost sm" data-a="bad">✎ ${T('Found a mistake', 'מצאתי טעות')}</button><span role="status" class="mut"></span><form hidden><textarea rows="3" maxlength="3000" required minlength="5" aria-label="${T('What is wrong?', 'מה הטעות?')}" placeholder="${T('What is wrong? If you can, name the source.', 'מה הטעות? אם אפשר, כתבו את המקור.')}"></textarea><button class="sm">${T('Send', 'שליחה')}</button></form></div></div>`;
+      <div class="vzviews"></div><p class="mut vzcr">${v.views.some(w => w.credit) ? '' : credit(v)}</p>
+      <div class="vzfb"><button type="button" class="ghost sm" data-a="bad">✎ ${T('Found a mistake', 'מצאתי טעות')}</button><span role="status" class="mut"></span><form hidden><textarea rows="3" maxlength="3000" required minlength="5" aria-label="${T('What is wrong?', 'מה הטעות?')}" placeholder="${T('What is wrong? If you can, name the source.', 'מה הטעות? אם אפשר, כתבו את המקור.')}"></textarea><button class="sm">${T('Send', 'שליחה')}</button></form></div></div>`;
     const V = d.querySelector('.vzviews'), st = d.querySelector('[role=status]'), form = d.querySelector('form');
     const draw = () => { const all = mode === 'all' && n > 1; V.className = 'vzviews' + (all ? ' all' : ''); V.innerHTML = (all ? v.views : [v.views[k]]).map(w => view(w, v)).join(''); V.querySelectorAll('[data-svg]').forEach(e => svg(e, e.dataset.svg)); d.querySelectorAll('[data-k]').forEach(b => { const on = all ? b.dataset.k === 'all' : +b.dataset.k === k && b.dataset.k !== 'all'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); }); zoom(); };
     const zoom = () => { V.style.setProperty('--vz', z); };
     const send = async (kind, message) => { const r = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ kind, message, page: location.href }) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText); };
     const thanks = () => { st.textContent = T('Thank you!', 'תודה!'); };
-    if (ls('vzok:' + v.id)) d.querySelector('[data-a=good]').setAttribute('aria-pressed', 'true');
     form.onsubmit = async e => { e.preventDefault(); const t = form.querySelector('textarea'), b = form.querySelector('button'); b.disabled = true; try { await send('bug', `[visual ${v.id}] ${t.value.trim()}`); form.hidden = true; t.value = ''; thanks(); } catch (x) { st.textContent = x.message; } b.disabled = false; };
     d.onclick = async e => {
       const b = e.target.closest('[data-a],[data-k]'); if (!b) return; const a = b.dataset.a;
@@ -93,7 +97,6 @@ window.VISUALS = (() => {
       else if (a === 'in' || a === 'out') { z = Math.max(1, Math.min(4, +(a === 'in' ? z * 1.3 : z / 1.3).toFixed(2))); zoom(); }
       else if (a === 'print') print(v);
       else if (a === 'bad') { form.hidden = !form.hidden; if (!form.hidden) form.querySelector('textarea').focus(); }
-      else if (a === 'good') { if (ls('vzok:' + v.id)) return thanks(); b.disabled = true; try { await send('feature', `[visual ${v.id}] helped me`); ls('vzok:' + v.id, '1'); b.setAttribute('aria-pressed', 'true'); thanks(); } catch (x) { st.textContent = x.message; } b.disabled = false; }
     };
     draw(); show(d); d.focus(); d.querySelector('.vzbody').scrollTop = 0;
   }
