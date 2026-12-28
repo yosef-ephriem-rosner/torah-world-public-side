@@ -15,6 +15,13 @@ G.WS3={k:tuple(v[:8]) for k,v in spec.items()}
 live={b['id']:b for b in G.getj(G.SITE+'catalog')['books']}
 for k in spec: os.environ.get('REBUILD') and live.pop(k,None)      # REBUILD=1: write again a book of this script that is already live
 o=G.Out(out,sys.argv[3],live)
+_book=o.book
+def book(bid,*a,**k):      # 10th value: the words of permission on the title page; they go into the version, which the ledger records
+    for x in a[6]: x['version']=G.names.rewrite(x['version'])[0]      # the version quotes a page title
+    if len(spec[bid])>9:
+        for x in a[6]: x['version']+=f'; permission as written on the title page: "{spec[bid][9]}"'
+    return _book(bid,*a,**k)
+o.book=book
 from import_kaufmann import own
 _bare=G.bare; G.bare=lambda x: own(_bare(re.sub(r'\[\[|\]\]','',x)))      # link brackets left open in the source
 P=json.load(open(sys.argv[4],encoding='utf-8'))
@@ -27,8 +34,13 @@ def keep(w):      # templates that hold text: the general cleaner would drop the
     w=re.sub(r'\{\{\s*סרגל ניווט[^{}\n]*(?:\}\})?','',w)      # navigation bar, sometimes left open
     w=re.sub(r'\{\{\s*(?:צבע גופן|גופן)\s*\|(?:[^{}|]*\|)+([^{}|]*)\}\}',r'\1',w)      # colour and font: the words are the last part
     w=re.sub(r'\{\{\s*ממכ\s*\|([^{}]*)\}\}',lambda m:'('+' '.join(x.split('=')[-1] for x in m[1].split('|'))+')',w)      # a reference inside the book
+    w=re.sub(r'(?m)^==+ *([^=\n]{1,6}?) *==+[ \t]*(?=\S)',r'\1. ',w)      # a heading mark typed before the text on the same line
+    w=re.sub(r'<(?=[א-ת(])','',w); w=re.sub(r'(?m)^== *(?=[א-ת]{1,2}[ \t]*$)','',w)      # a stray < or == before words
     w=w.replace('{{=}}','=').replace('{{ש-רווח}}',' ')
-    T={'ק':lambda x: x if x.startswith('(') else f'({x})','נ':lambda x:x,'צ':lambda x:x,'גדול-מודגש':lambda x:x,'הערה':lambda x:f'[הערה: {x}]','עמוד':lambda x:'','ג':lambda x:x,'ערך עם עוגן':lambda x:x,'מרכז':lambda x:x}
+    T={'ק':lambda x: x if x.startswith('(') else f'({x})','נ':lambda x:x,'צ':lambda x:x,'גדול-מודגש':lambda x:x,'הערה':lambda x:f'[הערה: {x}]','עמוד':lambda x:'','ג':lambda x:x,'ערך עם עוגן':lambda x:x,'מרכז':lambda x:x,'רן':lambda x:x,'כו':lambda x:x,'שמאל':lambda x:x,'צפ':lambda x:x,'קטן':lambda x:x,'שורות':lambda x:x.removeprefix('1=').strip()}
+    w=re.sub(r'\{\{\s*צמ\s*\|([^{}|]*)\|([^{}|]*)\}\}',r'\1 (\2)',w)      # a quoted verse and its place
+    w=re.sub(r'\{\{\s*הפניה-גמ\s*\|(?:מסכת=[^|{}]*\|)?([^{}|]*)\|([^{}|]*)\|([^{}|]*)\}\}',r'(\1 \2 \3)',w)      # a reference to a Talmud page
+    w=re.sub(r'\{\{\s*ציטוט\s*\|[^{}]*?תוכן=([^{}|]*)[^{}]*\}\}',r'\1',w).replace('{{ש}}',' ')
     at=0
     while (m:=re.compile(r'\{\{\s*(%s)\s*\|'%'|'.join(T)).search(w,at)):      # outermost first, braces counted
         d,i,cut=1,m.end(),None
@@ -38,7 +50,7 @@ def keep(w):      # templates that hold text: the general cleaner would drop the
             if d==1 and w[i]=='|' and cut is None: cut=i
             i+=1
         if d: at=m.end(); continue      # never closed: left for the general cleaner
-        end=i-2 if cut is None or m[1]=='הערה' else cut
+        end=i-2 if cut is None or m[1] in ('הערה','רן','כו','שורות') else cut
         w=w[:m.start()]+T[m[1]](w[m.end():end].strip())+w[i:]; at=m.start()
     w=re.sub(r'\{\{?\s*(נ|צ|עמוד|הערה)\s*\|','',w)      # never closed in the source: only the mark goes, the words stay
     w=w.replace('|דפוס=',' [בדפוס:] ').replace('|}','')
@@ -58,9 +70,13 @@ for r in [v[0] for v in spec.values()]:      # a book typed on one page with sec
     for k,v in got.items(): P[r+'/'+k]=v
     del P[one]
 for k in [k for k in P if k.startswith("ליקוטי תפילות חלק א' -")]: del P[k]      # a second copy of the introduction
+for v in spec.values():      # 11th value: {name to show: page}, for pages that are not typed as subpages
+    for a,x in (v[10] if len(v)>10 else {}).items(): P[v[0]+'/'+a]=P[x]
 for v in spec.values():      # 9th value: the pages of the book in their order; other pages of the root are left out
     if len(v)>8:
-        r=v[0]; keepers={r+'/'+x for x in v[8]}; assert keepers<=set(P), keepers-set(P)
+        r=v[0]
+        if 'הספר' in v[8]: P[r+'/הספר']=P[r]      # the whole book typed on its title page
+        keepers={r+'/'+x for x in v[8]}; assert keepers<=set(P), keepers-set(P)
         for k in [k for k in P if (k.startswith(r+'/') or k.startswith(r+' ')) and k not in keepers]: del P[k]
         P[r]=''.join(f'[[{r}/{x}]]' for x in v[8])
 cache=out+'/../pages-'+sys.argv[3]+'.json'; json.dump(P,open(cache,'w'),ensure_ascii=False)

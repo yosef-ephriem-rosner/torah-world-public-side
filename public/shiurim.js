@@ -1,5 +1,16 @@
 /* Shiurim section: shiurim added by users who attest they have the right to share them (own / permission / open license).
    Audio is only linked (never copied). Transcripts are pasted by the author or made with AI (Whisper) on request, and are searchable. */
+// One place for everything that stands above the page: a single item stands alone; from the second on they share one closed box. Recordings first, then booklets.
+window.abovePage = function (box, html) {
+  const he = document.documentElement.lang === 'he', t = document.createElement('template'); t.innerHTML = html.trim(); const el = t.content.firstElementChild;
+  let g = box.querySelector('#abovep'); const first = box.querySelector(':scope > details.abv');
+  if (!g && !first) { el.classList.add('abv'); box.prepend(el); return; }
+  if (!g) { g = document.createElement('details'); g.id = 'abovep'; g.className = 'card'; g.style.cssText = 'font-size:14px;padding:8px 14px;margin-bottom:10px'; g.innerHTML = '<summary></summary>'; g.open = first.open; box.prepend(g); g.append(first); }
+  el.classList.add('abv'); const pdf = e => e.querySelector('summary').textContent.startsWith('📄'), items = () => [...g.children].filter(e => e.classList.contains('abv'));
+  const at = pdf(el) ? null : items().find(pdf); if (at) at.before(el); else g.append(el);
+  const L = items(), b = L.filter(pdf).length, a = L.length - b; L.forEach((e, i) => { e.style.margin = i ? '8px 0 0' : '10px 0 0'; });
+  g.querySelector('summary').textContent = [a ? `🎧 ${he ? 'שיעורים' : 'Shiurim'} (${a})` : '', b ? `📄 ${he ? 'עלונים' : 'Booklets'} (${b})` : ''].filter(Boolean).join(' · ');
+};
 (function () {
   const H = () => document.documentElement.lang === 'he';
   const T = (en, he) => H() ? he : en;
@@ -18,7 +29,7 @@
     if (!x || !box || (x.miss || []).includes(sec) || !location.hash.includes(work + '/' + sec) || document.getElementById('dafsh')) return;
     const m = /^(\d+)([ab])$/.exec(sec); if (!m) return;
     const url = `https://archive.org/download/${x.item}/${x.pre}_${m[1].padStart(3, '0')}${m[2]}.MP3`;
-    box.insertAdjacentHTML('afterbegin', `<details class="card" id="dafsh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${T('Shiur on this page (English)', 'שיעור על העמוד (באנגלית)')}: ${T('Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל')}</summary><audio controls preload="none" src="${url}" style="width:100%;margin-top:8px"></audio><div class="mut" style="font-size:12px">${credit()} · <a href="#/shiurim-download/${work}">${T('Download many at once', 'הורדת הרבה בבת אחת')}</a></div></details>`);
+    window.abovePage(box, `<details class="card" id="dafsh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${T('Shiur on this page (English)', 'שיעור על העמוד (באנגלית)')}: ${T('Rav Dovid Grossman zt"l', 'הרב דוד גרוסמן זצ״ל')}</summary><audio controls preload="none" src="${url}" style="width:100%;margin-top:8px"></audio><div class="mut" style="font-size:12px">${credit()} · <a href="#/shiurim-download/${work}">${T('Download many at once', 'הורדת הרבה בבת אחת')}</a></div></details>`);
   };
   // Hebrew shiurim of Rav Boaz Shalom (taamu.co.il), tied to the perek or daf. Free spreading is permitted: unchanged, no payment, source named, direct link (https://taamu.co.il/?p=146923)
   let SER = null; const ONE = {};
@@ -36,7 +47,7 @@
     if (!(await series())[work]) return; const x = await oneSer(work), box = document.getElementById('rmain');
     if (!x || !box || !location.hash.includes(work + '/' + sec) || document.getElementById('sersh')) return;
     const kl = (await series())[work][3] === 'klein', base = x.base || SB, lang = kl ? T('English', 'באנגלית') : T('Hebrew', 'בעברית'), nsec = parseInt(sec), here = x.all.filter(i => Array.isArray(i[2]) ? i[2][0] <= nsec && nsec <= i[2][1] : i[2] && i[2] === nsec), byPlace = x.all.some(i => i[2]);
-    box.insertAdjacentHTML('afterbegin', `<details class="card" id="sersh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${here.length ? (/^bavli-/.test(work) ? T(`Shiur on this daf (${lang})`, `שיעור על הדף (${lang})`) : /^halakhah-/.test(work) ? T(`Shiur on this siman (${lang})`, `שיעור על הסימן (${lang})`) : T(`Shiur on this perek (${lang})`, `שיעור על הפרק (${lang})`)) : T(`Shiurim on this sefer (${lang})`, `שיעורים על הספר (${lang})`)}: ${kl ? T('Rabbi Reuven Chaim Klein', 'הרב ראובן חיים קליין') : T('Rav Boaz Shalom', 'הרב בועז שלום')}</summary>${here.length > 4 ? `<div id="serhere" style="max-height:300px;overflow:auto">${pick(here)}</div>` : here.map(i => serRow(i, base)).join('')}
+    window.abovePage(box, `<details class="card" id="sersh" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>🎧 ${here.length ? (/^bavli-/.test(work) ? T(`Shiur on this daf (${lang})`, `שיעור על הדף (${lang})`) : /^halakhah-/.test(work) ? T(`Shiur on this siman (${lang})`, `שיעור על הסימן (${lang})`) : T(`Shiur on this perek (${lang})`, `שיעור על הפרק (${lang})`)) : T(`Shiurim on this sefer (${lang})`, `שיעורים על הספר (${lang})`)}: ${kl ? T('Rabbi Reuven Chaim Klein', 'הרב ראובן חיים קליין') : T('Rav Boaz Shalom', 'הרב בועז שלום')}</summary>${here.length > 4 ? `<div id="serhere" style="max-height:300px;overflow:auto">${pick(here)}</div>` : here.map(i => serRow(i, base)).join('')}
       <details id="serall" style="margin-top:8px"${byPlace ? '' : ' open'}><summary>${T('All recordings on this sefer', 'כל השיעורים על הספר')} (${x.all.length})</summary><div id="serlist" style="max-height:380px;overflow:auto"></div></details><div class="mut" style="font-size:12px;margin-top:6px">${kl ? klCredit() : serCredit()}</div></details>`);
     const fill = () => { const l = document.getElementById('serlist'); if (!l || l.dataset.ok) return; l.dataset.ok = 1; l.innerHTML = pick(x.all); play(l, x.all, base); };
     const hl = document.getElementById('serhere'); if (hl) play(hl, here, base);
