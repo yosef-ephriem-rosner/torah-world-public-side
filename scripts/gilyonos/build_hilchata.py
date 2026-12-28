@@ -19,6 +19,42 @@ def writers(pdf):
     out = [lines[i + 1] for i, l in enumerate(lines[:-1]) if l == 'בברכת התורה' and re.fullmatch('[א-ת\'"״׳ .]{6,40}', lines[i + 1])]
     return [{'name': n, 'role': 'דבר העורך'} for n in dict.fromkeys(out)]
 SA = re.compile('(?:שו["\'״]{1,2}ע|שולחן ערוך)\\s*\\(?\\s*(?:(או["\'״]{1,2}ח|אורח חיים|יו["\'״]{1,2}ד|יורה דעה|אבן העזר|אה["\'״]{1,2}ע|חו["\'״]{1,2}מ|חושן משפט)\\s*)?סימן\\s+([א-ת]{1,4}(?:["\'״]{1,2}[א-ת])?)(?![א-ת])')
+NOTE = '<i><bdi dir="ltr">Text from the Word file of the machon; the printed pages above decide.</bdi><br>הטקסט מקובץ הוורד של המכון; הדפים המודפסים שלמעלה הם הקובעים.</i>'
+letters = lambda t: re.sub('[^א-ת]', '', t)
+def tokens(t): return [w for w in map(letters, t.split()) if w]
+class Haystack:
+    """letters only, no spaces: a run of words is "there" if its letters stand together in one of the texts"""
+    def __init__(s, texts): s.b = [letters(t) for t in texts]
+    def covered(s, words):
+        """a word is there if it stands in a run of three neighbouring words that is there, or of two with 8 letters or more (narrow columns beside pictures break longer runs)"""
+        ok = [False] * len(words)
+        for k, least in ((min(3, len(words)), 0), (2, 8)):
+            for i in range(len(words) - k + 1):
+                r = ''.join(words[i:i + k])
+                if len(r) >= least and any(r in b for b in s.b): ok[i:i + k] = [True] * k
+        return ok
+    def missing(s, words, skip=()): return sum(not o and i not in skip for i, o in enumerate(s.covered(words)))
+def pdf_texts(pdf): return [BIDI.sub('', run('pdftotext', *o, pdf, '-')) for o in ([], ['-raw'], ['-layout'])]
+def pdf_only(pdf, word_text):
+    """what stands on the pages and not in the Word file (editor's column, side boxes, back page), from the PDF's own text layer. For search only.
+    Kept only where the layer is clean: lines with vowel signs come out broken and are left; a block with many single letters or final letters in the wrong place is left.
+    The order of words is measured on the part that both have: under 90% of neighbouring pairs in the Word order, and nothing of this leaflet is taken."""
+    t = run('pdftotext', pdf, '-')
+    t = BIDI.sub('', re.sub('\u202a([^\u202c\n]*)\u202c', lambda m: ' '.join(reversed(m[1].split(' '))), t))
+    have = Haystack([word_text]); w = tokens(word_text); pairs = set(zip(w, w[1:])); vocab = set(w); good = total = 0; out = []
+    for block in re.split(r'\n\s*\n|\f', t):
+        lines = [l.strip() for l in block.split('\n') if l.strip() and not re.search('[\u0591-\u05c7]|@|\\d{2,3}-?\\d{6,7}', l)]
+        x = re.sub(r'\s+', ' ', ' '.join(lines)); ws = tokens(x)
+        if len(ws) < 8: continue
+        share = 1 - have.missing(ws) / len(ws)
+        if share >= .8:
+            for a, b in zip(ws, ws[1:]):
+                if a in vocab and b in vocab: total += 1; good += (a, b) in pairs
+        if share > .3: continue
+        if sum(len(q) == 1 for q in ws) > .12 * len(ws) or sum(bool(re.search('[ךםןףץ].|^[ךםןףץ]', q)) for q in ws) > .03 * len(ws): continue
+        out.append(re.sub(r'\s+([.,:;?!])', r'\1', x))
+    order = good / total if total else 0
+    return (out if order >= .9 else []), order
 def one(a):
     work, n, out = a; pdf = f'{work}/{n}.pdf'
     doc = f'{work}/{n}.docx'
@@ -33,14 +69,26 @@ def one(a):
             b = subprocess.run(['pdftoppm', '-r', '200', '-scale-to-x', '1400', '-scale-to-y', '-1', '-f', str(k), '-l', str(k), '-png', pdf], capture_output=True).stdout
             Image.open(io.BytesIO(b)).convert('RGB').save(f, 'WEBP', quality=62, method=3)
         w, h = Image.open(f).size; img.append([os.path.relpath(f, out), w, h])
+    hay = Haystack(pdf_texts(pdf)); kept, left, miss, total = [], [], 0, 0
+    for i, p in enumerate(ps):
+        lab_free = re.sub(r'^([א-ת]{1,3}|\d+)\. ', '', p['plain']); ws = tokens(lab_free)
+        if not ws: kept.append(p); continue
+        pointed = {j for j, q in enumerate(q for q in lab_free.split() if letters(q)) if re.search('[\u05b0-\u05bc]', q)}      # the layer breaks pointed words: not counted
+        m = hay.missing(ws, pointed); miss += m; total += len(ws)
+        if m > max(1, round(.03 * len(ws))): left.append(i)
+        else: kept.append(p)
+    pct = round(100 * miss / max(1, total), 1)
     order = []
     def mark(t): return re.sub('\x00(\\w+)\x00', lambda m: (order.append(m[1]) if m[1] not in order else None) or f'<sup>{order.index(m[1]) + 1}</sup>', t)
-    body = [mark(p['html']) for p in ps]
+    body = [mark(p['html']) for p in kept]
     body += [f'{i + 1}. {notes[k]}' for i, k in enumerate(order) if k in notes]
+    extra, score = pdf_only(pdf, ' '.join(p['plain'] for p in ps))
+    info = dict(left=left, pct=pct, pictures_only=pct > 5, extra=[x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;') for x in extra], order=round(score, 3))
+    if info['pictures_only']: body = []
     plain = re.sub('<[^>]+>', '', '\n'.join(body))
     sa = {}
     for m in SA.finditer(plain): sa[' '.join(x for x in m.groups() if x)] = sa.get(' '.join(x for x in m.groups() if x), 0) + 1
-    return n, img, body, writers(pdf), sa, dict(D.stats), len(order)
+    return n, img, body, writers(pdf), sa, dict(D.stats), len(order), info
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--work', required=True); ap.add_argument('--out', required=True); ap.add_argument('numbers', nargs='*', type=int); a = ap.parse_args()
     path = os.path.join(ROOT, 'data', 'gilyonos', 'hilchata.json'); L = json.load(open(path)); by = {e['n']: e for e in L['leaflets']}
@@ -48,18 +96,19 @@ def main():
     for d in (f'img/{BID}', 'scans', 'manifest', 'catalog', '_docx', 'sections/' + WORK): os.makedirs(f'{a.out}/{d}', exist_ok=True)
     with ProcessPoolExecutor(4) as ex: R = list(ex.map(one, [(a.work, n, a.out) for n in nums]))
     secs, lab, pages, count = [], {}, {}, names.NEW()
-    for n, img, body, who, sa, stats, nnotes in R:
+    for n, img, body, who, sa, stats, nnotes, info in R:
         e = by[n]; s = str(n); secs.append(s)
         lab[s] = names.rewrite(f"{n} · {e['title']}")[0][:110]
         head = [f'<b>{e["title"]}</b>', ' · '.join(x for x in (f'עומק הפשט, גיליון {n}', e['parsha'], e['year'], 'מכון הילכתא') if x)]
         if who: head.append(' · '.join(f'{w["role"]}: {w["name"]}' for w in who))
-        segs = names.walk(head + body, count)
-        assert all(names.verify(x, y) for x, y in zip(head + body, segs)), f'{n}: the names tool changed more than letters'
-        e['writers'] = names.walk(who, names.NEW()); e['shulchan_aruch_cited'] = names.walk(sa, names.NEW()); e['built'] = True
+        src = head + ([NOTE] if body else []) + body + [f'<span class="pdfonly">{x}</span>' for x in info['extra']]
+        segs = names.walk(src, count)
+        assert all(names.verify(x, y) for x, y in zip(src, segs)), f'{n}: the names tool changed more than letters'
+        e['writers'] = names.walk(who, names.NEW()); e['shulchan_aruch_cited'] = names.walk(sa, names.NEW()); e['built'] = True; e['paragraphs_left_out'] = info['left']; e['words_not_in_pdf_percent'] = info['pct']; e['pictures_only'] = info['pictures_only']
         pdf_id = e['pdf'][0]['id']
         pages[s] = [{'img': p, 'w': w, 'h': h, 'page_url': f'https://drive.google.com/file/d/{pdf_id}/view', 'src': 0} for p, w, h in img]
         json.dump({'schema': 1, 'work': WORK, 'sec': s, 'book': 'Omek HaPshat', 'kind': 'mishnah', 'text': {**LIC, 'segments': segs}, 'commentary': []}, open(f'{a.out}/sections/{WORK}/{s}.json', 'w'), ensure_ascii=False)
-        print(f'{n}: {len(img)} pages, {len(body)} paragraphs, {sum(map(len, body))} chars, {nnotes} footnotes, writer named: {bool(who)}, SA places cited: {sum(sa.values())}, {stats}')
+        print(f'{n}: {len(img)} pages, {len(body)} paragraphs, {sum(map(len, body))} chars, {nnotes} footnotes, writer named: {bool(who)}, SA places cited: {sum(sa.values())}, {stats} | not in PDF {info["pct"]}%, left out {info["left"]}, PDF-only blocks {len(info["extra"])}, word order {info["order"]}')
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     entry = dict(id=BID, title='Omek HaPshat (gilyonos, Machon Hilchata)', he='עומק הפשט - גיליונות מכון הילכתא', cat='Halakhah', group='Contemporary Halakhah', order=9501, type='mishnah', secs=secs, secLabels=lab, secWord='גיליון', secWordEn='Gilyon', commentaries=0, base_license=LIC['license'], author='Machon Hilchata', orig=1, generated=now)
     json.dump({'schema': 1, 'books': [entry]}, open(f'{a.out}/catalog/zz-gilyonos-hilchata.json', 'w'), ensure_ascii=False)

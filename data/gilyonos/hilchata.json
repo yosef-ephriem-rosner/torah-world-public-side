@@ -26,7 +26,10 @@
 "extra": [],
 "writers": [],
 "shulchan_aruch_cited": {},
-"built": true
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false
 },
 {
 "n": 2,
@@ -2108,7 +2111,10 @@
 "extra": [],
 "writers": [],
 "shulchan_aruch_cited": {},
-"built": true
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false
 },
 {
 "n": 101,
@@ -3788,7 +3794,10 @@
 "תרמו": 4,
 "תרנ": 1
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false
 },
 {
 "n": 181,
@@ -5265,7 +5274,13 @@
 "שח": 1,
 "שיג": 1
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [
+0,
+2
+],
+"words_not_in_pdf_percent": 0.5,
+"pictures_only": false
 },
 {
 "n": 251,
@@ -6876,7 +6891,20 @@
 "shulchan_aruch_cited": {
 "או''ח שלו": 1
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [
+0,
+2,
+5,
+6,
+7,
+15,
+22,
+27,
+32
+],
+"words_not_in_pdf_percent": 3.7,
+"pictures_only": false
 },
 {
 "n": 327,
@@ -8253,7 +8281,13 @@
 "יו''ד פט": 1,
 "צה": 2
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [
+0,
+2
+],
+"words_not_in_pdf_percent": 1.2,
+"pictures_only": false
 },
 {
 "n": 392,
@@ -9295,7 +9329,13 @@
 "ה": 2,
 "יו''ד רעד": 1
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [
+0,
+2
+],
+"words_not_in_pdf_percent": 1.1,
+"pictures_only": false
 },
 {
 "n": 441,
@@ -10646,7 +10686,13 @@
 "צ": 1,
 "פג": 1
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [
+0,
+2
+],
+"words_not_in_pdf_percent": 1.0,
+"pictures_only": false
 },
 {
 "n": 504,
@@ -11420,7 +11466,13 @@
 "אבן העזר סב": 1,
 "רי": 1
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [
+0,
+2
+],
+"words_not_in_pdf_percent": 0.7,
+"pictures_only": false
 },
 {
 "n": 540,
@@ -11452,7 +11504,13 @@
 "קפא": 2,
 "מד": 1
 },
-"built": true
+"built": true,
+"paragraphs_left_out": [
+0,
+2
+],
+"words_not_in_pdf_percent": 0.8,
+"pictures_only": false
 }
 ]
 }

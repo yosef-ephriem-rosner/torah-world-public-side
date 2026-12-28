@@ -136,9 +136,10 @@ Guide for both researchers: docs/outreach/RESEARCH_GUIDE.md. Contacts and the st
 
 **25 December, 15:30, importer:** Birkon (Edot HaMizrach) from sofer-texts is live. The 12 Aderet Eliyahu on Nach are held: same text as the live tanakh-dicta-aderet-eliyahu-neviim-ketuvim (details: PROJECT_STATE.md). names.py does not cover, in text imported from outside: the short name after the prefix he, some forms without vowels, the Aramaic form of the Elokim family, and the Name written with two yods (the rules used for the Birkon are in scripts/sofer/import_sofer.py).
 
-**28 December, "Omek HaPshat" of Machon Hilchata (branch claude/hilchata, nothing uploaded, nothing live).** Written permission, 28 December 2026: everything appears without any change, with the machon's name, the writers' names and a link to them. Do not open hilchata.co.il (its robots.txt refuses Claude).
+**28 December, "Omek HaPshat" of Machon Hilchata (branch claude/hilchata, ten uploaded to R2, not in the live catalog).** Written permission, 28 December 2026: everything appears without any change, with the machon's name, the writers' names and a link to them. Do not open hilchata.co.il (its robots.txt refuses Claude).
 - 540 numbers; PDF for all, Word for 539 (not 128). Year unknown for 128, 236-238, 240, 366-369, 491.
-- Scripts: scripts/gilyonos/list_hilchata.py (list), build_hilchata.py (pages + Word text), hilchata_docx.py.
-- Files come through the Google Drive connector only, one call per file (Drive's download addresses are closed to robots by robots.txt); it stops at 10 MB: Word 171 and 182, PDF 407.
-- The Word file holds the main article only; the editor's column, side boxes and back page are in the PDF pages only, so search does not find them. The Word text also differs from the PDF in places (326: two passages not in the PDF).
-- Before the full upload: hold upload_img.py to 3 requests a second.
+- Scripts: scripts/gilyonos/list_hilchata.py (list; it rewrites data/gilyonos/hilchata.json without the fields the build added), build_hilchata.py (pages + Word text), hilchata_docx.py, upload_img.py (3 requests a second), upload_pack.py for sections/scans/manifest (never give it the catalog/ folder before the books may show).
+- Files come through the Google Drive connector only, one call per file; it stops at 10 MB: leave out and list Word 171 and 182, PDF 407.
+- The PDF decides: a Word paragraph whose words are not in the PDF text layer is left out (paragraph indexes in hilchata.json); over 5% of words missing: pictures only. Editor's column, boxes and back page come from the PDF layer for search only (hidden by CSS, class pdfonly).
+- Catalog: data/catalog/*.json is published by the deploy (scripts/publish_catalog.py). Each new group needs sections of all leaflets uploaded together (upload_pack replaces the book's index).
+- On a siman page say "cites this siman", not "on this siman" (no siman links built yet).
