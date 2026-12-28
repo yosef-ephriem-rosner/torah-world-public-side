@@ -1,15 +1,15 @@
 /* Shiurim section: shiurim added by users who attest they have the right to share them (own / permission / open license).
    Audio is only linked (never copied). Transcripts are pasted by the author or made with AI (Whisper) on request, and are searchable. */
-// One place for everything that stands above the page: a single item stands alone; from the second on they share one closed box. Recordings first, then booklets.
+// One place for everything that stands above the page: a single item stands alone; from the second on they share one closed box. Visuals first, then recordings, then booklets.
 window.abovePage = function (box, html) {
   const he = document.documentElement.lang === 'he', t = document.createElement('template'); t.innerHTML = html.trim(); const el = t.content.firstElementChild;
   let g = box.querySelector('#abovep'); const first = box.querySelector(':scope > details.abv');
   if (!g && !first) { el.classList.add('abv'); box.prepend(el); return; }
   if (!g) { g = document.createElement('details'); g.id = 'abovep'; g.className = 'card'; g.style.cssText = 'font-size:14px;padding:8px 14px;margin-bottom:10px'; g.innerHTML = '<summary></summary>'; g.open = first.open; box.prepend(g); g.append(first); }
-  el.classList.add('abv'); const pdf = e => e.querySelector('summary').textContent.startsWith('📄'), items = () => [...g.children].filter(e => e.classList.contains('abv'));
-  const at = pdf(el) ? null : items().find(pdf); if (at) at.before(el); else g.append(el);
-  const L = items(), b = L.filter(pdf).length, a = L.length - b; L.forEach((e, i) => { e.style.margin = i ? '8px 0 0' : '10px 0 0'; });
-  g.querySelector('summary').textContent = [a ? `🎧 ${he ? 'שיעורים' : 'Shiurim'} (${a})` : '', b ? `📄 ${he ? 'עלונים' : 'Booklets'} (${b})` : ''].filter(Boolean).join(' · ');
+  el.classList.add('abv'); const rank = e => { const s = e.querySelector('summary').textContent; return s.startsWith('🖼') ? 0 : s.startsWith('📄') ? 2 : 1; }, items = () => [...g.children].filter(e => e.classList.contains('abv'));
+  const at = items().find(e => rank(e) > rank(el)); if (at) at.before(el); else g.append(el);
+  const L = items(), n = k => L.filter(e => rank(e) === k), a = n(1).length, b = n(2).length, v = n(0).map(e => e.querySelectorAll('.vzrow').length)[0] || 0; L.forEach((e, i) => { e.style.margin = i ? '8px 0 0' : '10px 0 0'; });
+  g.querySelector('summary').textContent = [v ? `🖼 ${he ? 'המחשות' : 'Visuals'} (${v})` : '', a ? `🎧 ${he ? 'שיעורים' : 'Shiurim'} (${a})` : '', b ? `📄 ${he ? 'עלונים' : 'Booklets'} (${b})` : ''].filter(Boolean).join(' · ');
 };
 (function () {
   const H = () => document.documentElement.lang === 'he';
