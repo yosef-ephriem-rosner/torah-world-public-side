@@ -409,36 +409,36 @@ chasidut-likutei-halakhot,Likutei Halakhot,Likutei Halachot Yoreh Deah 1,license
 chasidut-likutei-halakhot,Likutei Halakhot,Likutei Halachot Yoreh Deah 2,license not allowed: 'unknown',7f3136672e2cfd908e4a3ba54e23196b27fd78bd076526c4f0bb9c618dd97b4e
 chasidut-mei-hashiloach,Mei HaShiloach,"Mei HaShiloach, Publication of Sifrei Izhbitza Radzin, Bnei Brak 2005.",license not allowed: 'unknown',23637479fc366c84dd5b009f5cd33d5964016e180bd303a6b26b6c761a8064ed
 chasidut-machshavot-charutz,Machshavot Charutz,מַחְשָׁבוֹת חָרוּץ אוֹת ו,license not allowed: 'unknown',f8e936cd791364357745779d87e8799f49b03f0bbe955963633bc2542827e3d2
-bavli-ein-ayah,Ein Ayah,Ein Ayah Wikitext,license not allowed: 'unknown',cdfad9148b5a9769ab717e93469d4dbebc86ce83e0f4db5ca9831bd42c393906
-bavli-ein-ayah,Ein Ayah,Rav Kook Digitized Texts,license not allowed: 'unknown',cdfad9148b5a9769ab717e93469d4dbebc86ce83e0f4db5ca9831bd42c393906
+bavli-ein-ayah,Ein Ayah,Ein Ayah Wikitext,license not allowed: 'unknown',6fcc85b18fcc74cbbb5a7459afe1d3bf4a45b94f8ad477222df6d31afd8f0038
+bavli-ein-ayah,Ein Ayah,Rav Kook Digitized Texts,license not allowed: 'unknown',6fcc85b18fcc74cbbb5a7459afe1d3bf4a45b94f8ad477222df6d31afd8f0038
 bavli-kisse-rahamim-on-avot-d-rabbi-natan,Kisse Rahamim on Avot D'Rabbi Natan,"Talmud Bavli, Vilna 1883 ed.",allowed but not chosen as base (fewer commentaries align / smaller),ca9447d1804768053e4181b32bff7a40c79933cd84762bb7052b7ca383157c0f
 tanakh-tafsir-rasag,Tafsir Rasag,Tafsir Rasag temp,license not allowed: 'unknown',96f6c765766f248e518fccdee95c51ed485bbf3554f22a4bba129daa38345d33
 tanakh-ramban-on-exodus,Ramban on Exodus,On Your Way,allowed but not chosen as base (fewer commentaries align / smaller),4660d1d0c8a11f4d1d7ab21695537d87fdbe0456debe35043dd90c860c7fe6b4
 tanakh-abarbanel-on-torah,Abarbanel on Torah,"Venice, 1579",license not allowed: 'unknown',b4657fcbc0f9bef0d99072231be11e053435136baf16fb65f7c49b6dc1bbe606
-tanakh-bekhor-shor,Bekhor Shor,Bekhor Shor temp,license not allowed: 'unknown',dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Jerusalem, 1960",license not allowed: 'unknown',dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Jerusalem, 1994",license not allowed: 'unknown',dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, London, 1959",license not allowed: 'unknown',dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,MS Munich 52 Al HaTorah,license not allowed: 'unknown',dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,httpprimo.nli.org.ilprimo_librarylibwebactiondlDisplay.dovid=NLI&docId=NNL_ALEPH002062194,license not allowed: 'unknown',dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Breslau, 1890",allowed but not chosen as base (fewer commentaries align / smaller),dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Breslau, 1900",allowed but not chosen as base (fewer commentaries align / smaller),dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Breslau, 1914",allowed but not chosen as base (fewer commentaries align / smaller),dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, HaTzofeh LeHokhmat Yisrael VIII, Budapest, 1924",allowed but not chosen as base (fewer commentaries align / smaller),dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
-tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, HaTzofeh LeHokhmat Yisrael VIII, Budapest, 1928",allowed but not chosen as base (fewer commentaries align / smaller),dfe6521791a2fc0d50a9fc236007d58d623957f1f1dd3b2f3ca5aa2599be481d
+tanakh-bekhor-shor,Bekhor Shor,Bekhor Shor temp,license not allowed: 'unknown',52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Jerusalem, 1960",license not allowed: 'unknown',52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Jerusalem, 1994",license not allowed: 'unknown',52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, London, 1959",license not allowed: 'unknown',52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,MS Munich 52 Al HaTorah,license not allowed: 'unknown',52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,httpprimo.nli.org.ilprimo_librarylibwebactiondlDisplay.dovid=NLI&docId=NNL_ALEPH002062194,license not allowed: 'unknown',52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Breslau, 1890",allowed but not chosen as base (fewer commentaries align / smaller),52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Breslau, 1900",allowed but not chosen as base (fewer commentaries align / smaller),52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, Breslau, 1914",allowed but not chosen as base (fewer commentaries align / smaller),52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, HaTzofeh LeHokhmat Yisrael VIII, Budapest, 1924",allowed but not chosen as base (fewer commentaries align / smaller),52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
+tanakh-bekhor-shor,Bekhor Shor,"Bekhor Shor, HaTzofeh LeHokhmat Yisrael VIII, Budapest, 1928",allowed but not chosen as base (fewer commentaries align / smaller),52823c4c784e738fee5d15cb56d88eca58e4975cb561137f36f83ea1531a25db
 tanakh-rabbeinu-bahya,Rabbeinu Bahya,Al alazar hakohen ,license not allowed: 'unknown',9288ef11a9cb9eaa662522a7f60484eed86a2c7ccbb99d45d6160791830b9884
 tanakh-rabbeinu-bahya,Rabbeinu Bahya,"Rabbeinu Behaye, Rimini, 1524",license not allowed: 'unknown',9288ef11a9cb9eaa662522a7f60484eed86a2c7ccbb99d45d6160791830b9884
 tanakh-rabbeinu-bahya,Rabbeinu Bahya,Vocalized Edition,listed in books.json but not downloadable (404),9288ef11a9cb9eaa662522a7f60484eed86a2c7ccbb99d45d6160791830b9884
 tanakh-tzror-hamor-on-torah,Tzror HaMor on Torah,"Tzeror Hamor, Warsaw, 1879",allowed but not chosen as base (fewer commentaries align / smaller),c5d52fd0fc81ea24427f59f597b03ef23fd70957988aa6f9ada79b0e765b00e5
 tanakh-ba-alei-brit-avram,Ba'alei Brit Avram,"Vilna, 1873",license not allowed: 'unknown',7aba287b34508635731d29f88df0edbf5eb47464bc455b9b650787522427451f
-tanakh-siftei-chakhamim,Siftei Chakhamim,"Siftei Chachamim. Frankfurt, 1712",license not allowed: 'unknown',a65b2d4485a541517ee744de9d5ad262d7ba38ea78d756e09f18bc5a8f65a0c0
-tanakh-siftei-chakhamim,Siftei Chakhamim,"Sifsei Chachomim Chumash, Metsudah Publications, 2009",allowed but not chosen as base (fewer commentaries align / smaller),a65b2d4485a541517ee744de9d5ad262d7ba38ea78d756e09f18bc5a8f65a0c0
+tanakh-siftei-chakhamim,Siftei Chakhamim,"Siftei Chachamim. Frankfurt, 1712",license not allowed: 'unknown',e310cdc603ccb9f40851a403cbbdf27433ba41e243ecef233fd283ac55b914c3
+tanakh-siftei-chakhamim,Siftei Chakhamim,"Sifsei Chachomim Chumash, Metsudah Publications, 2009",allowed but not chosen as base (fewer commentaries align / smaller),e310cdc603ccb9f40851a403cbbdf27433ba41e243ecef233fd283ac55b914c3
 tanakh-torah-temimah-on-torah,Torah Temimah on Torah,"Torah Temimah, APP VERSION with embedded footnotes, Vilna, 1904",license not allowed: 'unknown',71bf70ca786c45c2cb4dd7b97f72f73ab01a01a366da2294fbae21049a0c9a1d
 tanakh-judaism-s-life-changing-ideas-a-weekly-reading-of-the-jewish-bible,Judaism's Life Changing Ideas; A Weekly Reading of the Jewish Bible,Sefaria Community Translation [he],license not allowed: None,c44a795a2fee7e040421ffb1ce5f3a8ced04963bae1ab9cebd795c3533a78346
-tanakh-karati-bekhol-lev,Karati Bekhol Lev,Sefaria Edition 2022,allowed but not chosen as base (fewer commentaries align / smaller),211b46cd755a83877c187982e17c4c7fd16bb438ab36f7174fb367748f06f42e
-mishnah-rashi-on-avot,Rashi on Avot,Rashi on Avot  Chapter 1 Mishnah 6,license not allowed: 'unknown',e83a7a8b9da90b310d330de1ae7b440c1ab6ca33224f7066e65fc29ef007913a
-mishnah-rashi-on-avot,Rashi on Avot,ToratEmet,license not allowed: 'unknown',e83a7a8b9da90b310d330de1ae7b440c1ab6ca33224f7066e65fc29ef007913a
-mishnah-rashi-on-avot,Rashi on Avot,On Your Way,allowed but not chosen as base (fewer commentaries align / smaller),e83a7a8b9da90b310d330de1ae7b440c1ab6ca33224f7066e65fc29ef007913a
+tanakh-karati-bekhol-lev,Karati Bekhol Lev,Sefaria Edition 2022,allowed but not chosen as base (fewer commentaries align / smaller),119318fe7aef30b8a2747f0757fda43a8c5ba9a0f7bc458c5d17a7e1d042f3d0
+mishnah-rashi-on-avot,Rashi on Avot,Rashi on Avot  Chapter 1 Mishnah 6,license not allowed: 'unknown',5cc435c7dad6c208266145d83a727a3c9b2b655e22abc6750a2e8cbd01d953a4
+mishnah-rashi-on-avot,Rashi on Avot,ToratEmet,license not allowed: 'unknown',5cc435c7dad6c208266145d83a727a3c9b2b655e22abc6750a2e8cbd01d953a4
+mishnah-rashi-on-avot,Rashi on Avot,On Your Way,allowed but not chosen as base (fewer commentaries align / smaller),5cc435c7dad6c208266145d83a727a3c9b2b655e22abc6750a2e8cbd01d953a4
 bavli-tractate-avadim,Sha'arei Torat Bavel on Tractate Avadim,"Jerusalem, 1961",license not allowed: 'unknown',744c8e06af56cab07c192c0181c0aee7157e47a4ade08038e8e6bc84c344542a
 bavli-tractate-derekh-eretz-rabbah,Sha'arei Torat Bavel on Tractate Derekh Eretz Rabbah,"Jerusalem, 1961",license not allowed: 'unknown',0b3e5e5e6e66fd2ab60a253f8fa411263d6e33944686bc9c725b7b491b33ee9c
 bavli-tractate-derekh-eretz-zuta,Sha'arei Torat Bavel on Tractate Derekh Eretz Zuta,"Jerusalem, 1961",license not allowed: 'unknown',4eaeb953f8b768b946a09dfb5ed581b8b117802a226a92047d9a90b1e816cb33
@@ -449,8 +449,8 @@ bavli-tractate-kutim,Sha'arei Torat Bavel on Tractate Kutim,"Jerusalem, 1961",li
 bavli-tractate-semachot,Sha'arei Torat Bavel on Tractate Semachot,"Jerusalem, 1961",license not allowed: 'unknown',4401e28c74636a4cf8bde3ccd6c079552ccc91202a3f99d0d6e17f533a79f7f0
 bavli-tractate-soferim,Sha'arei Torat Bavel on Tractate Soferim,"Jerusalem, 1961",license not allowed: 'unknown',0f5f7fc8dacd177abc84fee56016e69f7594fd15e48ab0e4b701a3c61ed4bfe7
 halakhah-chokhmat-adam,Chokhmat Adam,"Vilna, 1815",allowed but not chosen as base (fewer commentaries align / smaller),0ce60273879093c756a94390ee13fa243f582d74a6823064a5aaee5acdf9af25
-halakhah-chayyei-adam,Chayyei Adam,"Chayei Adam, Vilna, 1843",allowed but not chosen as base (fewer commentaries align / smaller),f6d0128c1ce19d4e7d5f9770c31e9ca736ba432bd74d34dbcba6beedaeb63743
-halakhah-chayyei-adam,Chayyei Adam,"Chayei Adam, Warsaw, 1888",allowed but not chosen as base (fewer commentaries align / smaller),f6d0128c1ce19d4e7d5f9770c31e9ca736ba432bd74d34dbcba6beedaeb63743
+halakhah-chayyei-adam,Chayyei Adam,"Chayei Adam, Vilna, 1843",allowed but not chosen as base (fewer commentaries align / smaller),3d2f4a472be9fb7aec033ce50139936979dcfb611be6937230121d2bcdbcbbd7
+halakhah-chayyei-adam,Chayyei Adam,"Chayei Adam, Warsaw, 1888",allowed but not chosen as base (fewer commentaries align / smaller),3d2f4a472be9fb7aec033ce50139936979dcfb611be6937230121d2bcdbcbbd7
 halakhah-kitzur-shulchan-arukh,Kitzur Shulchan Arukh,Kitzur.net,license not allowed: 'unknown',e8d60e63eb63ea30bcb62131a72c61f74fcfb22ed2c9ac427f54c8e331c86d77
 halakhah-kitzur-shulchan-arukh,Kitzur Shulchan Arukh,Torat Emet 357,allowed but not chosen as base (fewer commentaries align / smaller),e8d60e63eb63ea30bcb62131a72c61f74fcfb22ed2c9ac427f54c8e331c86d77
 halakhah-kitzur-shulchan-arukh,Kitzur Shulchan Arukh,Wikisource Kitzur Shulchan Aruch - Menukad,allowed but not chosen as base (fewer commentaries align / smaller),e8d60e63eb63ea30bcb62131a72c61f74fcfb22ed2c9ac427f54c8e331c86d77
@@ -465,8 +465,8 @@ halakhah-ben-ish-hai,Ben Ish Hai,"Ben Ish Chai, Jerusalem, 1898",allowed but not
 halakhah-chafetz-chaim,Chafetz Chaim,Sefaria Community Translation [fa],license not allowed: None,88aefe015e43dde51e4681dd68b102f1c452aecf8dd2a300030cffcd62c9a1fc
 halakhah-keset-hasofer,Keset HaSofer,Likut Sifrei Stam Part 1,license not allowed: 'unknown',7cde5a2d4b6a398f191cf20993e92a760e879f7610334a96b114c938b0166cf5
 halakhah-maaseh-rav,Maaseh Rav,From Wikitext,allowed but not chosen as base (fewer commentaries align / smaller),7fa4a95d1b45b59b9829d5c3d4864e09e0964b1d6ed12ecbb32575913690dcf7
-halakhah-shabbat-haaretz,Shabbat HaAretz,"Jerusalem, 1937",license not allowed: 'unknown',44fe4bbe19a667915811756ad9732dbde02b19292370bed54077210515f8892b
-halakhah-haamek-sheilah-on-sheiltot-d-rav-achai-gaon,Haamek Sheilah on Sheiltot d'Rav Achai Gaon,"The path of Torah, Urim 2009",allowed but not chosen as base (fewer commentaries align / smaller),d1f4c515be816934c30b6f4b89830496417cfd3108515f39ac2dc1554e11373d
+halakhah-shabbat-haaretz,Shabbat HaAretz,"Jerusalem, 1937",license not allowed: 'unknown',4b27de513bbf17765300a7ccf605513b65928c9400e11a787d8e0b298f0df454
+halakhah-haamek-sheilah-on-sheiltot-d-rav-achai-gaon,Haamek Sheilah on Sheiltot d'Rav Achai Gaon,"The path of Torah, Urim 2009",allowed but not chosen as base (fewer commentaries align / smaller),d3055b50e37f8bd98c5a8e97f4c067ba3fc890f87ddddb2d287ec44588246d59
 halakhah-abudarham,Abudarham,"Abudarham; MS, The British Library London England Or. 10727",allowed but not chosen as base (fewer commentaries align / smaller),f42e3cc2487a4146661ee82144c3ce66411ffb51aa2bee179b901723dd617eb2
 halakhah-abudarham,Abudarham,"Turin National University Library, Turin, Italy Ms. A II 29",allowed but not chosen as base (fewer commentaries align / smaller),f42e3cc2487a4146661ee82144c3ce66411ffb51aa2bee179b901723dd617eb2
 halakhah-sefer-chasidim,Sefer Chasidim,Bologna,license not allowed: 'unknown',58e7d3de660b69280f47b58c79e0130fe9b07c409f21a56afc209a592fa36850
@@ -677,10 +677,10 @@ halakhah-tur,Tur,"Even HaEzer, Vilna, 1923",allowed but not chosen as base (fewe
 halakhah-tur,Tur,OnYourWay,allowed but not chosen as base (fewer commentaries align / smaller),ca79162497eccdd4a809bb12032f0f9b6616ad185803fe8f3934cb5cb96f051e
 halakhah-tur,Tur,"Orach Chaim, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),ca79162497eccdd4a809bb12032f0f9b6616ad185803fe8f3934cb5cb96f051e
 halakhah-tur,Tur,"Yoreh Deah, Vilna, 1923",allowed but not chosen as base (fewer commentaries align / smaller),ca79162497eccdd4a809bb12032f0f9b6616ad185803fe8f3934cb5cb96f051e
-jewishthought-guide-for-the-perplexed,Guide for the Perplexed,Guide for the Perplexed temp,license not allowed: 'unknown',83b1471c336dbc6dcbf4e584fc111d59dc31483d8432d3a0f0b57b1e4a8fb598
-jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Judeo Arabic, Paris, 1856 [jrb]",license not allowed: 'unknown',83b1471c336dbc6dcbf4e584fc111d59dc31483d8432d3a0f0b57b1e4a8fb598
-jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Makbili Edition, Mif'al Mishneh Torah, 2024",license not allowed: 'unknown',83b1471c336dbc6dcbf4e584fc111d59dc31483d8432d3a0f0b57b1e4a8fb598
-jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Moreh Nevuchim, Ibn Tibon Introduction",license not allowed: 'unknown',83b1471c336dbc6dcbf4e584fc111d59dc31483d8432d3a0f0b57b1e4a8fb598
+jewishthought-guide-for-the-perplexed,Guide for the Perplexed,Guide for the Perplexed temp,license not allowed: 'unknown',7edbd60cf3a5db1b02e3ae655de19866cbd70103180198044c0d855565db4a21
+jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Judeo Arabic, Paris, 1856 [jrb]",license not allowed: 'unknown',7edbd60cf3a5db1b02e3ae655de19866cbd70103180198044c0d855565db4a21
+jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Makbili Edition, Mif'al Mishneh Torah, 2024",license not allowed: 'unknown',7edbd60cf3a5db1b02e3ae655de19866cbd70103180198044c0d855565db4a21
+jewishthought-guide-for-the-perplexed,Guide for the Perplexed,"Moreh Nevuchim, Ibn Tibon Introduction",license not allowed: 'unknown',7edbd60cf3a5db1b02e3ae655de19866cbd70103180198044c0d855565db4a21
 jewishthought-kuzari,Kuzari,"Yehudah Even Shmuel, 1973",license not allowed: 'unknown',5e43fb37a6169733c39d380ff439c90e4addf11585e21f0c7bf0f9ba2337747e
 jewishthought-treatise-on-logic,Treatise on Logic,Moroccan Arabic Translation [ary],license not allowed: 'unknown',1d8aaaa2ae21ae3634e7eb49cdbce474d8d4845588483b24cd2f472337eaef3f
 jewishthought-treatise-on-logic,Treatise on Logic,The Beit Dakira Arabic translation [ar],license not allowed: 'unknown',1d8aaaa2ae21ae3634e7eb49cdbce474d8d4845588483b24cd2f472337eaef3f
@@ -692,14 +692,14 @@ kabbalah-tikkunei-zohar,Tikkunei Zohar,Hebrew Wikipedia,license not allowed: 'un
 kabbalah-pardes-rimmonim,Pardes Rimmonim,oi,license not allowed: None,373db0a9568125e513b16335f14e4c7176a0d94abd9a20fe0fad4a7aa33cc543
 kabbalah-talmud-eser-hasefirot,Talmud Eser HaSefirot,"Sefaria Community Translation, Persian [fa]",license not allowed: None,d33438cdd467edd58cc386c92605df29c3003df43086ee22725b58ea4d50aeb7
 kabbalah-mitpachat-sefarim,Mitpachat Sefarim,Matpachas Seforim first ed.,license not allowed: 'unknown',c6a7734cb8bc4a76d364e1b6d0d851b833164b464df8b7377168980e49f12a97
-liturgy-siddur-ashkenaz,Siddur Ashkenaz,Shema with Cantillation ,license not allowed: 'unknown',7354179566fce0e0e7301c33087e3f45c57f05a75a00f1994e612ae522ffd0fb
-liturgy-siddur-ashkenaz,Siddur Ashkenaz,Siddur Veshinantam ,license not allowed: 'unknown',7354179566fce0e0e7301c33087e3f45c57f05a75a00f1994e612ae522ffd0fb
-liturgy-siddur-ashkenaz,Siddur Ashkenaz,Tanach with Nikkud,license not allowed: 'unknown',7354179566fce0e0e7301c33087e3f45c57f05a75a00f1994e612ae522ffd0fb
-liturgy-siddur-ashkenaz,Siddur Ashkenaz,Torat Emet 357,license not allowed: 'unknown',7354179566fce0e0e7301c33087e3f45c57f05a75a00f1994e612ae522ffd0fb
-liturgy-siddur-ashkenaz,Siddur Ashkenaz,Wikipedia,license not allowed: 'unknown',7354179566fce0e0e7301c33087e3f45c57f05a75a00f1994e612ae522ffd0fb
-liturgy-siddur-edot-hamizrach,Siddur Edot HaMizrach,Shaliehsaboo Edition,license not allowed: 'unknown',a5e14eda9bb8c7fb87c0b8a00fe9a98c10aa4b2a10a3b4c79c9441a28107f60d
-liturgy-siddur-edot-hamizrach,Siddur Edot HaMizrach,Siddur Edot HaMizrach temp,license not allowed: 'unknown',a5e14eda9bb8c7fb87c0b8a00fe9a98c10aa4b2a10a3b4c79c9441a28107f60d
-liturgy-siddur-sefard,Siddur Sefard,Modeh Anu,license not allowed: 'unknown',c946a6450d39458347b3d2fccf088ab1d05a6dd2b53e043e89c92c0f9ebe9f15
+liturgy-siddur-ashkenaz,Siddur Ashkenaz,Shema with Cantillation ,license not allowed: 'unknown',1eeebc89e650ad8f83b1acf6e5c2bcaae39bd5ba0c6f63765495afa1c5a6383e
+liturgy-siddur-ashkenaz,Siddur Ashkenaz,Siddur Veshinantam ,license not allowed: 'unknown',1eeebc89e650ad8f83b1acf6e5c2bcaae39bd5ba0c6f63765495afa1c5a6383e
+liturgy-siddur-ashkenaz,Siddur Ashkenaz,Tanach with Nikkud,license not allowed: 'unknown',1eeebc89e650ad8f83b1acf6e5c2bcaae39bd5ba0c6f63765495afa1c5a6383e
+liturgy-siddur-ashkenaz,Siddur Ashkenaz,Torat Emet 357,license not allowed: 'unknown',1eeebc89e650ad8f83b1acf6e5c2bcaae39bd5ba0c6f63765495afa1c5a6383e
+liturgy-siddur-ashkenaz,Siddur Ashkenaz,Wikipedia,license not allowed: 'unknown',1eeebc89e650ad8f83b1acf6e5c2bcaae39bd5ba0c6f63765495afa1c5a6383e
+liturgy-siddur-edot-hamizrach,Siddur Edot HaMizrach,Shaliehsaboo Edition,license not allowed: 'unknown',45ddcfe96128c2e79a1da8794b3933b43859477361110b90c2aa9efccb4e8954
+liturgy-siddur-edot-hamizrach,Siddur Edot HaMizrach,Siddur Edot HaMizrach temp,license not allowed: 'unknown',45ddcfe96128c2e79a1da8794b3933b43859477361110b90c2aa9efccb4e8954
+liturgy-siddur-sefard,Siddur Sefard,Modeh Anu,license not allowed: 'unknown',6fd44062f9ed9d9018508185e266886ba23da16c8a3ac5991d6caf6a66826d64
 liturgy-zevach-pesach-on-pesach-haggadah,Zevach Pesach on Pesach Haggadah,"Enhanced edition, 2023",license not allowed: 'unknown',e4aed5e53f632e4966a7d00c5dff1a2105c0a437a4edbc39f58a9a226dcd07d3
 liturgy-keter-malkhut,Keter Malkhut,"Tikkun Midot HaNefesh, Jerusalem 1996",license not allowed: None,f12a1301bfde0b565c002b9a87363326e32a39063f5804d371259a72919afc15
 liturgy-yedid-nefesh,Yedid Nefesh,Contemporary Version ,license not allowed: 'unknown',5f6051591d193924963f723787c0fea16a4af1350ffe7256c60bd5d5162bc602

@@ -263,7 +263,7 @@ def main():
     WHO = {k: X['HEWHO'].get(k) or rewrite(he_who(v)) for k, v in W.items()}; ON = {'Onkelos (Torat Emet)': 'אונקלוס (תורת אמת)', 'Onkelos (Targum Onkelos, vocalized according to t)': 'אונקלוס (מנוקד)', 'Onkelos (Sifsei Chachomim Chumash, Metsudah Publi)': 'אונקלוס (מצודה)'}
     WHO = {**X['HEWHO'], **{k: ON.get(k, v) for k, v in WHO.items() if v}}
     w = lambda p, s: open(os.path.join(a.out, p), 'w', encoding='utf-8', newline='\n').write(s)
-    w('app/catalog.js', f'var TWI={J(info)};\nvar TWC={names.rewrite(J(C))[0]};\nvar TWN={J({"who": WHO, "cat": X["CAT"], "order": X["ORDER"]})};\n')
+    w('app/catalog.js', f'var TWI={J(info)};\nvar TWC={names.rewrite(J(C))[0]};\nvar TWN={J({"who": WHO, "cat": X["CAT"], "order": X["ORDER"]})};\nvar TWP={names.rewrite(J({c[0]: cat[c[0]]["partial"] for c in C if cat[c[0]].get("partial")}))[0]};\n')
     w('app/sources.js', f'TWS({names.rewrite(J(S))[0]});\n')
     w('app/finder.js', f'var TWF={finder({c[0] for c in C})};\n')
     w('app/online.js', f'var TWON={J(online({c[0] for c in C}, ver) if version != "strict" else {"names": [], "at": {}})};\n')

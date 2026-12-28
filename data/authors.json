@@ -1,15 +1,15 @@
 {
 "schema":1,
-"generated":"2026-12-25",
+"generated":"2026-12-28",
 "note":"Built by scripts/authors/build_authors.py; the sources are explained there. A missing field means: no source says it.",
 "counts":{
-"books":2522,
-"with author":2141,
-"with century":1455,
-"with land of writing":745,
-"with explained sefer":783,
-"authors":754,
-"authors with year of death":282
+"books":2701,
+"with author":2228,
+"with century":1459,
+"with land of writing":746,
+"with explained sefer":808,
+"authors":769,
+"authors with year of death":283
 },
 "authors":{
 "aaron-ben-asher-perlow-of-karlin":{
@@ -3560,8 +3560,20 @@
 ],
 "from":"https://www.sefaria.org/topics/levi-yitzchak-of-berditchev"
 },
+"line:Abraham ben Nathan HaYarchi":{
+"en":"Abraham ben Nathan HaYarchi",
+"from":"catalog"
+},
+"line:Achikam Keshet":{
+"en":"Achikam Keshet",
+"from":"catalog"
+},
 "line:Aryeh Leib Tzintz":{
 "en":"Aryeh Leib Tzintz",
+"from":"catalog"
+},
+"line:Attributed to Avigdor Kara":{
+"en":"Attributed to Avigdor Kara",
 "from":"catalog"
 },
 "line:Aviad Sar Shalom Basilea":{
@@ -3572,6 +3584,18 @@
 "en":"Avraham Chaim Schor",
 "from":"catalog"
 },
+"line:David Kimhi (Radak)":{
+"en":"David Kimhi (Radak)",
+"from":"catalog"
+},
+"line:David Kochav":{
+"en":"David Kochav",
+"from":"catalog"
+},
+"line:Elijah of Vilna (Gra)":{
+"en":"Elijah of Vilna (Gra)",
+"from":"catalog"
+},
 "line:Eliyahu HaLevi of Alessandria (Italy)":{
 "en":"Eliyahu HaLevi of Alessandria (Italy)",
 "from":"catalog"
@@ -3580,8 +3604,16 @@
 "en":"Meir Eisenstadt",
 "from":"catalog"
 },
+"line:Menachem Azariah da Fano":{
+"en":"Menachem Azariah da Fano",
+"from":"catalog"
+},
 "line:Menachem Rava":{
 "en":"Menachem Rava",
+"from":"catalog"
+},
+"line:Moshe Yehoshua Bezhilianski (Alter of Teplik)":{
+"en":"Moshe Yehoshua Bezhilianski (Alter of Teplik)",
 "from":"catalog"
 },
 "line:Moshe ben Yaakov of Kiev":{
@@ -3592,8 +3624,16 @@
 "en":"Moshe ben Yaakov of Satanov",
 "from":"catalog"
 },
+"line:Nachman of Tcherin":{
+"en":"Nachman of Tcherin",
+"from":"catalog"
+},
 "line:Natan Neta ben Mendel":{
 "en":"Natan Neta ben Mendel",
+"from":"catalog"
+},
+"line:Profiat Duran (Efodi)":{
+"en":"Profiat Duran (Efodi)",
 "from":"catalog"
 },
 "line:R. David Adani":{
@@ -3624,12 +3664,24 @@
 "en":"Rav Amram Fried",
 "from":"catalog"
 },
+"line:Shimshon Bacchi":{
+"en":"Shimshon Bacchi",
+"from":"catalog"
+},
 "line:Shlomo ibn Gabirol, translated by Yehudah ibn Tibbon":{
 "en":"Shlomo ibn Gabirol, translated by Yehudah ibn Tibbon",
 "from":"catalog"
 },
 "line:Shmuel Laniado":{
 "en":"Shmuel Laniado",
+"from":"catalog"
+},
+"line:Uriel Spatz":{
+"en":"Uriel Spatz",
+"from":"catalog"
+},
+"line:Yaakov Epstein":{
+"en":"Yaakov Epstein",
 "from":"catalog"
 },
 "line:Yehoshua Isaac Shapira":{
@@ -3642,6 +3694,10 @@
 },
 "line:Yoav Yehoshua Weingarten":{
 "en":"Yoav Yehoshua Weingarten",
+"from":"catalog"
+},
+"line:Yonah ibn Janah (Hebrew: Judah ibn Tibbon)":{
+"en":"Yonah ibn Janah (Hebrew: Judah ibn Tibbon)",
 "from":"catalog"
 },
 "line:Yosef David Sinzheim":{
@@ -5156,6 +5212,13 @@
 "Ukraine"
 ],
 "from":"https://www.sefaria.org/topics/yaakov-lorberbaum"
+},
+"yaakov-moshe-ashkenazi":{
+"en":"Yaakov Moshe Ashkenazi",
+"he":"יעקב משה אשכנזי",
+"born":1630,
+"died":1700,
+"from":"https://www.sefaria.org/topics/yaakov-moshe-ashkenazi"
 },
 "yaakov-tzvi-mecklenburg":{
 "en":"Yaakov Tzvi Mecklenburg",
@@ -13832,6 +13895,850 @@
 ],
 "explains_from":"index"
 },
+"mishnah-kaufmann-berakhot":{},
+"mishnah-kaufmann-peah":{},
+"mishnah-kaufmann-demai":{},
+"mishnah-kaufmann-kilayim":{},
+"mishnah-kaufmann-sheviit":{},
+"mishnah-kaufmann-terumot":{},
+"mishnah-kaufmann-maasrot":{},
+"mishnah-kaufmann-maaser-sheni":{},
+"mishnah-kaufmann-challah":{},
+"mishnah-kaufmann-orlah":{},
+"mishnah-kaufmann-bikkurim":{},
+"mishnah-kaufmann-shabbat":{},
+"mishnah-kaufmann-eruvin":{},
+"mishnah-kaufmann-pesachim":{},
+"mishnah-kaufmann-shekalim":{},
+"mishnah-kaufmann-yoma":{},
+"mishnah-kaufmann-sukkah":{},
+"mishnah-kaufmann-beitzah":{},
+"mishnah-kaufmann-rosh-hashanah":{},
+"mishnah-kaufmann-ta-anit":{},
+"mishnah-kaufmann-megillah":{},
+"mishnah-kaufmann-moed-katan":{},
+"mishnah-kaufmann-chagigah":{},
+"mishnah-kaufmann-yevamot":{},
+"mishnah-kaufmann-ketubot":{},
+"mishnah-kaufmann-nedarim":{},
+"mishnah-kaufmann-nazir":{},
+"mishnah-kaufmann-sotah":{},
+"mishnah-kaufmann-gittin":{},
+"mishnah-kaufmann-kiddushin":{},
+"mishnah-kaufmann-bava-kamma":{},
+"mishnah-kaufmann-bava-metzia":{},
+"mishnah-kaufmann-bava-batra":{},
+"mishnah-kaufmann-sanhedrin":{},
+"mishnah-kaufmann-makkot":{},
+"mishnah-kaufmann-shevuot":{},
+"mishnah-kaufmann-eduyot":{},
+"mishnah-kaufmann-avodah-zarah":{},
+"mishnah-kaufmann-pirkei-avot":{},
+"mishnah-kaufmann-horayot":{},
+"mishnah-kaufmann-zevachim":{},
+"mishnah-kaufmann-menachot":{},
+"mishnah-kaufmann-chullin":{},
+"mishnah-kaufmann-bekhorot":{},
+"mishnah-kaufmann-arakhin":{},
+"mishnah-kaufmann-temurah":{},
+"mishnah-kaufmann-keritot":{},
+"mishnah-kaufmann-meilah":{},
+"mishnah-kaufmann-tamid":{},
+"mishnah-kaufmann-middot":{},
+"mishnah-kaufmann-kinnim":{},
+"mishnah-kaufmann-kelim":{},
+"mishnah-kaufmann-oholot":{},
+"mishnah-kaufmann-negaim":{},
+"mishnah-kaufmann-parah":{},
+"mishnah-kaufmann-tahorot":{},
+"mishnah-kaufmann-mikvaot":{},
+"mishnah-kaufmann-niddah":{},
+"mishnah-kaufmann-makhshirin":{},
+"mishnah-kaufmann-zavim":{},
+"mishnah-kaufmann-tevul-yom":{},
+"mishnah-kaufmann-yadayim":{},
+"mishnah-kaufmann-oktzin":{},
+"tanakh-mikra-mevoar-bereshit":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-shemot":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-vayikra":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-leviticus"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-bamidbar":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-numbers"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-devarim":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-deuteronomy"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-yehoshua":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-joshua"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-shoftim":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-yeshayahu":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-hoshea":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-yoel":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-amos":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-amos"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-ovadyah":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-yonah":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-michah":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-nachum":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-chavakuk":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-tzefaniah":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-chaggai":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-zechariah":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-zechariah"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-malachi":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-malachi"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-rut":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-shir-hashirim":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-kohelet":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-eichah":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog"
+},
+"tanakh-mikra-mevoar-esther":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-esther"
+],
+"explains_from":"title"
+},
+"tanakh-mikra-mevoar-daniel":{
+"authors":[
+"line:David Kochav"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-daniel"
+],
+"explains_from":"title"
+},
+"halakhah-moreh-beetzba":{
+"authors":[
+"hayyim-joseph-david-azulai"
+],
+"author_from":"index",
+"written":[
+1751,
+1781
+],
+"written_from":"index",
+"century":18,
+"century_from":"written"
+},
+"halakhah-tziporen-shamir":{
+"authors":[
+"hayyim-joseph-david-azulai"
+],
+"author_from":"index",
+"written":[
+1768,
+1792
+],
+"written_from":"index",
+"century":18,
+"century_from":"written"
+},
+"halakhah-kesher-gudal":{
+"authors":[
+"hayyim-joseph-david-azulai"
+],
+"author_from":"index",
+"written":[
+1768,
+1792
+],
+"written_from":"index",
+"century":18,
+"century_from":"written"
+},
+"halakhah-kaf-achat":{
+"authors":[
+"hayyim-joseph-david-azulai"
+],
+"author_from":"index",
+"written":[
+1768,
+1792
+],
+"written_from":"index",
+"century":18,
+"century_from":"written"
+},
+"halakhah-yosef-beseder":{
+"authors":[
+"hayyim-joseph-david-azulai"
+],
+"author_from":"index",
+"written":[
+1751,
+1781
+],
+"written_from":"index",
+"century":18,
+"century_from":"written"
+},
+"halakhah-sansan-leyair":{
+"authors":[
+"hayyim-joseph-david-azulai"
+],
+"author_from":"index",
+"written":[
+1768,
+1792
+],
+"written_from":"index",
+"century":18,
+"century_from":"written"
+},
+"jewishthought-sefer-hahiggayon":{
+"authors":[
+"moses-chaim-luzzatto-(ramchal)"
+],
+"author_from":"index",
+"written":[
+1742
+],
+"written_from":"index",
+"place":"Amsterdam",
+"lands":[
+"Netherlands"
+],
+"lands_from":"index",
+"century":18,
+"century_from":"written"
+},
+"jewishthought-nefesh-hachayim":{
+"authors":[
+"chaim-of-volozhin"
+],
+"author_from":"index",
+"written":[
+1780,
+1820
+],
+"written_from":"index",
+"place":"Valozhyn",
+"lands":[
+"Belarus"
+],
+"lands_from":"index",
+"century":18,
+"century_from":"written"
+},
+"liturgy-birkon-edot-hamizrach":{},
+"tanakh-aderet-eliyahu-on-joshua":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-joshua"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-i-samuel":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-i-samuel"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-ii-samuel":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-ii-samuel"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-i-kings":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-i-kings"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-ezekiel":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-ezekiel"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-hosea":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-hosea"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-jonah":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-jonah"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-nahum":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-nahum"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-habakkuk":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-habakkuk"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-job":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-job"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-i-chronicles":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-i-chronicles"
+],
+"explains_from":"title"
+},
+"tanakh-aderet-eliyahu-on-ii-chronicles":{
+"authors":[
+"line:Elijah of Vilna (Gra)"
+],
+"author_from":"catalog",
+"explains":[
+"tanakh-ii-chronicles"
+],
+"explains_from":"title"
+},
+"tosefta-beeri-beitzah":{},
+"tosefta-beeri-berakhot":{},
+"tosefta-beeri-demai":{},
+"tosefta-beeri-horayot":{},
+"tosefta-beeri-chagigah":{},
+"tosefta-beeri-chullin":{},
+"tosefta-beeri-yadayim":{},
+"tosefta-beeri-yoma":{},
+"tosefta-beeri-kilayim":{},
+"tosefta-beeri-megillah":{},
+"tosefta-beeri-makkot":{},
+"tosefta-beeri-sukkah":{},
+"tosefta-beeri-peah":{},
+"tosefta-beeri-pesachim":{},
+"tosefta-beeri-rosh-hashanah":{},
+"tosefta-beeri-sheviit":{},
+"chasidut-likutei-tefilot":{
+"authors":[
+"nathan-sternhartz"
+],
+"author_from":"index",
+"written":[
+1810,
+1820
+],
+"written_from":"index",
+"place":"Breslau, Prussia",
+"lands":[
+"Poland"
+],
+"lands_from":"index",
+"century":19,
+"century_from":"written"
+},
+"chasidut-hishtapchut-hanefesh":{
+"authors":[
+"line:Moshe Yehoshua Bezhilianski (Alter of Teplik)"
+],
+"author_from":"catalog"
+},
+"reference-sefer-harikmah":{
+"authors":[
+"line:Yonah ibn Janah (Hebrew: Judah ibn Tibbon)"
+],
+"author_from":"catalog"
+},
+"reference-maaseh-efod":{
+"authors":[
+"line:Profiat Duran (Efodi)"
+],
+"author_from":"catalog"
+},
+"chasidut-yikra-deshabbta":{
+"authors":[
+"line:Nachman of Tcherin"
+],
+"author_from":"catalog"
+},
+"kabbalah-sefer-hapeliah":{
+"authors":[
+"line:Attributed to Avigdor Kara"
+],
+"author_from":"catalog"
+},
+"reference-sefer-hamichlol":{
+"authors":[
+"line:David Kimhi (Radak)"
+],
+"author_from":"catalog"
+},
+"tanakh-refuah-lamakkah":{
+"authors":[
+"line:Shimshon Bacchi"
+],
+"author_from":"catalog"
+},
+"talmud-imrei-bemaarava":{
+"authors":[
+"line:Achikam Keshet"
+],
+"author_from":"catalog"
+},
+"responsa-neta-betokhenu":{
+"authors":[
+"line:Uriel Spatz"
+],
+"author_from":"catalog"
+},
+"responsa-orah-shel-rut":{
+"authors":[
+"line:Uriel Spatz"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-1":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-2":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-3":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-4":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-5":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-6":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-7":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-8":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-9":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-10":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-11":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-12":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-13":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-14":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-15":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-16":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-17":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-18":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-19":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-20":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-21":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-22":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-23":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-24":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-25":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-26":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-27":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-28":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-29":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-30":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-31":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-32":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"responsa-chevel-nachalato-33":{
+"authors":[
+"line:Yaakov Epstein"
+],
+"author_from":"catalog"
+},
+"midrash-yedei-moshe-on-bereishit-rabbah":{},
+"midrash-yedei-moshe-on-shemot-rabbah":{
+"authors":[
+"yaakov-moshe-ashkenazi"
+],
+"author_from":"index",
+"written":[
+1650,
+1700
+],
+"written_from":"index",
+"century":17,
+"century_from":"written",
+"explains":[
+"midrash-shemot-rabbah"
+],
+"explains_from":"index"
+},
+"midrash-yedei-moshe-on-vayikra-rabbah":{
+"authors":[
+"yaakov-moshe-ashkenazi"
+],
+"author_from":"index",
+"written":[
+1650,
+1700
+],
+"written_from":"index",
+"century":17,
+"century_from":"written",
+"explains":[
+"midrash-vayikra-rabbah"
+],
+"explains_from":"index"
+},
+"midrash-yedei-moshe-on-bamidbar-rabbah":{
+"explains":[
+"midrash-bamidbar-rabbah"
+],
+"explains_from":"index"
+},
+"midrash-yedei-moshe-on-devarim-rabbah":{
+"authors":[
+"yaakov-moshe-ashkenazi"
+],
+"author_from":"index",
+"written":[
+1650,
+1700
+],
+"written_from":"index",
+"century":17,
+"century_from":"written",
+"explains":[
+"midrash-devarim-rabbah"
+],
+"explains_from":"index"
+},
+"yerushalmi-beeri-berakhot":{},
+"yerushalmi-beeri-taanit":{},
+"yerushalmi-beeri-moed-katan":{},
+"yerushalmi-beeri-shekalim":{},
+"yerushalmi-beeri-pesachim":{},
 "halakhah-halakhot-gedolot":{
 "written":[
 760,
@@ -14087,84 +14994,6 @@
 "author_from":"index",
 "century":20,
 "century_from":"author died"
-},
-"halakhah-moreh-beetzba":{
-"authors":[
-"hayyim-joseph-david-azulai"
-],
-"author_from":"index",
-"written":[
-1751,
-1781
-],
-"written_from":"index",
-"century":18,
-"century_from":"written"
-},
-"halakhah-tziporen-shamir":{
-"authors":[
-"hayyim-joseph-david-azulai"
-],
-"author_from":"index",
-"written":[
-1768,
-1792
-],
-"written_from":"index",
-"century":18,
-"century_from":"written"
-},
-"halakhah-kesher-gudal":{
-"authors":[
-"hayyim-joseph-david-azulai"
-],
-"author_from":"index",
-"written":[
-1768,
-1792
-],
-"written_from":"index",
-"century":18,
-"century_from":"written"
-},
-"halakhah-kaf-achat":{
-"authors":[
-"hayyim-joseph-david-azulai"
-],
-"author_from":"index",
-"written":[
-1768,
-1792
-],
-"written_from":"index",
-"century":18,
-"century_from":"written"
-},
-"halakhah-yosef-beseder":{
-"authors":[
-"hayyim-joseph-david-azulai"
-],
-"author_from":"index",
-"written":[
-1751,
-1781
-],
-"written_from":"index",
-"century":18,
-"century_from":"written"
-},
-"halakhah-sansan-leyair":{
-"authors":[
-"hayyim-joseph-david-azulai"
-],
-"author_from":"index",
-"written":[
-1768,
-1792
-],
-"written_from":"index",
-"century":18,
-"century_from":"written"
 },
 "halakhah-shomer-yisrael":{
 "authors":[
@@ -20813,24 +21642,6 @@
 "century":18,
 "century_from":"author died"
 },
-"jewishthought-nefesh-hachayim":{
-"authors":[
-"chaim-of-volozhin"
-],
-"author_from":"index",
-"written":[
-1780,
-1820
-],
-"written_from":"index",
-"place":"Valozhyn",
-"lands":[
-"Belarus"
-],
-"lands_from":"index",
-"century":18,
-"century_from":"written"
-},
 "jewishthought-nineteen-letters":{
 "authors":[
 "samson-raphael-hirsch"
@@ -20855,23 +21666,6 @@
 "author_from":"index",
 "century":18,
 "century_from":"author died"
-},
-"jewishthought-sefer-hahiggayon":{
-"authors":[
-"moses-chaim-luzzatto-(ramchal)"
-],
-"author_from":"index",
-"written":[
-1742
-],
-"written_from":"index",
-"place":"Amsterdam",
-"lands":[
-"Netherlands"
-],
-"lands_from":"index",
-"century":18,
-"century_from":"written"
 },
 "jewishthought-sefer-hamelitzah":{
 "authors":[
@@ -31283,9 +32077,9 @@
 "century":19,
 "century_from":"author died",
 "explains":[
-"midrash-esther-rabbah"
+"midrash-esther-rabbah-torat-emet"
 ],
-"explains_from":"title"
+"explains_from":"index"
 },
 "midrash-chiddushei-haradal-on-kohelet-rabbah":{
 "authors":[
@@ -31295,9 +32089,9 @@
 "century":19,
 "century_from":"author died",
 "explains":[
-"midrash-kohelet-rabbah"
+"midrash-kohelet-rabbah-torat-emet"
 ],
-"explains_from":"title"
+"explains_from":"index"
 },
 "midrash-chiddushei-haradal-on-ruth-rabbah":{
 "authors":[
@@ -31319,9 +32113,9 @@
 "century":19,
 "century_from":"author died",
 "explains":[
-"midrash-shir-hashirim-rabbah"
+"midrash-shir-hashirim-rabbah-torat-emet"
 ],
-"explains_from":"title"
+"explains_from":"index"
 },
 "midrash-chiddushei-haradal-on-vayikra-rabbah":{
 "authors":[
@@ -33961,6 +34755,9 @@
 ],
 "author_from":"catalog"
 },
+"midrash-esther-rabbah-torat-emet":{},
+"midrash-shir-hashirim-rabbah-torat-emet":{},
+"midrash-kohelet-rabbah-torat-emet":{},
 "midrash-likkutim-devarim-zuta":{},
 "midrash-baraita-melekhet-hamishkan":{},
 "mishnah-eliyahu-rabbah-taharot":{
@@ -34662,6 +35459,20 @@
 "bavli-shabbat"
 ],
 "explains_from":"title"
-}
+},
+"halakhah-sefer-hamanhig":{
+"authors":[
+"line:Abraham ben Nathan HaYarchi"
+],
+"author_from":"catalog"
+},
+"tanakh-megaleh-tzefunot":{},
+"kabbalah-asarah-maamarot":{
+"authors":[
+"line:Menachem Azariah da Fano"
+],
+"author_from":"catalog"
+},
+"responsa-teshuvot-chakhmei-tzarfat":{}
 }
 }

@@ -26,7 +26,7 @@ class R2:
         for n in range(80):
             self._wait()
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer dummy"}), timeout=60) as r: b = r.read(); self._share(r.headers.get('Ratelimit') or ''); return b
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": "Bearer " + (os.environ.get("CLOUDFLARE_API_TOKEN") or "dummy")}), timeout=60) as r: b = r.read(); self._share(r.headers.get('Ratelimit') or ''); return b
             except urllib.error.HTTPError as e:
                 if e.code == 404: return None
                 last = e; print('answer', e.code, 'retry after', e.headers.get('Retry-After'), flush=True); self._slow(float(e.headers.get("Retry-After") or 0) or min(60, 5 * (n + 1)) if e.code == 429 else 2 * (n + 1))

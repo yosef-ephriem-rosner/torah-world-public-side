@@ -1,0 +1,32 @@
+{
+ "checked": {
+  "sh-2-chart": true,
+  "sh-2-1-ner": true,
+  "sh-2-1-lekhesh": true,
+  "sh-2-1-chosen": true,
+  "sh-2-1-kalach": true,
+  "sh-2-1-idan": true,
+  "sh-2-1-midbar": true,
+  "sh-2-1-yeroka": true,
+  "sh-2-1-zefet": true,
+  "sh-2-1-shaava": true,
+  "sh-2-1-kik": true,
+  "sh-2-1-serefah": true,
+  "sh-2-1-alya": true,
+  "sh-2-2-neft": true,
+  "sh-2-2-shumshemin": true,
+  "sh-2-2-egozim": true,
+  "sh-2-2-tznonot": true,
+  "sh-2-2-pakuot": true,
+  "sh-2-2-zayit": true,
+  "sh-2-3-pishtan": true,
+  "sh-2-3-beged": true,
+  "sh-2-4-shefoferet": true,
+  "sh-2-4-keara": true,
+  "sh-2-1-chelev": true,
+  "sh-2-2-itran": true,
+  "sh-2-2-dagim": true,
+  "sh-2-2-tzori": true
+ },
+ "held": {}
+}
