@@ -68,7 +68,37 @@
 "bytes": 1049438
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [
+18
+],
+"words_not_in_pdf_percent": 0.2,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 3,
@@ -89,7 +119,33 @@
 "bytes": 979526
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"נו": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 4,
@@ -110,7 +166,38 @@
 "bytes": 1028234
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"קצה": 2,
+"חו\"מ רא": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 5,
@@ -131,7 +218,36 @@
 "bytes": 783740
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"חו''מ רע''ה": 1,
+"חו''מ ר''נ": 1
+},
+"built": true,
+"paragraphs_left_out": [
+20
+],
+"words_not_in_pdf_percent": 1.1,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 6,
@@ -152,7 +268,39 @@
 "bytes": 977681
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 7,
@@ -173,7 +321,33 @@
 "bytes": 861135
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"נח": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 8,
@@ -194,7 +368,35 @@
 "bytes": 1056665
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 9,
@@ -215,7 +417,37 @@
 "bytes": 902811
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"יו''ד של''ד": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 10,
@@ -236,7 +468,35 @@
 "bytes": 1050483
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 11,
@@ -257,7 +517,35 @@
 "bytes": 872220
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 12,
@@ -278,7 +566,35 @@
 "bytes": 1018538
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.1,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 13,
@@ -299,7 +615,37 @@
 "bytes": 953817
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"או''ח רפ''ב": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 14,
@@ -320,7 +666,37 @@
 "bytes": 1073345
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [
+26
+],
+"words_not_in_pdf_percent": 0.3,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 15,
@@ -341,7 +717,37 @@
 "bytes": 968997
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"או''ח רלא": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 16,
@@ -362,7 +768,37 @@
 "bytes": 875016
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"ל''ח": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 17,
@@ -383,7 +819,31 @@
 "bytes": 835660
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 18,
@@ -404,7 +864,37 @@
 "bytes": 967121
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"או\"ח תרג": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.1,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 19,
@@ -425,7 +915,38 @@
 "bytes": 983696
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"חו''מ לד": 1,
+"חו''מ ל''ד": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 20,
@@ -446,7 +967,35 @@
 "bytes": 825597
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"פ": 1
+},
+"built": true,
+"paragraphs_left_out": [
+2
+],
+"words_not_in_pdf_percent": 0.2,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 21,
@@ -467,7 +1016,35 @@
 "bytes": 924011
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"או\"ח קא": 1
+},
+"built": true,
+"paragraphs_left_out": [
+18
+],
+"words_not_in_pdf_percent": 0.1,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 22,
@@ -488,7 +1065,39 @@
 "bytes": 876068
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"תר''ה": 1,
+"קל''א": 1,
+"יו''ד קצה": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 23,
@@ -509,7 +1118,33 @@
 "bytes": 836671
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"ריג": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 24,
@@ -530,7 +1165,33 @@
 "bytes": 903040
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"תרנא": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 25,
@@ -551,7 +1212,39 @@
 "bytes": 961057
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"או''ח ק''י": 2,
+"קי": 1,
+"או''ח קי": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 26,
