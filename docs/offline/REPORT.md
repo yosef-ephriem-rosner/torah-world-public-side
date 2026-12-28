@@ -1,39 +1,54 @@
-# Offline version: report of 27 December 2026 (trial build, not final)
+# Offline version: report of 28 December 2026
 
 ## Result
 | | basic | full |
 |---|---|---|
-| Seforim | 394 | 2,602 (with English) |
-| Folder / zip | 324 MB / 244 MB | 1,518 MB / 1,136 MB (3 parts) |
+| Seforim | 399 | 2,687 (with English) |
+| Folder / download | 325 MB / 245 MB | 1,552 MB / 3 files of 386 MB |
 | Full holy names left, by the builder's check | 0 | 0 |
+| Chapters missing | 0 | 0 |
 
-File names and SHA-256: README.md. Windows test steps: TEST_WINDOWS.md.
+File names and SHA-256: README.md. Not published: see "Release" below.
 
-## Done
-* Merged main into claude/offline-version (all decided holy-name forms; no forms of my own).
-* Builder: the name check now runs on whole lines and catches the new forms.
-* Reader: author finder and author pages; a plain "needs internet" notice for shiurim.
+## New since the trial build
+* **The page as in the Vilna print**, for the Bavli and for Tanakh, Mishnah, Rambam, Shulchan Arukh and others. The reader measures each page itself, so no stored layout can be out of date.
+* Bava Batra from daf 29: Rashbam in Rashi's place. Last lines no longer lie on the lines under them.
+* 85 seforim more than the trial build of full. A sefer that is only partly typed says so (5 seforim).
+* The search index is made from the texts of the build itself, so it is always the newest.
+* Plain notice "needs internet" for all shiurim and leaflets of the site (also Real Clear Daf, on the site since today).
+* Names Shmuel, Lemuel and Shevuel are right again (names.py was corrected, with a test).
 
-## Tested, Linux, network off
-| Test | Result, both sizes |
-|---|---|
-| test_reader.js (Chromium), test_firefox.py (Firefox ESR) | pass |
-| test_search.js | 89 of 89 |
-| test_words.js | 27 of 28 (known miss, SEARCH_TEST.md) |
-| test_use.js, test_all.js | no errors; slowest search 4.9 s |
-| compare_live.py | same words as the site (sample) |
-
-The three parts of "full" hold exactly the 8,219 files of the built folder.
+## Tested on Linux, network off, on the files extracted from the zips
+The final files are being tested now; the results follow here.
 
 ## Not tested
-Windows, Edge, Safari, a real memory card, an old computer.
+Windows, Edge, Safari, a real memory card, an old computer. Steps for a person: TEST_WINDOWS.md.
 
-## Handed over, and open decisions
-1. **Handing over the zips: done** on 27 December, as files in the builder's chat (basic, then the 3 parts of full). No release, no public link.
-2. **Live data:** `altbase/*.json` (Gemara without Steinsaltz on the site) was not changed by the holy-names run: 22 of 37 files, 64 places by names.py. The offline build changes them in its own copy only. Live data was not touched.
-3. **Gilyonos** `halakhah-azamra-lishmecha` are held back: the permission did not cover copies on memory cards.
+## Held back
+| Sefer | Why |
+|---|---|
+| halakhah-azamra-lishmecha, chasidut-likutei-tefilot, talmud-imrei-bemaarava | the permission does not clearly cover copies on memory cards |
+| 11 seforim that are only photos | no text; the scans need internet |
 
-## Still coming before a final build
-List of places without vowels, Bavli page layouts, newer search index.
+## Not in the offline version
+Links between seforim, comparison of editions, visuals (charts and drawings), personal notes, chavrusa, scans, shiurim, leaflets.
 
-No release was published and nothing was sent to anyone outside.
+## Places without vowels
+`places-without-vowels.csv.gz` (sefer, chapter, where, line, kind; never the word itself). names.py leaves these words as they are, on the site too, because the letters alone do not decide.
+
+| Kind | Places |
+|---|---|
+| short name, likely | 25,874 |
+| name with shin, possible | 18,535 |
+| two letters, possible | 18,924 |
+| Adnus, possible | 9,214 |
+
+Counted on the build of the same morning (2,680 seforim). They need a decision by a person.
+
+## Known small things
+* 13 amudim have too little Rashi and Tosafos for the printed shape (for example Moed Katan 29a); they open with the mefarshim at the side.
+* One word search of 28 finds nothing: SEARCH_TEST.md.
+* Me'ilah 18b has no text in basic; its mefarshim are there.
+
+## Release
+One ordinary try on 28 December was refused: "Creating, editing, or deleting releases is not permitted for this session type." (HTTP 403). Nothing was created. The files are handed to the owner in the builder's chat.

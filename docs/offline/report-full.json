@@ -3,44 +3,59 @@
  "version": "general",
  "versionHe": "כללי",
  "versionEn": "General",
- "date": "2026-12-27",
- "seforim": 2602,
+ "date": "2026-12-28",
+ "seforim": 2687,
  "english": 1,
  "all": 1,
+ "license_to_look_at": {
+  "CC-BY-SA 4.0 (Wikisource text licence; Sefaria's own license field says: unknown)": [
+   "halakhah-shulchan-arukh-introduction",
+   "midrash-sifra",
+   "tanakh-malbim-ayelet-hashachar",
+   "tanakh-targum-sheni-on-esther"
+  ]
+ },
+ "held": [
+  "chasidut-likutei-tefilot",
+  "halakhah-azamra-lishmecha",
+  "talmud-imrei-bemaarava"
+ ],
  "word_list": {
   "t": {
-   "chapters": 324466,
-   "words": 165031,
-   "entries": 227268,
-   "places": 132020330,
-   "files": 199,
-   "packed_mb": 116.9,
-   "folder_mb": 156.0,
+   "chapters": 328875,
+   "words": 166518,
+   "entries": 228756,
+   "places": 134851380,
+   "files": 205,
+   "packed_mb": 119.4,
+   "folder_mb": 159.3,
    "biggest_file_mb": 1.18,
-   "seconds": 175
+   "seconds": 195
   },
   "c": {
-   "chapters": 324466,
-   "words": 76242,
-   "entries": 138295,
-   "places": 25387348,
+   "chapters": 328875,
+   "words": 76608,
+   "entries": 138661,
+   "places": 25500320,
    "files": 35,
-   "packed_mb": 18.9,
-   "folder_mb": 25.3,
+   "packed_mb": 19.1,
+   "folder_mb": 25.5,
    "biggest_file_mb": 0.89,
-   "seconds": 61
+   "seconds": 57
   },
-  "zip_mb": 135.8
+  "zip_mb": 138.5
  },
- "files": 8222,
- "folder_mb": 1518.0,
- "texts_changed_by_name_check": 91,
+ "files": 8429,
+ "folder_mb": 1552.0,
+ "texts_changed_by_name_check": 99,
  "files_with_full_name": 0,
  "changed_in": {
   "tanakh-isaiah": 1,
   "chasidut-tiferet-shlomo": 1,
   "tanakh-covenant-and-conversation-hebrew-edition": 1,
   "tanakh-karati-bekhol-lev": 1,
+  "tanakh-mikra-mevoar-bereshit": 6,
+  "tanakh-mikra-mevoar-shemot": 2,
   "musar-leket-yosher": 4,
   "jewishthought-gan-naul": 1,
   "jewishthought-not-in-god-s-name-confronting-religious-violence": 12,
@@ -54,14 +69,15 @@
   "liturgy-the-koren-yom-kippur-mahzor-ashkenaz": 7
  },
  "counts": {
-  "secs": 324466,
-  "segs": 2441518,
-  "comments": 1420190,
-  "chars": 1650314641,
-  "cchars": 498322110
+  "secs": 328875,
+  "segs": 2600750,
+  "comments": 1434509,
+  "chars": 1689420992,
+  "cchars": 500491831,
+  "repaired": 3
  },
  "missing_sections": {},
- "seconds": 1900,
- "zip_mb": 1136.1,
- "zip_sha256": "23b283727d54cb763142d4275b26952fac37e1caafd67278d2d5c7085b726540"
+ "seconds": 2303,
+ "zip_mb": 1158.6,
+ "zip_sha256": "3edfa2c965eaad3e2b3e1c4fe9da900af00bb74b6f68f2553e02fc4d54373f40"
 }

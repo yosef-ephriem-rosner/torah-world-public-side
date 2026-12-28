@@ -3,37 +3,43 @@
  "version": "haredi",
  "versionHe": "חרדי",
  "versionEn": "Haredi",
- "date": "2026-12-27",
- "seforim": 394,
+ "date": "2026-12-28",
+ "seforim": 399,
  "english": 0,
  "all": 1,
+ "license_to_look_at": {},
+ "held": [
+  "chasidut-likutei-tefilot",
+  "halakhah-azamra-lishmecha",
+  "talmud-imrei-bemaarava"
+ ],
  "word_list": {
   "t": {
-   "chapters": 23243,
-   "words": 38144,
-   "entries": 97861,
-   "places": 6853191,
+   "chapters": 23262,
+   "words": 38204,
+   "entries": 97924,
+   "places": 6880948,
    "files": 12,
    "packed_mb": 6.9,
    "folder_mb": 9.2,
-   "biggest_file_mb": 0.88,
-   "seconds": 12
+   "biggest_file_mb": 0.89,
+   "seconds": 17
   },
   "c": {
-   "chapters": 23243,
+   "chapters": 23262,
    "words": 70269,
    "entries": 132233,
-   "places": 21738564,
+   "places": 21738746,
    "files": 31,
-   "packed_mb": 16.1,
-   "folder_mb": 21.5,
+   "packed_mb": 16.2,
+   "folder_mb": 21.6,
    "biggest_file_mb": 0.84,
    "seconds": 49
   },
-  "zip_mb": 23.0
+  "zip_mb": 23.1
  },
- "files": 1350,
- "folder_mb": 324.1,
+ "files": 1363,
+ "folder_mb": 324.6,
  "texts_changed_by_name_check": 53,
  "files_with_full_name": 0,
  "changed_in": {
@@ -59,16 +65,16 @@
   "bavli-avodah-zarah": 3
  },
  "counts": {
-  "secs": 23243,
-  "segs": 263310,
+  "secs": 23262,
+  "segs": 264746,
   "comments": 1115325,
-  "chars": 94194877,
+  "chars": 94886178,
   "cchars": 410245649,
   "alt": 4850,
   "noalt": 1
  },
  "missing_sections": {},
- "seconds": 426,
- "zip_mb": 244.3,
- "zip_sha256": "4d790ffeeb84d1d18f6d4ddbfd97faf063327462392f20122ad5a603d1bc088c"
+ "seconds": 470,
+ "zip_mb": 244.6,
+ "zip_sha256": "d1371d626b4fb393c2c3935e7786b34ecbdc16f2d0cb12cae6d9e36f1960da31"
 }

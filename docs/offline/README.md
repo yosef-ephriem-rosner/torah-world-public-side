@@ -22,7 +22,10 @@ For fresh data use a new cache folder. The downloader keeps 200 of the 1,200 sha
 ```
 node    scripts/offline/test_reader.js  <library> <screenshots>             # Chromium, network off, computer and phone width
 python3 scripts/offline/test_firefox.py <firefox> <library> <screenshots>   # real Firefox inside "unshare -n" (no network exists there)
-python3 scripts/offline/compare_live.py <library> --seforim 10 --each 3     # word for word against the live site (about 40 requests)
+python3 scripts/offline/compare_live.py <library> --seforim 30 --each 3     # word for word against the live site (about 100 requests)
+node    scripts/offline/test_page.js    <library> <screenshots> [part] [parts]   # the printed page of every daf: nothing overlaps, nothing is missing, Rashi on the right side
+node    scripts/offline/test_search.js, test_words.js, test_use.js, test_all.js  <library>   # finding a sefer, words, use by keyboard, search over everything
+python3 scripts/offline/places.py       <library> <out.csv>                # places without vowels that may be a holy name (addresses only)
 ```
 `build.py` opens every finished file again and stops if a full holy Name is left in Hebrew (or in Latin letters in the translations).
 
@@ -33,7 +36,25 @@ python3 scripts/offline/compare_live.py <library> --seforim 10 --each 3     # wo
 * `docs/offline_only.json`: list of seforim whose mechaber allowed only this version. Empty now.
 * `scripts/offline/shiurim_addon.py`: optional folder with the daf shiurim of Rav Dovid Grossman (Dafyomi.org, CC BY-NC-ND 3.0, 11.6 GB for all), copied over the library; not part of the zip.
 
-## Trial build of 27 December 2026 (not final)
+## Build of 28 December 2026
+| | basic | full |
+|---|---|---|
+| Seforim | 399 | 2,687 (with English translations) |
+| Folder | 325 MB | 1,552 MB (3 zips, extract all to the same place) |
+| Full holy names left, by the builder's check | 0 | 0 |
+
+| File | Size | SHA-256 |
+|---|---|---|
+| TorahWorld-basic.zip | 245 MB | f21d38e173af2f0a237d9ec3289eb22087fca48800133cce89ad7c90a490b184 |
+| TorahWorld-full-1of3.zip | 386 MB | cb8bc9ee6e8d505b5b81648b957654749539ae4245cf6dbe983682c05ecb2279 |
+| TorahWorld-full-2of3.zip | 386 MB | 97fd7bddc9310eb74c617f230886727dc84a16232ec3b8b7be1d3978d906ca92 |
+| TorahWorld-full-3of3.zip | 386 MB | 3e3ba22102994e311c94a64cae225bc2459e909ada606afee670e47e52c3ddf2 |
+
+Tests, what is held back and what is not tested: REPORT.md. Test steps for Windows: TEST_WINDOWS.md.
+* After a change of the reader only: `pack.py <library>` puts the new reader files in and makes the zip again; `split.py <zip> 3` makes the three parts. The page says which part is missing.
+* Site files changed since the download: `stale.py <cache>`, then `fetch.py` again.
+
+## Trial build of 27 December 2026 (replaced)
 Built from the live texts after the holy-names run. Still coming: the list of places without vowels, Bavli page layouts, a newer search index. Test steps for Windows: TEST_WINDOWS.md.
 
 | | basic | full |
