@@ -431,6 +431,24 @@ R('POST', '/api/feedback', async ({ req, env, u }) => {
   }
   return json({ ok: true, emailed });
 });
+// ---- "helped me" on a visual: only a count. No name, no text, no mail. The browser sends a random number of its own; only a hash of it together with the visual is kept,
+// so one browser counts once for each visual and its votes cannot be put together. Table: visual_votes in schema.sql (made by hand, not here).
+const VID = /^[a-z0-9][a-z0-9-]{2,59}$/;
+R('GET', '/api/visual-votes', async ({ url, env }) => {
+  const work = url.searchParams.get('work') || ''; if (!WORKS[work]) return err('bad ref');
+  try { const r = await env.DB.prepare('SELECT visual,COUNT(*) c FROM visual_votes WHERE work=? GROUP BY visual').bind(work).all(); return json({ counts: Object.fromEntries(r.results.map(x => [x.visual, x.c])) }); }
+  catch (e) { return err('votes are not open yet', 503); }
+});
+R('POST', '/api/visual-vote', async ({ req, env }) => {
+  const b = await req.json().catch(() => ({})), work = String(b.work || ''), id = String(b.visual || ''), me = String(b.voter || '');
+  if (!WORKS[work] || !VID.test(id) || !/^[0-9a-f]{32}$/.test(me)) return err('bad vote');
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id + ':' + me)))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
+  try {
+    if (b.on === false) await env.DB.prepare('DELETE FROM visual_votes WHERE visual=? AND voter=?').bind(id, h).run();
+    else await env.DB.prepare('INSERT OR IGNORE INTO visual_votes(work,visual,voter,created) VALUES(?,?,?,?)').bind(work, id, h, Date.now()).run();
+    const r = await env.DB.prepare('SELECT COUNT(*) c FROM visual_votes WHERE visual=? AND work=?').bind(id, work).first(); return json({ ok: true, count: r ? r.c : 0 });
+  } catch (e) { return err('votes are not open yet', 503); }
+});
 // ---- shiurim (user-submitted, rights attested; transcripts pasted or AI-made)
 const RIGHTS_TEXT = 'v1: I confirm I have the right to share this shiur (it is mine, I have permission, or it is openly licensed). I understand it may be removed if reported.';
 const LIC = ['own', 'permission', 'cc-by', 'cc-by-sa', 'cc-by-nc', 'public-domain'];

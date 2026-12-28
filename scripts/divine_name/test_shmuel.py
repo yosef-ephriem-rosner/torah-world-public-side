@@ -8,4 +8,5 @@ for pre in ('', '\u05d0\u05b6\u05dc\u05be', '\u05dc\u05b4', '\u05d5\u05bc', '\u0
     for mid in ('\u05b5', '\u05b5\u0591', '\u05b5\u05bd', '\u0596\u05b5'):
         for end in ('', '\u0592', ':', ' \u05d0\u05b6\u05ea'):
             w = pre + S + A + mid + L + end; assert keep(w)[0] == w; bad = pre + S + K + mid + L + end; assert R.rewrite(bad)[0] == w and R.verify(bad, w)
+for w in ('\u05e9\u05de\u05d5' + K + L, '\u05e9\u05b6\u05de\u05bc\u05d5\u05bc' + K + '\u05b8' + L): assert R.rewrite(w)[0] == w      # "she-mukal" is a real word and stays
 print('ok')

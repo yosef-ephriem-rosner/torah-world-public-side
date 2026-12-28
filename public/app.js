@@ -29,7 +29,7 @@ function heTr(str) {
   for (const [re, f] of HE.P) { const m = re.exec(t); if (m) return f(m); }
   return null;
 }
-const TR_SKIP = 'script,style,#daf,.sg,.cmt,.cs,.cn,.he,.quote,.w';
+const TR_SKIP = 'script,style,#vzdlg,#vzprint,#vzbox,.vzside,#daf,.sg,.cmt,.cs,.cn,.he,.quote,.w';
 function trDom(root) {
   root = root || document.body; if (!root || !root.nodeType) return;
   const he = lang === 'he';
@@ -599,11 +599,13 @@ async function readPage(work, sec, sel) {
   await renderText();
   if (my !== navId) return;
   TWX.load(work, sec); COMPANIONS.tie(work, sec);
+  if (window.VISUALS) VISUALS.load(work, sec);
   if (window.dafShiur) window.dafShiur(work, sec);
   if (window.seriesShiur) window.seriesShiur(work, sec);
   if (window.harbrachaShiur) window.harbrachaShiur(work, sec);
   if (window.avigdorShiur) window.avigdorShiur(work, sec);
   if (window.dafDigest) window.dafDigest(work, sec);
+  if (window.realClearDaf) window.realClearDaf(work, sec);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book
   if (data.sources) {
@@ -706,6 +708,7 @@ async function renderText() {
   try { await renderTextInner(box); } finally { S.data.segments = full; }
   TWX.afterText();
   EDITIONS.after();
+  if (window.VISUALS) VISUALS.mark();
   if (big && S.vis < full.length) {
     const more = h(`<div class="morebar"><button class="ghost" id="showmore">Show the next 120 of ${full.length - S.vis} remaining sections ▾</button></div>`);
     box.append(more); $('#showmore', more).onclick = () => { S.vis += 120; renderText().then(paintHighlights); };
@@ -873,6 +876,7 @@ function renderSide() {
     const shown = whos.filter(w => !hidden.has(w));
     shown.forEach((who, k) => tb.append(whoBlock(who, by[who], S.openWho ? who === S.openWho : k === 0)));
     if (whos.length && !shown.length) tb.insertAdjacentHTML('beforeend', '<p class="mut">All mefarshim are hidden. Use "Show all mefarshim".</p>');
+    if (window.VISUALS) VISUALS.side(tb, sel);
   } else if (S.tab === 'links') {
     if (renderLinksTab(tb, sel)) { /* new connections shown */ } else if (!xr.length) tb.innerHTML = '<p class="mut">No cross-reference links for this segment yet. Links for the newer books (everything except Shemos, Mishnah Berakhos and Gemara Berakhos) are still being imported and checked.</p>';
     if (xr.length) tb.insertAdjacentHTML('beforeend', '<p class="mut" style="font-size:12px">Imported from the Sefaria link graph. Opens the source on Sefaria.</p>');
