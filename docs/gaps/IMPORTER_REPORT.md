@@ -13,3 +13,7 @@
 - Live, tested at computer and phone width: Esther Rabbah (11 parashot), Kohelet Rabbah (12), Shir HaShirim Rabbah (8), full Torat Emet text (CC BY-NC) with 16 public-domain mefarshim (Etz Yosef, Matnot Kehunah, Maharzu, Yedei Moshe, Yefeh Anaf / Kol / To'ar, Mishnat DeRabbi Eliezer). The live Wikisource books of the three are partial and stay. Script: scripts/gaps/import_rabbah_te.py. Undo in its head.
 - Not yet in the search index, the author pages and the finder.
 - coverage.py run again: the large gaps were filled on 25 December. Open with open licenses: Bekhor Shor, Netivot Olam, Peri HaAretz, Ben Sira and smaller ones.
+- Second group live, tested at both widths: missing parts added to 16 seforim (Bekhor Shor 77 new sections, Ha'amek She'alah 45, Metsudah in Siddur Ashkenaz 60 and Sefard 6, Shabbat HaAretz 51, Peri HaAretz 28, Karati Bekhol Lev 20, and small ones). Catalog file catalog/zz-zz-importer3-fill.json (overrides zz-zz-filled for these ids). Undo: delete it, restore packs index and manifest from R2 before-importer3-20261228/, run scripts/merge_catalog.py.
+- Shabbat HaAretz: Sefaria "unknown" version of the 1937 print, taken as CC BY-NC (docs/LICENSE_GUIDE.md exception).
+- Held: Netivot Olam parts (Machon Yerushalayim edition with Rabbi Hartman's notes, like Gur Aryeh); Ben Sira (the lead: the owner decides).
+- Search: per-book indexes of the 19 books started on GitHub; the merge step is still to run. Author and finder data rebuilt; needs a merge into main to go live.
