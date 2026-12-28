@@ -218,12 +218,13 @@ function pageCfg(id, data) { // which mefarshim stand on which side: the reader'
   else if ((!o.inner.length || !o.outer.length) && kind !== 'daf') { const f = av.find(x => !o.inner.includes(x) && !o.outer.includes(x)); if (f) (o.inner.length ? o.outer : o.inner).push(f); }
   return o;
 }
-function parted(r, line) { // the renderer reckons the heights from areas; on a few pages the last line of the text then lies on the wide lines under it: move those down
+function parted(r, line) { // the renderer reckons the heights from areas; on a few pages one last line then lies on the wide lines under it: move those down
   const c = r.containers, h = { ...r.spacerHeights }, rects = (el, q) => [...el.querySelectorAll(q)].flatMap(x => [...x.getClientRects()]).filter(x => x.width > 2); let moved = false;
+  const on = (A, B) => A.some(x => B.some(y => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > Math.min(x.height, y.height) * .3));
   for (let n = 0; n < 8; n++) {
-    const m = rects(c.main.el, '.sg'), hit = ['inner', 'outer'].filter(k => rects(c[k].el, '.cs').some(y => m.some(x => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > Math.min(x.height, y.height) * .3)));
-    if (!hit.length) break; const both = Math.abs(h.inner - h.outer) < 1; moved = true;
-    for (const k of both ? ['inner', 'outer'] : hit) { h[k] += line / 3; c.el.style.setProperty('--spacerHeights-' + k, h[k] + 'px'); }
+    const m = rects(c.main.el, '.sg'), i = rects(c.inner.el, '.cs'), o = rects(c.outer.el, '.cs'), hit = [...(on(m, i) ? ['inner'] : []), ...(on(m, o) ? ['outer'] : [])], end = !hit.length && h.end > 0 && on(i, o);
+    if (!hit.length && !end) break; moved = true;
+    for (const k of end ? ['end'] : Math.abs(h.inner - h.outer) < 1 ? ['inner', 'outer'] : hit) { h[k] += line / 3; c.el.style.setProperty('--spacerHeights-' + k, h[k] + 'px'); }
   }
   if (moved) { c.el.style.height = 'auto'; c.el.style.height = Math.max(...['main', 'inner', 'outer'].map(k => c[k].el.offsetHeight)) + 'px'; }
 }
