@@ -44,4 +44,5 @@ def items():
                     ('חוקרים', 'Researchers', 'M. Jastrow, Dictionary, s.v. קיסוסא; H. Z. Elbaum, Masoret Tzimchei HaMishnah (Bar-Ilan 2013), no. 118 and note 1284 (there also Z. Amar)', '')],
               status='disputed'),
         ], 'disputed'))
-    return L
+    from shabbat2_rest import rest
+    return rest(L)

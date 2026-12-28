@@ -44,5 +44,171 @@
   "license": "Public domain",
   "url": "https://wellcomecollection.org/works/w84d5w88",
   "old": 1
+ },
+ "lekhesh-cedar.jpg": {
+  "author": "Sam J. Thomas / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/61712263",
+  "obs": "https://www.inaturalist.org/observations/38794344",
+  "taxon": "Cedrus libani"
+ },
+ "lekhesh-lichen.jpg": {
+  "author": "David Glenny / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/36929443",
+  "obs": "https://www.inaturalist.org/observations/23866364",
+  "taxon": "Usnea rubicunda"
+ },
+ "idan-willow.jpg": {
+  "author": "M. B. / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/667947611",
+  "obs": "https://www.inaturalist.org/observations/365831239",
+  "taxon": "Salix alba"
+ },
+ "idan-fluff.jpg": {
+  "author": "Douglas Goldman / iNaturalist",
+  "license": "cc-by-sa",
+  "url": "https://www.inaturalist.org/photos/593063219",
+  "obs": "https://www.inaturalist.org/observations/327363039",
+  "taxon": "Salix nigra"
+ },
+ "midbar-harmala.jpg": {
+  "author": "Mehdi Chetibi / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/296688547",
+  "obs": "https://www.inaturalist.org/observations/171006877",
+  "taxon": "Peganum harmala"
+ },
+ "midbar-harmala-seeds.jpg": {
+  "author": "Юрий Данилевский (Yuriy Danilevsky) / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/58818570",
+  "obs": "https://www.inaturalist.org/observations/37134522",
+  "taxon": "Peganum harmala"
+ },
+ "midbar-nettle.jpg": {
+  "author": "Stephen James McWilliam / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/638140776",
+  "obs": "https://www.inaturalist.org/observations/349799192",
+  "taxon": "Urtica dioica"
+ },
+ "midbar-calotropis.jpg": {
+  "author": "carnifex / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/9512792",
+  "obs": "https://www.inaturalist.org/observations/7340482",
+  "taxon": "Calotropis procera"
+ },
+ "midbar-calotropis-open.jpg": {
+  "author": "Josh Hedley / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/567759142",
+  "obs": "https://www.inaturalist.org/observations/314342921",
+  "taxon": "Calotropis procera"
+ },
+ "midbar-mullein.jpg": {
+  "author": "Nachman bones / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/405678277",
+  "obs": "https://www.inaturalist.org/observations/228604746",
+  "taxon": "Verbascum sinaiticum"
+ },
+ "midbar-mullein-leaves.jpg": {
+  "author": "Alison Westwood / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/378973128",
+  "obs": "https://www.inaturalist.org/observations/214401420",
+  "taxon": "Verbascum sinaiticum"
+ },
+ "midbar-gomphocarpus.jpg": {
+  "author": "Matthew Fainman / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/110377399",
+  "obs": "https://www.inaturalist.org/observations/68205009",
+  "taxon": "Gomphocarpus fruticosus"
+ },
+ "yeroka-algae.jpg": {
+  "author": "Анна Митрошенкова / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/346821981",
+  "obs": "https://www.inaturalist.org/observations/196990016",
+  "taxon": "Cladophora glomerata"
+ },
+ "yeroka-pond.jpg": {
+  "author": "Cristian Riquelme / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/464512633",
+  "obs": "https://www.inaturalist.org/observations/258845172",
+  "taxon": "Spirogyra"
+ },
+ "yeroka-duckweed.jpg": {
+  "author": "zebedeugalinha / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/684318540",
+  "obs": "https://www.inaturalist.org/observations/374396791",
+  "taxon": "Lemna minor"
+ },
+ "sumsum-plant.jpg": {
+  "author": "renjus box / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/673371819",
+  "obs": "https://www.inaturalist.org/observations/368668417",
+  "taxon": "Sesamum indicum"
+ },
+ "egoz-tree.jpg": {
+  "author": "Gianni Del Bufalo bygdb / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/561405638",
+  "obs": "https://www.inaturalist.org/observations/311020984",
+  "taxon": "Juglans regia"
+ },
+ "egoz-nut.jpg": {
+  "author": "Markus Krieger / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/245254076",
+  "obs": "https://www.inaturalist.org/observations/143013354",
+  "taxon": "Juglans regia"
+ },
+ "tznon-pods.jpg": {
+  "author": "Al Kordesch / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/74377345",
+  "obs": "https://www.inaturalist.org/observations/46898649",
+  "taxon": "Raphanus raphanistrum sativus"
+ },
+ "pakua-colocynth.jpg": {
+  "author": "Mitch Van Dyke / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/332622779",
+  "obs": "https://www.inaturalist.org/observations/189818837",
+  "taxon": "Citrullus colocynthis"
+ },
+ "pakua-colocynth-open.jpg": {
+  "author": "portioid / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/447014130",
+  "obs": "https://www.inaturalist.org/observations/250000080",
+  "taxon": "Citrullus colocynthis"
+ },
+ "pakua-squirting.jpg": {
+  "author": "nbasargin / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/597705550",
+  "obs": "https://www.inaturalist.org/observations/329706894",
+  "taxon": "Ecballium elaterium"
+ },
+ "zayit-olives.jpg": {
+  "author": "Anne Parsons / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/99728246",
+  "obs": "https://www.inaturalist.org/observations/62259208",
+  "taxon": "Olea europaea"
+ },
+ "ner-lamp.jpg": {
+  "author": "The Metropolitan Museum of Art",
+  "license": "CC0",
+  "url": "https://www.metmuseum.org/art/collection/search/246270"
  }
 }

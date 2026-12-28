@@ -42,10 +42,14 @@ def view(who, source, quote, file, text, more=(), also=(), status=None, caption=
         if caption: v['caption'] = p['caption']
         if 'credit' in p: v['credit'] = p['credit']
     if status: v['status'] = CERT[status]
+    more = [m for m in more if m[0]]
     if more: v['more'] = [pic(*m) for m in more]
     if also: v['also'] = [{'who': bi(a[0], a[1]), 'source': a[2], 'quote': a[3]} for a in also]
     return v
 CHECKED = {}
+def O(f):
+    'a picture that may still be missing'
+    return f if os.path.exists(ROOT + '/public/visuals/img/' + f) else None
 def item(id, at, kind, title, text, views, status, checked=False, held=''):
     first = next((v for v in views if v.get('credit')), None)
     d = {'id': id, 'at': at, 'kind': kind, 'title': bi(*title), 'text': bi(*text), 'status': CERT[status] if status else None, 'views': views,
