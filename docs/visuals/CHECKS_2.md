@@ -114,3 +114,5 @@ What was added in the corrections is quoted word for word where it is a quotatio
 | suk-brachos (45b) | corrected | The Rambam was missing: sukkah, whenever he goes in to sit; lulav, each day |
 | suk-esrog-muktzah (46b) | corrected | Tosafos' reason for Levi (a decree because of the sukkah) was missing, and Shabbos right after Yom Tov (667:1) |
 | suk-shmini-safek (46b) | agrees | |
+
+**Held by the lead, 28 December 2026: all ten of the Mishnah Berurah.** They are practical halacha for Pesach, eight of the nine approved ones needed corrections, and nobody has read these corrections after the checker. In the data they stand on `"checked": false` again. To show them: one more reader who did not write them, with Shaar HaTziyun, and best of all a rav.
