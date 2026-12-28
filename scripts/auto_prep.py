@@ -50,6 +50,9 @@ def screen(text):
     return tuple({t: bare.count(t.lower()) for t in terms[k] if t.lower() in bare} for k in ('hold', 'look'))
 
 
+CONTACT = re.compile(r'[\w.+-]+@[\w-]+\.[a-z]{2,}|(?<![\d.])(?:\+972[- ]?|0)(?:5\d|7\d|[2-489])[- ]?\d{3}[- ]?\d{4}(?!\d)', re.I)
+
+
 def good_sources(path, limit=25):
     """sources found by sources/discover.py whose license evidence is open, best first"""
     if not os.path.exists(path):
@@ -70,14 +73,23 @@ def check(work_dir, work, live_titles):
     if not files:
         return ['no sections'], 0, []
     for f in files:
-        with open(os.path.join(d, f), encoding='utf-8') as fh:
-            doc = json.load(fh)
+        try:
+            with open(os.path.join(d, f), encoding='utf-8') as fh:
+                doc = json.load(fh)
+        except ValueError:
+            problems.append(f'{f}: broken JSON')
+            texts.append(f'(broken file {f})')
+            continue
         t = doc.get('text') or {}
         if not t.get('license') or not t.get('source'):
             problems.append(f'{f}: no license or source')
         text = '\n'.join(t.get('segments') or [])
         if re.search(r'\{\{|\}\}|\[\[|\]\]|<[^>]*>', text):
             problems.append(f'{f}: wiki markup left in the text')
+        if not re.search('[א-תA-Za-z]', text):
+            problems.append(f'{f}: empty section')
+        if CONTACT.search(text):
+            problems.append(f'{f}: a mail address or phone number in the text')
         texts.append(text)
     if len(set(texts)) < len(texts):
         problems.append(f'{len(texts) - len(set(texts))} sections repeat another section word for word')
