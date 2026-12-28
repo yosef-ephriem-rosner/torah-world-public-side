@@ -100,3 +100,7 @@ Left on: the reminder email for the domain (18:47).
 29. **28 December:** everything above the page (shiurim, booklets) now shares one closed box: `window.abovePage` in `public/shiurim.js`. A new player or booklet must call it instead of inserting its own box. A single item still stands alone.
 
 30. **28 December: visuals.** The owner ordered a "mefaresh" of charts, dates, maps, photos and drawings. Contract, rules and first round: `docs/VISUALS.md`. Three sessions work on it.
+
+31. **28 December: lead 3 leads.** Round the clock by the owner's word: importer 3 (branch `claude/importer`), researcher 2 (branch `claude/researcher`), searcher B as scheduled, visuals 2 and 3, offline version 3 (branch `claude/offline-version`), and a check by the lead every three hours. Pause at 90% of the five-hour window.
+
+33. **28 December, visuals live:** 11 of 14 for Vaera and Bo, 27 for Bameh Madlikin (Mishnah Shabbos 2), each read a second time by another session (`docs/visuals/CHECKS_2.md`); three are held (`"checked": false`) until the maker adds what the checker found. Photos: sources in `public/visuals/img/*.jpg`, shown from R2 (`scripts/visuals/upload_photos.py`; run it after every new photo). The "helped me" button waits for a vote table (no mail for every click).

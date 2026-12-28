@@ -6,7 +6,7 @@ window.VISUALS = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const L = x => x == null ? '' : typeof x === 'object' ? (he() ? x.he || x.en : x.en || x.he) || '' : String(x);
   const drafts = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]drafts=1/.test(location.search);
-  const okFile = f => /^\/visuals\/img\/[\w.-]+\.(svg|webp|png|jpg)$/.test(f || ''), okUrl = u => /^https:\/\//.test(u || '');
+  const okFile = f => /^(\/visuals\/img\/[\w.-]+\.(svg|webp|png)|\/img\/visuals-photos\/[\w.-]+\.webp)$/.test(f || ''), okUrl = u => /^https:\/\//.test(u || '');
   const HEB = /[\u05d0-\u05ea]/, dir = s => HEB.test(String(s).replace(/<[^>]*>/g, '')) ? 'rtl' : 'ltr';
   const ICON = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg>';
   let index = null, cur = { work: '', sec: '', items: [] }; const DOC = {}, SVGS = {};
@@ -18,7 +18,7 @@ window.VISUALS = (() => {
   async function list(work, sec) {
     if (!(await works()).includes(work)) return [];
     const d = await doc(work), all = {}; Object.values(d).forEach(a => a.forEach(v => { if (v.id) all[v.id] = v; }));
-    return (d[sec] || []).map(v => v.same ? all[v.same] && { ...all[v.same], here: v.at } : v).filter(v => v && (v.checked === true || drafts)).map(v => ({ ...v, seg: seg(v.here || v.at) }));
+    return (d[sec] || []).map(v => v.same ? all[v.same] && { ...all[v.same], here: v.at } : v).filter(v => v && (v.checked === true || drafts)).map(v => ({ ...v, work, seg: seg(v.here || v.at) }));
   }
   async function load(work, sec) {
     cur = { work, sec, items: [] };
@@ -59,9 +59,8 @@ window.VISUALS = (() => {
   const LIC = { 'CC BY-SA 2.0': 'by-sa/2.0', 'CC BY-SA 3.0': 'by-sa/3.0', 'CC BY-SA 4.0': 'by-sa/4.0', 'CC BY 2.0': 'by/2.0', 'CC BY 3.0': 'by/3.0', 'CC BY 4.0': 'by/4.0' };
   const MADE = m => m === 'photo' ? T('Photo', 'צילום') : m === 'old-drawing' ? T('Old drawing', 'ציור ישן') : m === 'ai-drawing' ? T('Drawing made with AI', 'ציור שנעשה בעזרת בינה מלאכותית') : '';
   const cred = (c, m) => { c = c || {}; const lic = LIC[c.license] ? `<a href="https://creativecommons.org/licenses/${LIC[c.license]}/" target="_blank" rel="license noopener">${esc(c.license)}</a>` : c.license === 'CC0' ? 'CC0' : c.license === 'Public domain' ? T('public domain', 'נחלת הכלל') : esc(c.license); return [`${MADE(m)}${c.author ? (MADE(m) ? ': ' : '') + `<bdi>${esc(c.author)}</bdi>` : ''}`, okUrl(c.url) && `<a href="${esc(c.url)}" target="_blank" rel="noopener">${T('source', 'מקור')}</a>`, lic, c.url && m !== 'ai-drawing' && T('reduced in size', 'הוקטן')].filter(Boolean).join(' · '); };
-  // photos lie in the store of pictures (R2, scripts/visuals/photos.py); a drawing comes with the site itself
-  const photo = f => f.replace(/^\/visuals\/img\/(.*)\.jpg$/, '/img/visuals-photos/$1.webp');
-  const pic = (x, alt) => !okFile(x.file) ? '' : `<figure class="vzf">${/\.svg$/.test(x.file) ? `<div class="vzp" data-svg="${esc(x.file)}" role="img" aria-label="${esc(alt)}"></div>` : `<div class="vzp"><img src="${esc(photo(x.file))}" data-f="${esc(x.file)}" alt="${esc(L(x.caption) || alt)}" loading="lazy"></div>`}${L(x.caption) || x.credit ? `<figcaption>${L(x.caption) ? `<b>${esc(L(x.caption))}</b> ` : ''}${x.credit ? `<small>${cred(x.credit, x.made)}</small>` : ''}</figcaption>` : ''}</figure>`;
+  // photos lie in the store of pictures (R2, scripts/visuals/upload_photos.py); a drawing comes with the site itself; file may be { he, en }
+  const pic = (x, alt, f = L(x.file)) => !okFile(f) ? '' : `<figure class="vzf">${/\.svg$/.test(f) ? `<div class="vzp" data-svg="${esc(f)}" role="img" aria-label="${esc(alt)}"></div>` : `<div class="vzp"><img src="${esc(f)}" alt="${esc(L(x.caption) || alt)}" loading="lazy"></div>`}${L(x.caption) || x.credit ? `<figcaption>${L(x.caption) ? `<b>${esc(L(x.caption))}</b> ` : ''}${x.credit ? `<small>${cred(x.credit, x.made)}</small>` : ''}</figcaption>` : ''}</figure>`;
   const bq = (q, s, who) => (who && s && S1(s).startsWith(who.replace('"', '״')) && (who = ''), q) ? `<blockquote dir="${dir(q)}" lang="${HEB.test(q) ? 'he' : 'en'}">${esc(q)}${who || s ? `<cite dir="${dir([who, s && S1(s)].join(' '))}">${esc([who, s && S1(s)].filter(Boolean).join(' · '))}</cite>` : ''}</blockquote>` : '';
   // an item-level table: { he: { title, sub, head, rows }, en: … }; a row that is only a string is a heading
   function itable(t) { t = t && (he() ? t.he || t.en : t.en || t.he); if (!t) return ''; return `<section class="vzv"><h3>${esc(t.title)}</h3>${t.sub ? `<div class="vzsrc">${esc(t.sub)}</div>` : ''}<div class="vztw"><table class="vzt"><thead><tr>${t.head.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => typeof r === 'string' ? `<tr><th colspan="${t.head.length}" class="vzhd" scope="colgroup">${esc(r)}</th></tr>` : `<tr>${r.map((c, i) => i ? `<td data-l="${esc(t.head[i])}">${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>`; }
@@ -79,11 +78,16 @@ window.VISUALS = (() => {
     } catch { delete SVGS[f]; el.innerHTML = `<p class="mut">${T('The picture could not be loaded.', 'התמונה לא נטענה.')}</p>`; }
   }
   const view = (w, v) => `<section class="vzv">${L(w.who) ? `<h3>${esc(L(w.who))}</h3>` : ''}${src(w.source)}${chip(w.status)}${v.table ? '' : pic(w, L(w.alt) || L(v.title))}${w.bars ? bars(w.bars) : ''}${w.table ? table(w.table) : ''}${L(w.text) && !v.table ? `<p class="vzx" dir="${dir(L(w.text))}">${esc(L(w.text))}</p>` : ''}${(w.quotes || (w.quote ? [{ q: w.quote }] : [])).map(q => bq(q.q, q.src)).join('')}${v.table ? '' : (w.more || []).map(m => pic(m, L(v.title))).join('')}${(w.also || []).length ? `<details class="vzalso"${w.also.length < 3 ? ' open' : ''}><summary>${T('More sources', 'מקורות נוספים')} (${w.also.length})</summary>${w.also.map(a => bq(a.quote, a.source, L(a.who)) || `<p><b>${esc(L(a.who))}</b> ${src(a.source)}</p>`).join('')}</details>` : ''}</section>`;
-  // photos that are not in the store fall back to the file beside the data, then to words
-  const watch = el => el.querySelectorAll('img[data-f]').forEach(i => { i.onerror = () => { if (i.dataset.f && i.src !== location.origin + i.dataset.f) { const f = i.dataset.f; delete i.dataset.f; i.src = f; } else i.replaceWith(Object.assign(document.createElement('p'), { className: 'mut', textContent: T('The picture could not be loaded.', 'התמונה לא נטענה.') })); }; });
+  const watch = el => el.querySelectorAll('.vzp img').forEach(i => { i.onerror = () => i.replaceWith(Object.assign(document.createElement('p'), { className: 'mut', textContent: T('The picture could not be loaded.', 'התמונה לא נטענה.') })); });
   const credit = v => { if (v.views.some(w => w.credit)) return T('The credit stands under each picture.', 'הקרדיט רשום מתחת לכל תמונה.'); const c = v.credit || {}, a = [c.author && esc(c.author), okUrl(c.url) && `<a href="${esc(c.url)}" target="_blank" rel="noopener">${T('source', 'מקור')}</a>`, c.license && esc(c.license)].filter(Boolean).join(' · ');
     return `${v.made === 'ai-drawing' ? T('Drawing made with AI, from the sources named here.', 'ציור שנעשה בעזרת בינה מלאכותית, לפי המקורות הרשומים כאן.') : v.made === 'photo' ? T('Photo', 'צילום') : v.made === 'old-drawing' ? T('Old drawing', 'ציור ישן') : T('Chart made with AI, from the sources named here.', 'טבלה שנעשתה בעזרת בינה מלאכותית, לפי המקורות הרשומים כאן.')}${a ? ' ' + a : ''}`; };
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+  const VOTES = {}, votes = w => VOTES[w] || (VOTES[w] = getJ('/api/visual-votes?work=' + w).then(j => { if (!j || !j.counts) { delete VOTES[w]; return null; } return j.counts; }));
+  async function vote(v, on) {   // a random number of this browser; the server keeps only a hash of it with the visual
+    let me = ls('vzme'); if (!me) { me = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''); ls('vzme', me); }
+    const r = await fetch('/api/visual-vote', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ work: v.work, visual: v.id, voter: me, on }) }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.statusText);
+    const c = await votes(v.work); if (c) c[v.id] = j.count; return j.count;
+  }
   function dlg() { let d = document.getElementById('vzdlg'); if (d) return d; d = document.createElement('dialog'); d.id = 'vzdlg'; d.setAttribute('aria-labelledby', 'vztitle'); d.tabIndex = -1; document.body.append(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => { d.innerHTML = ''; }); return d; }
   function show(d) { if (d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
   function choose(a) { const d = dlg(); d.innerHTML = `<div class="vzhead"><h2 id="vztitle">${T('Visuals', 'המחשות')}</h2><button type="button" class="ghost icon sm" data-a="close" aria-label="${T('Close', 'סגירה')}">✕</button></div><div class="vzbody">${a.map(i => row(cur.items[i], i)).join('')}</div>`; d.onclick = e => { if (e.target.closest('[data-a=close]')) d.close(); else pick(e); }; show(d); }
@@ -93,13 +97,14 @@ window.VISUALS = (() => {
       <div class="vzbody"><p class="mut vzplace">${esc(place(v.at))}${v.checked === true ? '' : ` · <b class="vzdraft">${T('NOT CHECKED', 'לא נבדק')}</b>`} ${chip(v.status)}</p>${L(v.text) ? `<p dir="${dir(L(v.text))}">${esc(L(v.text))}</p>` : ''}
       ${n > 1 ? `<div class="vztabs" role="group" aria-label="${T('Views', 'דעות')}">${v.views.map((w, i) => `<button type="button" class="ghost sm" data-k="${i}">${esc(L(w.tab) || L(w.who))}</button>`).join('')}<button type="button" class="ghost sm" data-k="all">${T('All, side by side', 'הכול זה לצד זה')}</button></div>` : ''}
       <div class="vzviews"></div><p class="mut vzcr">${credit(v)}</p>
-      <div class="vzfb"><button type="button" class="ghost sm" data-a="good">👍 ${T('Helped me', 'עזר לי')}</button><button type="button" class="ghost sm" data-a="bad">✎ ${T('Found a mistake', 'מצאתי טעות')}</button><span role="status" class="mut"></span><form hidden><textarea rows="3" maxlength="3000" required minlength="5" aria-label="${T('What is wrong?', 'מה הטעות?')}" placeholder="${T('What is wrong? If you can, name the source.', 'מה הטעות? אם אפשר, כתבו את המקור.')}"></textarea><button class="sm">${T('Send', 'שליחה')}</button></form></div></div>`;
+      <div class="vzfb"><button type="button" class="ghost sm" data-a="good" hidden>👍 ${T('Helped me', 'עזר לי')}<span class="vzn"></span></button><button type="button" class="ghost sm" data-a="bad">✎ ${T('Found a mistake', 'מצאתי טעות')}</button><span role="status" class="mut"></span><form hidden><textarea rows="3" maxlength="3000" required minlength="5" aria-label="${T('What is wrong?', 'מה הטעות?')}" placeholder="${T('What is wrong? If you can, name the source.', 'מה הטעות? אם אפשר, כתבו את המקור.')}"></textarea><button class="sm">${T('Send', 'שליחה')}</button></form></div></div>`;
     const V = d.querySelector('.vzviews'), st = d.querySelector('[role=status]'), form = d.querySelector('form');
     const draw = () => { const all = mode === 'all' && n > 1; V.className = 'vzviews' + (all ? ' all' : ''); V.innerHTML = itable(v.table) + (all ? v.views : [v.views[k]]).map(w => view(w, v)).join(''); watch(V); V.querySelectorAll('[data-svg]').forEach(e => svg(e, e.dataset.svg)); d.querySelectorAll('[data-k]').forEach(b => { const on = all ? b.dataset.k === 'all' : +b.dataset.k === k && b.dataset.k !== 'all'; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); }); zoom(); };
     const zoom = () => { V.style.setProperty('--vz', z); };
     const send = async (kind, message) => { const r = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ kind, message, page: location.href }) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText); };
     const thanks = () => { st.textContent = T('Thank you!', 'תודה!'); };
-    if (ls('vzok:' + v.id)) d.querySelector('[data-a=good]').setAttribute('aria-pressed', 'true');
+    const good = d.querySelector('[data-a=good]'), tally = n => { good.querySelector('.vzn').textContent = n ? ` ${n}` : ''; good.setAttribute('aria-pressed', ls('vzok:' + v.id) === '1'); };
+    votes(v.work).then(c => { if (c && good.isConnected) { good.hidden = false; tally(c[v.id] || 0); } });   // no votes on the server yet: no button
     form.onsubmit = async e => { e.preventDefault(); const t = form.querySelector('textarea'), b = form.querySelector('button'); b.disabled = true; try { await send('bug', `[visual ${v.id}] ${t.value.trim()}`); form.hidden = true; t.value = ''; thanks(); } catch (x) { st.textContent = x.message; } b.disabled = false; };
     d.onclick = async e => {
       const b = e.target.closest('[data-a],[data-k]'); if (!b) return; const a = b.dataset.a;
@@ -108,7 +113,7 @@ window.VISUALS = (() => {
       else if (a === 'in' || a === 'out') { z = Math.max(1, Math.min(4, +(a === 'in' ? z * 1.3 : z / 1.3).toFixed(2))); zoom(); }
       else if (a === 'print') print(v);
       else if (a === 'bad') { form.hidden = !form.hidden; if (!form.hidden) form.querySelector('textarea').focus(); }
-      else if (a === 'good') { if (ls('vzok:' + v.id)) return thanks(); b.disabled = true; try { await send('feature', `[visual ${v.id}] helped me`); ls('vzok:' + v.id, '1'); b.setAttribute('aria-pressed', 'true'); thanks(); } catch (x) { st.textContent = x.message; } b.disabled = false; }
+      else if (a === 'good') { b.disabled = true; const on = ls('vzok:' + v.id) !== '1'; try { const n = await vote(v, on); ls('vzok:' + v.id, on ? '1' : '0'); tally(n); st.textContent = on ? T('Thank you!', 'תודה!') : ''; } catch (x) { st.textContent = x.message; } b.disabled = false; }
     };
     draw(); show(d); d.focus(); d.querySelector('.vzbody').scrollTop = 0;
   }

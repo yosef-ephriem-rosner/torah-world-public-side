@@ -29,7 +29,7 @@ function heTr(str) {
   for (const [re, f] of HE.P) { const m = re.exec(t); if (m) return f(m); }
   return null;
 }
-const TR_SKIP = 'script,style,#daf,.sg,.cmt,.cs,.cn,.he,.quote,.w';
+const TR_SKIP = 'script,style,#vzdlg,#vzprint,#vzbox,.vzside,#daf,.sg,.cmt,.cs,.cn,.he,.quote,.w';
 function trDom(root) {
   root = root || document.body; if (!root || !root.nodeType) return;
   const he = lang === 'he';
@@ -605,6 +605,7 @@ async function readPage(work, sec, sel) {
   if (window.harbrachaShiur) window.harbrachaShiur(work, sec);
   if (window.avigdorShiur) window.avigdorShiur(work, sec);
   if (window.dafDigest) window.dafDigest(work, sec);
+  if (window.realClearDaf) window.realClearDaf(work, sec);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book
   if (data.sources) {
@@ -781,6 +782,7 @@ async function renderDaf(box, nc) {
   const r = dafRenderer(holder, opts);
   try { await document.fonts.load('19px "Frank Ruhl Libre"'); await document.fonts.load('700 19px "Frank Ruhl Libre"'); await document.fonts.load('13px "Noto Rashi Hebrew"'); await document.fonts.load('13px "Frank Ruhl Libre"'); await document.fonts.ready; } catch { }
   if (!holder.isConnected) return;
+  r.amud = '';   // always set the sides: the style is shared, and going from amud b to amud a kept Rashi on the wrong side
   r.render(main, side(cfg.inner), side(cfg.outer), amud);
   window.__lastDaf = r;
   if (fixed) { wrap.classList.add('fixedpage'); S.fitW = avail; }
