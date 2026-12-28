@@ -15,3 +15,5 @@ __pycache__/
 *.pyc
 ocr/cache/
 .vzcache/
+auto_out/
+lead_state.json
