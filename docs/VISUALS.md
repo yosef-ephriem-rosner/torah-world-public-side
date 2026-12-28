@@ -8,9 +8,12 @@ Study of 3-16 January 2027 (weeks of Vaera and Bo). Live by Thursday 31 December
 | Parshas Vaera, Shemos 6:2-9:35 | tanakh-exodus |
 | Parshas Bo, Shemos 10:1-13:16 | tanakh-exodus |
 | Daf yomi, Temurah 14-27 | bavli-temurah |
-| Amud hayomi (Dirshu) and Daf HaYomi B'Halacha (Dirshu, Mishnah Berurah) of these days | the finder reads the schedule at the source |
+| Amud hayomi (Dirshu), Sukkah 40a-46b | bavli-sukkah |
+| Daf HaYomi B'Halacha (Dirshu), Mishnah Berurah 453:5-455:6 | halakhah-mishnah-berurah, sections 267, 268, 269 = simanim 453, 454, 455 |
 | Mishnah yomi, Negaim 13:4-14:13, Parah 1:1-2:2 | mishnah-negaim, mishnah-parah |
 | Bameh Madlikin, Mishnah Shabbat chapter 2, explained by the Gemara Shabbat 20b-35b | mishnah-shabbat |
+
+Found places and the schedule day by day: `docs/visuals/found/` (77 places, 33 of usefulness 3; outside Exodus the opinions are mostly not compared yet). Ramban on Exodus: `tanakh-ramban-on-exodus`, section = chapter + 1.
 
 ## Four steps
 1. **Find** (light AI): place, kind of visual, why, usefulness 1-3. Only 3 goes on in the first round.
