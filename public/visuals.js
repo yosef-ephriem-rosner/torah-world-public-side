@@ -57,7 +57,7 @@ window.VISUALS = (() => {
   // bars on one scale; the line of time runs from right to left in Hebrew
   function bars(b) {
     const p = x => ((x - b.min) / (b.max - b.min) * 100).toFixed(2);
-    return `<div class="vzb">${b.rows.map(r => `<div class="vzbr"><div class="vzbn"><b>${esc(L(r.name))}</b>${r.note ? ` <span>${esc(L(r.note))}</span>` : ''}${r.src ? `<small class="vzat">${esc(L(r.src))}</small>` : ''}</div><div class="vzbt">${(r.parts || [r]).map(q => q.to > q.from ? `<i class="vzc-${esc(q.c || 'a')}${q.maybe ? ' maybe' : ''}" style="inset-inline-start:${p(q.from)}%;width:${p(q.to - q.from + b.min)}%">${q.label ? `<span>${esc(L(q.label))}</span>` : ''}</i>` : `<i class="pt vzc-${esc(q.c || 'a')}" style="inset-inline-start:${p(q.from)}%"></i>`).join('')}</div></div>`).join('')}<div class="vzbx">${(b.ticks || []).map(k => `<span style="inset-inline-start:${p(k.at)}%"><i></i>${esc(L(k.label))}</span>`).join('')}</div>${b.key ? `<div class="vzkey">${b.key.map(k => `<span><i class="vzc-${esc(k.c)}${k.maybe ? ' maybe' : ''}"></i>${esc(L(k.label))}</span>`).join('')}</div>` : ''}</div>`;
+    return `<div class="vzb">${b.rows.map(r => `<div class="vzbr"><div class="vzbn"><b>${esc(L(r.name))}</b>${r.note ? ` <span>${esc(L(r.note))}</span>` : ''}${r.src ? `<small class="vzat">${esc(L(r.src))}</small>` : ''}</div><div class="vzbt">${(r.parts || [r]).map(q => q.to > q.from ? `<i class="vzc-${esc(q.c || 'a')}${q.maybe ? ' maybe' : ''}" style="inset-inline-start:${p(q.from)}%;width:${p(q.to - q.from + b.min)}%">${q.label ? `<span>${esc(L(q.label))}</span>` : ''}</i>` : `<i class="pt vzc-${esc(q.c || 'a')}" style="inset-inline-start:${p(q.from)}%"></i>`).join('')}</div></div>`).join('')}<div class="vzbx">${(b.ticks || []).map(k => `<span class="${p(k.at) > 94 ? 'z' : p(k.at) < 6 ? 'y' : ''}" style="inset-inline-start:${p(k.at)}%"><i></i>${esc(L(k.label))}</span>`).join('')}</div>${b.key ? `<div class="vzkey">${b.key.map(k => `<span><i class="vzc-${esc(k.c)}${k.maybe ? ' maybe' : ''}"></i>${esc(L(k.label))}</span>`).join('')}</div>` : ''}</div>`;
   }
   async function svg(el, f) {
     try {
@@ -69,7 +69,7 @@ window.VISUALS = (() => {
   const credit = v => { const c = v.credit || {}, a = [c.author && esc(c.author), okUrl(c.url) && `<a href="${esc(c.url)}" target="_blank" rel="noopener">${T('source', 'מקור')}</a>`, c.license && esc(c.license)].filter(Boolean).join(' · ');
     return `${v.made === 'ai-drawing' ? T('Drawing made with AI, from the sources named here.', 'ציור שנעשה בעזרת בינה מלאכותית, לפי המקורות הרשומים כאן.') : v.made === 'photo' ? T('Photo', 'צילום') : v.made === 'old-drawing' ? T('Old drawing', 'ציור ישן') : T('Chart made with AI, from the sources named here.', 'טבלה שנעשתה בעזרת בינה מלאכותית, לפי המקורות הרשומים כאן.')}${a ? ' ' + a : ''}`; };
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
-  function dlg() { let d = document.getElementById('vzdlg'); if (d) return d; d = document.createElement('dialog'); d.id = 'vzdlg'; d.setAttribute('aria-labelledby', 'vztitle'); d.tabIndex = -1; d.autofocus = true; document.body.append(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => { d.innerHTML = ''; }); return d; }
+  function dlg() { let d = document.getElementById('vzdlg'); if (d) return d; d = document.createElement('dialog'); d.id = 'vzdlg'; d.setAttribute('aria-labelledby', 'vztitle'); d.tabIndex = -1; document.body.append(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('close', () => { d.innerHTML = ''; }); return d; }
   function show(d) { if (d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
   function choose(a) { const d = dlg(); d.innerHTML = `<div class="vzhead"><h2 id="vztitle">${T('Visuals', 'המחשות')}</h2><button type="button" class="ghost icon sm" data-a="close" aria-label="${T('Close', 'סגירה')}">✕</button></div><div class="vzbody">${a.map(i => row(cur.items[i], i)).join('')}</div>`; d.onclick = e => { if (e.target.closest('[data-a=close]')) d.close(); else pick(e); }; show(d); }
   function open(v) {
@@ -95,7 +95,7 @@ window.VISUALS = (() => {
       else if (a === 'bad') { form.hidden = !form.hidden; if (!form.hidden) form.querySelector('textarea').focus(); }
       else if (a === 'good') { if (ls('vzok:' + v.id)) return thanks(); b.disabled = true; try { await send('feature', `[visual ${v.id}] helped me`); ls('vzok:' + v.id, '1'); b.setAttribute('aria-pressed', 'true'); thanks(); } catch (x) { st.textContent = x.message; } b.disabled = false; }
     };
-    draw(); show(d); d.querySelector('.vzbody').scrollTop = 0;
+    draw(); show(d); d.focus(); d.querySelector('.vzbody').scrollTop = 0;
   }
   async function print(v) {   // one visual with all its views on paper, always in the light colours
     const p = document.createElement('div'); p.id = 'vzprint'; p.innerHTML = `<h1>${esc(L(v.title))}</h1><p>${esc(place(v.at))}</p>${L(v.text) ? `<p>${esc(L(v.text))}</p>` : ''}<div class="vzviews">${v.views.map(w => view(w, v)).join('')}</div><p class="vzcr">${credit(v)} · ${T('Torah World', 'עולם התורה')}</p>`;
