@@ -780,6 +780,7 @@ async function renderDaf(box, nc) {
   const r = dafRenderer(holder, opts);
   try { await document.fonts.load('19px "Frank Ruhl Libre"'); await document.fonts.load('700 19px "Frank Ruhl Libre"'); await document.fonts.load('13px "Noto Rashi Hebrew"'); await document.fonts.load('13px "Frank Ruhl Libre"'); await document.fonts.ready; } catch { }
   if (!holder.isConnected) return;
+  r.amud = '';   // always set the sides: the style is shared, and going from amud b to amud a kept Rashi on the wrong side
   r.render(main, side(cfg.inner), side(cfg.outer), amud);
   window.__lastDaf = r;
   if (fixed) { wrap.classList.add('fixedpage'); S.fitW = avail; }
