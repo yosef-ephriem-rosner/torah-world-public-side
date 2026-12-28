@@ -32,7 +32,7 @@ def B(he, en): return {'he': he, 'en': en}
 UN = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט']; TE = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ']
 def gem(n):
     if n in (15, 16): return 'ט' + UN[n - 9]
-    return (['', 'ק', 'ר'][n // 100] + gem(n % 100)) if n >= 100 else TE[n // 10] + UN[n % 10]
+    return (['', 'ק', 'ר', 'ש', 'ת', 'תק', 'תר'][n // 100] + gem(n % 100)) if n >= 100 else TE[n // 10] + UN[n % 10]
 def svg(name, w, h, body, wide=False):
     os.makedirs(IMG, exist_ok=True)
     s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"{" class=\"wide\"" if wide else ""}><style>text{{font-family:"Frank Ruhl Libre","Times New Roman",serif;fill:#1c1a15}}.m{{fill:#5e584b}}.ln{{stroke:#5e584b;fill:none}}.bx,.w{{fill:#fff;stroke:#bbb}}.a{{fill:#1f5f99}}.b{{fill:#96590a}}.c{{fill:#2c7048}}.d{{fill:#7d3f86}}.e{{fill:#8d3b36}}.sa{{stroke:#1f5f99}}.sb{{stroke:#96590a}}.sc{{stroke:#2c7048}}.se{{stroke:#8d3b36}}.en{{display:none}}</style>{body}</svg>\n'
@@ -48,7 +48,8 @@ def save(work, data):
         if isinstance(o, dict):
             if o.get('q') and o.get('ref') and not found(o['q'], o['ref']): bad.append(f'{vid}: not in {o["ref"]}: {o["q"][:70]}')
             if o.get('q') and not o.get('ref'): bad.append(f'{vid}: quotation without ref: {o["q"][:50]}')
-            if o.get('file') and not os.path.exists(os.path.join(ROOT, 'public', o['file'].lstrip('/'))): bad.append(f'{vid}: no file {o["file"]}')
+            for f in (o['file'].values() if isinstance(o.get('file'), dict) else [o['file']] if o.get('file') else []):
+                if not os.path.exists(os.path.join(ROOT, 'public', f.lstrip('/'))): bad.append(f'{vid}: no file {f}')
             for v in o.values(): walk(v, vid)
         elif isinstance(o, list): [walk(v, vid) for v in o]
         elif isinstance(o, str) and NAMES.search(MARKS.sub('', o)): bad.append(f'{vid}: a holy name is written out')

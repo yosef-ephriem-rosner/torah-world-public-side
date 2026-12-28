@@ -18,7 +18,7 @@ window.VISUALS = (() => {
   async function list(work, sec) {
     if (!(await works()).includes(work)) return [];
     const d = await doc(work), all = {}; Object.values(d).forEach(a => a.forEach(v => { if (v.id) all[v.id] = v; }));
-    return (d[sec] || []).map(v => v.same ? all[v.same] && { ...all[v.same], here: v.at } : v).filter(v => v && (v.checked === true || drafts)).map(v => ({ ...v, work, seg: seg(v.here || v.at) }));
+    return (d[sec] || []).map(v => v.same ? all[v.same] && { ...all[v.same], here: v.at, label: v.label } : v).filter(v => v && (v.checked === true || drafts)).map(v => ({ ...v, work, seg: seg(v.here || v.at) }));
   }
   async function load(work, sec) {
     cur = { work, sec, items: [] };
@@ -30,10 +30,12 @@ window.VISUALS = (() => {
     const b = document.getElementById('vzbox'); if (b) b.onclick = pick;
     const sel = typeof S !== 'undefined' && S && S.sel; if (sel && document.getElementById('tb')) side(document.getElementById('tb'), sel);
   }
-  const row = (v, i) => `<button type="button" class="vzrow" data-vz="${i}"><span class="vzic">${ICON}</span><span><b>${esc(L(v.title))}</b><small>${esc(place(v.here || v.at))}${v.views.length > 1 ? ' · ' + T(`${v.views.length} views`, `${v.views.length} תצוגות`) : ''}${v.status ? ' · ' + esc(L(v.status)) : ''}${v.checked === true ? '' : ' · <span class="vzdraft">' + T('NOT CHECKED', 'לא נבדק') + '</span>'}</small></span></button>`;
+  const row = (v, i) => `<button type="button" class="vzrow" data-vz="${i}"><span class="vzic">${ICON}</span><span><b>${esc(L(v.title))}</b><small>${esc(where(v))}${v.views.length > 1 ? ' · ' + T(`${v.views.length} views`, `${v.views.length} תצוגות`) : ''}${v.status ? ' · ' + esc(L(v.status)) : ''}${v.checked === true ? '' : ' · <span class="vzdraft">' + T('NOT CHECKED', 'לא נבדק') + '</span>'}</small></span></button>`;
   const pick = e => { const b = e.target.closest('[data-vz]'); if (!b) return; e.stopPropagation(); e.preventDefault(); open(cur.items[+b.dataset.vz]); };
   const GEM = n => typeof gem === 'function' ? gem(n) : n;
   function place(at) { const m = /^(\w+):(\d+)(?:-(\d+))?$/.exec(at || ''); if (!m) return at || ''; const daf = /^(\d+)([ab])$/.exec(m[1]); if (!he()) return daf ? m[1] : at; return daf ? GEM(+daf[1]) + (daf[2] === 'a' ? ' ע״א' : ' ע״ב') : `${GEM(+m[1])}, ${GEM(+m[2])}${m[3] ? '–' + GEM(+m[3]) : ''}`; }
+  // "label": { he, en } stands in place of "at" where the key of the section is not the number of the siman (Mishnah Berurah)
+  const where = v => L(v.label) || place(v.here || v.at);
   // the small sign in the text; called again after every redraw of the text
   function mark() {
     document.querySelectorAll('#text .vzs').forEach(x => x.remove()); if (!cur.items.length) return;
@@ -94,7 +96,7 @@ window.VISUALS = (() => {
   function open(v) {
     if (!v) return; const d = dlg(), n = v.views.length; let mode = ls('vzmode') || (innerWidth >= 900 && n === 2 ? 'all' : 'one'), k = 0, z = 1;
     d.innerHTML = `<div class="vzhead"><h2 id="vztitle">${esc(L(v.title))}</h2><span class="vztools"><button type="button" class="ghost icon sm" data-a="out" aria-label="${T('Smaller', 'הקטנה')}">−</button><button type="button" class="ghost icon sm" data-a="in" aria-label="${T('Larger', 'הגדלה')}">+</button><button type="button" class="ghost sm" data-a="print">${T('Print', 'הדפסה')}</button><button type="button" class="ghost icon sm" data-a="close" aria-label="${T('Close', 'סגירה')}">✕</button></span></div>
-      <div class="vzbody"><p class="mut vzplace">${esc(place(v.at))}${v.checked === true ? '' : ` · <b class="vzdraft">${T('NOT CHECKED', 'לא נבדק')}</b>`} ${chip(v.status)}</p>${L(v.text) ? `<p dir="${dir(L(v.text))}">${esc(L(v.text))}</p>` : ''}
+      <div class="vzbody"><p class="mut vzplace">${esc(L(v.label) || place(v.at))}${v.checked === true ? '' : ` · <b class="vzdraft">${T('NOT CHECKED', 'לא נבדק')}</b>`} ${chip(v.status)}</p>${L(v.text) ? `<p dir="${dir(L(v.text))}">${esc(L(v.text))}</p>` : ''}
       ${n > 1 ? `<div class="vztabs" role="group" aria-label="${T('Views', 'דעות')}">${v.views.map((w, i) => `<button type="button" class="ghost sm" data-k="${i}">${esc(L(w.tab) || L(w.who))}</button>`).join('')}<button type="button" class="ghost sm" data-k="all">${T('All, side by side', 'הכול זה לצד זה')}</button></div>` : ''}
       <div class="vzviews"></div><p class="mut vzcr">${credit(v)}</p>
       <div class="vzfb"><button type="button" class="ghost sm" data-a="good" hidden>👍 ${T('Helped me', 'עזר לי')}<span class="vzn"></span></button><button type="button" class="ghost sm" data-a="bad">✎ ${T('Found a mistake', 'מצאתי טעות')}</button><span role="status" class="mut"></span><form hidden><textarea rows="3" maxlength="3000" required minlength="5" aria-label="${T('What is wrong?', 'מה הטעות?')}" placeholder="${T('What is wrong? If you can, name the source.', 'מה הטעות? אם אפשר, כתבו את המקור.')}"></textarea><button class="sm">${T('Send', 'שליחה')}</button></form></div></div>`;
@@ -118,7 +120,7 @@ window.VISUALS = (() => {
     draw(); show(d); d.focus(); d.querySelector('.vzbody').scrollTop = 0;
   }
   async function print(v) {   // one visual with all its views on paper, always in the light colours
-    const p = document.createElement('div'); p.id = 'vzprint'; p.innerHTML = `<h1>${esc(L(v.title))}</h1><p>${esc(place(v.at))}</p>${L(v.text) ? `<p>${esc(L(v.text))}</p>` : ''}<div class="vzviews">${itable(v.table)}${v.views.map(w => view(w, v)).join('')}</div><p class="vzcr">${credit(v)} · ${T('Torah World', 'עולם התורה')}</p>`;
+    const p = document.createElement('div'); p.id = 'vzprint'; p.innerHTML = `<h1>${esc(L(v.title))}</h1><p>${esc(L(v.label) || place(v.at))}</p>${L(v.text) ? `<p>${esc(L(v.text))}</p>` : ''}<div class="vzviews">${itable(v.table)}${v.views.map(w => view(w, v)).join('')}</div><p class="vzcr">${credit(v)} · ${T('Torah World', 'עולם התורה')}</p>`;
     document.body.append(p); watch(p); p.querySelectorAll('details').forEach(x => { x.open = true; }); await Promise.all([...[...p.querySelectorAll('[data-svg]')].map(e => svg(e, e.dataset.svg)), ...[...p.querySelectorAll('img')].map(i => { i.loading = 'eager'; return i.decode().catch(() => { }); })]);
     const E = document.documentElement, th = E.dataset.theme; E.dataset.theme = 'light'; E.classList.add('vzprinting');
     const back = () => { E.classList.remove('vzprinting'); if (th) E.dataset.theme = th; else delete E.dataset.theme; p.remove(); };

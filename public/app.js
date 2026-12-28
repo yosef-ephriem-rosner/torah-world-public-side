@@ -192,10 +192,10 @@ const CAT_TITLES = { Tanakh: 'Tanach · תנ״ך', Mishnah: 'Mishnah · משנה
 const LIB = () => Object.entries(WORKS).filter(([, w]) => !w.hid); // the books of the chosen version (public/versions.js); w.hid = left out by "Lean", still openable from a link
 function catList() { const seen = []; for (const [, w] of LIB()) if (!seen.includes(w.cat)) seen.push(w.cat); const base = ['Tanakh', 'Mishnah', 'Talmud']; return [...base.filter(c => seen.includes(c)), ...seen.filter(c => !base.includes(c))].map(c => [c, CAT_TITLES[c] || c]); }
 let HIER = {};
-async function loadCatalog() {
+async function loadCatalog(fresh) {
   try { HIER = await (await fetch('/hier.json')).json(); } catch { HIER = {}; }
   try {
-    let r; for (let i = 0; i < 4; i++) { r = await fetch('/api/catalog').catch(() => null); if (r && r.ok) break; await new Promise(z => setTimeout(z, 400 * (i + 1))); }
+    let r; for (let i = 0; i < 4; i++) { r = await fetch('/api/catalog', fresh ? { cache: 'reload' } : {}).catch(() => null); if (r && r.ok) break; await new Promise(z => setTimeout(z, 400 * (i + 1))); }
     const cat = await r.json(); if (!cat.books || !cat.books.length) return;
     for (const k of Object.keys(WORKS)) delete WORKS[k];
     for (const b of cat.books) {
@@ -535,8 +535,13 @@ let S = null; // reader state
 let navId = 0;
 function notHere() { app.innerHTML = `<div class="empty"><h1>This book is not part of the version you chose</h1><p><button class="ghost" onclick="PROFILE.open()">Choose your version</button> · <a href="#/">Home</a></p></div>`; }
 window.TWLIB = () => LIB(); window.TWCAT = c => (CAT_TITLES[c] || '').split(' · ')[1]; window.TWWHO = w => HEWHO[w];
+const freshTried = new Set();
 async function readPage(work, sec, sel) {
-  const my = ++navId, W = WORKS[work]; if (!W) return PROFILE.bookOut(work) ? notHere() : home();
+  const my = ++navId; let W = WORKS[work];
+  if (!PROFILE.bookOut(work) && (!W || (sec && !W.secs.includes(sec))) && !freshTried.has(work + '/' + sec)) {   // a page that was open before the sefer was added still has the old list: ask for the new one once
+    freshTried.add(work + '/' + sec); app.innerHTML = '<div class="skel" style="width:40%;height:28px"></div><div class="skel"></div>'; await loadCatalog(true); if (my !== navId) return; W = WORKS[work];
+  }
+  if (!W) { if (PROFILE.bookOut(work)) return notHere(); app.innerHTML = `<div class="empty"><h1>${lang === 'he' ? 'הספר הזה לא נמצא באתר' : 'This sefer is not on the site'}</h1><p>${lang === 'he' ? 'אולי הקישור ישן או לא שלם.' : 'The link may be old or incomplete.'}</p><p><a href="#/find">${lang === 'he' ? 'חיפוש ספר' : 'Find a sefer'}</a> · <a href="#/">${lang === 'he' ? 'בית' : 'Home'}</a></p></div>`; return; }
   if (!sec || !W.secs.includes(sec)) sec = W.secs[0];
   app.innerHTML = '<div class="skel" style="width:40%;height:28px"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel"></div><div class="skel" style="width:60%"></div>';
   let data; try { data = await api(`/section?work=${work}&sec=${encodeURIComponent(sec)}`); } catch (e) { if (my === navId) app.innerHTML = `<div class="empty"><h1>This section isn't available yet</h1><p>${esc(e.message)}</p><p><a href="#/read/${work}/${W.secs[0]}">Go to the beginning of ${esc(W.he)}</a> · <a href="#/">Home</a></p></div>`; return; }
