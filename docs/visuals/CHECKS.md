@@ -29,3 +29,13 @@ Open: Mizrachi, Kli Yakar, Or HaChaim, Malbim and Haamek Davar were searched by 
 All 11 are `"checked": false` until a second session has read them. The maker's own pass: every quotation compared by script with the live text; each table read against the Gemara, Rashi and the Rambam named in it. Two corrections: the wording on Rabbi Akiva and the bechor (21a-b), and the eighth case of the Mishnah 22b, which was missing.
 For the reader, places to look at first: tem-vlados (six korbanos in one table), tem-nekeva (what the Mishnah does not say of the female for an olah), tem-tachas (the drawing takes the four animals of chullin in Rav Ashi's question as whole, as in the question before; the Gemara does not say it).
 Not compared: Rabbeinu Gershom place by place, Shitah Mekubetzes, Tur and Shulchan Aruch (they have no laws of these korbanos), Raavad and Kessef Mishneh on the Rambam.
+
+## Sukkah 40a-46b (made 28 December 2026, not shown yet)
+All 12 are `"checked": false` until a second session has read them. The maker's own pass: 146 quotations compared by script with the live text, tables written from the Gemara, Rashi, Tosafos, Rambam and Shulchan Aruch named in them. Generator: `scripts/visuals/make_sukkah.py`.
+For the reader, places to look at first:
+* suk-aravah-mizbeach: the measures are Rashi's; the slant of the branch is calculated from them (11 amos long, over the corner of the sovev). Whether "over 2 amos" and "under 2 amos" say what Rashi means.
+* suk-hakafos: the plan has no measures and no ramp; the row "Rabbi Elazar: how the aravah is done, not stated here".
+* suk-sheviis-shimush: firewood for Rabbi Yose follows Rashi's own reading on 40a; his other explanation (Bava Kamma, brought by Tosafos) stands only in the text.
+* suk-lulav-shabbos: the third view sets the start of the sugya (43a) beside its conclusion (44a).
+* suk-esrog-muktzah: on the bar of Rabbi Yochanan the twilight before the eighth is not drawn apart.
+Not compared: Rosh, Ran, Rabbeinu Chananel place by place, Reshimos Shiurim, Raavad. Not made: 43a-b "yamim" (the derivation), the double colonnade of 45a (no measures in the sources), "derech gedilasan" 45b.
