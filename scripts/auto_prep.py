@@ -9,6 +9,8 @@ Options: --out DIR (default auto_out), --max-works N (default 10), --skip-import
 It takes the works listed in scripts/wikisource/works.json that are not live yet. It also lists Wikisource categories
 (docs/wikisource/discovered.json) with no live sefer of the same name, as ideas for new entries in works.json.
 The checks are mechanical and do not replace reading samples: read <out>/samples.txt before --publish.
+Words that hold or mark a sefer are in scripts/screen.json. Sources on other sites come from sources/discover.py
+(workflow "Source crawler", weekly); they are only listed, because each site needs its own importer.
 Wikisource blocks the Claude sandbox: run it on GitHub (workflow "Auto prep") or on a computer.
 """
 import argparse, json, os, re, shutil, subprocess, sys, urllib.request
@@ -39,6 +41,27 @@ def live_books(path):
         return json.load(r)['books']
 
 
+def screen(text):
+    """-> (words that hold a sefer back, words a reader has to look at), from screen.json.
+    A word list only catches what is named: it cannot tell whether an unknown author or idea is acceptable."""
+    with open(os.path.join(HERE, 'screen.json'), encoding='utf-8') as f:
+        terms = json.load(f)
+    bare = re.sub(r'[\u0591-\u05c7]', '', text).lower()
+    return tuple({t: bare.count(t.lower()) for t in terms[k] if t.lower() in bare} for k in ('hold', 'look'))
+
+
+def good_sources(path, limit=25):
+    """sources found by sources/discover.py whose license evidence is open, best first"""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as f:
+        rows = json.load(f)
+    ok = [r for r in rows if (r.get('manual') or {}).get('verdict', r.get('verdict')) == 'ALLOWED']
+    ok = [r for r in ok if not (r.get('manual') or {}).get('not_seforim') and not r.get('research_data')]
+    ok.sort(key=lambda r: -r.get('score', 0))
+    return [f"- {r['name'][:80]}: {r['url']} ({'checked by hand' if r.get('manual') else 'automatic match only'})" for r in ok[:limit]]
+
+
 def check(work_dir, work, live_titles):
     """-> (problems, number of sections, sample lines)"""
     problems, texts, sample = [], [], []
@@ -62,6 +85,11 @@ def check(work_dir, work, live_titles):
         sample += [f'-- {files[i]}'] + texts[i].split('\n')[:5]
     if norm(work['he']) in live_titles:
         problems.append('a live sefer has the same Hebrew title')
+    hold, look = screen('\n'.join([work['title'], work['he']] + texts))
+    if hold:
+        problems.append('content screen: ' + ', '.join(f'{t} x{n}' for t, n in hold.items()))
+    if look:
+        sample.insert(0, 'READ BEFORE PUBLISHING, the text mentions: ' + ', '.join(f'{t} x{n}' for t, n in look.items()))
     return problems, len(files), sample
 
 
@@ -122,6 +150,10 @@ def main():
         report += ['', f'## Ideas: Wikisource categories with no live sefer of the same name ({len(ideas)}, largest 60)',
                    'A category is not always one sefer, and the sefer may be live under another name.', '']
         report += [f'- {c}: {n} pages' for n, c in ideas[:60]]
+
+    sources = good_sources(os.path.join(ROOT, 'docs', 'sources', 'registry.json'))
+    if sources:
+        report += ['', '## Open-license sources the crawler found (each needs its own importer)', ''] + sources
 
     code = 0
     if wanted:
