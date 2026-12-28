@@ -136,12 +136,11 @@ Guide for both researchers: docs/outreach/RESEARCH_GUIDE.md. Contacts and the st
 
 **25 December, 15:30, importer:** Birkon (Edot HaMizrach) from sofer-texts is live. The 12 Aderet Eliyahu on Nach are held: same text as the live tanakh-dicta-aderet-eliyahu-neviim-ketuvim (details: PROJECT_STATE.md). names.py does not cover, in text imported from outside: the short name after the prefix he, some forms without vowels, the Aramaic form of the Elokim family, and the Name written with two yods (the rules used for the Birkon are in scripts/sofer/import_sofer.py).
 
-**28 December, "Omek HaPshat" of Machon Hilchata (branch claude/hilchata; 513 of 540 live, missing 2-25, 171, 182, 407).** Written permission, 28 December 2026: everything appears without any change, with the machon's name, the writers' names and a link to them. Do not open hilchata.co.il (its robots.txt refuses Claude).
-- 540 numbers; PDF for all, Word for 539 (not 128). Year unknown for 128, 236-238, 240, 366-369, 491.
-- Scripts: scripts/gilyonos/list_hilchata.py (list; it rewrites data/gilyonos/hilchata.json without the fields the build added), build_hilchata.py (pages + Word text), hilchata_docx.py, upload_img.py (3 requests a second), upload_pack.py for sections/scans/manifest (never give it the catalog/ folder before the books may show).
-- Files come through the Google Drive connector only, one call per file; it stops at 10 MB: leave out and list Word 171 and 182, PDF 407.
-- The PDF decides: a Word paragraph whose words are not in the PDF text layer is left out (paragraph indexes in hilchata.json); over 5% of words missing: pictures only. Editor's column, boxes and back page come from the PDF layer for search only (hidden by CSS, class pdfonly).
-- Catalog: data/catalog/*.json is published by hand (scripts/publish_catalog.py); the deploy does not do it. The copy on main can be older than the live one: never publish it without comparing. Each new group needs sections of all leaflets uploaded together (upload_pack replaces the book's index).
-- On a siman page say "cites this siman", not "on this siman" (no siman links built yet).
+**28 December, "Omek HaPshat" of Machon Hilchata (merged): 537 of 540 leaflets live.** Written permission, 28 December 2026: everything appears without any change, with the machon's name, the writers' names and a link to them. Do not open hilchata.co.il (its robots.txt refuses Claude).
+- Not in: 171 and 182 (Word over 10 MB), 407 (PDF over 10 MB). 44 are pictures only (list: `pictures_only` in data/gilyonos/hilchata.json). 1019 Word paragraphs in 350 other leaflets were left out because the PDF does not have their words (`paragraphs_left_out`).
+- The catalog is published by hand with scripts/publish_catalog.py, not by the deploy; compare data/catalog with the live one first.
+- Scripts: scripts/gilyonos/list_hilchata.py (rewrites the list without the fields the build added), build_hilchata.py, hilchata_docx.py, upload_img.py, then upload_pack.py for sections/scans/manifest (all sections together: the book's index is replaced).
+- data/gilyonos/hilchata-simanim.json: the Shulchan Aruch places each leaflet cites; on a siman page say "cites this siman". Display not decided.
+- Open: 25 mail addresses from the leaflets' own Word text are in the live search text (printed in the leaflets, unchanged as promised). Text against PDF was read for three leaflets only.
 
 **28 December 2026, shiurim:** live: Rabbi Yitzhak Grossman, 929 more items (1,117 recordings) from archive.org, beside perek, parashah, daf, siman and on the Shiurim and download pages. docs/shiurim/SOURCES.md, scripts/shiurim/build_yitzhak.py. Open: 53 items of other uploading accounts (not proven his).

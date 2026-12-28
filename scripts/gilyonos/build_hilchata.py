@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Leaflets "Omek HaPshat" of Machon Hilchata: their PDF pages, unchanged, are the first view ("orig": 1); the text of their Word files stands behind them for search. No OCR.
-  build_hilchata.py --work DIR --out OUT [numbers...]   DIR holds <number>.doc|.docx and <number>.pdf (from the shared Drive folder; data/gilyonos/hilchata.json has the file ids).
+  build_hilchata.py --work DIR --out OUT numbers...   (groups add up: OUT/sections keeps the earlier ones and data/gilyonos/hilchata.json their pictures; catalog, scans and manifest list all)
+DIR holds <number>.doc|.docx and <number>.pdf (from the shared Drive folder; data/gilyonos/hilchata.json has the file ids).
 Writes OUT/img/..., OUT/scans/, OUT/sections/, OUT/manifest/, OUT/catalog/; adds writers and Shulchan Aruch places to data/gilyonos/hilchata.json. Upload: upload_img.py, then scripts/upload_pack.py."""
 import argparse, datetime, io, json, os, re, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -58,10 +59,10 @@ def pdf_only(pdf, word_text):
 def one(a):
     work, n, out = a; pdf = f'{work}/{n}.pdf'
     doc = f'{work}/{n}.docx'
-    if not os.path.exists(doc):
+    if not os.path.exists(doc) and os.path.exists(f'{work}/{n}.doc'):
         d = f'{out}/_docx'; doc = f'{d}/{n}.docx'
         if not os.path.exists(doc): subprocess.run(['soffice', f'-env:UserInstallation=file:///tmp/lo-{os.getpid()}', '--headless', '--convert-to', 'docx', '--outdir', d, f'{work}/{n}.doc'], capture_output=True, timeout=300, check=True)
-    D = hilchata_docx.Doc(doc); ps, notes = D.paragraphs()
+    D = hilchata_docx.Doc(doc) if os.path.exists(doc) else None; ps, notes = D.paragraphs() if D else ([], {})
     pages = int(re.search(r'Pages:\s+(\d+)', run('pdfinfo', pdf))[1]); img = []
     for k in range(1, pages + 1):
         f = f'{out}/img/{BID}/{n}-{k}.webp'
@@ -77,43 +78,51 @@ def one(a):
         m = hay.missing(ws, pointed); miss += m; total += len(ws)
         if m > max(1, round(.03 * len(ws))): left.append(i)
         else: kept.append(p)
-    pct = round(100 * miss / max(1, total), 1)
+    pct = round(100 * miss / max(1, total), 1) if D else None
     order = []
     def mark(t): return re.sub('\x00(\\w+)\x00', lambda m: (order.append(m[1]) if m[1] not in order else None) or f'<sup>{order.index(m[1]) + 1}</sup>', t)
     body = [mark(p['html']) for p in kept]
     body += [f'{i + 1}. {notes[k]}' for i, k in enumerate(order) if k in notes]
-    extra, score = pdf_only(pdf, ' '.join(p['plain'] for p in ps))
-    info = dict(left=left, pct=pct, pictures_only=pct > 5, extra=[x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;') for x in extra], order=round(score, 3))
+    extra, score = pdf_only(pdf, ' '.join(p['plain'] for p in ps)) if D else ([], 0)
+    info = dict(left=left, pct=pct, pictures_only=not D or pct > 5, extra=[x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;') for x in extra], order=round(score, 3))
     if info['pictures_only']: body = []
     plain = re.sub('<[^>]+>', '', '\n'.join(body))
     sa = {}
     for m in SA.finditer(plain): sa[' '.join(x for x in m.groups() if x)] = sa.get(' '.join(x for x in m.groups() if x), 0) + 1
-    return n, img, body, writers(pdf), sa, dict(D.stats), len(order), info
+    return n, img, body, writers(pdf), sa, dict(D.stats) if D else {}, len(order), info
+def safe(a):
+    try: return one(a)
+    except Exception as e: return a[1], None, f'{type(e).__name__}: {str(e)[:200]}'
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--work', required=True); ap.add_argument('--out', required=True); ap.add_argument('numbers', nargs='*', type=int); a = ap.parse_args()
     path = os.path.join(ROOT, 'data', 'gilyonos', 'hilchata.json'); L = json.load(open(path)); by = {e['n']: e for e in L['leaflets']}
     nums = sorted(a.numbers or [n for n in by if os.path.exists(f'{a.work}/{n}.pdf')])
     for d in (f'img/{BID}', 'scans', 'manifest', 'catalog', '_docx', 'sections/' + WORK): os.makedirs(f'{a.out}/{d}', exist_ok=True)
-    with ProcessPoolExecutor(4) as ex: R = list(ex.map(one, [(a.work, n, a.out) for n in nums]))
-    secs, lab, pages, count = [], {}, {}, names.NEW()
-    for n, img, body, who, sa, stats, nnotes, info in R:
-        e = by[n]; s = str(n); secs.append(s)
-        lab[s] = names.rewrite(f"{n} · {e['title']}")[0][:110]
+    with ProcessPoolExecutor(4) as ex: R = list(ex.map(safe, [(a.work, n, a.out) for n in nums]))
+    count = names.NEW(); failed = [(r[0], r[2]) for r in R if r[1] is None]
+    for n, img, body, who, sa, stats, nnotes, info in (r for r in R if r[1] is not None):
+        e = by[n]; s = str(n)
         head = [f'<b>{e["title"]}</b>', ' · '.join(x for x in (f'עומק הפשט, גיליון {n}', e['parsha'], e['year'], 'מכון הילכתא') if x)]
         if who: head.append(' · '.join(f'{w["role"]}: {w["name"]}' for w in who))
         src = head + ([NOTE] if body else []) + body + [f'<span class="pdfonly">{x}</span>' for x in info['extra']]
         segs = names.walk(src, count)
         assert all(names.verify(x, y) for x, y in zip(src, segs)), f'{n}: the names tool changed more than letters'
         e['writers'] = names.walk(who, names.NEW()); e['shulchan_aruch_cited'] = names.walk(sa, names.NEW()); e['built'] = True; e['paragraphs_left_out'] = info['left']; e['words_not_in_pdf_percent'] = info['pct']; e['pictures_only'] = info['pictures_only']
-        pdf_id = e['pdf'][0]['id']
-        pages[s] = [{'img': p, 'w': w, 'h': h, 'page_url': f'https://drive.google.com/file/d/{pdf_id}/view', 'src': 0} for p, w, h in img]
+        e['pictures'] = [[w, h] for _, w, h in img]
         json.dump({'schema': 1, 'work': WORK, 'sec': s, 'book': 'Omek HaPshat', 'kind': 'mishnah', 'text': {**LIC, 'segments': segs}, 'commentary': []}, open(f'{a.out}/sections/{WORK}/{s}.json', 'w'), ensure_ascii=False)
         print(f'{n}: {len(img)} pages, {len(body)} paragraphs, {sum(map(len, body))} chars, {nnotes} footnotes, writer named: {bool(who)}, SA places cited: {sum(sa.values())}, {stats} | not in PDF {info["pct"]}%, left out {info["left"]}, PDF-only blocks {len(info["extra"])}, word order {info["order"]}')
+    built = sorted((e for e in L['leaflets'] if e.get('built')), key=lambda e: e['n']); secs = [str(e['n']) for e in built]
+    lab = {str(e['n']): names.rewrite(f"{e['n']} · {e['title']}")[0][:110] for e in built}
+    pages = {str(e['n']): [{'img': f"img/{BID}/{e['n']}-{k}.webp", 'w': w, 'h': h, 'page_url': f"https://drive.google.com/file/d/{e['pdf'][0]['id']}/view", 'src': 0} for k, (w, h) in enumerate(e['pictures'], 1)] for e in built}
+    missing = [s for s in secs if not os.path.exists(f'{a.out}/sections/{WORK}/{s}.json')]
+    assert not missing, f'sections of earlier groups are not in OUT (build them again): {missing[:20]}'
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
-    entry = dict(id=BID, title='Omek HaPshat (gilyonos, Machon Hilchata)', he='עומק הפשט - גיליונות מכון הילכתא', cat='Halakhah', group='Contemporary Halakhah', order=9501, type='mishnah', secs=secs, secLabels=lab, secWord='גיליון', secWordEn='Gilyon', commentaries=0, base_license=LIC['license'], author='Machon Hilchata', orig=1, generated=now)
+    entry = dict(id=BID, title='Omek HaPshat', he='עומק הפשט', cat='Halakhah', group='Contemporary Halakhah', order=9501, type='mishnah', secs=secs, secLabels=lab, secWord='גיליון', secWordEn='Gilyon', commentaries=0, base_license=LIC['license'], author='Machon Hilchata', orig=1, generated=now)
     json.dump({'schema': 1, 'books': [entry]}, open(f'{a.out}/catalog/zz-gilyonos-hilchata.json', 'w'), ensure_ascii=False)
     json.dump(dict(id=BID, work=WORK, book=entry['title'], catalog_entry=entry, sections=len(secs), base=LIC, commentaries=[], skipped=[], generated=now, note='Written permission of Machon Hilchata, 28 December 2026: everything appears without any change, with the name of the machon, the names of the writers and a link to them.'), open(f'{a.out}/manifest/{BID}.json', 'w'), ensure_ascii=False, indent=1)
     json.dump({'work': BID, 'pages': pages, 'sources': [{'name': 'מכון הילכתא', 'license': LIC['license'], 'url': SITE}]}, open(f'{a.out}/scans/{BID}.json', 'w'), ensure_ascii=False)
     json.dump(L, open(path, 'w'), ensure_ascii=False, indent=0)
-    print(len(secs), 'leaflets,', sum(map(len, pages.values())), 'pages; holy-name changes (counts):', count)
+    cat = os.path.join(ROOT, 'data', 'catalog', 'zz-gilyonos-hilchata.json'); json.dump({'schema': 1, 'books': [entry]}, open(cat, 'w'), ensure_ascii=False)
+    print(len(secs), 'leaflets in all,', sum(map(len, pages.values())), 'pages; holy-name changes in this group (counts):', count)
+    print('FAILED:', failed)
 if __name__ == '__main__': main()
