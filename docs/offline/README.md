@@ -45,10 +45,10 @@ python3 scripts/offline/places.py       <library> <out.csv>                # pla
 
 | File | Size | SHA-256 |
 |---|---|---|
-| TorahWorld-basic.zip | 245 MB | f21d38e173af2f0a237d9ec3289eb22087fca48800133cce89ad7c90a490b184 |
-| TorahWorld-full-1of3.zip | 386 MB | cb8bc9ee6e8d505b5b81648b957654749539ae4245cf6dbe983682c05ecb2279 |
-| TorahWorld-full-2of3.zip | 386 MB | 97fd7bddc9310eb74c617f230886727dc84a16232ec3b8b7be1d3978d906ca92 |
-| TorahWorld-full-3of3.zip | 386 MB | 3e3ba22102994e311c94a64cae225bc2459e909ada606afee670e47e52c3ddf2 |
+| TorahWorld-basic.zip | 245 MB | 0e10dab547c5fa224baa2f10295fd74ba7bdb6cc7b06640dc2a9aca15c63555d |
+| TorahWorld-full-1of3.zip | 386 MB | d27f35583b95c9c10f593d9550c370a5d9dcca2732b456abfe57bea0c2f7d71b |
+| TorahWorld-full-2of3.zip | 386 MB | 79c51cfb345009d5616eddec14a7bcc288a0a1012c3833368e2ee8ccb283e2fa |
+| TorahWorld-full-3of3.zip | 386 MB | 2658706518cbcc5f4af554e7181f7be3332b809ad3b59d6856b30a7880d113cc |
 
 Tests, what is held back and what is not tested: REPORT.md. Test steps for Windows: TEST_WINDOWS.md.
 * After a change of the reader only: `pack.py <library>` puts the new reader files in and makes the zip again; `split.py <zip> 3` makes the three parts. The page says which part is missing.
