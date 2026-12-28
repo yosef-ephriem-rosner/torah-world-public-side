@@ -25,4 +25,4 @@
 - Search index with today's books: run 52370778206 finished (merge included). Phrases found for HaManhig, Megaleh Tzefunot, Tzarfat; two phrases from Asarah Maamarot were not found although its partial index was built: look again.
 - Names Shmuel / Lemuel / Shevuel: the 23 books imported or filled today hold none spelled with a kuf.
 - Next, given by lead 3: the free recordings of R. Yitzhak Grossman's archive.org account (branch claude/researcher, docs/research/researcher2, round 1).
-- public/finder.json and data/authors.json were rebuilt after the four partial books: they need a merge into main.
+- public/app.js (partial notice), public/finder.json and data/authors.json are in main.
