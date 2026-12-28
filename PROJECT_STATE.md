@@ -118,3 +118,4 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 
 ## 28 December 2026 (shiurim of Rabbi Yitzhak Grossman, live)
 - Shiurim of Rabbi Yitzhak Grossman other than Halachos of the Daf: 1,117 recordings, links to archive.org (public/yg.js, public/yg/); in mass download.
+- 2026-12-28: importers 4 and 5 have scripts without AI, each tested against the result of its AI session (docs/replacement/COMPARISON.md). Both upload nothing by themselves; importer 4 publishes only when started by hand with publish = yes.

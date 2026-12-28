@@ -1,12 +1,10 @@
 name: Auto prep (research, prepare and upload seforim without AI)
-# Weekly: prepares and checks, uploads nothing. By hand with "publish": uploads those works in one run.
+# By hand only; the daily check runs in torah_all.yml. Without "publish" it uploads nothing; with it, it uploads those works in one run.
 on:
   workflow_dispatch:
     inputs:
       publish: { description: 'work ids to upload, comma separated (empty = upload nothing)', default: '' }
       max_works: { description: 'how many works to prepare when publish is empty', default: '10' }
-  schedule:
-    - cron: '41 3 * * 2'
 permissions: { contents: read }
 concurrency: { group: auto-prep, cancel-in-progress: false }
 jobs:
