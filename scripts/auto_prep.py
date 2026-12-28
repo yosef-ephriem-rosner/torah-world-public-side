@@ -152,7 +152,7 @@ def main():
                                 '--work', w['id'], '--out', wd], capture_output=True, text=True)
             if r.returncode:
                 last = (r.stderr.strip().split('\n') or [''])[-1][:200]
-                report.append(f"- FAILED `{w['id']}`: {last}")
+                report.append(f"- FAILED `{w['id']}`: {last} ({(r.stdout.strip().split(chr(10)) or [''])[0][:120]})")
                 continue
         problems, n, sample = check(wd, w, live_titles)
         if problems:
