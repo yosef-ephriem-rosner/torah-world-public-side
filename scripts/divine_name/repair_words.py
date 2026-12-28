@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts the right letter back in the name Shmuel, which an older holy-names run had written with a kuf (that spelling is never a word).
+"""Puts the right letter back in the vowelled names Shmuel, Lemuel, Shevuel, which an older holy-names run had written with a kuf.
 Uses the safe way of convert_move.py: the file as it is goes to a new --stage folder, is checked there, and only then the corrected copy is written.
 Usage: repair_words.py sections|packs --stage NAME --state FILE [--only a,b] [--include-bavli] [--dry]   (--dry writes nothing). Prints counts only.
 Undo: copy the files of sections/_dont-use-NAME/ back."""
@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names as N, convert_move as C
 M = N.M; T = '(?:<[^>]*>)*'; KUF, ALEF = chr(N.KUF), chr(N.ALEF)
 G = M + T + M
-WRONG = re.compile('(' + chr(N.SHIN) + G + '\u05de' + G + chr(N.VAV) + G + ')' + KUF + '(' + G + chr(N.LAMED) + M + ')(?![\u05d0-\u05ea])')
+# only with a tsere under the kuf: without vowels the same letters can be a real word ("she-mukal", that is light)
+WRONG = re.compile('((?:' + chr(N.SHIN) + G + '[\u05de\u05d1]|' + chr(N.LAMED) + G + '\u05de)' + G + chr(N.VAV) + G + ')' + KUF + '(' + M + '\u05b5' + G + chr(N.LAMED) + M + ')(?![\u05d0-\u05ea])')
 def rewrite(s):
     s, n = WRONG.subn(lambda m: m[1] + ALEF + m[2], s); c = N.NEW(); c['short'] = n; return s, c
 def verify(old, new):
