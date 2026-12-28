@@ -3,12 +3,12 @@
 "generated":"2026-12-28",
 "note":"Built by scripts/authors/build_authors.py; the sources are explained there. A missing field means: no source says it.",
 "counts":{
-"books":2697,
-"with author":2226,
+"books":2701,
+"with author":2228,
 "with century":1459,
 "with land of writing":746,
 "with explained sefer":808,
-"authors":767,
+"authors":769,
 "authors with year of death":283
 },
 "authors":{
@@ -3560,6 +3560,10 @@
 ],
 "from":"https://www.sefaria.org/topics/levi-yitzchak-of-berditchev"
 },
+"line:Abraham ben Nathan HaYarchi":{
+"en":"Abraham ben Nathan HaYarchi",
+"from":"catalog"
+},
 "line:Achikam Keshet":{
 "en":"Achikam Keshet",
 "from":"catalog"
@@ -3598,6 +3602,10 @@
 },
 "line:Meir Eisenstadt":{
 "en":"Meir Eisenstadt",
+"from":"catalog"
+},
+"line:Menachem Azariah da Fano":{
+"en":"Menachem Azariah da Fano",
 "from":"catalog"
 },
 "line:Menachem Rava":{
@@ -35451,6 +35459,20 @@
 "bavli-shabbat"
 ],
 "explains_from":"title"
-}
+},
+"halakhah-sefer-hamanhig":{
+"authors":[
+"line:Abraham ben Nathan HaYarchi"
+],
+"author_from":"catalog"
+},
+"tanakh-megaleh-tzefunot":{},
+"kabbalah-asarah-maamarot":{
+"authors":[
+"line:Menachem Azariah da Fano"
+],
+"author_from":"catalog"
+},
+"responsa-teshuvot-chakhmei-tzarfat":{}
 }
 }
