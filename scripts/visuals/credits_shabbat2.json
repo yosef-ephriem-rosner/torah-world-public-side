@@ -1,0 +1,48 @@
+{
+ "qiq-castor-plant.jpg": {
+  "author": "Cecilia Fer Díaz / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/606047760",
+  "obs": "https://www.inaturalist.org/observations/333804496",
+  "taxon": "Ricinus communis"
+ },
+ "qiq-castor-capsules.jpg": {
+  "author": "Piermario Maculan / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/353863633",
+  "obs": "https://www.inaturalist.org/observations/200553693",
+  "taxon": "Ricinus communis"
+ },
+ "qiq-cotton.jpg": {
+  "author": "葉子 / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/31409846",
+  "obs": "https://www.inaturalist.org/observations/20342097",
+  "taxon": "Gossypium herbaceum"
+ },
+ "qiq-ivy.jpg": {
+  "author": "Gianni Del Bufalo bygdb / iNaturalist",
+  "license": "cc-by",
+  "url": "https://www.inaturalist.org/photos/602973179",
+  "obs": "https://www.inaturalist.org/observations/332272583",
+  "taxon": "Hedera helix"
+ },
+ "qiq-pelican.jpg": {
+  "author": "Sunny Zhang 张迎新 / iNaturalist",
+  "license": "cc0",
+  "url": "https://www.inaturalist.org/photos/480324062",
+  "obs": "https://www.inaturalist.org/observations/267288002",
+  "taxon": "Pelecanus onocrotalus"
+ },
+ "qiq-castor-seeds.jpg": {
+  "author": "Agricultural Research Service, U.S. Department of Agriculture",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Castor_beans.jpg"
+ },
+ "qiq-cotton-plate.jpg": {
+  "author": "After M. A. Burnett, c. 1853; Wellcome Collection",
+  "license": "Public domain",
+  "url": "https://wellcomecollection.org/works/w84d5w88",
+  "old": 1
+ }
+}

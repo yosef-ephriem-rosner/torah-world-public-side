@@ -1,0 +1,301 @@
+{
+ "2": [
+  {
+   "id": "sh-2-1-kik",
+   "at": "2:1",
+   "kind": "photo",
+   "title": {
+    "he": "שמן קיק",
+    "en": "Shemen kik (kik oil)"
+   },
+   "text": {
+    "he": "השמן נאסר לנר שבת מפני שאינו נמשך יפה אחר הפתילה (שבת כא ע\"א); הרמב\"ם: \"השמן הזה הוא עב ביותר\". מאיזה דבר הוא נעשה: מחלוקת בגמרא, וכל דעה כאן לבדה.",
+    "en": "An oil that may not be used for the Shabbos lamp, because it is not drawn well after the wick (Shabbos 21a); the Rambam: it is very thick. What it is made of is disputed in the Gemara. Each opinion stands here by itself."
+   },
+   "status": {
+    "he": "במחלוקת",
+    "en": "disputed"
+   },
+   "views": [
+    {
+     "who": {
+      "he": "ריש לקיש; הרמב\"ם",
+      "en": "Resh Lakish; Rambam"
+     },
+     "source": "Shabbat 21a",
+     "quote": "רֵישׁ לָקִישׁ אָמַר: קִיקָיוֹן דְּיוֹנָה",
+     "text": {
+      "he": "שמן מזרעי הקיקיון (Ricinus communis). רבה בר בר חנה ראה את הצמח: גדל בביצות, עולה על פתחי החנויות, ומגרעיניו עושים שמן. הרמב\"ם קורא לו בערבית כרוע, והוא שם הקיקיון המצוי. כל החוקרים שבדק אלבוים מסכימים לזיהוי הזה (לעף, פלדמן, פליקס). זהו השמן הנקרא היום שמן קיק.",
+      "en": "Oil from the seeds of the castor plant (Ricinus communis). Rabbah bar bar Chanah saw the plant: it grows in swamps, is trained over the doors of shops, and oil is made from its seeds. The Rambam gives its Arabic name, khirwa, which is the castor plant. All researchers listed by Elbaum agree (Löw, Feldman, Feliks). It is the castor oil of today."
+     },
+     "file": "/visuals/img/qiq-castor-plant.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Cecilia Fer Díaz / iNaturalist",
+      "url": "https://www.inaturalist.org/photos/606047760",
+      "license": "CC BY 4.0"
+     },
+     "status": {
+      "he": "קרוב לוודאי",
+      "en": "probable"
+     },
+     "more": [
+      {
+       "file": "/visuals/img/qiq-castor-capsules.jpg",
+       "made": "photo",
+       "caption": {
+        "he": "הפירות הקוצניים; בתוכם הזרעים",
+        "en": "The spiny fruits; the seeds are inside"
+       },
+       "credit": {
+        "author": "Piermario Maculan / iNaturalist",
+        "url": "https://www.inaturalist.org/photos/353863633",
+        "license": "CC0"
+       }
+      },
+      {
+       "file": "/visuals/img/qiq-castor-seeds.jpg",
+       "made": "photo",
+       "caption": {
+        "he": "זרעי הקיקיון, שמהם סוחטים את השמן",
+        "en": "Castor seeds, from which the oil is pressed"
+       },
+       "credit": {
+        "author": "Agricultural Research Service, U.S. Department of Agriculture",
+        "url": "https://commons.wikimedia.org/wiki/File:Castor_beans.jpg",
+        "license": "Public domain"
+       }
+      }
+     ],
+     "also": [
+      {
+       "who": {
+        "he": "רבה בר בר חנה",
+        "en": "Rabbah bar bar Chanah"
+       },
+       "source": "Shabbat 21a",
+       "quote": "לְדִידִי חֲזִי לִי קִיקָיוֹן דְּיוֹנָה, וְלִצְלוּלִיבָא דָּמֵי וּמִדֻּפְשְׁקֵי רָבֵי, וְעַל פּוּם חַנְוָתָא מַדְלָן יָתֵיהּ, וּמִפַּרְצִידוֹהִי עָבְדִי מִשְׁחָא"
+      },
+      {
+       "who": {
+        "he": "רש\"י",
+        "en": "Rashi"
+       },
+       "source": "Rashi, Shabbat 21a",
+       "quote": "ומדפשקי רבי - בבצעי המים הוא גדל"
+      },
+      {
+       "who": {
+        "he": "רמב\"ם",
+        "en": "Rambam"
+       },
+       "source": "Rambam, commentary on Mishnah Shabbat 2:1",
+       "quote": "שמן קיק הם זרועי עשב שמנים ונקראים בערבי כרו\"ע והשמן הזה הוא עב ביותר"
+      },
+      {
+       "who": {
+        "he": "ברטנורא, פירוש שני",
+        "en": "Bartenura, second explanation"
+       },
+       "source": "Bartenura, Shabbat 2:1",
+       "quote": "ויש מפרשים קיקיון דיונה והוא עשב שעליו גדולים ונקרא בערבי כרו״ע, והשמן היוצא ממנו עב ביותר"
+      },
+      {
+       "who": {
+        "he": "ערוך",
+        "en": "Aruch"
+       },
+       "source": "Aruch, s.v. קק",
+       "quote": "ריש לקיש אמר קיקיון דיונה פי' יש לו פרי שעושין ממנו שמן"
+      },
+      {
+       "who": {
+        "he": "חוקרים",
+        "en": "Researchers"
+       },
+       "source": "I. Löw, Aramäische Pflanzennamen (1881), no. 298; M. Jastrow, Dictionary, s.v. קיקיון; H. Z. Elbaum, Masoret Tzimchei HaMishnah (Bar-Ilan 2013), no. 118",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "who": {
+      "he": "רב יצחק בריה דרב יהודה; רש\"י",
+      "en": "Rav Yitzchak son of Rav Yehudah; Rashi"
+     },
+     "source": "Shabbat 21a",
+     "quote": "רַב יִצְחָק בְּרֵיהּ דְּרַב יְהוּדָה אָמַר: מִשְׁחָא דְּקָאזָא",
+     "text": {
+      "he": "שמן מגרעיני הצמר גפן (כותנה). כך פירש רש\"י את \"משחא דקאזא\", וכן הפירוש הראשון בברטנורא, התפארת ישראל ולשון השולחן ערוך.",
+      "en": "Oil from cotton seeds. So Rashi explains \"mishcha d'kaza\"; it is the first explanation of the Bartenura, the explanation of the Tiferes Yisrael, and the wording of the Shulchan Aruch."
+     },
+     "file": "/visuals/img/qiq-cotton.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "葉子 / iNaturalist",
+      "url": "https://www.inaturalist.org/photos/31409846",
+      "license": "CC0"
+     },
+     "status": {
+      "he": "במחלוקת",
+      "en": "disputed"
+     },
+     "more": [
+      {
+       "file": "/visuals/img/qiq-cotton-plate.jpg",
+       "made": "old-drawing",
+       "caption": {
+        "he": "ציור ישן של הכותנה; למטה (a) הגרעין",
+        "en": "Old plate of the cotton plant; below (a) the seed"
+       },
+       "credit": {
+        "author": "After M. A. Burnett, c. 1853; Wellcome Collection",
+        "url": "https://wellcomecollection.org/works/w84d5w88",
+        "license": "Public domain"
+       }
+      }
+     ],
+     "also": [
+      {
+       "who": {
+        "he": "רש\"י",
+        "en": "Rashi"
+       },
+       "source": "Rashi, Shabbat 21a",
+       "quote": "משחא דקאזא - שמן שעושין מגרעיני צמר גפן שקורין קוטו\"ן"
+      },
+      {
+       "who": {
+        "he": "ערוך",
+        "en": "Aruch"
+       },
+       "source": "Aruch, s.v. קזא",
+       "quote": "הוא שמן של גרעינין שיש בצמר גפן שעושים בגדים ממנו"
+      },
+      {
+       "who": {
+        "he": "ברטנורא, פירוש ראשון",
+        "en": "Bartenura, first explanation"
+       },
+       "source": "Bartenura, Shabbat 2:1",
+       "quote": "שמן היוצא מגרעינים שבתוך הצמר גפן שקורין קוטו״ן"
+      },
+      {
+       "who": {
+        "he": "תפארת ישראל",
+        "en": "Tiferes Yisrael"
+       },
+       "source": "Yachin, Shabbat 2:1",
+       "quote": "שמן שמוציאין מהגרגרים של צמר גפן"
+      },
+      {
+       "who": {
+        "he": "שולחן ערוך",
+        "en": "Shulchan Aruch"
+       },
+       "source": "Orach Chayim 264:3",
+       "quote": "ולא בשמן העשוי מצמר גפן"
+      }
+     ]
+    },
+    {
+     "who": {
+      "he": "שמואל; ירושלמי",
+      "en": "Shmuel; Yerushalmi"
+     },
+     "source": "Shabbat 21a",
+     "quote": "עוֹף אֶחָד יֵשׁ בִּכְרַכֵּי הַיָּם וְקִיק שְׁמוֹ",
+     "text": {
+      "he": "שמן של עוף הנמצא בכרכי הים. בירושלמי: הוא הקאת האמורה בתורה. איזה עוף הוא: לא נאמר בגמרא וברש\"י. בתמונה שקנאי, כדעת יאסטרוב במילונו; זיהוי זה אינו ודאי.",
+      "en": "Oil of a bird found in the cities of the sea. The Yerushalmi: it is the kaas of the Torah. Which bird this is, the Gemara and Rashi do not say. The picture shows a pelican, the identification of Jastrow's dictionary; it is not certain."
+     },
+     "file": "/visuals/img/qiq-pelican.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Sunny Zhang 张迎新 / iNaturalist",
+      "url": "https://www.inaturalist.org/photos/480324062",
+      "license": "CC0"
+     },
+     "status": {
+      "he": "לא ידוע",
+      "en": "not known"
+     },
+     "also": [
+      {
+       "who": {
+        "he": "רש\"י",
+        "en": "Rashi"
+       },
+       "source": "Rashi, Shabbat 21a",
+       "quote": "בשמן קיק - שמן של עוף אחד נותנין בנר ודולק"
+      },
+      {
+       "who": {
+        "he": "ירושלמי",
+        "en": "Yerushalmi"
+       },
+       "source": "Yerushalmi Shabbat 2:1",
+       "quote": "עוֹף הוּא וּשְׁמוֹ קִיק. תָּנֵּי רִבִּי יִשְׁמָעֵאל. וְאֶת הַקָּאָת זֶה קִיק"
+      },
+      {
+       "who": {
+        "he": "יאסטרוב",
+        "en": "Jastrow"
+       },
+       "source": "M. Jastrow, Dictionary, s.v. קיק I (\"pelican\")",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "who": {
+      "he": "רבי יוסה בשם רבי אילא, ירושלמי",
+      "en": "Rabbi Yosa in the name of Rabbi Ila, Yerushalmi"
+     },
+     "source": "Yerushalmi Shabbat 2:1",
+     "quote": "רִבִּי יוֹסֵה בְשֵׁם רִבִּי לִיָיא. קִיסּוֹסָא",
+     "text": {
+      "he": "\"קיסוסא\". יאסטרוב מפרש, בסימן שאלה, שמן מזרעי קיסוס; אלבוים: המילה היוונית לקיסוס (Hedera helix, בתמונה). לדברי ז' עמר לא ידוע על שמן שנעשה מן הקיסוס, ואולי זה שיבוש של \"קיקוסא\", כלומר קיקיון. הפני משה מפרש אחרת: שמן מגרעיני צמר גפן.",
+      "en": "\"Kisosa\". Jastrow explains, with a question mark, oil of ivy seeds; Elbaum: the Greek word for ivy (Hedera helix, in the picture). Z. Amar notes that no oil made from ivy is known, and that the word may be a mistake for \"kikosa\", castor. The Pnei Moshe explains differently: cotton seed oil."
+     },
+     "file": "/visuals/img/qiq-ivy.jpg",
+     "made": "photo",
+     "credit": {
+      "author": "Gianni Del Bufalo bygdb / iNaturalist",
+      "url": "https://www.inaturalist.org/photos/602973179",
+      "license": "CC BY 4.0"
+     },
+     "status": {
+      "he": "במחלוקת",
+      "en": "disputed"
+     },
+     "also": [
+      {
+       "who": {
+        "he": "פני משה",
+        "en": "Pnei Moshe"
+       },
+       "source": "Pnei Moshe, Yerushalmi Shabbat 2:1",
+       "quote": "קיסיסא הוא שמן הנעשה מגרעיני צמר גפן שקורין קוטין"
+      },
+      {
+       "who": {
+        "he": "חוקרים",
+        "en": "Researchers"
+       },
+       "source": "M. Jastrow, Dictionary, s.v. קיסוסא; H. Z. Elbaum, Masoret Tzimchei HaMishnah (Bar-Ilan 2013), no. 118 and note 1284 (there also Z. Amar)",
+       "quote": ""
+      }
+     ]
+    }
+   ],
+   "credit": {
+    "author": "Cecilia Fer Díaz / iNaturalist",
+    "url": "https://www.inaturalist.org/photos/606047760",
+    "license": "CC BY 4.0"
+   },
+   "made": "photo",
+   "checked": true
+  }
+ ]
+}
