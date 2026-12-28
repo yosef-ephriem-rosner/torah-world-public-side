@@ -11,7 +11,7 @@
     if (!/^tanakh-(genesis|exodus|leviticus|numbers|deuteronomy)$/.test(work) || out()) return;
     const d = await data(), n = parseInt(sec), box = document.getElementById('rmain'), L = Object.entries(d).filter(([, v]) => v[1] === work && v[2] <= n && n <= v[3]);
     if (!L.length || !box || !location.hash.includes(work + '/' + sec) || document.getElementById('avig')) return;
-    box.insertAdjacentHTML('afterbegin', `<details class="card" id="avig" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>📄 ${T('Rav Avigdor Miller zt"l on the parsha', 'הרב אביגדור מילר זצ״ל על הפרשה')}: ${L.map(([k, v]) => esc(T(k, v[0]))).join(', ')}</summary>${L.map(([k, v]) => `<div style="margin-top:8px"><b>${esc(T(k, v[0]))}</b><div class="row" style="flex-wrap:wrap;margin-top:4px">${links(v)}</div></div>`).join('')}<div class="mut" style="font-size:12px;margin-top:8px">${credit()}</div></details>`);
+    window.abovePage(box, `<details class="card" id="avig" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>📄 ${T('Rav Avigdor Miller zt"l on the parsha', 'הרב אביגדור מילר זצ״ל על הפרשה')}: ${L.map(([k, v]) => esc(T(k, v[0]))).join(', ')}</summary>${L.map(([k, v]) => `<div style="margin-top:8px"><b>${esc(T(k, v[0]))}</b><div class="row" style="flex-wrap:wrap;margin-top:4px">${links(v)}</div></div>`).join('')}<div class="mut" style="font-size:12px;margin-top:8px">${credit()}</div></details>`);
   };
   const page = window.shiurimPage;
   window.shiurimPage = async q => { await page(q); if (out()) return; const d = await data(), at = document.getElementById('shser'), K = Object.entries(d); if (!at || !K.length || document.getElementById('shavig')) return;

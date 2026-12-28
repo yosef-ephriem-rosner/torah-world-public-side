@@ -11,7 +11,7 @@
     const v = (await data())[work], box = document.getElementById('rmain'); if (!v || !box || !location.hash.includes(work + '/' + sec) || document.getElementById('ddig')) return;
     const n = parseInt(sec), one = /^bavli-/.test(work) && v[2][n];
     if (/^bavli-/.test(work) && !one) return;
-    box.insertAdjacentHTML('afterbegin', `<details class="card" id="ddig" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>📄 ${one ? T('Summary, insight, halacha and review of this daf (English)', 'סיכום, עיון, הלכה וחזרה על הדף (באנגלית)') : T('A summary of every daf (English)', 'סיכום של כל דף (באנגלית)')}: Daf Digest</summary>
+    window.abovePage(box, `<details class="card" id="ddig" style="font-size:14px;padding:8px 14px;margin-bottom:10px"><summary>📄 ${one ? T('Summary, insight, halacha and review of this daf (English)', 'סיכום, עיון, הלכה וחזרה על הדף (באנגלית)') : T('A summary of every daf (English)', 'סיכום של כל דף (באנגלית)')}: Daf Digest</summary>
       <div class="row" style="flex-wrap:wrap;margin-top:8px">${one ? a(B + one, `${v[0]} ${n} (PDF)`) + a(v[1], T('All dapim of this masechta', 'כל דפי המסכת')) : Object.entries(v[2]).map(([d, f]) => a(B + f, d)).join('')}</div><div class="mut" style="font-size:12px;margin-top:6px">${credit()}</div></details>`);
   };
   const page = window.shiurimPage;
