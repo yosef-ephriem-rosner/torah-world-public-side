@@ -9554,7 +9554,48 @@
 "bytes": 1300829
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"רג": 1,
+"יורה דעה פד": 1,
+"יו''ד צט": 1,
+"יו''ד פד": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 172,
@@ -10117,7 +10158,33 @@
 "bytes": 1340121
 }
 ],
-"extra": []
+"extra": [],
+"writers": [],
+"shulchan_aruch_cited": {
+"תרנא": 1
+},
+"built": true,
+"paragraphs_left_out": [],
+"words_not_in_pdf_percent": 0.0,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+],
+[
+1400,
+1980
+]
+]
 },
 {
 "n": 183,
@@ -23041,7 +23108,48 @@
 "bytes": 11955839
 }
 ],
-"extra": []
+"extra": [],
+"writers": [
+{
+"name": "עקיבא יוסף לוי",
+"role": "דבר העורך"
+}
+],
+"shulchan_aruch_cited": {},
+"built": true,
+"paragraphs_left_out": [
+0,
+2,
+36
+],
+"words_not_in_pdf_percent": 1.2,
+"pictures_only": false,
+"pictures": [
+[
+1400,
+1987
+],
+[
+1400,
+1987
+],
+[
+1400,
+1987
+],
+[
+1400,
+1987
+],
+[
+1400,
+1987
+],
+[
+1400,
+1987
+]
+]
 },
 {
 "n": 408,
