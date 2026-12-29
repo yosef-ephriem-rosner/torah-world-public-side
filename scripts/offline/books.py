@@ -33,6 +33,7 @@ def catalog(r):
         for b in (r.json(k) or {}).get('books', []): out[b['id']] = b
     if os.path.exists(OFFLINE_ONLY):
         for b in json.load(open(OFFLINE_ONLY, encoding='utf-8'))['books']: out[b['id']] = {**b, 'offline_only': 1}
+    for i in (r.json('config/withdrawn.json') or {}).get('books', []): out.pop(i, None)      # permission withdrawn: not on the site and not in this version
     return out
 
 def choose(cat, size):
