@@ -6,8 +6,7 @@ Exit code 0 = nothing wrong, 1 = something needs a person. A person (or a paid A
 2 live: is the site up, did the catalog lose a sefer, is every sefer in the license ledger, do fixed places, 20 other places every day and searches answer, are names spoiled by an old run back
 3 actions: failed GitHub runs on main
 Counts and places are printed, never the words of a holy name."""
-import argparse, csv, json, os, random, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import argparse, csv, json, os, random, re, shutil, subprocess, sys, tempfile, threading, time, urllib.parse, urllib.request
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
 SITE = os.environ.get('TW_SITE', 'https://torah-world.yosefrosner39.workers.dev'); REPO = 'yosef-ephriem-rosner/torah-world-public-side'
 sys.path.insert(0, os.path.join(ROOT, 'scripts')); import auto_prep
@@ -20,12 +19,25 @@ def git(*a, cwd=ROOT, ok=False):
     r = subprocess.run(['git', *a], cwd=cwd, capture_output=True, text=True)
     if r.returncode and not ok: raise RuntimeError(' '.join(a[:3]) + ': ' + r.stderr.strip()[:300])
     return r.stdout if not ok else r
-def get(url, t=40, tries=2):
-    for n in range(tries):
-        try: return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (site check)'}), timeout=t).read()
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if n + 1 == tries: raise
-            time.sleep(3)
+def get(url, t=15): return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (site check)'}), timeout=t).read()
+WAIT, LIMIT, EACH = 20, 100, 15   # seconds: before the second look, for the whole of live(), for one question
+
+def look(jobs, t, window):
+    """asks 4 at a time; jobs: {name: function(t) -> fault or ''}. -> {name: fault or ''}; a job that could not get its full t seconds inside the window is not asked and is missing.
+    Daemon threads, because the timeout of urlopen holds for each address and each read, not for the whole answer"""
+    end = time.monotonic() + window; todo, begun, done, lock = list(jobs), [], {}, threading.Lock()
+    def work():
+        while True:
+            with lock:
+                if not todo or time.monotonic() + t > end: return
+                k = todo.pop(0); begun.append(k)
+            try: x = jobs[k](t)
+            except Exception as e: x = f'{k}: no answer ({type(e).__name__})'
+            with lock: done[k] = x
+    ts = [threading.Thread(target=work, daemon=True) for _ in range(min(4, len(jobs)))]
+    for x in ts: x.start()
+    for x in ts: x.join(max(0, end - time.monotonic()))
+    with lock: return {k: done.get(k, f'{k}: no answer (too slow)') for k in begun}
 
 def node_check(p, s):
     """0 = parses, as a script or as a module"""
@@ -85,25 +97,35 @@ def branches(days):
     return out or ['* nothing new'], todo
 
 def live(state):
-    out, bad = [], 0
-    try: books = json.loads(get(SITE + '/api/catalog'))['books']; ids = sorted(b['id'] for b in books)
-    except Exception as e: return [f'* **the catalog does not answer**: {type(e).__name__}'], 1
+    """a fault counts only if it is there again in a second look, WAIT seconds later"""
+    out, bad, stop, cat = [], 0, time.monotonic() + LIMIT, {}
+    def catalog(t):
+        cat.clear(); b = json.loads(get(SITE + '/api/catalog', t))['books']; i = {x['id'] for x in b}; cat.update(books=b, ids=sorted(i))
+        return 'a sefer is gone' if set(state.get('ids') or i) - i else ''
+    fault = look({'catalog': catalog}, EACH, EACH * 1.1)['catalog']
+    if fault: time.sleep(WAIT); fault = look({'catalog': catalog}, EACH, EACH * 1.1)['catalog']
+    if not cat: return [f'* **the catalog does not answer**, asked twice: {fault}'], 1
+    books, ids = cat['books'], cat['ids']
     old = state.get('ids') or ids; gone, new = sorted(set(old) - set(ids)), sorted(set(ids) - set(old)); bad += bool(gone)
     out.append(f'* {len(ids)} seforim' + (f', new: {", ".join(new[:12])}' if new else '') + (f', **GONE: {", ".join(gone[:12])}**' if gone else ''))
     with open(os.path.join(ROOT, 'docs/ledger/ledger.csv'), encoding='utf-8') as fh: have = {x['book_id'] for x in csv.DictReader(fh) if x['license']}
     miss = [i for i in ids if i not in have]; bad += bool(miss); out.append(f'* **not in the license ledger: {", ".join(miss[:12])}**' if miss else '* every sefer is in the license ledger')
     day = random.Random(time.strftime('%Y%m%d')); more = [f"{b['id']}/{day.choice(b['secs'])}" for b in day.sample([b for b in books if b.get('secs')], 20)]
-    def place(p):
-        w, s = p.split('/')
-        try: t = json.dumps(json.loads(get(f'{SITE}/api/section?work={w}&sec={s}')), ensure_ascii=False)
-        except Exception as e: return f'{p}: no answer ({type(e).__name__})'
-        return f'{p}: almost empty' if len(t) < (500 if p in PLACES else 120) else f'{p}: Shmuel, Lemuel or Shevuel with a kuf' if QOF_NAMES.search(t) else ''
-    def search(q):
-        try: r = json.loads(get(SITE + '/api/search?q=' + urllib.parse.quote(q[0])))
-        except Exception as e: return f'search {q[1]}: no answer ({type(e).__name__})'
+    def place(p, t):
+        w, s = p.split('/'); x = json.dumps(json.loads(get(f'{SITE}/api/section?work={w}&sec={s}', t)), ensure_ascii=False)
+        return f'{p}: almost empty' if len(x) < (500 if p in PLACES else 120) else f'{p}: Shmuel, Lemuel or Shevuel with a kuf' if QOF_NAMES.search(x) else ''
+    def search(q, t):
+        r = json.loads(get(SITE + '/api/search?q=' + urllib.parse.quote(q[0]), t))
         return '' if any(x.get('work') == q[1] for x in r.get('text', [])) else f'search: {q[1]} not on the first page'
-    with ThreadPoolExecutor(4) as ex: f = [x for x in [*ex.map(place, PLACES + more), *ex.map(search, SEARCHES)] if x]
-    out += [f'* **{x}**' for x in f] or [f'* {len(PLACES) + len(more)} places and {len(SEARCHES)} searches answer rightly']; state['ids'] = ids if not gone else old
+    jobs = {**{p: lambda t, p=p: place(p, t) for p in PLACES + more}, **{f'search {q[1]}': lambda t, q=q: search(q, t) for q in SEARCHES}}
+    window = (stop - time.monotonic() - WAIT) / 2; each = min(EACH, window / 2)
+    one = look(jobs, each, window); again = {k: jobs[k] for k, x in one.items() if x}; two = {}
+    if again: time.sleep(WAIT); two = look(again, each, window)
+    f = [x for x in two.values() if x]; left = len(jobs) - len(one) + len(again) - len(two); good = len(jobs) - len(f) - left
+    out += [f'* **{x}**' for x in f]
+    if good: out.append(f'* {good} of {len(jobs)} places and searches answer rightly' + (f', {len(two) - len(f)} of them only in the second look' if len(two) > len(f) else ''))
+    if left: out.append(f'* {left} places or searches not judged: too slow to ask them all, and the failed ones twice, in {LIMIT} seconds')
+    state['ids'] = ids if not gone else old
     return out, bad + len(f)
 
 def actions():

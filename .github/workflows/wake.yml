@@ -1,0 +1,80 @@
+name: Wake (scripts look for work, a small Claude session does one job)
+# Every 3 hours, Sunday to Thursday. "look" uses no AI. Only if there is a job, "work" starts ONE fresh slim session (settings: scripts/wake/wake.py).
+# The session has no GitHub or Cloudflare access: it leaves a patch. "save" checks the patch with scripts and pushes a branch claude/auto-*. Nothing here changes main or the live site.
+# Needs the secret CLAUDE_CODE_OAUTH_TOKEN (made with `claude setup-token`). Without it only "look" runs. What happened: branch wake-state, state.json.
+on:
+  schedule:
+    - cron: '43 */3 * * 0-4'
+  workflow_dispatch:
+    inputs:
+      look_only: { description: 'only look, start no session', type: boolean, default: false }
+permissions: { contents: read, actions: read }
+concurrency: { group: wake, cancel-in-progress: false }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs: { wake: '${{ steps.pick.outputs.wake }}', id: '${{ steps.pick.outputs.id }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Look for work and choose one job
+        id: pick
+        env: { GITHUB_TOKEN: '${{ github.token }}', READY: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' && !inputs.look_only }}" }
+        run: |
+          mkdir -p "$RUNNER_TEMP/w" && cd "$GITHUB_WORKSPACE"; w="$RUNNER_TEMP/w"
+          git show origin/wake-state:state.json > "$w/state.json" 2>/dev/null || echo '{}' > "$w/state.json"
+          git show origin/wake-state:lead_state.json > "$w/lead_state.json" 2>/dev/null || echo '{}' > "$w/lead_state.json"
+          python3 scripts/wake/items.py --state "$w/lead_state.json" --out "$w/items.json" | tee "$w/list.txt"
+          { echo '### Jobs found'; sed 's/^/* /' "$w/list.txt"; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$READY" = true ]; then python3 scripts/wake/wake.py pick --items "$w/items.json" --state "$w/state.json" --out "$w/job.json"
+          else echo 'No session started: the secret is missing, or "only look" was chosen.' | tee -a "$GITHUB_STEP_SUMMARY"; echo wake=false >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: look, path: '${{ runner.temp }}/w', retention-days: 5 }
+  work:
+    needs: look
+    if: needs.look.outputs.wake == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: look, path: '${{ runner.temp }}/w' }
+      - name: Install Claude Code and the sandbox that hides the token from the session's commands
+        run: |
+          npm install -g --silent @anthropic-ai/claude-code@2.1.358 & sudo apt-get install -y -q bubblewrap socat > /dev/null; wait; claude --version
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true; bwrap --ro-bind / / --unshare-pid true
+      - name: One job, one fresh session
+        env: { CLAUDE_CODE_OAUTH_TOKEN: '${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}' }
+        run: python3 scripts/wake/wake.py run --job "$RUNNER_TEMP/w/job.json" --brief scripts/wake/brief.md --out "$RUNNER_TEMP/w/result.json"
+      - if: always()
+        run: python3 scripts/wake/wake.py patch --base "$GITHUB_SHA" --out "$RUNNER_TEMP/w/job.patch"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: work, path: '${{ runner.temp }}/w', retention-days: 5 }
+  save:
+    needs: [look, work]
+    if: always() && needs.look.outputs.wake == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/download-artifact@v4
+        with: { name: look, path: '${{ runner.temp }}/w' }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: work, path: '${{ runner.temp }}/w' }
+      - name: Check the patch, push a branch, note the result
+        run: bash scripts/wake/save.sh "$RUNNER_TEMP/w"
