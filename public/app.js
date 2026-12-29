@@ -614,7 +614,6 @@ async function readPage(work, sec, sel) {
   if (window.avigdorShiur) window.avigdorShiur(work, sec);
   if (window.dafDigest) window.dafDigest(work, sec);
   if (window.realClearDaf) window.realClearDaf(work, sec);
-  if (window.simanLeaflets) window.simanLeaflets(work, sec);
   if (WORKS[work] && WORKS[work].partial) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote"><span dir="rtl">${esc(WORKS[work].partial.he)}</span><br><span dir="ltr">${esc(WORKS[work].partial.en)}</span></p>`);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book

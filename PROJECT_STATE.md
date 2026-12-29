@@ -111,11 +111,10 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-27 (importer): Mikra Mevoar (R. David Kochav), 26 books under Tanakh, catalog/gaps-mikra-mevoar.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
 - 2026-12-27 (importer): Yedei Moshe on the five Midrash Rabbah of the Torah, catalog/gaps-yedei-moshe.json. Undo: delete that file from R2, run scripts/merge_catalog.py.
 - 2026-12-28: links to the shiur pages of Real Clear Daf (Rabbi Shmuel Wise), by written permission: 2,710 dapim, 40 masechtos (public/real-clear-daf.js and .json, scripts/shiurim/build_real_clear_daf.py). Left out: Meilah 22 (their page is titled Kinnim 22). Undo: take the script out of public/index.html and its call out of public/app.js.
-- 2026-12-28: Omek HaPshat of Machon Hilchata: all 540 leaflets live; simanim file data/gilyonos/hilchata-simanim.json.
 
 ## 28 December 2026 (shiurim of Rabbi Yitzhak Grossman, live)
 - Shiurim of Rabbi Yitzhak Grossman other than Halachos of the Daf: 1,117 recordings, links to archive.org (public/yg.js, public/yg/); in mass download.
 - 2026-12-28: scripts/auto_prep.py and workflow "Auto prep": research, prepare, check and upload Wikisource seforim in one run without AI. On branch claude/youthful-gates-7v1g1k, not on main; not run against Wikisource or R2 yet. Undo: delete the two files.
 - 2026-12-28: importers 4 and 5 have scripts without AI, each tested against the result of its AI session (docs/replacement/COMPARISON.md). Both upload nothing by themselves; importer 4 publishes only when started by hand with publish = yes.
 - 2026-12-29 (branch claude/festive-clarke-h61hiy, not on main): the wake workflow uses little AI: scripts/wake/checks.py checks titles (every run), search and phone pages (once a day); a session starts only for a failed check or a queue job; 1 a day, $1, 40 turns; Haiku / Sonnet, Opus on the second try. Leaflet 128 has its title.
-- 2026-12-29: Shulchan Aruch pages (four parts) show the leaflets of Omek HaPshat that cite the siman: public/siman-leaflets.js, data made by scripts/gilyonos/siman_leaflets.py. 266 links on 196 simanim, all found again in the live texts; 303 places where the leaflet does not name the part are left out. Run the script again after new leaflets.
+- 2026-12-29: leaflets of one publisher taken off the site after it withdrew its permission (docs/HANDOFF.md).

@@ -2,7 +2,7 @@
 let pw; try { pw = require('playwright'); } catch { pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright'); }
 const site = process.argv[2];
 const pages = ['', 'read/tanakh-genesis/1', 'read/tanakh-psalms/119', 'read/tanakh-isaiah/1', 'read/mishnah-berakhot/1', 'read/mishnah-shabbat/7', 'read/bavli-berakhot/2a', 'read/bavli-shabbat/31a', 'read/bavli-bava-metzia/2a',
-  'read/yerushalmi-berakhot/1', 'read/tosefta-berakhot/1', 'read/halakhah-shulchan-arukh-orach-chayim/1', 'read/halakhah-shulchan-arukh-yoreh-de-ah/87', 'read/midrash-bereshit-rabbah/1', 'read/halakhah-omek-hapshat/171',
+  'read/yerushalmi-berakhot/1', 'read/tosefta-berakhot/1', 'read/halakhah-shulchan-arukh-orach-chayim/1', 'read/halakhah-shulchan-arukh-yoreh-de-ah/87', 'read/midrash-bereshit-rabbah/1', 'read/halakhah-azamra-lishmecha/1',
   'read/chasidut-tanya/1.1', 'shiurim', 'search?q=%D7%A9%D7%91%D7%AA', 'find', 'links', 'mefarshim', 'chavrusa', 'bookmarks'];
 (async () => {
   const b = await pw.chromium.launch(), faults = [];

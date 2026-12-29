@@ -105,6 +105,12 @@ async function getKindDoc(env, work, kind, sec) {
   const o = await env.R2.get(kind + '/' + work + '/' + sec + '.json'); return o ? await o.json() : null;
 }
 const IMG_KEY = /^img\/[a-z]{3,14}-[a-z0-9-]{1,120}\/[0-9A-Za-z._-]{1,40}\.webp$/;
+// Books whose permission was withdrawn: R2 config/withdrawn.json {"books": [id, ...]}. Their files may still be in R2; the site answers 404 for text, pages, photos and leaves them out of the search.
+let GONE = null, GONE_AT = 0;
+async function withdrawn(env) {
+  if (!GONE || Date.now() - GONE_AT > 300000) try { const o = await env.R2.get('config/withdrawn.json'); GONE = new Set(o ? (await o.json()).books : []); GONE_AT = Date.now(); } catch (e) { GONE = GONE || new Set(); }
+  return GONE;
+}
 const routes = [];
 const R = (m, p, f) => routes.push([m, new RegExp('^' + p.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), f]);
 
@@ -263,6 +269,7 @@ R('GET', '/api/search', async ({ url, env, u }) => {
       if (!idx) idx = await searchText(env, url);
     } catch (e) { idx = null; }
   }  // static R2 index (worker/search.js); null -> old D1 LIKE search below
+  if (idx) { const gone = await withdrawn(env); idx.text = idx.text.filter(x => !gone.has(x.work)); }
   const text = idx ? { results: idx.text } : await env.DB.prepare('SELECT work,sec,idx,he FROM segments WHERE plain LIKE ? LIMIT 40').bind(like).all();
   if (idx && url.searchParams.get('after')) return json({ text: idx.text, notes: [], more: idx.more, next: idx.next, meta: idx.meta, ...(idx.suggest ? { suggest: idx.suggest } : {}) });
   const g = await groupIds(env, u), v = visSql(u, g);
@@ -571,6 +578,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname.startsWith('/img/')) { // page photos, our own copies in R2
       const key = url.pathname.slice(1); if (!IMG_KEY.test(key) || (req.method !== 'GET' && req.method !== 'HEAD')) return new Response('not found', { status: 404 });
+      if ((await withdrawn(env)).has(key.split('/')[1])) return new Response('not found', { status: 404 });
       const o = await env.R2.get(key, { onlyIf: req.headers }); if (!o) return new Response('not found', { status: 404 });
       const hd = { 'content-type': 'image/webp', 'cache-control': 'public, max-age=2592000', etag: o.httpEtag, 'x-content-type-options': 'nosniff' };
       return o.body ? new Response(req.method === 'HEAD' ? null : o.body, { headers: hd }) : new Response(null, { status: 304, headers: hd });
@@ -583,6 +591,7 @@ export default {
       return new Response(body, { headers: { 'content-type': a.type, 'cache-control': font ? 'public, max-age=31536000, immutable' : 'no-cache' } });
     }
     try {
+      const gone = await withdrawn(env); if (gone.has(url.searchParams.get('work'))) return err('not found', 404);
       const u = await me(req, env);
       if (url.pathname.startsWith('/api/topics')) { const namesOk = (o, ...x) => json(JSON.parse(JSON.stringify(o).replace(/\bGod\b/g, 'G-d').replace(/\bLORD\b/g, 'L-RD')), ...x); // owner's rule: holy names are never spelled out
         const tr = await topicsApi({ req, env, url, u, json: namesOk, err, limited }); if (tr) return tr; }

@@ -1,10 +1,5 @@
 [
  {
-  "id": "leaflets-unreadable",
-  "job": "Some leaflets of Omek HaPshat have unreadable text blocks (the PDF font has no Hebrew table): replacement characters U+FFFD, or signs such as ˙ÂÏ in place of Hebrew letters. Known: 256, 262, 263, 310, 311, 312, 384, 410, 436, 467, 468, 485, 494. Text: https://torah-world.yosefrosner39.workers.dev/api/section?work=halakhah-omek-hapshat&sec=N. They are the paragraphs of class pdfonly from pdf_only() in scripts/gilyonos/build_hilchata.py. Add a rule there: decode a block if one fixed letter table makes real Hebrew of all of it, else leave the block out (the original page is shown anyway). Do not leave out blocks with one or two damaged letters in good text. Write a small script that applies the same rule to the JSON of the live sections and writes the corrected files to a folder given by --out; it uploads nothing. Right when: a run over all 540 leaflets lists each changed block with before and after, and good blocks stay as they are. The live site answers only with a browser User-Agent.",
-  "kind": "fix"
- },
- {
   "id": "grossman-places",
   "job": "1,117 recordings of Rabbi Yitzhak Grossman were placed by a script beside a page or on the Shiurim page (docs/shiurim/, scripts/replacement/importer5/run.py; find the data files with grep). Take 60 of the 601 that stand beside a page, spread over all kinds, and compare the title of the recording with the place. Report the number of wrong places, each wrong one with its title, and the rule in the script that causes it.",
   "kind": "review",
