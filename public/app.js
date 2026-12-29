@@ -7,7 +7,9 @@ const h = (html) => { const t = document.createElement('template'); t.innerHTML 
 async function api(path, opt = {}) {
   const o = { method: opt.body ? 'POST' : 'GET', headers: { 'content-type': 'application/json' }, credentials: 'same-origin', ...opt };
   if (opt.body && typeof opt.body !== 'string') o.body = JSON.stringify(opt.body);
-  const r = await fetch('/api' + path, o); const j = await r.json().catch(() => ({}));
+  let r = await fetch('/api' + path, o);
+  for (let i = 1; r.status === 503 && o.method === 'GET' && i < 4; i++) { await new Promise(f => setTimeout(f, 400 * i)); r = await fetch('/api' + path, o); }   // Cloudflare sometimes stops a request at its CPU limit; asked again it answers
+  const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || r.statusText); return j;
 }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }

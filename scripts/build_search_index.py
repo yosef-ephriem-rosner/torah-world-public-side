@@ -212,6 +212,7 @@ def cmd_merge(a):
     prior = (lenq | (np.minimum(15, pop) << 4).astype(np.uint8)).astype(np.uint8)
     open(os.path.join(outdir, 'prior.bin'), 'wb').write(prior.tobytes())
     stats['dict'] = write_dict(outdir, dfs)
+    for b in books: b['secs'], b['n'] = '|'.join(b['secs']), '|'.join(map(str, b['n']))      # one string per book: worker/search.js takes apart only the books that it needs (CPU limit)
     manifest = {'schema': 2, 'v': 'v' + ver, 'avgdl': round(n_dl, 2), 'ncomm': n_pairs, 'built': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'cm': cm, 'segments': off,
                 'who': sorted(whos.values(), key=lambda w: w['id']), 'books': books, 'split': {k: v['split'] for k, v in stats.items()}}
     json.dump(manifest, open(os.path.join(a.out, 'search', 'manifest.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

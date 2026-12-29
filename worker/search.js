@@ -14,14 +14,16 @@ const fold = w => w.replace(REMOVE, '').replace(/[ךםןףץ]/g, c => FINAL[c]);
 const U = (...c) => String.fromCharCode(...c);
 const SHORT = new RegExp(U(0x5e7) + '(?=[\\u0591-\\u05af]*\\u05b5[\\u0591-\\u05bd]*' + U(0x5dc) + ')', 'g');
 const FOUR = new RegExp('^' + U(0x5d3) + "[\\u0591-\\u05af]*'$"), FOURW = U(0x5d9, 0x5d4, 0x5d5, 0x5d4);
+const C1 = U(0x5d0, 0x5dc, 0x5e7, 0x5d9), C2 = U(0x5d0, 0x5dc, 0x5d5, 0x5e7), C3 = U(0x5e9, 0x5e7, 0x5d9), C4 = U(0x5e6, 0x5d1, 0x5e7, 0x5d5, 0x5ea), KUF = U(0x5e7);
 const canon = w => {
+  if (!w.includes(KUF)) return w;
   for (let p = 0; p < Math.min(4, w.length); p++) {
     if (p && !PREFIX.includes(w[p - 1])) break;
-    const c = w.slice(p), sw = (i, x) => w.slice(0, p + i) + U(x) + w.slice(p + i + 1);
-    if (c.startsWith(U(0x5d0, 0x5dc, 0x5e7, 0x5d9))) return sw(2, 0x5d4);
-    if (c.startsWith(U(0x5d0, 0x5dc, 0x5d5, 0x5e7))) return sw(3, 0x5d4);
-    if (c === U(0x5e9, 0x5e7, 0x5d9)) return sw(1, 0x5d3);
-    if (c === U(0x5e6, 0x5d1, 0x5e7, 0x5d5, 0x5ea)) return sw(2, 0x5d0);
+    const sw = (i, x) => w.slice(0, p + i) + U(x) + w.slice(p + i + 1);
+    if (w.startsWith(C1, p)) return sw(2, 0x5d4);
+    if (w.startsWith(C2, p)) return sw(3, 0x5d4);
+    if (w.length === p + 3 && w.startsWith(C3, p)) return sw(1, 0x5d3);
+    if (w.length === p + 5 && w.startsWith(C4, p)) return sw(2, 0x5d0);
   }
   return w;
 };
@@ -37,19 +39,23 @@ async function manifest(env) {
   if (MAN && Date.now() - MAN_AT < 300000) return MAN;
   if (!MAN_P) MAN_P = (async () => {
     const o = await env.R2.get('search/manifest.json'); if (!o) return null;
-    const m = await o.json(); const secStart = [], secBook = [], secName = [], secN = [], bookIx = {};
-    m.books.forEach((b, bi) => { bookIx[b.id] = bi; let s = b.lo; b.secs.forEach((sec, i) => { secStart.push(s); secBook.push(bi); secName.push(sec); secN.push(b.n[i]); s += b.n[i]; }); });
-    m.secStart = secStart; m.secBook = secBook; m.secName = secName; m.secN = secN; m.bookIx = bookIx;
+    const m = await o.json(); m.byLo = m.books.slice().sort((a, b) => a.lo - b.lo);
     m.dict = m.prior = (m.schema || 1) >= 2;
     m.whoById = {}; m.whoByName = {}; m.who.forEach(w => { m.whoById[w.id] = w; m.whoByName[w.name] = w; });
     return m;
   })().finally(() => { MAN_P = null; });
   const m = await MAN_P; if (m) { MAN = m; MAN_AT = Date.now(); } return m || MAN;
 }
-function locate(m, gid) {            // global segment id -> {book, sec, idx(1-based)}
-  let lo = 0, hi = m.secStart.length - 1;
-  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (m.secStart[mid] <= gid) lo = mid; else hi = mid - 1; }
-  return { book: m.books[m.secBook[lo]].id, sec: m.secName[lo], idx: gid - m.secStart[lo] + 1 };
+// global segment id -> {book, sec, idx(1-based)}. secs and n are one string per book ('1|2|3'), taken apart only for the books that a search meets:
+// building the 330,000 places of all books on every cold start went over the CPU limit (error 1102). Lists, the older form, still work.
+function locate(m, gid) {
+  let lo = 0, hi = m.byLo.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (m.byLo[mid].lo <= gid) lo = mid; else hi = mid - 1; }
+  const b = m.byLo[lo];
+  if (!b.st) { if (typeof b.secs === 'string') { b.secs = b.secs.split('|'); b.n = b.n.split('|').map(Number); } let s = b.lo; b.st = b.n.map(n => { const x = s; s += n; return x; }); }
+  lo = 0; hi = b.st.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (b.st[mid] <= gid) lo = mid; else hi = mid - 1; }
+  return { book: b.id, sec: b.secs[lo], idx: gid - b.st[lo] + 1 };
 }
 
 // ---- shard access (R2 + small isolate cache)
@@ -260,9 +266,15 @@ async function priorOf(env, m) {
 }
 
 // ---- matching helpers
+const WORD = new Map();                 // word as written -> [searched form, is it the four-letter name]; the same words come back all the time
+function wordOf(x) {
+  let r = WORD.get(x);
+  if (!r) { if (WORD.size > 30000) WORD.clear(); WORD.set(x, r = [canon(fold(x.replace(SHORT, U(0x5d0)))), FOUR.test(x)]); }
+  return r;
+}
 function tokens(text) {
   const plain = strip(text), out = []; let m; TOKEN.lastIndex = 0;
-  while ((m = TOKEN.exec(plain))) { const w = canon(fold(m[0].replace(SHORT, U(0x5d0)))); if (w) out.push({ w, four: FOUR.test(m[0]), a: m.index, b: m.index + m[0].length }); }
+  while ((m = TOKEN.exec(plain))) { const [w, four] = wordOf(m[0]); if (w) out.push({ w, four, a: m.index, b: m.index + m[0].length }); }
   return { plain, out };
 }
 // slot = {alts: Map(term -> fuzzy?1:0), wild?}; token matches by equality, or (pref, exact alt) by prefix-stripped forms
