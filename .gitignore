@@ -17,3 +17,4 @@ ocr/cache/
 .vzcache/
 auto_out/
 lead_state.json
+build/

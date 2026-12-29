@@ -1,0 +1,9 @@
+# The strict address: https://olam-hatorah.yosefrosner39.workers.dev  Build first: node scripts/strict/build.mjs   No database and no AI on purpose.
+name = "olam-hatorah"
+main = "build/strict/strict.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "torah-world-data"

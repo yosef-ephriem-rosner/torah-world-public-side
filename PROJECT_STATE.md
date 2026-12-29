@@ -118,3 +118,4 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-28: importers 4 and 5 have scripts without AI, each tested against the result of its AI session (docs/replacement/COMPARISON.md). Both upload nothing by themselves; importer 4 publishes only when started by hand with publish = yes.
 - 2026-12-29 (branch claude/festive-clarke-h61hiy, not on main): the wake workflow uses little AI: scripts/wake/checks.py checks titles (every run), search and phone pages (once a day); a session starts only for a failed check or a queue job; 1 a day, $1, 40 turns; Haiku / Sonnet, Opus on the second try. Leaflet 128 has its title.
 - 2026-12-29: leaflets of one publisher taken off the site after it withdrew its permission (docs/HANDOFF.md).
+- 2026-12-29: strict address olam-hatorah built (docs/HANDOFF.md, scripts/strict/).

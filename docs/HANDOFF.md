@@ -1,5 +1,7 @@
 # Handoff: read this first (updated 2026-12-25, 03:35 Israel time)
 
+**29 December 2026, second address, strict (order of the owner, for filtered internet):** https://olam-hatorah.yosefrosner39.workers.dev, worker `olam-hatorah`, wrangler.strict.toml. Reading and searching only: no notes, accounts, chavrusa, calls, shiurim, visuals, photos, votes or links to other sites; without the seforim that "Haredi, strict" in public/versions.js leaves out and a few more (scripts/strict/rules.mjs). The server itself refuses the rest and has no database. Built from the same sources at every deploy (scripts/strict/build.mjs; it stops if a cut no longer fits). New seforim of the main site appear there only after `python3 scripts/strict/publish.py --write`; the same after a withdrawal. The main site is unchanged. The lists are a draft made by software; a rav has not looked.
+
 **29 December 2026, search error 503 (Worker error 1102, CPU limit):** every cold start took apart the list of all 330,000 places (search/manifest.json). Now `secs` and `n` are one string per book in the manifest, and worker/search.js splits only the books that a search meets; the older form still works. Cold search 170-300 ms before, 20-80 ms after (measured in Node; same results for 10 searches; 1.3 million places compared). app.js asks a GET again up to three times after a 503. Order: first deploy the worker, then upload the small manifest, never the other way round.
 
 **Goals and rules of the owner: docs/GOALS.md.** This page holds the state of the work.
