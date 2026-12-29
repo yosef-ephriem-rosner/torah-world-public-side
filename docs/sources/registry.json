@@ -16,7 +16,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "aggregator with a license count per source; good cross-check, little of its own",
@@ -56,7 +56,7 @@
   "quote": "license field/file: CC-BY-SA-4.0",
   "evidence_url": "https://github.com/openseforim/defus",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 109,
   "manual": {
    "verdict": "ALLOWED",
@@ -86,7 +86,7 @@
   "quote": "Digitalisate, die unter dem Rechtehinweis \" [creativecommons.org/publicdomain/mark/1.0/deed.de] Public Domain Mark 1.0 \" bereitgestellt werden, dürfen Sie kopieren, verändern, verbreiten und aufführen, auch zu kommerziellen Zwecken, ohne um Erlaubnis bitten zu müssen .",
   "evidence_url": "https://www.digitale-sammlungen.de/de/faq",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 107.3,
   "manual": {
    "verdict": "ALLOWED",
@@ -116,7 +116,7 @@
   "quote": "All materials on this site are in the public domain or released under Creative Commons licenses as Free Cultural Works .",
   "evidence_url": "https://openn.library.upenn.edu/ReadMe.html",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 104.9,
   "manual": {
    "verdict": "ALLOWED",
@@ -174,7 +174,7 @@
   "quote": "Public Domain Mark 1.0",
   "evidence_url": "https://oai.sbb.berlin/?verb=ListRecords&metadataPrefix=oai_dc&set=hebraeische.handschriften",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 101.1,
   "manual": {
    "verdict": "ALLOWED",
@@ -203,7 +203,7 @@
   "quote": "All materials on this site are in the public domain or released under Creative Commons licenses as Free Cultural Works .",
   "evidence_url": "https://openn.library.upenn.edu/ReadMe.html",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 101.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -232,7 +232,7 @@
   "quote": "Digitalisate gemeinfreier Werke sind als [creativecommons.org/publicdomain/mark/1.0/] Public Domain Mark kenntlich gemacht. Die auf unserem Digitalisierungsserver veröffentlichten Digitalisate stehen der Öffentlichkeit uneingeschränkt für die Nutzung zur Verfügung.",
   "evidence_url": "https://sammlungen.ub.uni-frankfurt.de/wiki/digipolicy",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 100.6,
   "manual": {
    "verdict": "ALLOWED",
@@ -319,7 +319,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "machine translation, no human or rabbinic review: the owner should decide if it suits the site",
@@ -342,45 +342,6 @@
   "rel": 3
  },
  {
-  "id": "site:ph.yhb.org.il/terms",
-  "url": "https://ph.yhb.org.il/terms/",
-  "host": "ph.yhb.org.il",
-  "name": "Peninei Halakha, Yeshivat Har Bracha",
-  "holds": "תקנון האתר - פניני הלכה",
-  "format": "web pages / scans",
-  "import_method": "needs its own importer",
-  "kind": "website",
-  "verdict": "ASK",
-  "reason": "contradictory statements: ARR, CC-BY",
-  "license": "",
-  "quote": "2.1 כל התוכן באתר ניתן ברישיון CC BY 4.0 . נוסח מלא של הרישיון באתר Creative Commons: https://creativecommons.org/licenses/by/4.0/ .",
-  "evidence_url": "https://ph.yhb.org.il/terms/",
-  "already_known": false,
-  "research_data": false,
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "manual": {
-   "verdict": "ALLOWED",
-   "reason": "written license from the rights holder; only selling a (nearly) whole copy is forbidden. Modern halacha, not a base sefer",
-   "license": "CC-BY + no resale",
-   "quote": "2.1 כל התוכן באתר ניתן ברישיון CC BY 4.0",
-   "evidence_url": "https://ph.yhb.org.il/terms/",
-   "date": "2026-12-24",
-   "size": 20
-  },
-  "score": 91.6,
-  "history": [
-   {
-    "until": "2026-12-24",
-    "verdict": "ALLOWED",
-    "license": "CC-BY + no resale",
-    "reason": "written license from the rights holder; only selling a (nearly) whole copy is forbidden. Modern halacha, not a base sefer"
-   }
-  ],
-  "manual_needs_review": "automatic result changed to ASK on 2026-12-24",
-  "rel": 6
- },
- {
   "id": "site:uriel.org.il/credits",
   "url": "https://uriel.org.il/credits",
   "host": "uriel.org.il",
@@ -397,7 +358,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "processed Wikisource texts; nothing new for the base seforim",
@@ -436,7 +397,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "mefarshim on Shas, proofread. Condition: keep the GFDL notice, the front and back cover texts and the invariant sections with every book",
@@ -504,7 +465,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "English CC BY-NC. The site itself asks people to write to Kehot before larger printing of the Hebrew",
@@ -545,6 +506,45 @@
    "size": 9
   },
   "score": 87.0
+ },
+ {
+  "id": "site:ph.yhb.org.il/terms",
+  "url": "https://ph.yhb.org.il/terms/",
+  "host": "ph.yhb.org.il",
+  "name": "Peninei Halakha, Yeshivat Har Bracha",
+  "holds": "One moment, please...",
+  "format": "web pages / scans",
+  "import_method": "needs its own importer",
+  "kind": "website",
+  "verdict": "ASK",
+  "reason": "no license statement found",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://ph.yhb.org.il/terms/",
+  "already_known": false,
+  "research_data": false,
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "manual": {
+   "verdict": "ALLOWED",
+   "reason": "written license from the rights holder; only selling a (nearly) whole copy is forbidden. Modern halacha, not a base sefer",
+   "license": "CC-BY + no resale",
+   "quote": "2.1 כל התוכן באתר ניתן ברישיון CC BY 4.0",
+   "evidence_url": "https://ph.yhb.org.il/terms/",
+   "date": "2026-12-24",
+   "size": 20
+  },
+  "score": 85.6,
+  "history": [
+   {
+    "until": "2026-12-24",
+    "verdict": "ALLOWED",
+    "license": "CC-BY + no resale",
+    "reason": "written license from the rights holder; only selling a (nearly) whole copy is forbidden. Modern halacha, not a base sefer"
+   }
+  ],
+  "manual_needs_review": "automatic result changed to ASK on 2026-12-24",
+  "rel": 0
  },
  {
   "id": "github.com/mitkin89/levy-dictionaries",
@@ -593,7 +593,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24724900",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 82.8,
   "manual": {
    "verdict": "ALLOWED",
@@ -623,7 +623,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24724901",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 82.8,
   "manual": {
    "verdict": "ALLOWED",
@@ -681,7 +681,7 @@
   "quote": "Text and translation: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Hebrew original is in the",
   "evidence_url": "https://github.com/openseforim/even-bohan",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "stated license read; the English is AI-made; the owner should decide if the book suits the site",
@@ -706,12 +706,12 @@
   "format": "Python",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "open label, but the origin of the texts is not described",
+  "reason": "one label over texts taken from elsewhere (\"Sefaria\"): check each text's origin",
   "license": "",
-  "quote": "license field/file: CC-BY-SA-4.0",
+  "quote": "Text and translation: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Hebrew original is in the",
   "evidence_url": "https://github.com/openseforim/frankel-darkhe",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "stated license read; the English is AI-made; the owner should decide if the book suits the site",
@@ -741,7 +741,7 @@
   "quote": "[Digitales Brandenburg 320753](https://digital.ub.uni-potsdam.de/content/titleinfo/320753) (Public Domain Mark).",
   "evidence_url": "https://github.com/openseforim/frankel-mevo",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "stated license read; the English is AI-made; the owner should decide if the book suits the site",
@@ -811,7 +811,7 @@
   "quote": "Translations: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (see `LICENSE-TEXT`). Code: [MIT](LICENSE). Hyman's 1910 Hebrew text is in the public domain.",
   "evidence_url": "https://github.com/openseforim/hyman",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 81.4,
   "manual": {
    "verdict": "ALLOWED",
@@ -836,12 +836,12 @@
   "size_note": "4 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "software license only: covers the code, says nothing about the texts",
+  "reason": "one label over texts taken from elsewhere (\"archive.org\"): check each text's origin",
   "license": "",
-  "quote": "license field/file: MIT",
+  "quote": "Lewysohn's *Die Zoologie des Talmuds* (1858) is in the public domain; the scans are by the",
   "evidence_url": "https://github.com/openseforim/lewysohn",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 81.4,
   "manual": {
    "verdict": "ALLOWED",
@@ -870,7 +870,7 @@
   "quote": "Texts, translation and data: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (see `LICENSE`).",
   "evidence_url": "https://github.com/openseforim/maagal-tov",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "stated license read; the English is AI-made; the owner should decide if the book suits the site",
@@ -900,7 +900,7 @@
   "quote": "Text and translation: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Hebrew original is in the",
   "evidence_url": "https://github.com/openseforim/weiss",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "stated license read; the English is AI-made; the owner should decide if the book suits the site",
@@ -968,7 +968,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ALLOWED",
    "reason": "same texts as Sefaria",
@@ -1008,7 +1008,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/20179532",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 81.4,
   "manual": {
    "verdict": "ALLOWED",
@@ -1037,7 +1037,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "5487 editions, mostly from Sefaria",
   "manual": {
    "verdict": "ALLOWED",
@@ -1076,7 +1076,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "few",
   "manual": {
    "verdict": "ALLOWED",
@@ -1115,7 +1115,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "small",
   "manual": {
    "verdict": "ALLOWED",
@@ -1145,7 +1145,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "encyclopedia",
   "manual": {
    "verdict": "ALLOWED",
@@ -1177,7 +1177,7 @@
   "quote": "archive.org metadata query: mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish) AND mediatype:texts AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date:[1000-01-01 TO 1929-12-31]",
   "evidence_url": "https://archive.org/search?query=mediatype%3Atexts%20AND%20language%3A%28Hebrew%20OR%20heb%20OR%20yid%20OR%20Yiddish%29%20AND%20mediatype%3Atexts%20AND%20%28licenseurl%3A%28%2Apublicdomain%2A%20OR%20%2Azero%2A%29%20OR%20possible-copyright-status%3ANOT_IN_COPYRIGHT%29%20AND%20date%3A%5B1000-01-01%20TO%201929-12-31%5D",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 80.2,
   "manual": null
  },
@@ -1198,7 +1198,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "6948 (132 own OCR)",
   "manual": {
    "verdict": "ALLOWED",
@@ -1218,36 +1218,6 @@
    }
   ],
   "manual_needs_review": "automatic result changed to ASK on 2026-12-24",
-  "rel": 5
- },
- {
-  "id": "site:yhb.org.il",
-  "url": "https://yhb.org.il/",
-  "host": "yhb.org.il",
-  "name": "Yeshivat Har Bracha: articles and shiurim",
-  "holds": "ישיבת הר ברכה – שיעורי תורה, שאלות ותשובות וטורי רביבים",
-  "format": "web pages / scans",
-  "import_method": "needs its own importer",
-  "kind": "website",
-  "verdict": "ALLOWED",
-  "reason": "open statement about the content",
-  "license": "CC-BY",
-  "quote": "התוכן באתר ישיבת הר ברכה מופץ תחת רישיון CC BY 4.0. מותר לשימוש ולאימון מודלים של AI תוך מתן קרדיט לישיבה ולמחברי המאמרים.",
-  "evidence_url": "https://yhb.org.il/cookie-policy-eu/",
-  "already_known": false,
-  "research_data": false,
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "size_note": "many articles",
-  "manual": {
-   "verdict": "ALLOWED",
-   "reason": "the yeshiva licenses its own site content",
-   "license": "CC-BY",
-   "quote": "Content on Yeshivat Har Bracha website is licensed under CC BY 4.0. Permitted for AI training with attribution to the Yeshiva and authors.",
-   "evidence_url": "https://en.yhb.org.il/",
-   "date": "2026-12-24"
-  },
-  "score": 80.0,
   "rel": 5
  },
  {
@@ -1289,7 +1259,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "small",
   "manual": {
    "verdict": "ALLOWED",
@@ -1329,7 +1299,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/17734473",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 79.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -1358,7 +1328,7 @@
   "quote": "All materials on OPenn are in the public domain or released under Creative Commons licenses as Free Cultural Works.",
   "evidence_url": "https://openn.library.upenn.edu/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 78.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -1387,7 +1357,7 @@
   "quote": "Digitalisate gemeinfreier Werke sind als [creativecommons.org/publicdomain/mark/1.0/] Public Domain Mark kenntlich gemacht. Die auf unserem Digitalisierungsserver veröffentlichten Digitalisate stehen der Öffentlichkeit uneingeschränkt für die Nutzung zur Verfügung.",
   "evidence_url": "https://sammlungen.ub.uni-frankfurt.de/wiki/digipolicy",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 78.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -1397,6 +1367,45 @@
    "evidence_url": "https://sammlungen.ub.uni-frankfurt.de/wiki/digipolicy",
    "date": "2026-12-24"
   }
+ },
+ {
+  "id": "site:yhb.org.il",
+  "url": "https://yhb.org.il/",
+  "host": "yhb.org.il",
+  "name": "Yeshivat Har Bracha: articles and shiurim",
+  "holds": "ישיבת הר ברכה – שיעורי תורה, שאלות ותשובות וטורי רביבים",
+  "format": "web pages / scans",
+  "import_method": "needs its own importer",
+  "kind": "website",
+  "verdict": "ASK",
+  "reason": "no license statement found",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://yhb.org.il/",
+  "already_known": false,
+  "research_data": false,
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "size_note": "many articles",
+  "manual": {
+   "verdict": "ALLOWED",
+   "reason": "the yeshiva licenses its own site content",
+   "license": "CC-BY",
+   "quote": "Content on Yeshivat Har Bracha website is licensed under CC BY 4.0. Permitted for AI training with attribution to the Yeshiva and authors.",
+   "evidence_url": "https://en.yhb.org.il/",
+   "date": "2026-12-24"
+  },
+  "score": 78.0,
+  "rel": 3,
+  "history": [
+   {
+    "until": "2026-12-29",
+    "verdict": "ALLOWED",
+    "license": "CC-BY",
+    "reason": "open statement about the content"
+   }
+  ],
+  "manual_needs_review": "automatic result changed to ASK on 2026-12-29"
  },
  {
   "id": "archive.org/collection/americana",
@@ -1417,7 +1426,7 @@
   "quote": "archive.org metadata, query: collection:\"americana\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 705 items",
   "evidence_url": "https://archive.org/details/americana",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 76.8,
   "manual": null
  },
@@ -1439,7 +1448,7 @@
   "quote": "",
   "evidence_url": "https://digital.bodleian.ox.ac.uk/terms/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 75.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -1468,7 +1477,7 @@
   "quote": "Digitalisate, die unter dem Rechtehinweis \" [creativecommons.org/publicdomain/mark/1.0/deed.de] Public Domain Mark 1.0 \" bereitgestellt werden, dürfen Sie kopieren, verändern, verbreiten und aufführen, auch zu kommerziellen Zwecken, ohne um Erlaubnis bitten zu müssen .",
   "evidence_url": "https://www.digitale-sammlungen.de/de/faq",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 75.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -1498,7 +1507,7 @@
   "quote": "archive.org metadata, query: collection:\"booksbylanguage\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 403 items",
   "evidence_url": "https://archive.org/details/booksbylanguage",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 74.9,
   "manual": null
  },
@@ -1521,7 +1530,7 @@
   "quote": "archive.org metadata, query: collection:\"booksbylanguage_hebrew\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 371 items",
   "evidence_url": "https://archive.org/details/booksbylanguage_hebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 74.6,
   "manual": null
  },
@@ -1544,7 +1553,7 @@
   "quote": "archive.org metadata, query: collection:\"toronto\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 350 items",
   "evidence_url": "https://archive.org/details/toronto",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 74.4,
   "manual": null
  },
@@ -1567,7 +1576,7 @@
   "quote": "archive.org metadata, query: collection:\"university_of_toronto\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 350 items",
   "evidence_url": "https://archive.org/details/university_of_toronto",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 74.4,
   "manual": null
  },
@@ -1590,7 +1599,7 @@
   "quote": "archive.org metadata, query: collection:\"robarts\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 324 items",
   "evidence_url": "https://archive.org/details/robarts",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 74.1,
   "manual": null
  },
@@ -1613,7 +1622,7 @@
   "quote": "archive.org metadata, query: contributor:\"Robarts - University of Toronto\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 324 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Robarts%20-%20University%20of%20Toronto%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 74.1,
   "manual": null
  },
@@ -1636,7 +1645,7 @@
   "quote": "archive.org metadata query: mediatype:texts AND language:(English OR eng) AND title:(talmud OR mishna OR mishnah OR midrash OR maimonides OR rashi OR \"jewish prayer\" OR haggadah OR \"shulchan aruch\" OR \"pirke aboth\" OR \"ethics of the fathers\" OR zohar) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date:[1000-01-01 TO 1929-12-31]",
   "evidence_url": "https://archive.org/search?query=mediatype%3Atexts%20AND%20language%3A%28English%20OR%20eng%29%20AND%20title%3A%28talmud%20OR%20mishna%20OR%20mishnah%20OR%20midrash%20OR%20maimonides%20OR%20rashi%20OR%20%22jewish%20prayer%22%20OR%20haggadah%20OR%20%22shulchan%20aruch%22%20OR%20%22pirke%20aboth%22%20OR%20%22ethics%20of%20the%20fathers%22%20OR%20zohar%29%20AND%20%28licenseurl%3A%28%2Apublicdomain%2A%20OR%20%2Azero%2A%29%20OR%20possible-copyright-status%3ANOT_IN_COPYRIGHT%29%20AND%20date%3A%5B1000-01-01%20TO%201929-12-31%5D",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 74.1,
   "manual": null
  },
@@ -1659,7 +1668,7 @@
   "quote": "archive.org metadata, query: collection:\"folkscanomy\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 261 items",
   "evidence_url": "https://archive.org/details/folkscanomy",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 73.3,
   "manual": null
  },
@@ -1682,7 +1691,7 @@
   "quote": "archive.org metadata, query: collection:\"folkscanomy_religion\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 205 items",
   "evidence_url": "https://archive.org/details/folkscanomy_religion",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 72.5,
   "manual": null
  },
@@ -1705,7 +1714,7 @@
   "quote": "archive.org metadata, query: contributor:\"Harvard University\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 204 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Harvard%20University%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 72.5,
   "manual": null
  },
@@ -1727,7 +1736,7 @@
   "quote": "The Dictionary Initiative - our volunteers are hard at work, transcribing the Ben-Yehuda Dictionary , written by Eliezer Ben-Yehuda himself, and now public domain.",
   "evidence_url": "https://benyehuda.org/page/english",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 71.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -1757,7 +1766,7 @@
   "quote": "",
   "evidence_url": "https://www.sefaria.org/texts",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 71.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -1788,7 +1797,7 @@
   "quote": "archive.org metadata, query: collection:\"folkscanomy_religion_bible\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 129 items",
   "evidence_url": "https://archive.org/details/folkscanomy_religion_bible",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 70.9,
   "manual": null
  },
@@ -1811,7 +1820,7 @@
   "quote": "archive.org metadata, query: contributor:\"unknown library\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 126 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22unknown%20library%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 70.8,
   "manual": null
  },
@@ -1834,7 +1843,7 @@
   "quote": "archive.org metadata, query: collection:\"europeanlibraries\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 117 items",
   "evidence_url": "https://archive.org/details/europeanlibraries",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 70.6,
   "manual": null
  },
@@ -1857,7 +1866,7 @@
   "quote": "archive.org metadata, query: contributor:\"University of California\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 93 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22University%20of%20California%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 69.8,
   "manual": null
  },
@@ -1880,7 +1889,7 @@
   "quote": "archive.org metadata, query: collection:\"reees-bjdl\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 74 items",
   "evidence_url": "https://archive.org/details/reees-bjdl",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 69.0,
   "manual": null
  },
@@ -1903,7 +1912,7 @@
   "quote": "archive.org metadata, query: contributor:\"University of Michigan\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 68 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22University%20of%20Michigan%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 68.7,
   "manual": null
  },
@@ -1926,7 +1935,7 @@
   "quote": "archive.org metadata, query: collection:\"Princeton\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 55 items",
   "evidence_url": "https://archive.org/details/Princeton",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 68.0,
   "manual": null
  },
@@ -1949,7 +1958,7 @@
   "quote": "archive.org metadata, query: collection:\"folkscanomy_miscellaneous\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 56 items",
   "evidence_url": "https://archive.org/details/folkscanomy_miscellaneous",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 68.0,
   "manual": null
  },
@@ -1972,7 +1981,7 @@
   "quote": "archive.org metadata, query: collection:\"upenn\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 55 items",
   "evidence_url": "https://archive.org/details/upenn",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 68.0,
   "manual": null
  },
@@ -1995,7 +2004,7 @@
   "quote": "archive.org metadata, query: contributor:\"Princeton Theological Seminary Library\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 55 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Princeton%20Theological%20Seminary%20Library%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 68.0,
   "manual": null
  },
@@ -2018,7 +2027,7 @@
   "quote": "archive.org metadata, query: collection:\"openn\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 54 items",
   "evidence_url": "https://archive.org/details/openn",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 67.9,
   "manual": null
  },
@@ -2027,12 +2036,12 @@
   "url": "https://archive.org/details/opensource",
   "host": "archive.org",
   "name": "archive.org: opensource",
-  "holds": "659 Hebrew/Yiddish/Aramaic texts; 132 flagged open; 54 of those printed before 1930 (general collection)",
+  "holds": "676 Hebrew/Yiddish/Aramaic texts; 132 flagged open; 54 of those printed before 1930 (general collection)",
   "research_data": false,
   "already_known": true,
   "kind": "collection",
   "format": "scans + OCR",
-  "size": 659,
+  "size": 676,
   "size_open": 54,
   "import_method": "scripts/ia (per item)",
   "verdict": "ALLOWED",
@@ -2041,7 +2050,7 @@
   "quote": "archive.org metadata, query: collection:\"opensource\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 54 items",
   "evidence_url": "https://archive.org/details/opensource",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 67.9,
   "manual": null
  },
@@ -2064,7 +2073,7 @@
   "quote": "archive.org metadata, query: contributor:\"University of Pennsylvania Libraries\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 54 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22University%20of%20Pennsylvania%20Libraries%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 67.9,
   "manual": null
  },
@@ -2087,7 +2096,7 @@
   "quote": "archive.org metadata, query: collection:\"blc\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 42 items",
   "evidence_url": "https://archive.org/details/blc",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 67.1,
   "manual": null
  },
@@ -2110,7 +2119,7 @@
   "quote": "archive.org metadata, query: contributor:\"Oxford University\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 43 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Oxford%20University%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 67.1,
   "manual": null
  },
@@ -2133,7 +2142,7 @@
   "quote": "archive.org metadata, query: collection:\"cdl\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 41 items",
   "evidence_url": "https://archive.org/details/cdl",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 67.0,
   "manual": null
  },
@@ -2156,7 +2165,7 @@
   "quote": "archive.org metadata, query: contributor:\"University of California Libraries\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 41 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22University%20of%20California%20Libraries%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 67.0,
   "manual": null
  },
@@ -2178,7 +2187,7 @@
   "quote": "Texts and translations are under [creativecommons.org/licenses/by-sa/4.0/] CC BY-SA 4.0 and code under MIT: copy, adapt and republish freely, with credit. Each work's footer has a citation to copy and a \"Report a mistake\" link, which opens a short form on GitHub. How to report a mistake .",
   "evidence_url": "https://openseforim.org/about/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 66.0,
   "manual": null
  },
@@ -2200,7 +2209,7 @@
   "quote": "Texts and translations are under [creativecommons.org/licenses/by-sa/4.0/] CC BY-SA 4.0 and code under MIT: copy, adapt and republish freely, with credit. Each work's footer has a citation to copy and a \"Report a mistake\" link, which opens a short form on GitHub. How to report a mistake .",
   "evidence_url": "https://openseforim.org/about/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 66.0,
   "manual": null
  },
@@ -2221,7 +2230,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ASK",
    "reason": "the project's own work is personal use only since the license change; it says nonprofits get permission gladly. The folders from Dicta, Pninim and Torat Emet keep open licenses",
@@ -2262,7 +2271,7 @@
   "quote": "archive.org metadata, query: contributor:\"Brandeis University Libraries\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 24 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Brandeis%20University%20Libraries%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 65.2,
   "manual": null
  },
@@ -2285,7 +2294,7 @@
   "quote": "archive.org metadata, query: contributor:\"Gerstein - University of Toronto\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 24 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Gerstein%20-%20University%20of%20Toronto%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 65.2,
   "manual": null
  },
@@ -2307,7 +2316,7 @@
   "quote": "",
   "evidence_url": "https://he.wikisource.org/wiki/Special:Version",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 65.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -2337,7 +2346,7 @@
   "quote": "",
   "evidence_url": "https://opensiddur.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 65.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -2366,7 +2375,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ASK",
    "reason": "bulk download is forbidden and the site sends people to the original sources",
@@ -2406,7 +2415,7 @@
   "quote": "",
   "evidence_url": "https://www.toratemetfreeware.com/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 65.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -2437,7 +2446,7 @@
   "quote": "archive.org metadata, query: contributor:\"National Central Library of Rome\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 22 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22National%20Central%20Library%20of%20Rome%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 64.9,
   "manual": null
  },
@@ -2460,7 +2469,7 @@
   "quote": "archive.org metadata, query: contributor:\"Wellesley College Library\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 18 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Wellesley%20College%20Library%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 64.2,
   "manual": null
  },
@@ -2483,7 +2492,7 @@
   "quote": "archive.org metadata, query: collection:\"booksbylanguage_yiddish\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 17 items",
   "evidence_url": "https://archive.org/details/booksbylanguage_yiddish",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 64.0,
   "manual": null
  },
@@ -2505,7 +2514,7 @@
   "quote": "English translation and notes CC0.",
   "evidence_url": "https://huggingface.co/datasets/wheelofheaven/zohar-woh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 64.0,
   "manual": null
  },
@@ -2527,7 +2536,7 @@
   "quote": "https://digital.bentley.umich.edu/djnews/rights",
   "evidence_url": "https://quod.lib.umich.edu/cgi/o/oai/oai?verb=ListRecords&metadataPrefix=oai_dc&set=dlps%3Abhl_djnews",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 64,
   "manual": null
  },
@@ -2549,8 +2558,30 @@
   "quote": "https://digital.bentley.umich.edu/djnews/rights",
   "evidence_url": "https://quod.lib.umich.edu/cgi/o/oai/oai?verb=ListRecords&metadataPrefix=oai_dc&set=dlpsimages%3Abhl_djnews",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 64,
+  "manual": null
+ },
+ {
+  "id": "zenodo.org/25730895",
+  "url": "https://zenodo.org/records/25730896",
+  "host": "zenodo.org",
+  "name": "Putting the Cairo Genizah back together",
+  "holds": "Mack Grenfell and Wilhelm Klopp contributed equally. This AI-assisted register presents 141 proposed associations between 256 catalogue records in 116 groups, with short evidence notes and institutional links. Three working papers cover the method, a legal declaration from Fusṭāṭ in 1231 and the ord",
+  "research_data": false,
+  "already_known": false,
+  "kind": "dataset",
+  "format": "download",
+  "size_note": "1 MB",
+  "import_method": "Zenodo files API",
+  "verdict": "ALLOWED",
+  "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)",
+  "license": "CC-BY-NC",
+  "quote": "license field/file: cc-by-nc-4.0",
+  "evidence_url": "https://zenodo.org/records/25730896",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
+  "score": 64.0,
   "manual": null
  },
  {
@@ -2572,7 +2603,7 @@
   "quote": "archive.org metadata, query: contributor:\"National Library of Naples\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 14 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22National%20Library%20of%20Naples%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 63.4,
   "manual": null
  },
@@ -2595,7 +2626,7 @@
   "quote": "archive.org metadata, query: contributor:\"New York Public Library\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 12 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22New%20York%20Public%20Library%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 62.9,
   "manual": null
  },
@@ -2618,7 +2649,7 @@
   "quote": "archive.org metadata, query: contributor:\"Bavarian State Library\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 10 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Bavarian%20State%20Library%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 62.3,
   "manual": null
  },
@@ -2641,7 +2672,7 @@
   "quote": "archive.org metadata, query: contributor:\"Cornell University\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 9 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Cornell%20University%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 62.0,
   "manual": null
  },
@@ -2664,7 +2695,7 @@
   "quote": "archive.org metadata, query: contributor:\"Getty Research Institute\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 9 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22Getty%20Research%20Institute%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 62.0,
   "manual": null
  },
@@ -2687,7 +2718,7 @@
   "quote": "archive.org metadata, query: contributor:\"the Open Siddur Project\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 9 items",
   "evidence_url": "https://archive.org/search?query=contributor%3A%22the%20Open%20Siddur%20Project%22%20AND%20language%3AHebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 62.0,
   "manual": null
  },
@@ -2708,7 +2739,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ASK",
    "reason": "one speaker, complete, easy to ask; no license seen (read through a search engine copy)",
@@ -2739,7 +2770,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ALeiden_Jerusalem_Talmud_%28Leiden_University_Libraries%2C_Or._4720%29",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 59.0,
   "manual": null
  },
@@ -2761,7 +2792,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ATorah_and_Haftarah_cantillation_by_Asael",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 58.4,
   "manual": null
  },
@@ -2783,7 +2814,7 @@
   "quote": "The University of Michigan Library provides access to these materials for educational and research purposes. These materials may be under copyright. If you decide to use any of these materials, you are responsible for making your own legal assessment and securing any necessary permission. If you hav",
   "evidence_url": "https://quod.lib.umich.edu/cgi/o/oai/oai?verb=ListRecords&metadataPrefix=oai_dc&set=dlps%3Asclharris",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 57.7,
   "manual": null
  },
@@ -2805,7 +2836,7 @@
   "quote": "The University of Michigan Library provides access to these materials for educational and research purposes. These materials may be under copyright. If you decide to use any of these materials, you are responsible for making your own legal assessment and securing any necessary permission. If you hav",
   "evidence_url": "https://quod.lib.umich.edu/cgi/o/oai/oai?verb=ListRecords&metadataPrefix=oai_dc&set=dlpsimages%3Asclharris",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 57.7,
   "manual": null
  },
@@ -2826,7 +2857,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "ASK",
    "reason": "Hebrew texts come from open upstream editions; the site's own Spanish translations may not be reproduced in full unless made from a CC BY-SA text",
@@ -2866,7 +2897,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ATalmud_Torah_Cemetery",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 56.3,
   "manual": null
  },
@@ -2888,7 +2919,7 @@
   "quote": "You may submit a Work for uploading to the Services only if: (a) all copyrights for the Work have expired and the Work is in the public domain or (b) you are the owner of the copyrights or an authorized person with all applicable rights necessary to submit the Work.",
   "evidence_url": "https://www.hebrewbooks.org/virtmedia/TermsofUse111925_.html",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 56,
   "manual": {
    "verdict": "ASK",
@@ -2918,7 +2949,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AHebrew_Bibles",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 53.9,
   "manual": null
  },
@@ -2969,7 +3000,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AHebrew_text",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 53.4,
   "manual": null
  },
@@ -3020,7 +3051,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AMishnah-Vilna",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 51.0,
   "manual": null
  },
@@ -3042,7 +3073,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AMishnah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 50.4,
   "manual": null
  },
@@ -3093,7 +3124,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AMishnah_Yomit",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 50.1,
   "manual": null
  },
@@ -3115,7 +3146,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3A%D7%A4%D7%99%D7%A8%D7%95%D7%A9_%D7%94%D7%9E%D7%A9%D7%A0%D7%94_%D7%9C%D7%94%D7%A8%D7%9E%D7%91%D7%9D",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 50.0,
   "manual": null
  },
@@ -3137,7 +3168,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AMathematisches_im_Talmud",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 49.4,
   "manual": null
  },
@@ -3159,7 +3190,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ABabylonian_Talmud",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 49.0,
   "manual": null
  },
@@ -3181,7 +3212,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ACommentaries_on_the_Babylonian_Talmud",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 48.7,
   "manual": null
  },
@@ -3203,7 +3234,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AHebraic_school_Talmud_Torah_Meknes",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 47.4,
   "manual": null
  },
@@ -3254,7 +3285,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AHebrew_Bible%2C_MET_2018.59",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 47.1,
   "manual": null
  },
@@ -3276,7 +3307,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ARabbinic_texts",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 47.0,
   "manual": null
  },
@@ -3327,7 +3358,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AHalakhah_Yomit",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 46.5,
   "manual": null
  },
@@ -3349,7 +3380,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AHebrew_Bible_manuscripts",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 46.5,
   "manual": null
  },
@@ -3371,7 +3402,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ATalmudic_scholars",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 45.9,
   "manual": null
  },
@@ -3393,7 +3424,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ABabylonian_Talmud_%28individual_images%29",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 45.7,
   "manual": null
  },
@@ -3415,7 +3446,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ATalmud_%28digital_text_vowelized_and_formatted%29",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 45.7,
   "manual": null
  },
@@ -3437,7 +3468,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ATanakh-MS-Sassoon-1053",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 45.5,
   "manual": null
  },
@@ -3488,7 +3519,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3AProphets_and_Writings_with_Targum-Tafsir_BL_Or_2210-2211-2375",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 44.9,
   "manual": null
  },
@@ -3510,7 +3541,7 @@
   "quote": "",
   "evidence_url": "https://commons.wikimedia.org/wiki/Category%3ATalmud_Torah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 44.6,
   "manual": null
  },
@@ -3560,7 +3591,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "manual": {
    "verdict": "NOT_ALLOWED",
    "reason": "all rights reserved",
@@ -3601,7 +3632,7 @@
   "quote": "archive.org metadata, query: collection:\"christian-tracts-literature-society\" AND mediatype:texts AND language:(Hebrew OR heb OR yid OR Yiddish OR Aramaic) AND (licenseurl:(*publicdomain* OR *zero*) OR possible-copyright-status:NOT_IN_COPYRIGHT) AND date before 1930 = 0 items",
   "evidence_url": "https://archive.org/details/christian-tracts-literature-society",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 40.5,
   "manual": null
  },
@@ -3652,7 +3683,7 @@
   "quote": "The researcher agrees that photocopies or reproductions will not be transferred to other individuals or agencies (third parties) without the explicit prior written permission of JDC Archives.",
   "evidence_url": "https://archives.jdc.org/our-collections/access-restrictions-policy/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 36.0,
   "manual": null
  },
@@ -3673,7 +3704,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "12000 articles",
   "manual": {
    "verdict": "ASK",
@@ -3712,7 +3743,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -3739,7 +3770,7 @@
   "url": "https://www.daf-yomi.com/",
   "host": "www.daf-yomi.com",
   "name": "Daf Yomi Portal",
-  "holds": "פורטל הדף היומי: תמורה ה",
+  "holds": "פורטל הדף היומי: תמורה ט",
   "format": "web pages / scans",
   "import_method": "needs its own importer",
   "kind": "website",
@@ -3751,7 +3782,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "all Shas",
   "manual": {
    "verdict": "ASK",
@@ -3813,7 +3844,7 @@
   "quote": "Our data is under a [creativecommons.org/licenses/by-sa/4.0/] Creative Commons Attribution + Share Alike 4.0 license.",
   "evidence_url": "https://footprints.ctl.columbia.edu/faq/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 36.0,
   "manual": null
  },
@@ -3856,7 +3887,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "65991 works",
   "manual": {
    "verdict": "ASK",
@@ -3896,7 +3927,7 @@
   "quote": "",
   "evidence_url": "http://hebrewmanuscripts.org",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 36.0,
   "manual": null
  },
@@ -3984,7 +4015,7 @@
   "quote": "",
   "evidence_url": "https://judaicaindex.org/?cfilters=%7B%22group%22%3A%22object%22%2C%22items%22%3A%5B%5D%7D&tab-selected=search",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 36.0,
   "manual": null
  },
@@ -4027,7 +4058,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -4066,7 +4097,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "all parshiyot",
   "manual": {
    "verdict": "ASK",
@@ -4149,7 +4180,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "thousands",
   "manual": {
    "verdict": "ASK",
@@ -4157,36 +4188,6 @@
    "license": "",
    "quote": "",
    "evidence_url": "https://ohr.edu/",
-   "date": "2026-12-24"
-  },
-  "score": 36.0,
-  "rel": 6
- },
- {
-  "id": "site:pnimi.org",
-  "url": "https://pnimi.org/",
-  "host": "pnimi.org",
-  "name": "Pnimi library",
-  "holds": "ספריית פנימי - הדרך לפנימיות התורה",
-  "format": "web pages / scans",
-  "import_method": "needs its own importer",
-  "kind": "website",
-  "verdict": "ASK",
-  "reason": "no license statement found",
-  "license": "",
-  "quote": "",
-  "evidence_url": "https://pnimi.org/",
-  "already_known": false,
-  "research_data": false,
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "size_note": "not counted",
-  "manual": {
-   "verdict": "ASK",
-   "reason": "no license statement found",
-   "license": "",
-   "quote": "",
-   "evidence_url": "https://pnimi.org/",
    "date": "2026-12-24"
   },
   "score": 36.0,
@@ -4232,7 +4233,7 @@
   "quote": "",
   "evidence_url": "https://www.responsa.co.il/home.en-US.aspx",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 36.0,
   "manual": null
  },
@@ -4253,7 +4254,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not stated",
   "manual": {
    "verdict": "ASK",
@@ -4292,7 +4293,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not stated",
   "manual": {
    "verdict": "ASK",
@@ -4353,7 +4354,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "about 210000 pages",
   "manual": {
    "verdict": "ASK",
@@ -4414,7 +4415,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "over 100",
   "manual": {
    "verdict": "ASK",
@@ -4485,7 +4486,7 @@
   "url": "https://olamot.net/",
   "host": "olamot.net",
   "name": "Olamot (Rav Zalman Nechemia Goldberg circle and others)",
-  "holds": "עמוד ראשי - עולמות",
+  "holds": "עולמות – שיעורי תורה בהלכה, בפרשת השבוע ובמועדים",
   "format": "web pages / scans",
   "import_method": "needs its own importer",
   "kind": "website",
@@ -4497,7 +4498,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -4527,7 +4528,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -4566,7 +4567,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "186 works",
   "manual": {
    "verdict": "ASK",
@@ -4596,7 +4597,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -4626,7 +4627,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -4638,6 +4639,27 @@
   },
   "score": 35.0,
   "rel": 5
+ },
+ {
+  "id": "doi.org/10.13140/rg.2.2.11545.04961",
+  "url": "https://www.researchgate.net/doi/10.13140/RG.2.2.11545.04961",
+  "host": "www.researchgate.net",
+  "name": "Jungian Individuation and Torah Epistemology: A Comparative Hermeneutical Analysis",
+  "holds": "",
+  "research_data": false,
+  "already_known": false,
+  "kind": "dataset",
+  "format": "see page",
+  "import_method": "download from repository page",
+  "verdict": "ASK",
+  "reason": "no license found",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://api.datacite.org/dois/10.13140/rg.2.2.11545.04961",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
  },
  {
   "id": "doi.org/10.13140/rg.2.2.35381.03049",
@@ -4656,7 +4678,7 @@
   "quote": "",
   "evidence_url": "https://api.datacite.org/dois/10.13140/rg.2.2.35381.03049",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4677,7 +4699,7 @@
   "quote": "",
   "evidence_url": "https://api.datacite.org/dois/10.25549/examiner-c44-85716",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4719,7 +4741,7 @@
   "quote": "",
   "evidence_url": "https://api.datacite.org/dois/10.25549/usctheses-c36-810030",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4761,7 +4783,7 @@
   "quote": "",
   "evidence_url": "https://api.datacite.org/dois/10.34894/19lvzl",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4782,7 +4804,7 @@
   "quote": "license field/file: cc0",
   "evidence_url": "https://api.datacite.org/dois/10.3535/b9e-zbd-v6x",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4804,6 +4826,27 @@
   "evidence_url": "https://api.datacite.org/dois/10.3535/pcr-zs9-pxw",
   "first_seen": "2026-12-24",
   "last_checked": "2026-12-24",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "doi.org/10.3535/vjm-7ma-eve",
+  "url": "https://disscover.dissco.eu/ds/10.3535/VJM-7MA-EVE",
+  "host": "disscover.dissco.eu",
+  "name": "Artemisia judaica L.",
+  "holds": "Digital Specimen for the physical specimen hosted at Royal Botanic Garden Edinburgh.",
+  "research_data": false,
+  "already_known": false,
+  "kind": "dataset",
+  "format": "see page",
+  "import_method": "download from repository page",
+  "verdict": "ASK",
+  "reason": "open label, but the origin of the texts is not described",
+  "license": "",
+  "quote": "license field/file: cc0",
+  "evidence_url": "https://api.datacite.org/dois/10.3535/vjm-7ma-eve",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4845,7 +4888,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.6084/m9.figshare.14307383",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4887,7 +4930,7 @@
   "quote": "",
   "evidence_url": "https://api.datacite.org/dois/10.7274/25607820.v1",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4909,7 +4952,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/Dor-sketch/tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4931,7 +4974,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/ETCBC/bhsa",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4953,7 +4996,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/ETCBC/shebanq",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4970,12 +5013,12 @@
   "size_note": "908 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "no license found",
+  "reason": "one label over texts taken from elsewhere (\"ETCBC\"): check each text's origin",
   "license": "",
-  "quote": "",
+  "quote": "license field/file: Attribution-NonCommercial 4.0 International",
   "evidence_url": "https://github.com/ETCBC/targum",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -4997,7 +5040,7 @@
   "quote": "",
   "evidence_url": "https://github.com/Freymat/from_Sefaria_to_Passim",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5041,7 +5084,29 @@
   "quote": "",
   "evidence_url": "https://github.com/JoshB29/Texts_AI_Translations",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "github.com/Moriah-Studios/third-beis-hamikdash-3d",
+  "url": "https://github.com/Moriah-Studios/third-beis-hamikdash-3d",
+  "host": "github.com",
+  "name": "Moriah-Studios/third-beis-hamikdash-3d",
+  "holds": "Authentic, to-scale 3D model and cinematic fly-through of the Third Beis HaMikdash based on Yechezkel, Rambam, and Chazal",
+  "research_data": false,
+  "already_known": false,
+  "kind": "repository",
+  "format": "TypeScript",
+  "size_note": "479 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
+  "reason": "software license only: covers the code, says nothing about the texts",
+  "license": "",
+  "quote": "license field/file: GPL-3.0",
+  "evidence_url": "https://github.com/Moriah-Studios/third-beis-hamikdash-3d",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5063,7 +5128,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/NHLOCAL/Shamor-Zachor",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5085,7 +5150,7 @@
   "quote": "license field/file: Apache-2.0",
   "evidence_url": "https://github.com/NHLOCAL/The-Digital-Genizah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5099,7 +5164,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "C",
-  "size_note": "27 MB",
+  "size_note": "26 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "software license only: covers the code, says nothing about the texts",
@@ -5107,7 +5172,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/OpokXeno/project-zohar",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5124,12 +5189,12 @@
   "size_note": "0 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "no license found",
+  "reason": "software license only: covers the code, says nothing about the texts",
   "license": "",
-  "quote": "",
+  "quote": "license field/file: MIT License",
   "evidence_url": "https://github.com/Oranburg/meturgaman",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5151,7 +5216,7 @@
   "quote": "license field/file: MPL-2.0",
   "evidence_url": "https://github.com/Ordisoftware/Hebrew-Words",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5173,7 +5238,7 @@
   "quote": "tanach/ the Hebrew text (CC BY-SA, see NOTICE.md)",
   "evidence_url": "https://github.com/RiahStudio/selah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5195,7 +5260,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/Rikartt/Hebrew-Bible-JSON-with-Nikkud",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5217,7 +5282,7 @@
   "quote": "license field/file: MIT License",
   "evidence_url": "https://github.com/Shaun-Regenbaum/talmud",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5231,47 +5296,17 @@
   "already_known": false,
   "kind": "repository",
   "format": "Dart",
-  "size_note": "190 MB",
+  "size_note": "223 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "no license found",
+  "reason": "one label over texts taken from elsewhere (\"Chabad\"): check each text's origin",
   "license": "",
-  "quote": "",
+  "quote": "*Shaliehsaboo Edition*, CC0, for Edot HaMizrach.",
   "evidence_url": "https://github.com/SiddurAmIsrael/SiddurAmIsrael",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
- },
- {
-  "id": "github.com/TAU-CH/midrash_clc",
-  "url": "https://github.com/TAU-CH/midrash_clc",
-  "host": "github.com",
-  "name": "TAU-CH/midrash_clc",
-  "holds": "",
-  "research_data": false,
-  "already_known": false,
-  "kind": "repository",
-  "format": "Jupyter Notebook",
-  "size_note": "200 MB",
-  "import_method": "git clone / raw files",
-  "verdict": "ASK",
-  "reason": "software license only: covers the code, says nothing about the texts",
-  "license": "",
-  "quote": "license field/file: MIT",
-  "evidence_url": "https://github.com/TAU-CH/midrash_clc",
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "score": 34.0,
-  "manual": null,
-  "history": [
-   {
-    "until": "2026-12-24",
-    "verdict": "NOT_ALLOWED",
-    "license": "PRIVATE",
-    "reason": "README forbids reuse"
-   }
-  ]
  },
  {
   "id": "github.com/TAU-CH/midrash_layout_classification_using_multilabel_vgg",
@@ -5291,7 +5326,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/TAU-CH/midrash_layout_classification_using_multilabel_vgg",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5313,7 +5348,7 @@
   "quote": "",
   "evidence_url": "https://github.com/USussman/rambots_ftc_2020",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5349,7 +5384,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "Python",
-  "size_note": "1495 MB",
+  "size_note": "7593 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "licenses differ per text: import only texts whose own license passes",
@@ -5357,7 +5392,7 @@
   "quote": "ucidated_docx.py <pack> <docx>` - `data/texts/` — source packs (Sefaria export; each file names its versions and licenses) Published with GitHub Pages (`.github/workflows/pages.yml`). Translations a",
   "evidence_url": "https://github.com/akivagutnicki-crypto/akiva-halachah-library",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5374,12 +5409,12 @@
   "size_note": "472 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "no license found",
+  "reason": "contradictory: label and README differ",
   "license": "",
-  "quote": "",
+  "quote": "חבילת האתר מיועדת לשימוש אישי בלבד. ראו [LICENSE.txt](LICENSE.txt).",
   "evidence_url": "https://github.com/arieldaniely/talmud-text-viewe",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5393,7 +5428,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "JavaScript",
-  "size_note": "322 MB",
+  "size_note": "342 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "software license only: covers the code, says nothing about the texts",
@@ -5401,7 +5436,7 @@
   "quote": "license field/file: GPL-3.0",
   "evidence_url": "https://github.com/bee-raph/KitveiKodeshBrowser",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5423,7 +5458,7 @@
   "quote": "",
   "evidence_url": "https://github.com/bennyg83/shulchan_aruch",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5467,7 +5502,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/bsesic/trace",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5489,7 +5524,7 @@
   "quote": "Original Hebrew/Aramaic and English editions can differ in coverage and contain explanatory material. **Sources** identifies the current work's editions, attribution, licenses and coverage. **Notes [n]** shows extracted edition footnotes separately from the main text.",
   "evidence_url": "https://github.com/cgldotorg/scripture-terminal",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5511,7 +5546,7 @@
   "quote": "",
   "evidence_url": "https://github.com/coeusaa/line-one-engine",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5525,7 +5560,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "TypeScript",
-  "size_note": "1173 MB",
+  "size_note": "1264 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "software license only: covers the code, says nothing about the texts",
@@ -5533,7 +5568,7 @@
   "quote": "license field/file: MIT License",
   "evidence_url": "https://github.com/danyelf/torahmap",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5555,7 +5590,7 @@
   "quote": "",
   "evidence_url": "https://github.com/efraty3279-debug/judaica-store",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5577,7 +5612,7 @@
   "quote": "מרכז הישראלי לניתוח טקסטים: [neodictabert-bilingual-embed](https://huggingface.co/dicta-il/neodictabert-bilingual-embed), ברישיון [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), ו־[BEREL_3.0](https://huggingface.co/dicta-il/BEREL_3.0), ברישיון [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) ([seman",
   "evidence_url": "https://github.com/efrul/Pardes",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5599,7 +5634,7 @@
   "quote": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.<br />",
   "evidence_url": "https://github.com/eliranwong/BHS-Strong-no",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5621,7 +5656,7 @@
   "quote": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.<br />",
   "evidence_url": "https://github.com/eliranwong/BHS-morphology",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5643,7 +5678,7 @@
   "quote": "license field/file: GPL-3.0",
   "evidence_url": "https://github.com/eliranwong/ETCBC-recycle",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5665,7 +5700,7 @@
   "quote": "This work is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License. That means:",
   "evidence_url": "https://github.com/eliranwong/ETCBC-remix",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5687,7 +5722,7 @@
   "quote": "license field/file: GPL-3.0",
   "evidence_url": "https://github.com/eliranwong/Hebrew-analytical-lexicon",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5704,12 +5739,34 @@
   "size_note": "970 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
+  "reason": "contradictory: label and README differ",
+  "license": "",
+  "quote": "Used by Permission. All Rights Reserved Worldwide.<br>",
+  "evidence_url": "https://github.com/eliranwong/OpenHebrewBible",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "github.com/firun/Targum",
+  "url": "https://github.com/firun/Targum",
+  "host": "github.com",
+  "name": "firun/Targum",
+  "holds": "Live English translations over Hebrew text on screen (Android 9+)",
+  "research_data": false,
+  "already_known": false,
+  "kind": "repository",
+  "format": "Java",
+  "size_note": "0 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
   "reason": "no license found",
   "license": "",
   "quote": "",
-  "evidence_url": "https://github.com/eliranwong/OpenHebrewBible",
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "evidence_url": "https://github.com/firun/Targum",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5731,7 +5788,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/haotzar/haotzar",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5775,7 +5832,7 @@
   "quote": "",
   "evidence_url": "https://github.com/hlapin/eRabbinica",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5797,7 +5854,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/hummusonrails/pitgama",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5819,7 +5876,7 @@
   "quote": "",
   "evidence_url": "https://github.com/interscript/rababa-sefaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5841,7 +5898,7 @@
   "quote": "",
   "evidence_url": "https://github.com/jacobrichman/Digital-Mishnah-Berurah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5850,7 +5907,7 @@
   "url": "https://github.com/josephlevy1/targum_taamim",
   "host": "github.com",
   "name": "josephlevy1/targum_taamim",
-  "holds": "",
+  "holds": "Targum cantillation project",
   "research_data": false,
   "already_known": false,
   "kind": "repository",
@@ -5863,7 +5920,7 @@
   "quote": "",
   "evidence_url": "https://github.com/josephlevy1/targum_taamim",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5885,7 +5942,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/judaicalink/judaicalink-labs",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5907,7 +5964,7 @@
   "quote": "",
   "evidence_url": "https://github.com/manjunath5496/Jewish-Virtual-Library",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5929,7 +5986,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/markomanninen/tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5946,12 +6003,12 @@
   "size_note": "36 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "software license only: covers the code, says nothing about the texts",
+  "reason": "one label over texts taken from elsewhere (\"sefaria\"): check each text's origin",
   "license": "",
-  "quote": "license field/file: MIT",
+  "quote": "| Sefaria Community Translation contributors | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |",
   "evidence_url": "https://github.com/matanpaul/lean-shulchan-aruch",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -5965,7 +6022,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "JavaScript",
-  "size_note": "1870 MB",
+  "size_note": "2021 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "one label over texts taken from elsewhere (\"Sefaria\"): check each text's origin",
@@ -5973,7 +6030,7 @@
   "quote": "Corpus Masoreticum / BIMA transcriptions are [CC BY-SA 4.0](app/LICENSE-MASORA.md).",
   "evidence_url": "https://github.com/mitkin89/Safran",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6051,7 +6108,7 @@
   "quote": "t/<slug>.json`; script `scripts/topics.py` | In the repository: `catalog.tsv` (every text file with title, language, version, **license**, source, size, MD5 and the archive that contains it), `SHA256SUMS` for the ar",
   "evidence_url": "https://github.com/mitkin89/sefaria-mirror",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6068,12 +6125,12 @@
   "size_note": "194 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "open label, but the origin of the texts is not described",
+  "reason": "one label over texts taken from elsewhere (\"collected from\"): check each text's origin",
   "license": "",
   "quote": "license field/file: Creative Commons Attribution 4.0 International License",
   "evidence_url": "https://github.com/mrapacz/targum-corpus",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6095,7 +6152,7 @@
   "quote": "license field/file: MIT License",
   "evidence_url": "https://github.com/mufbism/Sefer",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6117,7 +6174,7 @@
   "quote": "license field/file: GPL-3.0",
   "evidence_url": "https://github.com/nkasimer/Siddur_Kasimer",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6139,7 +6196,7 @@
   "quote": "The text of this repository: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).",
   "evidence_url": "https://github.com/openseforim/candidates",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6161,7 +6218,51 @@
   "quote": "MIT (the code). The texts and translations of the readers are CC BY-SA 4.0, in their own repositories.",
   "evidence_url": "https://github.com/openseforim/kit",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "github.com/openseforim/krauss-archaeologie",
+  "url": "https://github.com/openseforim/krauss-archaeologie",
+  "host": "github.com",
+  "name": "openseforim/krauss-archaeologie",
+  "holds": "Samuel Krauss, Talmudische Archäologie (Leipzig 1910-1912): German and English reading edition",
+  "research_data": false,
+  "already_known": false,
+  "kind": "repository",
+  "format": "Python",
+  "size_note": "337 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
+  "reason": "one label over texts taken from elsewhere (\"Internet Archive\"): check each text's origin",
+  "license": "",
+  "quote": "Licence: texts and translation CC BY-SA 4.0, code MIT.",
+  "evidence_url": "https://github.com/openseforim/krauss-archaeologie",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "github.com/openseforim/krauss-lehnwoerter",
+  "url": "https://github.com/openseforim/krauss-lehnwoerter",
+  "host": "github.com",
+  "name": "openseforim/krauss-lehnwoerter",
+  "holds": "Samuel Krauss, Griechische und lateinische Lehnwörter im Talmud, Midrasch und Targum (1899): German text and English translation. In preparation.",
+  "research_data": false,
+  "already_known": false,
+  "kind": "repository",
+  "format": "Python",
+  "size_note": "144 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
+  "reason": "one label over texts taken from elsewhere (\"archive.org\"): check each text's origin",
+  "license": "",
+  "quote": "Code: MIT (`LICENSE`). English translation and data: CC BY-SA 4.0 (`LICENSE-TEXT`). German text: CC BY 4.0, Igor Mendel Itkin.",
+  "evidence_url": "https://github.com/openseforim/krauss-lehnwoerter",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6183,7 +6284,7 @@
   "quote": "- **Hebrew.** The Sefaria text, only the versions that Sefaria publishes under CC BY (Seder Zeraim, most of Moed and",
   "evidence_url": "https://github.com/openseforim/mishnat-eretz-yisrael",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6197,7 +6298,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "HTML",
-  "size_note": "190 MB",
+  "size_note": "191 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6205,7 +6306,7 @@
   "quote": "",
   "evidence_url": "https://github.com/openseforim/openseforim.github.io",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6249,7 +6350,29 @@
   "quote": "",
   "evidence_url": "https://github.com/oraykin7-source/gemara",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "github.com/rneiss/talmudDotTxt",
+  "url": "https://github.com/rneiss/talmudDotTxt",
+  "host": "github.com",
+  "name": "rneiss/talmudDotTxt",
+  "holds": "Jewish texts, plain and simple. The Talmud and its commentaries in plain HTML, no JavaScript.",
+  "research_data": false,
+  "already_known": false,
+  "kind": "repository",
+  "format": "files",
+  "size_note": "0 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
+  "reason": "no license found",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://github.com/rneiss/talmudDotTxt",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6263,7 +6386,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "TypeScript",
-  "size_note": "465 MB",
+  "size_note": "495 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "software license only: covers the code, says nothing about the texts",
@@ -6271,7 +6394,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/ronshapiro/talmud.page",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6293,7 +6416,7 @@
   "quote": "",
   "evidence_url": "https://github.com/rramirezjin/betmidrash",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6315,7 +6438,7 @@
   "quote": "",
   "evidence_url": "https://github.com/shahar-lazarev/Gemara-PDFs",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6329,7 +6452,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "TeX",
-  "size_note": "44 MB",
+  "size_note": "45 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "open label, but the origin of the texts is not described",
@@ -6337,7 +6460,7 @@
   "quote": "license field/file: CC0-1.0",
   "evidence_url": "https://github.com/smontagu/Livorno-Mishna",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6359,7 +6482,7 @@
   "quote": "",
   "evidence_url": "https://github.com/solomonr/chaimsbooks",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6381,7 +6504,7 @@
   "quote": "",
   "evidence_url": "https://github.com/sunakle/beit-midrash",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6403,7 +6526,7 @@
   "quote": "",
   "evidence_url": "https://github.com/umd-mith/mishnah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6447,7 +6570,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/wjbaker2025/hebrew-holy-tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6483,7 +6606,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "files",
-  "size_note": "342 MB",
+  "size_note": "583 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6491,7 +6614,7 @@
   "quote": "",
   "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-bavli-1",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6505,7 +6628,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "files",
-  "size_note": "355 MB",
+  "size_note": "606 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6513,7 +6636,7 @@
   "quote": "",
   "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-bavli-2",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6527,7 +6650,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "files",
-  "size_note": "317 MB",
+  "size_note": "514 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6535,7 +6658,7 @@
   "quote": "",
   "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-chumash",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6549,7 +6672,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "files",
-  "size_note": "354 MB",
+  "size_note": "605 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6557,7 +6680,7 @@
   "quote": "",
   "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-midrash",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6571,7 +6694,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "files",
-  "size_note": "894 MB",
+  "size_note": "1484 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6579,7 +6702,29 @@
   "quote": "",
   "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-mishneh-torah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "github.com/ygtotlrl-lab/shiurim-shulchan-aruch",
+  "url": "https://github.com/ygtotlrl-lab/shiurim-shulchan-aruch",
+  "host": "github.com",
+  "name": "ygtotlrl-lab/shiurim-shulchan-aruch",
+  "holds": "שיעורים — סריקות שולחן ערוך הרב",
+  "research_data": false,
+  "already_known": false,
+  "kind": "repository",
+  "format": "files",
+  "size_note": "209 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
+  "reason": "no license found",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-shulchan-aruch",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6593,7 +6738,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "files",
-  "size_note": "538 MB",
+  "size_note": "882 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6601,7 +6746,7 @@
   "quote": "",
   "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-shulchan-aruch-mechaber",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6615,7 +6760,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "files",
-  "size_note": "331 MB",
+  "size_note": "569 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -6623,7 +6768,7 @@
   "quote": "",
   "evidence_url": "https://github.com/ygtotlrl-lab/shiurim-yerushalmi",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6667,7 +6812,7 @@
   "quote": "",
   "evidence_url": "https://github.com/zevisvei/epub-Jewish-books",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6688,7 +6833,7 @@
   "quote": "",
   "evidence_url": "https://gitlab.com/deusaquilus/Sefaria-Project",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6709,7 +6854,7 @@
   "quote": "",
   "evidence_url": "https://gitlab.com/kidaa/Sefaria-Export",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6731,7 +6876,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/Cknause/Talmud_Repository",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6753,7 +6898,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/DJEAntonio/hebrew_sefaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6775,7 +6920,7 @@
   "quote": "**Licence:** The v1 source texts are in the public domain. The [v2 release](releases/sefaria-v2-cc0) uses public-domain or CC0 sources, documented per edition. HeOCR packaging and documentation are CC0 1.0.",
   "evidence_url": "https://huggingface.co/datasets/HeOCR/htext-sefaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6797,7 +6942,7 @@
   "quote": "SUMS covers the package files. ## Source and attribution Sefaria identifies a licence for each exact Hebrew version. The edition metadata lists the source versions and retrie",
   "evidence_url": "https://huggingface.co/datasets/HeOCR/htext-sefaria-by",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6819,7 +6964,7 @@
   "quote": "Released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Text from Sefaria (https://www.sefaria.org) and the editions it credits. Each edition is CC BY-SA; credit it as listed in NOTICE.md and share alike.",
   "evidence_url": "https://huggingface.co/datasets/HeOCR/htext-sefaria-by-sa",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6841,7 +6986,7 @@
   "quote": "license field/file: cc0-1.0",
   "evidence_url": "https://huggingface.co/datasets/HeOCR/htext-tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6863,7 +7008,7 @@
   "quote": "license field/file: mit",
   "evidence_url": "https://huggingface.co/datasets/LidanRubinov/Halacha-QA",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6877,7 +7022,7 @@
   "already_known": false,
   "kind": "dataset",
   "format": "parquet/json",
-  "size_note": "100K<n<1M rows",
+  "size_note": "10K<n<100K rows",
   "import_method": "Hugging Face datasets download",
   "verdict": "ASK",
   "reason": "open label, but the origin of the texts is not described",
@@ -6885,7 +7030,7 @@
   "quote": "license field/file: cc-by-sa-4.0",
   "evidence_url": "https://huggingface.co/datasets/NuBerea/rabbinica",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6907,7 +7052,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/Philomath868/Torah-pairs",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6929,7 +7074,7 @@
   "quote": "license field/file: gpl-3.0",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/database_export",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6951,7 +7096,7 @@
   "quote": "license field/file: gpl-3.0",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/english_library",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6973,7 +7118,7 @@
   "quote": "license field/file: gpl-3.0",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/he_berel_gold",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -6995,7 +7140,7 @@
   "quote": "license field/file: gpl-3.0",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/hebrew_library",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7017,7 +7162,7 @@
   "quote": "license field/file: gpl-3.0",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/links",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7039,7 +7184,7 @@
   "quote": "C BY, CC BY-SA, Public Domain - **Requires:** Texts from Sefaria (sefaria.org). Each version is credited to its own edition and carries that version's licence; licences are not inherited between an original and its translation. - **Notes:** Every",
   "evidence_url": "https://huggingface.co/datasets/Zaneoiji/inneratlas-sefaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7061,7 +7206,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/abbaleh/whisper-torah-dataset",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7083,7 +7228,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/alea-institute/kl3m-data-sefaria-medieval-thought",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7105,7 +7250,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/avishaynaim/sefaria-corpus",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7127,7 +7272,7 @@
   "quote": "license field/file: cc-by-sa-4.0",
   "evidence_url": "https://huggingface.co/datasets/bcv-commons/aramaic-hebrew-equivalents",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7149,7 +7294,7 @@
   "quote": "| This dataset: `words`, `features` | bcv-commons | **CC BY 4.0** |",
   "evidence_url": "https://huggingface.co/datasets/bcv-commons/tanakh-analysis",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7171,7 +7316,7 @@
   "quote": "| **This dataset as a whole** | bcv-commons | **CC BY-SA 4.0** |",
   "evidence_url": "https://huggingface.co/datasets/bcv-commons/tanakh-clause-scheme",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7193,7 +7338,7 @@
   "quote": "No CC BY-SA part of the clause layout is included: not its `text` (UHB) nor the text-level hierarchy.",
   "evidence_url": "https://huggingface.co/datasets/bcv-commons/tanakh-hebrew-clauses",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7215,7 +7360,7 @@
   "quote": "license field/file: cc-by-sa-4.0",
   "evidence_url": "https://huggingface.co/datasets/bcv-commons/tanakh-lxx-part-links",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7237,7 +7382,7 @@
   "quote": "license field/file: cc-by-sa-4.0",
   "evidence_url": "https://huggingface.co/datasets/bcv-commons/tanakh-nt-clauses-similar",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7259,7 +7404,7 @@
   "quote": "license field/file: mit",
   "evidence_url": "https://huggingface.co/datasets/bsesic/HebrewManuscripts",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7281,7 +7426,7 @@
   "quote": "license field/file: cc-by-sa-4.0",
   "evidence_url": "https://huggingface.co/datasets/esafern/torah-citations-to-sefaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7303,7 +7448,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/guyhadad01/Talmud-Hebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7325,7 +7470,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/guyhadad01/Talmud-Hebrew-tok",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7347,7 +7492,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/k-mktr/modern_hebrew_bible_he",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7369,7 +7514,7 @@
   "quote": "license field/file: mit",
   "evidence_url": "https://huggingface.co/datasets/mad0perator/torah-verses-transliterated",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7391,7 +7536,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/martijn75/Tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7413,7 +7558,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://huggingface.co/datasets/shaiengel/daf-yomi-talmud-whisper-training",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7435,7 +7580,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/sivan22/sefaria-SQLite",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7457,7 +7602,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/sivan22/sefaria-dual-he-en",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7479,7 +7624,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/sivan22/sefaria-he-new",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7501,7 +7646,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/sivan22/sefaria-hebrew",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7523,7 +7668,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/wrom/HebrewBible_HapaxLegomenon",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7545,7 +7690,7 @@
   "quote": "license field/file: mit",
   "evidence_url": "https://huggingface.co/datasets/yalkgam/talmudbavli",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7567,7 +7712,7 @@
   "quote": "**License:** new translations and notes CC BY 4.0, to the extent rights are held. Hebrew text (WLC): public domain. Morphology: original work of the Open Scriptures Hebrew Bible, CC BY 4.0.",
   "evidence_url": "https://huggingface.co/datasets/yangs7/original-bible-hebrew-ko-en-es",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7589,7 +7734,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/yanivmel1/hebrew_sefaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7611,7 +7756,28 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/zoharli/sst2_priv",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "oai:digital.slub-dresden.de",
+  "url": "https://digital.slub-dresden.de/oai/",
+  "host": "digital.slub-dresden.de",
+  "name": "digital.slub-dresden.de (OAI-PMH)",
+  "holds": "",
+  "research_data": false,
+  "already_known": false,
+  "kind": "library",
+  "format": "OAI-PMH",
+  "import_method": "OAI-PMH",
+  "verdict": "ASK",
+  "reason": "catalog feed not readable: redirect target disallows robots",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://digital.slub-dresden.de/oai/",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7632,7 +7798,7 @@
   "quote": "",
   "evidence_url": "https://digital.ub.uni-potsdam.de/oai/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7653,7 +7819,7 @@
   "quote": "",
   "evidence_url": "https://menadoc.bibliothek.uni-halle.de/oai/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7674,7 +7840,7 @@
   "quote": "",
   "evidence_url": "https://real-ms.mtak.hu/cgi/oai2",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7695,7 +7861,7 @@
   "quote": "",
   "evidence_url": "https://sammlungen.ub.uni-frankfurt.de/oai/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7716,7 +7882,7 @@
   "quote": "",
   "evidence_url": "https://www.e-manuscripta.ch/oai/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7737,7 +7903,7 @@
   "quote": "",
   "evidence_url": "https://www.e-rara.ch/oai/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -7780,7 +7946,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "dozens",
   "manual": {
    "verdict": "ASK",
@@ -7832,7 +7998,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "all Shas",
   "manual": {
    "verdict": "ASK",
@@ -7843,7 +8009,7 @@
    "date": "2026-12-24"
   },
   "score": 34.0,
-  "last_error": "2026-12-24: site not readable by our bot: robots.txt does not allow our bot"
+  "last_error": "2026-12-29: site not readable by our bot: robots.txt does not allow our bot"
  },
  {
   "id": "site:hadar.org/torah-tefillah",
@@ -7862,7 +8028,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "thousands",
   "manual": {
    "verdict": "ASK",
@@ -7873,7 +8039,7 @@
    "date": "2026-12-24"
   },
   "score": 34.0,
-  "last_error": "2026-12-24: site not readable by our bot: HTTP 403"
+  "last_error": "2026-12-29: site not readable by our bot: HTTP 403"
  },
  {
   "id": "site:halachabrura.org/alephlink.htm",
@@ -7922,7 +8088,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not stated",
   "manual": {
    "verdict": "ASK",
@@ -7933,7 +8099,7 @@
    "date": "2026-12-24"
   },
   "score": 34.0,
-  "last_error": "2026-12-24: site not readable by our bot: HTTP 403"
+  "last_error": "2026-12-29: site not readable by our bot: HTTP 403"
  },
  {
   "id": "site:koltorah.org",
@@ -7952,7 +8118,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "decades of issues",
   "manual": {
    "verdict": "ASK",
@@ -7982,7 +8148,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "thousands",
   "manual": {
    "verdict": "ASK",
@@ -8022,7 +8188,7 @@
   "quote": "",
   "evidence_url": "https://midrashcloud.com/es?desde=bet-midrash",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8043,7 +8209,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "many series",
   "manual": {
    "verdict": "ASK",
@@ -8127,7 +8293,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/21567677",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8149,7 +8315,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/14441050",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8171,7 +8337,7 @@
   "quote": "license field/file: cc-by-nc-4.0",
   "evidence_url": "https://zenodo.org/records/1479491",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8193,7 +8359,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/17920355",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8215,7 +8381,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/18293363",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8237,7 +8403,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/19625073",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8259,7 +8425,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/19681420",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8281,7 +8447,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/21952738",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8303,7 +8469,7 @@
   "quote": "Licensing, layer by layer: the letter of the Greek text is in the public domain; apparatus, editorial choices, verse alignment and the Italian and English layers are CC BY 4.0 TeoCentro; the Hebrew consonantal text follows the Open Scriptures Hebrew Bible (Westminster Leningrad Codex base, CC BY 4.0).",
   "evidence_url": "https://zenodo.org/records/22770451",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8325,7 +8491,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/23484602",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8347,7 +8513,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24024941",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8369,7 +8535,7 @@
   "quote": "license field/file: cc-zero",
   "evidence_url": "https://zenodo.org/records/24398530",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8391,7 +8557,29 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24724897",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 34.0,
+  "manual": null
+ },
+ {
+  "id": "zenodo.org/24465784",
+  "url": "https://zenodo.org/records/24519246",
+  "host": "zenodo.org",
+  "name": "LXX and Peshitta against the Masoretic Text – a classified apparatus",
+  "holds": "Classified differences of the Septuagint and the Peshitta from the Masoretic Text, verse by verse: 13,414 LXX readings (38 books in 40 versions, based on the CATSS alignment of Tov and Kraft) and 11,132 Peshitta readings (39 books, based on the ETCBC Peshitta), each with the words concerned, a type ",
+  "research_data": false,
+  "already_known": false,
+  "kind": "dataset",
+  "format": "download",
+  "size_note": "8 MB",
+  "import_method": "Zenodo files API",
+  "verdict": "ASK",
+  "reason": "one label over texts taken from elsewhere (\"ETCBC\"): check each text's origin",
+  "license": "",
+  "quote": "license field/file: cc-by-nc-sa-4.0",
+  "evidence_url": "https://zenodo.org/records/24519246",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8413,7 +8601,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24466136",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8435,7 +8623,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24725432",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8457,7 +8645,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24725436",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": {
    "verdict": "ASK",
@@ -8486,7 +8674,7 @@
   "quote": "URLs, portrait, SHA-256 provenance and reproducible validation. Source-specific license fields are retained, including unknown for Sanhedrin; CC BY 4.0 applies to new editor",
   "evidence_url": "https://zenodo.org/records/24725433",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8508,7 +8696,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24725431",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8530,7 +8718,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/25211271",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8552,7 +8740,7 @@
   "quote": "dded: Sefaria's 4,107 topics as returned by the public API on 14 December 2026. Each text keeps its own license as given by Sefaria (Public Domain/CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA,",
   "evidence_url": "https://zenodo.org/records/25215456",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8574,7 +8762,7 @@
   "quote": "license field/file: cc-by-nc-4.0",
   "evidence_url": "https://zenodo.org/records/25013402",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8596,7 +8784,7 @@
   "quote": "",
   "evidence_url": "https://zenodo.org/records/3873543",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8618,7 +8806,7 @@
   "quote": "license field/file: cc-zero",
   "evidence_url": "https://zenodo.org/records/4944925",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 34.0,
   "manual": null
  },
@@ -8662,7 +8850,7 @@
   "quote": "",
   "evidence_url": "https://bermanarchive.stanford.edu/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 33.0,
   "manual": null
  },
@@ -8683,7 +8871,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "over 2700",
   "manual": {
    "verdict": "ASK",
@@ -8722,7 +8910,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "thousands",
   "manual": {
    "verdict": "ASK",
@@ -8752,7 +8940,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "over 2700",
   "manual": {
    "verdict": "ASK",
@@ -8805,7 +8993,7 @@
   "quote": "המשנה המנוקדת בכל האתר היא נוסח Torat Emet 357 (תורת אמת), כפי שהוא מופיע ב ספריא , ברישיון [creativecommons.org/licenses/by-nc/4.0/] CC-BY-NC . מקור הנוסח: תורת אמת . לכל מסכת נשמרו כתובת המקור, מועד ההורדה וטביעת SHA-256 של הקובץ, והנוסח אינו משתנה באתר.",
   "evidence_url": "https://mishnah.si/about/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 33.0,
   "manual": null
  },
@@ -8827,7 +9015,7 @@
   "quote": "",
   "evidence_url": "https://www.libraries.cam.ac.uk/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 33.0,
   "manual": null
  },
@@ -8849,7 +9037,7 @@
   "quote": "המשנה המנוקדת בכל האתר היא נוסח Torat Emet 357 (תורת אמת), כפי שהוא מופיע ב ספריא , ברישיון [creativecommons.org/licenses/by-nc/4.0/] CC-BY-NC . מקור הנוסח: תורת אמת . לכל מסכת נשמרו כתובת המקור, מועד ההורדה וטביעת SHA-256 של הקובץ, והנוסח אינו משתנה באתר.",
   "evidence_url": "https://mishnah.si/about/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 33.0,
   "manual": null
  },
@@ -8892,7 +9080,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -8922,7 +9110,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "over 13000",
   "manual": {
    "verdict": "ASK",
@@ -8984,7 +9172,7 @@
   "quote": "",
   "evidence_url": "https://www.yiddishbookcenter.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 33.0,
   "manual": null
  },
@@ -9028,7 +9216,7 @@
   "quote": "",
   "evidence_url": "https://www.jhi.pl/tymczasowe-wstrzymanie-dostepu-do-zasobow",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 31.0,
   "manual": null
  },
@@ -9049,7 +9237,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "large",
   "manual": {
    "verdict": "ASK",
@@ -9079,7 +9267,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not stated",
   "manual": {
    "verdict": "ASK",
@@ -9119,7 +9307,7 @@
   "quote": "Copyright © 2013 Alliance Israélite Universelle - All rights reserved.",
   "evidence_url": "https://www.bibliotheque-numerique-aiu.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9140,7 +9328,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "dozens",
   "manual": {
    "verdict": "ASK",
@@ -9171,7 +9359,7 @@
   "quote": "",
   "evidence_url": "https://catalyst.library.jhu.edu/discovery/search?query=sub%2Cexact%2CHebrew+literature%2C+Modern&tab=Everything&search_scope=MyInst_and_CI&vid=01JHU_INST%3AJHU&lang=en&offset=0",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9192,7 +9380,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "hundreds",
   "manual": {
    "verdict": "ASK",
@@ -9222,7 +9410,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -9253,7 +9441,7 @@
   "quote": "",
   "evidence_url": "https://cudl.lib.cam.ac.uk/collections/genizah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9275,7 +9463,7 @@
   "quote": "",
   "evidence_url": "https://www.daat.ac.il/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9296,7 +9484,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "about 1000",
   "manual": {
    "verdict": "ASK",
@@ -9336,7 +9524,7 @@
   "quote": "",
   "evidence_url": "https://digital.staatsbibliothek-berlin.de/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9358,7 +9546,7 @@
   "quote": "",
   "evidence_url": "https://digitalcollections.jtsa.edu/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9380,7 +9568,7 @@
   "quote": "Search only public domain. What is public domain?",
   "evidence_url": "https://digitalcollections.nypl.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9402,7 +9590,7 @@
   "quote": "",
   "evidence_url": "https://digitalcollections.universiteitleiden.nl/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9446,7 +9634,7 @@
   "quote": "",
   "evidence_url": "https://gallica.bnf.fr/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9490,7 +9678,7 @@
   "quote": "",
   "evidence_url": "https://www.halachabrura.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9512,7 +9700,7 @@
   "quote": "",
   "evidence_url": "https://www.halachayomit.co.il/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9534,7 +9722,7 @@
   "quote": "",
   "evidence_url": "https://www.hamichlol.org.il/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9578,7 +9766,7 @@
   "quote": "",
   "evidence_url": "https://judaica.kobv.de/?lang=en&plv=2",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9644,7 +9832,7 @@
   "quote": "",
   "evidence_url": "https://www.loc.gov/collections/hebraic-manuscripts/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9687,7 +9875,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "ASK",
@@ -9695,6 +9883,36 @@
    "license": "",
    "quote": "",
    "evidence_url": "https://mobile.tora.ws/",
+   "date": "2026-12-24"
+  },
+  "score": 30.0,
+  "rel": 0
+ },
+ {
+  "id": "site:pnimi.org",
+  "url": "https://pnimi.org/",
+  "host": "pnimi.org",
+  "name": "Pnimi library",
+  "holds": "ספריית פנימי - הדרך לפנימיות התורה",
+  "format": "web pages / scans",
+  "import_method": "needs its own importer",
+  "kind": "website",
+  "verdict": "ASK",
+  "reason": "site not readable by our bot: robots.txt does not allow our bot",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://pnimi.org/",
+  "already_known": false,
+  "research_data": false,
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "size_note": "not counted",
+  "manual": {
+   "verdict": "ASK",
+   "reason": "no license statement found",
+   "license": "",
+   "quote": "",
+   "evidence_url": "https://pnimi.org/",
    "date": "2026-12-24"
   },
   "score": 30.0,
@@ -9718,29 +9936,7 @@
   "quote": "",
   "evidence_url": "https://polona.pl/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "score": 30.0,
-  "manual": null
- },
- {
-  "id": "site:repository.cam.ac.uk/items/85100792-410e-4a44-91c8-2d0186fa549e",
-  "url": "https://www.repository.cam.ac.uk/items/85100792-410e-4a44-91c8-2d0186fa549e",
-  "host": "www.repository.cam.ac.uk",
-  "name": "Ben Outhwaite, Samuel ben Jacob: the Leningrad Codex B19a and T-S 10J5.15 (Cambridge University Library, Genizah Researc",
-  "holds": "",
-  "research_data": false,
-  "already_known": false,
-  "kind": "website",
-  "format": "web pages / scans",
-  "import_method": "needs its own importer",
-  "rel": 0,
-  "verdict": "ASK",
-  "reason": "site not readable by our bot: robots.txt answered HTTP 503",
-  "license": "",
-  "quote": "",
-  "evidence_url": "https://www.repository.cam.ac.uk/items/85100792-410e-4a44-91c8-2d0186fa549e",
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9762,7 +9958,7 @@
   "quote": "",
   "evidence_url": "https://responsa.biu.ac.il",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9872,7 +10068,7 @@
   "quote": "",
   "evidence_url": "http://sovaproject.org/2013/10/14/if-you-love-torah-set-it-free/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9938,7 +10134,7 @@
   "quote": "",
   "evidence_url": "http://www.urimpublications.com/Merchant2/merchant.mv?Screen=PROD&Store_Code=UP&Product_Code=TUR&Category_Code=bde",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9960,7 +10156,7 @@
   "quote": "",
   "evidence_url": "https://www5.kb.dk/en/nb/samling/js/index.html",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 30.0,
   "manual": null
  },
@@ -9981,7 +10177,7 @@
   "quote": "license field/file: cc-by-nc-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.17863/cam.53",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 29.0,
   "manual": null
  },
@@ -10002,31 +10198,45 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.25592/uhhfdm.14390",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 29.0,
   "manual": null
  },
  {
-  "id": "github.com/moshecohen90/hebrew-bible-mcp",
-  "url": "https://github.com/moshecohen90/hebrew-bible-mcp",
+  "id": "github.com/Yakubovich/tanakh",
+  "url": "https://github.com/Yakubovich/tanakh",
   "host": "github.com",
-  "name": "moshecohen90/hebrew-bible-mcp",
-  "holds": "Hebrew Bible (Tanakh) MCP server & API - read Torah, Nevi'im, Ketuvim in Hebrew + 14 languages, classic commentaries, Hebrew word study, study plans. Connect to Claude/ChatGPT. Endpoint: hebrewbible.app/mcp",
+  "name": "Yakubovich/tanakh",
+  "holds": "An application to display the text of the Hebrew Bible (Leningrad codex) along with an English translation (1917 JPS) and an audio recording.",
   "research_data": true,
   "already_known": false,
   "kind": "repository",
-  "format": "files",
-  "size_note": "0 MB",
+  "format": "JavaScript",
+  "size_note": "8 MB",
   "import_method": "git clone / raw files",
   "verdict": "ALLOWED",
   "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)",
   "license": "PD",
-  "quote": "Free to read; the biblical text and classical commentaries are in the public domain.",
-  "evidence_url": "https://github.com/moshecohen90/hebrew-bible-mcp",
+  "quote": "All texts and transcriptions are in the public domain.",
+  "evidence_url": "https://github.com/Yakubovich/tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 29.0,
-  "manual": null
+  "manual": null,
+  "history": [
+   {
+    "until": "2026-12-24",
+    "verdict": "ALLOWED",
+    "license": "PD",
+    "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)"
+   },
+   {
+    "until": "2026-12-29",
+    "verdict": "ASK",
+    "license": "",
+    "reason": "no license found"
+   }
+  ]
  },
  {
   "id": "github.com/Sefaria/Sefaria-Data",
@@ -10046,7 +10256,7 @@
   "quote": "",
   "evidence_url": "https://github.com/Sefaria/Sefaria-Data",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 24.0,
   "manual": null
  },
@@ -10068,7 +10278,7 @@
   "quote": "license field/file: You can find the license for each text in their JSON versions under the `license` field. This is generally either \"Public Domain\", \"CC0\", \"CC-BY\", \"CC-BY-SA\" or \"CC-BY-NC\".",
   "evidence_url": "https://github.com/Sefaria/Sefaria-Export",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 24.0,
   "manual": null
  },
@@ -10090,7 +10300,7 @@
   "quote": "license field/file: GPL-3.0",
   "evidence_url": "https://github.com/Sefaria/Sefaria-Mobile",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 24.0,
   "manual": null
  },
@@ -10104,7 +10314,7 @@
   "already_known": true,
   "kind": "repository",
   "format": "Python",
-  "size_note": "574 MB",
+  "size_note": "584 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "software license only: covers the code, says nothing about the texts",
@@ -10112,7 +10322,7 @@
   "quote": "license field/file: GPL-3.0",
   "evidence_url": "https://github.com/Sefaria/Sefaria-Project",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 24.0,
   "manual": null
  },
@@ -10134,7 +10344,7 @@
   "quote": "license field/file: the files GPL-3 and LGPL-3.",
   "evidence_url": "https://github.com/opensiddur/opensiddur",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 24.0,
   "manual": null
  },
@@ -10156,7 +10366,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://huggingface.co/datasets/mehdie/sefaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 24.0,
   "manual": null
  },
@@ -10178,7 +10388,7 @@
   "quote": "[creativecommons.org/licenses/by-sa/4.0/deed.yi]",
   "evidence_url": "https://yi.wikisource.org/wiki/%D7%94%D7%95%D7%99%D7%A4%D7%98_%D7%96%D7%99%D7%99%D7%98",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 23.0,
   "manual": null
  },
@@ -10200,7 +10410,7 @@
   "quote": "",
   "evidence_url": "https://dicta.org.il/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 20.0,
   "manual": {
    "verdict": "ASK",
@@ -10230,7 +10440,7 @@
   "quote": "",
   "evidence_url": "https://www.genizah.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 20.0,
   "manual": null
  },
@@ -10252,7 +10462,7 @@
   "quote": "Nearly all the individual works in the collection are in the public domain in the United States.",
   "evidence_url": "https://www.gutenberg.org/policy/license.html",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 20.0,
   "manual": null
  },
@@ -10273,7 +10483,7 @@
   "already_known": true,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "very many",
   "manual": {
    "verdict": "ASK",
@@ -10335,7 +10545,7 @@
   "quote": "",
   "evidence_url": "https://www.nli.org.il/en/discover/manuscripts/hebrew-manuscripts",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 20.0,
   "manual": null
  },
@@ -10357,7 +10567,7 @@
   "quote": "",
   "evidence_url": "https://tanach.us/License.html",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 20.0,
   "manual": {
    "verdict": "ASK",
@@ -10386,7 +10596,7 @@
   "quote": "",
   "evidence_url": "http://web.nli.org.il/sites/nlis/en/manuscript",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 20.0,
   "manual": null
  },
@@ -10407,7 +10617,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "dozens",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -10469,7 +10679,7 @@
   "quote": "All rights reserved. This material may not be reproduced, displayed, modified or distributed in any form, with the exception of single copies for private use, without the express prior written permission of the Israel Antiquities Authority, and in compliance with the stipulated terms of use.",
   "evidence_url": "https://www.deadseascrolls.org.il/terms",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 16.0,
   "manual": null
  },
@@ -10491,7 +10701,7 @@
   "quote": "© © The Jewish Theological Seminary All Rights Reserved /",
   "evidence_url": "https://jheritage.jtsa.edu/?cm_mmc=Act-On+Software-_-email-_-Jewish+Books+Jewish+Worlds-_-Jewish+Books+Jewish+Worlds",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 16.0,
   "manual": null
  },
@@ -10513,7 +10723,7 @@
   "quote": "© The Jewish Theological Seminary All Rights Reserved | בית המדרש ללימודי יהדות",
   "evidence_url": "https://www.jtsa.edu/torah/jewish-worlds-illuminated-a-treasury-of-hebrew-manuscripts-from-the-jts-library/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 16.0,
   "manual": null
  },
@@ -10534,7 +10744,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -10574,7 +10784,7 @@
   "quote": "UK registered charity number 291143. Copyright © 2026 The Polonsky Foundation - All Rights Reserved",
   "evidence_url": "https://polonskyfoundation.org/cultural-heritage-and-digitisation/polonsky-foundation-catalogue-of-digitised-hebrew-manuscripts/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 16.0,
   "manual": null
  },
@@ -10617,7 +10827,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "many",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -10657,7 +10867,7 @@
   "quote": "© כל הזכויות שמורות לרדיו קול ברמה בע\"מ 2020",
   "evidence_url": "https://kol-barama.co.il/item/%D7%A2%D7%95%D7%9C%D7%9E%D7%95%D7%AA-%D7%90%D7%95%D7%A6%D7%A8-%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 15.0,
   "manual": null
  },
@@ -10678,7 +10888,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "hundreds",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -10717,7 +10927,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -10756,7 +10966,7 @@
   "quote": "license field/file: cc-by-nc-nd-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.57903/uj/i8yqak",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 14.0,
   "manual": null
  },
@@ -10777,7 +10987,7 @@
   "quote": "license field/file: cc-by-nc-nd-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.57903/uj/tw8b1y",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 14.0,
   "manual": null
  },
@@ -10791,7 +11001,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "Python",
-  "size_note": "101 MB",
+  "size_note": "109 MB",
   "import_method": "git clone / raw files",
   "verdict": "NOT_ALLOWED",
   "reason": "license forbids adaptation or reuse",
@@ -10799,9 +11009,45 @@
   "quote": "license field/file: Copyright © 2026 Gloire Bikouta. Tous droits réservés.",
   "evidence_url": "https://github.com/ONTBible/ONTBibleTranslation",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 14.0,
   "manual": null
+ },
+ {
+  "id": "github.com/TAU-CH/midrash_clc",
+  "url": "https://github.com/TAU-CH/midrash_clc",
+  "host": "github.com",
+  "name": "TAU-CH/midrash_clc",
+  "holds": "",
+  "research_data": false,
+  "already_known": false,
+  "kind": "repository",
+  "format": "Jupyter Notebook",
+  "size_note": "200 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "NOT_ALLOWED",
+  "reason": "README forbids reuse",
+  "license": "PRIVATE",
+  "quote": "research use only; commercial use or redistribution requires a licence from the",
+  "evidence_url": "https://github.com/TAU-CH/midrash_clc",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 14.0,
+  "manual": null,
+  "history": [
+   {
+    "until": "2026-12-24",
+    "verdict": "NOT_ALLOWED",
+    "license": "PRIVATE",
+    "reason": "README forbids reuse"
+   },
+   {
+    "until": "2026-12-29",
+    "verdict": "ASK",
+    "license": "",
+    "reason": "software license only: covers the code, says nothing about the texts"
+   }
+  ]
  },
  {
   "id": "github.com/akivayevdayev-debug/Shelah",
@@ -10813,15 +11059,15 @@
   "already_known": false,
   "kind": "repository",
   "format": "Python",
-  "size_note": "49 MB",
+  "size_note": "51 MB",
   "import_method": "git clone / raw files",
   "verdict": "NOT_ALLOWED",
   "reason": "README forbids reuse",
   "license": "ARR",
-  "quote": "- **The website's content:** all the text, branding, and media on the Sh'elah site are © 2026, all rights reserved.",
+  "quote": "The code is [MIT licensed](LICENSE). The text, branding, and media on the Sh'elah site are © 2026, all rights reserved.",
   "evidence_url": "https://github.com/akivayevdayev-debug/Shelah",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 14.0,
   "manual": null
  },
@@ -10843,7 +11089,7 @@
   "quote": "license field/file: for personal use and compatibility with Otzaria.",
   "evidence_url": "https://github.com/arieldaniely/friedberg-to-otzaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 14.0,
   "manual": null
  },
@@ -10865,7 +11111,7 @@
   "quote": "**הקבצים מיועדים לשימוש פרטי בלבד ואינם חלק מההפצה הרשמית של התוכנה.**",
   "evidence_url": "https://github.com/gwngdwl/seforim",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 14.0,
   "manual": null
  },
@@ -10908,7 +11154,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "thousands",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -10970,7 +11216,29 @@
   "quote": "Copyright © 2003-2026 Bnei Baruch – Kabbalah L’Am Association, All rights reserved",
   "evidence_url": "https://kabbalahmedia.info/en/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 14.0,
+  "manual": null
+ },
+ {
+  "id": "site:shop.baalshemtovhouse.com/products/six-orders-hardcover",
+  "url": "https://shop.baalshemtovhouse.com/products/six-orders-hardcover",
+  "host": "shop.baalshemtovhouse.com",
+  "name": "The Six Orders, $61.99 : The Kaufman Manuscript of the Mishnah (MS A 50) — complete codex (opens in a new tab)",
+  "holds": "The Kaufmann Mishnah, all six orders | Hardcover facsimile – Baal Shem Tov House",
+  "research_data": false,
+  "already_known": false,
+  "kind": "website",
+  "format": "web pages / scans",
+  "import_method": "needs its own importer",
+  "rel": 4,
+  "verdict": "NOT_ALLOWED",
+  "reason": "private / personal use only",
+  "license": "PRIVATE",
+  "quote": "These Terms permit you to use the Services for your personal, non-commercial use only.",
+  "evidence_url": "https://shop.baalshemtovhouse.com/policies/terms-of-service",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": 14.0,
   "manual": null
  },
@@ -10991,7 +11259,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "over 1000",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -11030,7 +11298,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "thousands",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -11113,7 +11381,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "6 works",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -11134,6 +11402,28 @@
   ],
   "manual_needs_review": "automatic result changed to NOT_ALLOWED on 2026-12-24",
   "rel": 3
+ },
+ {
+  "id": "site:libraries.huji.ac.il",
+  "url": "https://libraries.huji.ac.il/",
+  "host": "libraries.huji.ac.il",
+  "name": "ספריות האוניברסיטה העברית - Hebrew University Libraries",
+  "holds": "רשות הספריות",
+  "research_data": false,
+  "already_known": false,
+  "kind": "website",
+  "format": "web pages / scans",
+  "import_method": "needs its own importer",
+  "rel": 3,
+  "verdict": "NOT_ALLOWED",
+  "reason": "all rights reserved",
+  "license": "ARR",
+  "quote": "© כל הזכויות שמורות האוניברסיטה העברית בירושלים עדכון אחרון: דצמ' 2026",
+  "evidence_url": "https://libraries.huji.ac.il/",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
+  "score": 13.0,
+  "manual": null
  },
  {
   "id": "site:promusicahebraica.org/music-archive",
@@ -11158,6 +11448,36 @@
   "manual": null
  },
  {
+  "id": "site:repository.cam.ac.uk/items/85100792-410e-4a44-91c8-2d0186fa549e",
+  "url": "https://www.repository.cam.ac.uk/items/85100792-410e-4a44-91c8-2d0186fa549e",
+  "host": "www.repository.cam.ac.uk",
+  "name": "Ben Outhwaite, Samuel ben Jacob: the Leningrad Codex B19a and T-S 10J5.15 (Cambridge University Library, Genizah Researc",
+  "holds": "Samuel ben Jacob: the Leningrad Codex B19a and T-S 10J5.15",
+  "research_data": false,
+  "already_known": false,
+  "kind": "website",
+  "format": "web pages / scans",
+  "import_method": "needs its own importer",
+  "rel": 3,
+  "verdict": "NOT_ALLOWED",
+  "reason": "all rights reserved",
+  "license": "ARR",
+  "quote": "Except where otherwised noted, this item's license is described as All Rights Reserved",
+  "evidence_url": "https://www.repository.cam.ac.uk/items/85100792-410e-4a44-91c8-2d0186fa549e",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": 13.0,
+  "manual": null,
+  "history": [
+   {
+    "until": "2026-12-29",
+    "verdict": "ASK",
+    "license": "",
+    "reason": "site not readable by our bot: robots.txt answered HTTP 503"
+   }
+  ]
+ },
+ {
   "id": "site:yivo.org/Yiddish-Alphabet",
   "url": "https://www.yivo.org/Yiddish-Alphabet",
   "host": "www.yivo.org",
@@ -11175,7 +11495,7 @@
   "quote": "© 2026 YIVO Institute for Jewish Research • All Rights Reserved • 15 W. 16th St. New York, NY 10011 • (212) 246-6080 • Charitable Tax ID# 13-1641082 • Privacy Policy",
   "evidence_url": "https://www.yivo.org/Yiddish-Alphabet",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 13.0,
   "manual": null
  },
@@ -11197,7 +11517,7 @@
   "quote": "All rights reserved. The contents of this site are protected by copyright. Neither the text nor the images may be reproduced, in any form, without the authorisation of the Vatican Library, 00120, Vatican City.",
   "evidence_url": "https://digi.vatlib.it/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 10.0,
   "manual": null
  },
@@ -11218,7 +11538,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "about 150000",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -11257,7 +11577,7 @@
   "already_known": false,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "not counted",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -11296,7 +11616,7 @@
   "already_known": true,
   "research_data": false,
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "size_note": "very many",
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -11306,7 +11626,7 @@
    "evidence_url": "https://www.torahanytime.com/",
    "date": "2026-12-24"
   },
-  "score": 6.0,
+  "score": 4.0,
   "history": [
    {
     "until": "2026-12-24",
@@ -11316,7 +11636,7 @@
    }
   ],
   "manual_needs_review": "automatic result changed to NOT_ALLOWED on 2026-12-24",
-  "rel": 6
+  "rel": 4
  },
  {
   "id": "site:blavatnikarchive.org",
@@ -11336,7 +11656,7 @@
   "quote": "© 2025 Blavatnik Archive. All rights reserved.",
   "evidence_url": "https://www.blavatnikarchive.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 3.0,
   "manual": null
  },
@@ -11358,7 +11678,7 @@
   "quote": "I confirm that I shall not use any image, data or information displayed in the site for commercial use of any kind, and that these will be used only for personal study and research.",
   "evidence_url": "https://fjms.genizah.org/",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 3.0,
   "manual": null
  },
@@ -11380,7 +11700,7 @@
   "quote": "While it is quite true that no one can have a copyright that excludes all others from preparing their own unique copy of the Bible or other public domain works for copyright protection, our Bibles and other materials are not exactly like any others and are fully protected by copyright laws in all countries.",
   "evidence_url": "https://www.mechon-mamre.org/copy.htm",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 3.0,
   "manual": {
    "verdict": "NOT_ALLOWED",
@@ -11403,13 +11723,13 @@
   "format": "files",
   "size_note": "4968 MB",
   "import_method": "git clone / raw files",
-  "verdict": "ASK",
-  "reason": "no license found",
-  "license": "",
-  "quote": "",
+  "verdict": "ALLOWED",
+  "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)",
+  "license": "CC-BY",
+  "quote": "This work was supported by the Israel Innovation Authority. The corpus is available for all types of uses for NLP research and development according to the CC BY 4.0 license (Attribution 4.0 International).",
   "evidence_url": "https://github.com/bdar-lab/heb_architecture_corpus",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ASK",
@@ -11426,9 +11746,15 @@
     "verdict": "ALLOWED",
     "license": "CC-BY",
     "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)"
+   },
+   {
+    "until": "2026-12-29",
+    "verdict": "ASK",
+    "license": "",
+    "reason": "no license found"
    }
   ],
-  "manual_needs_review": "automatic result changed to ASK on 2026-12-24"
+  "manual_needs_review": "automatic result changed to ALLOWED on 2026-12-29"
  },
  {
   "id": "zenodo.org/14845346",
@@ -11448,7 +11774,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/14845347",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11478,7 +11804,7 @@
   "quote": "This dataset is free to use for non-commercial purposes under CC-BY-NC-SA 4.0.",
   "evidence_url": "https://zenodo.org/records/17602362",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11508,7 +11834,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/18678713",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11538,7 +11864,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/18690983",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11568,7 +11894,7 @@
   "quote": "The four resulting tables are distributed in three formats (Apache Parquet, CSV, and Excel) under a CC-BY-4.0 license, suitable for training and evaluating models for semantic similarity, text reuse detection, and intertextual retrieval in Biblical Hebrew.",
   "evidence_url": "https://zenodo.org/records/21499690",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11598,7 +11924,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/22539818",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11658,7 +11984,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/22820758",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ASK",
@@ -11688,7 +12014,7 @@
   "quote": "license field/file: cc-by-nc-sa-4.0",
   "evidence_url": "https://zenodo.org/records/23618170",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ASK",
@@ -11718,7 +12044,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24748776",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11748,7 +12074,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/24993781",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11778,7 +12104,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/25050309",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11808,7 +12134,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/6856934",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": 1.0,
   "manual": {
    "verdict": "ALLOWED",
@@ -11837,7 +12163,7 @@
   "quote": "license field/file: cc-by-nc-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.17863/cam.45739",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -11858,7 +12184,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.17863/cam.48966",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -11879,7 +12205,7 @@
   "quote": "",
   "evidence_url": "https://api.datacite.org/dois/10.25592/uhhfdm.17906",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -11905,6 +12231,27 @@
   "manual": null
  },
  {
+  "id": "doi.org/10.3535/7fd-ra0-xmb",
+  "url": "https://disscover.dissco.eu/ds/10.3535/7FD-RA0-XMB",
+  "host": "disscover.dissco.eu",
+  "name": "Parietaria judaica subsp. judaica",
+  "holds": "Digital Specimen for the physical specimen hosted at Natural History Museum Vienna.",
+  "research_data": true,
+  "already_known": false,
+  "kind": "dataset",
+  "format": "see page",
+  "import_method": "download from repository page",
+  "verdict": "ASK",
+  "reason": "open label, but the origin of the texts is not described",
+  "license": "",
+  "quote": "license field/file: cc0",
+  "evidence_url": "https://api.datacite.org/dois/10.3535/7fd-ra0-xmb",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
+  "score": -1.0,
+  "manual": null
+ },
+ {
   "id": "doi.org/10.3535/rnc-he7-j5y",
   "url": "https://disscover.dissco.eu/ds/10.3535/RNC-HE7-J5Y",
   "host": "disscover.dissco.eu",
@@ -11921,7 +12268,7 @@
   "quote": "license field/file: cc0",
   "evidence_url": "https://api.datacite.org/dois/10.3535/rnc-he7-j5y",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -11943,7 +12290,7 @@
   "quote": "",
   "evidence_url": "https://github.com/DavidEdelstein/kitzur-yomi",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -11965,7 +12312,7 @@
   "quote": "license field/file: Apache-2.0",
   "evidence_url": "https://github.com/Lightning-Learning-Studios/yochai-kg",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12001,7 +12348,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "Dart",
-  "size_note": "211 MB",
+  "size_note": "238 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "software license only: covers the code, says nothing about the texts",
@@ -12009,7 +12356,7 @@
   "quote": "license field/file: GPL-3.0",
   "evidence_url": "https://github.com/Nt-f/amud",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12031,7 +12378,7 @@
   "quote": "license field/file: MPL-2.0",
   "evidence_url": "https://github.com/Ordisoftware/Hebrew-Calendar",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12053,7 +12400,7 @@
   "quote": "([developer docs](https://developers.sefaria.org)). **Texts are published under per-version licenses** (CC0, CC-BY, CC-BY-SA, CC-BY-NC, Public Domain, and some with all rights res",
   "evidence_url": "https://github.com/Shtibel1/sefaria-mcp",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12075,7 +12422,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/Sivan22/mcp-sefaria-server",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12097,7 +12444,7 @@
   "quote": "license field/file: Unlicense",
   "evidence_url": "https://github.com/Sivan22/otzaria",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12119,7 +12466,7 @@
   "quote": "",
   "evidence_url": "https://github.com/Sternbach-Software/SeforimCatalog",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12141,7 +12488,7 @@
   "quote": "",
   "evidence_url": "https://github.com/SuperY613/TorahTongue_1.0",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12163,39 +12510,9 @@
   "quote": "Text content follows Sefaria's licensing (CC-BY-SA where applicable). Audio files generated for personal/educational use.",
   "evidence_url": "https://github.com/Y2JCPA/sefarim-audio",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
- },
- {
-  "id": "github.com/Yakubovich/tanakh",
-  "url": "https://github.com/Yakubovich/tanakh",
-  "host": "github.com",
-  "name": "Yakubovich/tanakh",
-  "holds": "An application to display the text of the Hebrew Bible (Leningrad codex) along with an English translation (1917 JPS) and an audio recording.",
-  "research_data": true,
-  "already_known": false,
-  "kind": "repository",
-  "format": "JavaScript",
-  "size_note": "8 MB",
-  "import_method": "git clone / raw files",
-  "verdict": "ASK",
-  "reason": "no license found",
-  "license": "",
-  "quote": "",
-  "evidence_url": "https://github.com/Yakubovich/tanakh",
-  "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
-  "score": -1.0,
-  "manual": null,
-  "history": [
-   {
-    "until": "2026-12-24",
-    "verdict": "ALLOWED",
-    "license": "PD",
-    "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)"
-   }
-  ]
  },
  {
   "id": "github.com/YeveRivkin/old-archive",
@@ -12215,7 +12532,7 @@
   "quote": "",
   "evidence_url": "https://github.com/YeveRivkin/old-archive",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12237,7 +12554,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/abeperl/sefaria-mcp-server",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12259,7 +12576,7 @@
   "quote": "commercial or public-domain-only build. British Museum images use CC BY-NC-SA",
   "evidence_url": "https://github.com/berkovitzsam-arch/material-midrash",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12273,7 +12590,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "TypeScript",
-  "size_note": "729 MB",
+  "size_note": "734 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "no license found",
@@ -12281,7 +12598,7 @@
   "quote": "",
   "evidence_url": "https://github.com/bible-on-site/bible-on-site",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12303,7 +12620,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/davad00/sefaria-api-mcp",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12325,7 +12642,29 @@
   "quote": "license field/file: CC0-1.0",
   "evidence_url": "https://github.com/hlapin/eRabbinica_app_data",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": -1.0,
+  "manual": null
+ },
+ {
+  "id": "github.com/jacobboim/otzar-hasefarim-mcp",
+  "url": "https://github.com/jacobboim/otzar-hasefarim-mcp",
+  "host": "github.com",
+  "name": "jacobboim/otzar-hasefarim-mcp",
+  "holds": "MCP server over Jacob Boim's personal Hebrew seforim full-text archive",
+  "research_data": true,
+  "already_known": false,
+  "kind": "repository",
+  "format": "JavaScript",
+  "size_note": "387 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
+  "reason": "no license found",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://github.com/jacobboim/otzar-hasefarim-mcp",
+  "first_seen": "2026-12-29",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12347,7 +12686,7 @@
   "quote": "",
   "evidence_url": "https://github.com/judaicadh/judaicadh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12361,7 +12700,7 @@
   "already_known": false,
   "kind": "repository",
   "format": "Kotlin",
-  "size_note": "88 MB",
+  "size_note": "91 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
   "reason": "software license only: covers the code, says nothing about the texts",
@@ -12369,9 +12708,39 @@
   "quote": "license field/file: GNU Affero General Public License, version 3, so that anyone can use, study,",
   "evidence_url": "https://github.com/kdroidFilter/Zayit",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
+ },
+ {
+  "id": "github.com/moshecohen90/hebrew-bible-mcp",
+  "url": "https://github.com/moshecohen90/hebrew-bible-mcp",
+  "host": "github.com",
+  "name": "moshecohen90/hebrew-bible-mcp",
+  "holds": "Hebrew Bible (Tanakh) MCP server & API - read Torah, Nevi'im, Ketuvim in Hebrew + 14 languages, classic commentaries, Hebrew word study, study plans. Connect to Claude/ChatGPT. Endpoint: hebrewbible.app/mcp",
+  "research_data": true,
+  "already_known": false,
+  "kind": "repository",
+  "format": "files",
+  "size_note": "0 MB",
+  "import_method": "git clone / raw files",
+  "verdict": "ASK",
+  "reason": "no license found",
+  "license": "",
+  "quote": "",
+  "evidence_url": "https://github.com/moshecohen90/hebrew-bible-mcp",
+  "first_seen": "2026-12-24",
+  "last_checked": "2026-12-29",
+  "score": -1.0,
+  "manual": null,
+  "history": [
+   {
+    "until": "2026-12-29",
+    "verdict": "ALLOWED",
+    "license": "PD",
+    "reason": "open license, no sign of copied third-party texts (confirm the edition by hand)"
+   }
+  ]
  },
  {
   "id": "github.com/nsantacruz/PSHAT",
@@ -12391,7 +12760,7 @@
   "quote": "",
   "evidence_url": "https://github.com/nsantacruz/PSHAT",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12413,7 +12782,7 @@
   "quote": "license field/file: MIT",
   "evidence_url": "https://github.com/orxaicom/Sefaria-Desktop-Unofficial",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12435,7 +12804,7 @@
   "quote": "",
   "evidence_url": "https://github.com/shlomota/style13",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12457,7 +12826,7 @@
   "quote": "",
   "evidence_url": "https://github.com/trmarvin/SeforimTracker",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12471,15 +12840,15 @@
   "already_known": false,
   "kind": "repository",
   "format": "Dart",
-  "size_note": "7 MB",
+  "size_note": "12 MB",
   "import_method": "git clone / raw files",
   "verdict": "ASK",
-  "reason": "no license found",
+  "reason": "contradictory: label and README differ",
   "license": "",
-  "quote": "",
+  "quote": "is from 1819, but the edition says \"All rights reserved\", so its license is given",
   "evidence_url": "https://github.com/whyredevprojects/seforim_offline",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12500,7 +12869,7 @@
   "quote": "",
   "evidence_url": "https://gitlab.com/jata/targum",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12521,7 +12890,7 @@
   "quote": "",
   "evidence_url": "https://gitlab.com/marcelloromanelli/digitalmudra",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12543,7 +12912,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://huggingface.co/datasets/LevIsrael/TalmudicSugyotGPTEmbeddings",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12565,7 +12934,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/QasimHussain/RESPONSA",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12587,7 +12956,7 @@
   "quote": "license field/file: mit",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/Rabbinic-Embedding-Leaderboard",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12609,7 +12978,7 @@
   "quote": "The dataset is released under CC-BY 4.0, following Sefaria's licensing for their open texts.",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/Rabbinic-Hebrew-English-Pairs",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12631,7 +13000,7 @@
   "quote": "license field/file: gpl-3.0",
   "evidence_url": "https://huggingface.co/datasets/Sefaria/en_linker_gold_dataset",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12653,7 +13022,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/gngpostalsrvc/Tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12675,7 +13044,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/kobybar/tokenized_sefaria_dataset_mbert",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12697,7 +13066,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/letasynink/gematria-and-the-tanakh",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12719,7 +13088,7 @@
   "quote": "license field/file: mit",
   "evidence_url": "https://huggingface.co/datasets/mad0perator/rips-koren-torah-xlatin-corpus",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12741,7 +13110,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/morten-j/medhie-tokenized-dataset-sefaria-mBERT",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12763,7 +13132,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/morten-j/medhie-tokenized-dataset-sefaria-mixed_lengths",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12785,7 +13154,7 @@
   "quote": "Reference text, metadata and scores: CC BY-SA 4.0. Scans: mostly from the collection of the National Library of Israel, public domain, non-commercial use. See [LICENSE.md](LICENSE.md).",
   "evidence_url": "https://huggingface.co/datasets/moshe-kraft/historical-hebrew-print-ocr",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12807,7 +13176,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://huggingface.co/datasets/portal-daf-yomi/daf-yomi-whisper-talmud-reading-1",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12829,7 +13198,7 @@
   "quote": "",
   "evidence_url": "https://huggingface.co/datasets/tdw419/judaism-llm-rag-corpus",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12851,7 +13220,7 @@
   "quote": "license field/file: cc-by-nc-3.0",
   "evidence_url": "https://huggingface.co/datasets/tdw419/sefaria-raw-texts",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12873,7 +13242,7 @@
   "quote": "license field/file: mit",
   "evidence_url": "https://huggingface.co/datasets/torahCodes/Torah_Gnostic_Egypt_India_China_Greece_holy_texts_sources",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12895,7 +13264,7 @@
   "quote": "license field/file: cc-zero",
   "evidence_url": "https://zenodo.org/records/21568250",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12917,7 +13286,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/10382592",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12939,7 +13308,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/17742458",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12961,7 +13330,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/14535294",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -12983,7 +13352,7 @@
   "quote": "license field/file: cc-by-4.0",
   "evidence_url": "https://zenodo.org/records/8314905",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -1.0,
   "manual": null
  },
@@ -13005,7 +13374,7 @@
   "quote": "",
   "evidence_url": "http://ewishbookcouncil.org/books",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -5.0,
   "manual": null
  },
@@ -13048,7 +13417,7 @@
   "quote": "license field/file: cc-by-nc-nd-4.0",
   "evidence_url": "https://api.datacite.org/dois/10.17863/cam.96657",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -21.0,
   "manual": null
  },
@@ -13070,7 +13439,7 @@
   "quote": "license field/file: cc-by-nc-nd-4.0",
   "evidence_url": "https://huggingface.co/datasets/arabyan/tanakh-audio",
   "first_seen": "2026-12-24",
-  "last_checked": "2026-12-24",
+  "last_checked": "2026-12-29",
   "score": -21.0,
   "manual": null
  }
