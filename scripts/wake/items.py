@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Torah World: what is there to do? No AI, changes nothing. items.py --state lead_state.json --out items.json
-Order: the live site is broken, a GitHub run failed, the lead's queue (docs/queue.json), a waiting branch that changes the site."""
+Order: the live site is broken, a GitHub run failed, a script check (checks.py) failed, the lead's queue (docs/queue.json), a waiting branch that changes the site."""
 import argparse, hashlib, json, os, re, subprocess, sys, time
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip(); sys.path.insert(0, os.path.join(ROOT, 'scripts')); import lead_check as L
+import checks as C
 key = lambda s: hashlib.sha1(re.sub(r'\d+', '', s).encode()).hexdigest()[:8]
 def rest():
     """Yom Tov in Israel, or its eve after 12:00. Shabbat is not in the schedule."""
@@ -17,7 +18,8 @@ def items(state):
     for l in lines if n else []:
         name = re.search(r'\*\*(.+?) failed\*\*', l); url = re.search(r'https://\S+', l)
         if name: out.append({'id': f'run-{key(name[1])}-{(url[0] if url else "").split("/")[-1]}', 'job': f'The GitHub workflow "{name[1]}" failed: {url[0] if url else ""}\nIts jobs can be read without a login at https://api.github.com/repos/{L.REPO}/actions/runs/<number>/jobs. Find the cause in .github/workflows and the script it runs. Repair the script. A change to a workflow file is refused by the saving script: describe it in the report.'})
-    for q in json.load(open(os.path.join(ROOT, 'docs/queue.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'docs/queue.json')) else []: out.append({'id': 'queue-' + q['id'], 'job': q['job'], 'kind': q.get('kind', 'fix')})
+    out += C.run(['titles', 'search', 'phone'] if os.environ.get('WAKE_CHECKS') == '1' else ['titles'])
+    for q in json.load(open(os.path.join(ROOT, 'docs/queue.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'docs/queue.json')) else []: out.append({'id': 'queue-' + q['id'], 'job': q['job'], 'kind': q.get('kind', 'fix'), 'level': q.get('level', 'repair')})
     lines, _ = L.branches(4)
     for l in lines:
         m = re.match(r'\* \*\*(\S+?)\*\*: .*?(\d+) of them change the site', l)
