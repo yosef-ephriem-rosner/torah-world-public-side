@@ -1,8 +1,8 @@
 name: License ledger
-# Every day except Shabbat: is every live sefer in docs/ledger? If not, the ledger is rebuilt and committed (the commit is the dated proof).
+# Every day: is every live sefer in docs/ledger? If not, the ledger is rebuilt and committed (the commit is the dated proof).
 on:
   schedule:
-    - cron: '23 3 * * 0-5'
+    - cron: '23 3 * * *'
   workflow_dispatch:
 permissions:
   contents: write

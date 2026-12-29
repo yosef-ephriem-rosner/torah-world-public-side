@@ -119,3 +119,5 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-29 (branch claude/festive-clarke-h61hiy, not on main): the wake workflow uses little AI: scripts/wake/checks.py checks titles (every run), search and phone pages (once a day); a session starts only for a failed check or a queue job; 1 a day, $1, 40 turns; Haiku / Sonnet, Opus on the second try. Leaflet 128 has its title.
 - 2026-12-29: leaflets of one publisher taken off the site after it withdrew its permission (docs/HANDOFF.md).
 - 2026-12-29: strict address olam-hatorah built (docs/HANDOFF.md, scripts/strict/).
+
+* 29 December 2026: scheduled work runs every day, Shabbat and Yom Tov included (GOALS rule 3). No mail and no contact with people on those days; the letter sender skips Yom Tov and the day before (2027 to 2029). The copy of send_letters.gs inside the private sheet must be replaced by hand.
