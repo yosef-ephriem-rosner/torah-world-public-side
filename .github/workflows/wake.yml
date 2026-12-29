@@ -1,11 +1,11 @@
 name: Wake (scripts look for work, a small Claude session does one job)
-# Every 3 hours, Sunday to Thursday. "look" uses no AI. Only if there is a job, "work" starts ONE fresh slim session (settings: scripts/wake/wake.py).
+# Every 3 hours, every day (no mail is sent by it). "look" uses no AI. Only if there is a job, "work" starts ONE fresh slim session (settings: scripts/wake/wake.py).
 # The search and phone checks (scripts/wake/checks.py) run once a day. At most one session a day: Haiku or Sonnet, Opus only for a second try.
 # The session has no GitHub or Cloudflare access: it leaves a patch. "save" checks the patch with scripts and pushes a branch claude/auto-*. Nothing here changes main or the live site.
 # Needs the secret CLAUDE_CODE_OAUTH_TOKEN (made with `claude setup-token`). Without it only "look" runs. What happened: branch wake-state, state.json.
 on:
   schedule:
-    - cron: '43 */3 * * 0-4'
+    - cron: '43 */3 * * *'
   workflow_dispatch:
     inputs:
       look_only: { description: 'only look, start no session', type: boolean, default: false }

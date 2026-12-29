@@ -2,7 +2,7 @@ name: QA crawl
 # Every night Sunday to Thursday, and by hand. Samples sections across all families on the live site (desktop 1280 + phone 390) and writes a summary to the job page. No secrets.
 on:
   schedule:
-    - cron: '41 0 * * 0-4'
+    - cron: '41 0 * * *'
   workflow_dispatch:
     inputs:
       n:

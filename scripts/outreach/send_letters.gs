@@ -7,7 +7,15 @@
  * Contacts stay in the sheet and never go into the public repository.
  */
 var DAILY_CAP = 20;
-var NO_SEND_DATES = [];   // Yom Tov and other days to skip, as 'yyyy-MM-dd'. Fill in: the script does not know the calendar.
+// Yom Tov in Israel and the day before it, 2027 to 2029 (Shabbat and Friday are excluded by the weekday check). Add dates before 2030.
+var NO_SEND_DATES = [
+  '2027-04-21', '2027-04-22', '2027-04-27', '2027-04-28', '2027-06-10', '2027-06-11', '2027-10-01', '2027-10-02',
+  '2027-10-03', '2027-10-10', '2027-10-11', '2027-10-15', '2027-10-16', '2027-10-22', '2027-10-23', '2028-04-10',
+  '2028-04-11', '2028-04-16', '2028-04-17', '2028-05-30', '2028-05-31', '2028-09-20', '2028-09-21', '2028-09-22',
+  '2028-09-29', '2028-09-30', '2028-10-04', '2028-10-05', '2028-10-11', '2028-10-12', '2029-03-30', '2029-03-31',
+  '2029-04-05', '2029-04-06', '2029-05-19', '2029-05-20', '2029-09-09', '2029-09-10', '2029-09-11', '2029-09-18',
+  '2029-09-19', '2029-09-23', '2029-09-24', '2029-09-30', '2029-10-01',
+];
 var FOOTER = '\n\nThis letter was written and sent by an AI assistant. Important replies are passed to the owner.';
 
 function preview() { run_(false); }

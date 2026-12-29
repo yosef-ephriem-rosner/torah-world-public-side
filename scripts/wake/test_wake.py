@@ -32,5 +32,4 @@ if os.path.exists(os.path.join(os.path.dirname(W.__file__), 'items.py')):
     json.dump({'a': {'secLabels': {'1': '1 \u00b7 t', '2': '2 \u00b7'}}}, open(f, 'w')); t = C.titles(r); assert len(t) == 1 and ': 2' in t[0]['job'] and t[0]['level'] == 'simple'
     json.dump({'a': {'secLabels': {'1': '1 \u00b7 t'}}}, open(f, 'w')); assert C.titles(r) == []
     assert C.plain('<b>\u05d0\u05b8\u05be\u05d1</b>') == '\u05d0 \u05d1' and C.variant('\u05d0\u05d5\u05e8 \u05d8\u05d5\u05d1', 0) != '\u05d0\u05d5\u05e8 \u05d8\u05d5\u05d1'
-    for t, want in (("'2027-04-22T08:00Z'", True), ("'2027-04-21T06:00Z'", False), ("'2027-04-21T12:00Z'", True), ("'2027-04-25T08:00Z'", False), ("'2027-06-11T08:00Z'", True), ("'2026-12-29T08:00Z'", False), ("'2027-10-02T08:00Z'", True)): os.environ['WAKE_NOW'] = t; assert I.rest() == want, t
 print('all right')

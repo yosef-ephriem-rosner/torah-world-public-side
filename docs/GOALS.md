@@ -39,7 +39,7 @@ For every new session: read this first, then docs/HANDOFF.md (the state of the w
 ## Rules that stand above every goal
 1. **Legal only.** Read the license on the source's own page, save the words and the link in the ledger (docs/LICENSE_GUIDE.md, docs/ledger). Unclear = ask or hold. On a "no", the text comes down.
 2. **Holy names:** the exact way is in the next section. It stands above speed, neatness and every other rule here.
-3. **Automatic work may run on Shabbat** (the owner, 26 December 2026, after asking a rav; this replaces the older rule that everything stops). It must be started or scheduled before Shabbat and need nobody. No letters or messages to people on Shabbat or close to it. Yom Tov was not asked about: until he says so, no work on Yom Tov.
+3. **Automatic work runs every day, Shabbat and Yom Tov included** (the owner, 29 December 2026; Shabbat first allowed 26 December after asking a rav). It must be started or scheduled before and need nobody. On Shabbat and Yom Tov, and close to them: no mail, no letters, no messages and no contact with any living person, above all no Jew.
 4. **The owner's standing word:** publish all good seforim without asking. Good = clear license, no holy names left, no duplicate, nothing missing, samples read. Computer-read text gets a warning line.
 5. Leave out Mendelssohn, Frankel, (I.H.) Weiss and missionary material.
 6. If the site ever takes money or shows ads, all texts with a non-commercial license must come off first.

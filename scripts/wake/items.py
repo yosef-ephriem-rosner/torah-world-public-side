@@ -5,10 +5,6 @@ import argparse, hashlib, json, os, re, subprocess, sys, time
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip(); sys.path.insert(0, os.path.join(ROOT, 'scripts')); import lead_check as L
 import checks as C
 key = lambda s: hashlib.sha1(re.sub(r'\d+', '', s).encode()).hexdigest()[:8]
-def rest():
-    """Yom Tov in Israel, or its eve after 12:00. Shabbat is not in the schedule."""
-    js = "const f=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',timeZone:'Asia/Jerusalem'}),h=+new Intl.DateTimeFormat('en',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Jerusalem'}).format(D),y=['1 Tishri','2 Tishri','10 Tishri','15 Tishri','22 Tishri','15 Nisan','21 Nisan','6 Sivan'],is=d=>y.includes(f.format(d).split(' ').sort().join(' '));console.log(is(D)||h>=12&&is(new Date(+D+864e5)))"
-    return subprocess.check_output(['node', '-e', f"const D=new Date({os.environ.get('WAKE_NOW', '')});" + js], text=True).strip() == 'true'
 def items(state):
     out = []; week = time.strftime('%G-%V')
     lines, n = L.live(state)
@@ -29,6 +25,5 @@ def items(state):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--state', default='lead_state.json'); a.add_argument('--out', default='items.json'); a = a.parse_args()
     st = json.load(open(a.state)) if os.path.exists(a.state) else {}
-    if rest(): r = []; print('Yom Tov: nothing is started')
-    else: r = items(st)
+    r = items(st)
     json.dump(r, open(a.out, 'w'), ensure_ascii=False, indent=1); json.dump(st, open(a.state, 'w')); print('\n'.join(i['id'] for i in r) or 'nothing to do')
