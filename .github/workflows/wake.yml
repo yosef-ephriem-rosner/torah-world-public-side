@@ -1,5 +1,6 @@
 name: Wake (scripts look for work, a small Claude session does one job)
 # Every 3 hours, Sunday to Thursday. "look" uses no AI. Only if there is a job, "work" starts ONE fresh slim session (settings: scripts/wake/wake.py).
+# The search and phone checks (scripts/wake/checks.py) run once a day. At most one session a day: Haiku or Sonnet, Opus only for a second try.
 # The session has no GitHub or Cloudflare access: it leaves a patch. "save" checks the patch with scripts and pushes a branch claude/auto-*. Nothing here changes main or the live site.
 # Needs the secret CLAUDE_CODE_OAUTH_TOKEN (made with `claude setup-token`). Without it only "look" runs. What happened: branch wake-state, state.json.
 on:
@@ -22,14 +23,23 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
+      - name: Once a day, a browser for the script checks of the live site
+        id: daily
+        continue-on-error: true
+        run: |
+          h=$((10#$(date -u +%H)))
+          if { [ "$h" -ge 3 ] && [ "$h" -lt 6 ]; } || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo checks=1 >> "$GITHUB_OUTPUT"; npm install -g --silent playwright@1.63.0 && playwright install --with-deps chromium
+          fi
       - name: Look for work and choose one job
         id: pick
-        env: { GITHUB_TOKEN: '${{ github.token }}', READY: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' && !inputs.look_only }}" }
+        env: { GITHUB_TOKEN: '${{ github.token }}', WAKE_CHECKS: '${{ steps.daily.outputs.checks }}', READY: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' && !inputs.look_only }}" }
         run: |
           mkdir -p "$RUNNER_TEMP/w" && cd "$GITHUB_WORKSPACE"; w="$RUNNER_TEMP/w"
           git show origin/wake-state:state.json > "$w/state.json" 2>/dev/null || echo '{}' > "$w/state.json"
           git show origin/wake-state:lead_state.json > "$w/lead_state.json" 2>/dev/null || echo '{}' > "$w/lead_state.json"
-          python3 scripts/wake/items.py --state "$w/lead_state.json" --out "$w/items.json" | tee "$w/list.txt"
+          python3 scripts/wake/items.py --state "$w/lead_state.json" --out "$w/items.json" 2> "$w/checks.txt" | tee "$w/list.txt"
+          cat "$w/checks.txt" | tee -a "$GITHUB_STEP_SUMMARY"
           { echo '### Jobs found'; sed 's/^/* /' "$w/list.txt"; } >> "$GITHUB_STEP_SUMMARY"
           if [ "$READY" = true ]; then python3 scripts/wake/wake.py pick --items "$w/items.json" --state "$w/state.json" --out "$w/job.json"
           else echo 'No session started: the secret is missing, or "only look" was chosen.' | tee -a "$GITHUB_STEP_SUMMARY"; echo wake=false >> "$GITHUB_OUTPUT"; fi
