@@ -123,3 +123,7 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 - 2026-12-29: strict address olam-hatorah built (docs/HANDOFF.md, scripts/strict/).
 
 * 29 December 2026: scheduled work runs every day, Shabbat and Yom Tov included (GOALS rule 3). No mail and no contact with people on those days; the letter sender skips Yom Tov and the day before (2027 to 2029). The copy of send_letters.gs inside the private sheet must be replaced by hand.
+
+## 30 December 2026 (Toras Avigdor booklets every week, by script, live)
+* `.github/workflows/toras_avigdor_weekly.yml` runs `scripts/gilyonos/weekly_toras_avigdor.py` Wednesday 16:00 UTC, retries Thursday 08:00 and Friday 05:00 UTC; no AI, no mail. It adds that week's booklets from Toras Avigdor's public parsha page (Hebrew first, new kind `he`), commits, starts the deploy and checks the live card in a browser.
+* First run: Shemos 5787, Hebrew, English and English junior linked; live card checked in Hebrew and English. Details: `docs/gilyonos_toras_avigdor.md`.
