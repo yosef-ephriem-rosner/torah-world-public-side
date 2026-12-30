@@ -143,3 +143,8 @@ Guide for both researchers: docs/outreach/RESEARCH_GUIDE.md. Contacts and the st
 **29 December 2026, withdrawn permission:** one publisher took back its permission; its leaflets are off the site, the search and the catalog. The ids stand in R2 config/withdrawn.json: worker/index.js answers 404 for them and the offline build leaves them out. Do not import them again and do not write the name in this repository. Backup and details: private repository, branch backup/site-before-removal-20261229.
 
 **28 December 2026, shiurim:** live: Rabbi Yitzhak Grossman, 929 more items (1,117 recordings) from archive.org, beside perek, parashah, daf, siman and on the Shiurim and download pages. docs/shiurim/SOURCES.md, scripts/shiurim/build_yitzhak.py. Open: 53 items of other uploading accounts (not proven his).
+
+## 30 December 2026: download page and YUTorah links
+* `#/download` (public/download.js) lists R2 `offline/list.json` ([{file, v, size, bytes, date}]) and serves `offline/<file>` (worker/download.js). The strict address lists and serves only the strict files. No list: "being prepared".
+* public/yutorah.js: links only to YUTorah daf pages (the permission of 27 December). Temurah, Keritot, Meilah, Tamid, Niddah have no link: their page numbers were not verified.
+* BHL allowed (29 December) only "הליכות שדה"; nothing imported yet. They were told so, and that each issue will show the name of the beis midrash, the date and a link to their site.

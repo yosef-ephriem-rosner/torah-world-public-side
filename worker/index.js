@@ -1,4 +1,5 @@
 import ASSETS from './assets.js';
+import { offline } from './download.js';
 import { searchText } from './search.js';
 import { looksEnglish, expandEnglish } from './enquery.js';
 import { topicsApi } from './topics.js';
@@ -583,6 +584,7 @@ export default {
       const hd = { 'content-type': 'image/webp', 'cache-control': 'public, max-age=2592000', etag: o.httpEtag, 'x-content-type-options': 'nosniff' };
       return o.body ? new Response(req.method === 'HEAD' ? null : o.body, { headers: hd }) : new Response(null, { status: 304, headers: hd });
     }
+    if (url.pathname.startsWith('/offline/')) return offline(req, env, url.pathname.slice(9));
     if (!url.pathname.startsWith('/api/')) {
       const a = ASSETS[url.pathname] || ASSETS['/index.html'];
       const font = url.pathname.startsWith('/fonts/');

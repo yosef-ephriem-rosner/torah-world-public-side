@@ -1,6 +1,6 @@
 // The strict address (wrangler.strict.toml): reading and searching only. No database, no accounts, no AI: it can only read the texts in R2.
 // Only books of the list strict/books.json are served (made by scripts/strict/publish.py), so a new sefer of the main site does not appear here by itself.
-import main from './index.js'; import ASSETS from './assets.js'; import { WHO, ST } from './rules.js';
+import main from './index.js'; import { offline } from './download.js'; import ASSETS from './assets.js'; import { WHO, ST } from './rules.js';
 const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...h } }), none = () => json({ error: 'not found' }, 404);
 const OUT = new Set(WHO), Q = { bind: () => Q, first: async () => null, all: async () => ({ results: [] }), run: async () => ({ meta: {} }) }, DB = { prepare: () => Q, batch: async a => a.map(() => ({ results: [] })) };
 let IDS = null, AT = 0;
@@ -16,6 +16,8 @@ export default { async fetch(req, env0) {
 async function answer(req, env0) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return none();
   const url = new URL(req.url), P = url.pathname, env = { R2: { get: (k, o) => env0.R2.get(k, o), list: o => env0.R2.list(o), put: async () => null }, DB };
+  if (P === '/offline/list.json') { const o = await env.R2.get('offline/list.json'); return json(o ? (await o.json()).filter(f => f.v === 'strict') : []); }
+  if (P.startsWith('/offline/')) return /strict/.test(P) ? offline(req, env0, P.slice(9)) : none();
   if (!P.startsWith('/api/')) {
     if (P.startsWith('/img/')) return new Response('not found', { status: 404 });
     const a = ASSETS[P] || (P === '/' ? ASSETS['/index.html'] : null); if (!a) return new Response('not found', { status: 404 });

@@ -480,6 +480,7 @@ function route() {
   if (p[0] === 'read') { if (ALIAS[p[1]]) { location.replace('#/read/' + ALIAS[p[1]] + '/' + (p[2] || '') + (p[3] ? '/' + p[3] : '')); return; } return readPage(p[1], decodeURIComponent(p[2] || ''), p[3] ? +p[3] : null); }
   if (p[0] === 'chavrusa') return CHAV.page(p[1], decodeURIComponent(p[2] || ''));
   if (p[0] === 'hizma') return window.hizmaPage();
+  if (p[0] === 'download') return window.downloadPage();
   if (p[0] === 'about') return aboutPage(); if (p[0] === 'terms') return textPage('terms'); if (p[0] === 'privacy') return textPage('privacy');
   if (p[0] === 'bookmarks') return bookmarksPage();
   if (p[0] === 'requests') return requestsPage();
@@ -518,7 +519,8 @@ function home() {
   const bc = booksByCat(), recent = pref.get('recent', []).filter(r => WORKS[r.work]).slice(0, 6), total = LIB().length;
   app.innerHTML = `<div class="hero">${HERO_ART}<h1>עולם התורה</h1><p class="mut" id="schemetag">Learn the text. Add your notes and questions right on the words. See the mefarshim and links beside it.</p>
     <form class="finder" id="finder" role="search" aria-label="Find a book"><input id="bookq" type="search" placeholder="Find a book… (e.g. Berakhot, תהילים)" aria-label="Find a book" autocomplete="off"><button>Find</button></form>
-    <div class="mut" style="font-size:13px">${total} books · press <kbd>/</kbd> to search the texts</div></div>
+    <div class="mut" style="font-size:13px">${total} books · press <kbd>/</kbd> to search the texts</div>
+    <p style="margin:10px 0 0"><a class="btnlink" style="color:var(--ink);background:var(--card)" href="#/download">⬇ ${lang === 'he' ? 'להורדה: בלי אינטרנט' : 'Download: without internet'}</a></p></div>
   <section class="starts"><h2>Start here</h2><div class="startrow">${[['tanakh-genesis', '1', 'בראשית', 'Genesis'], ['tanakh-psalms', '1', 'תהילים', 'Psalms'], ['mishnah-berakhot', '1', 'משנה ברכות', 'Mishnah'], ['bavli-berakhot', '2a', 'גמרא ברכות', 'Gemara'], ['halakhah-shulchan-arukh-orach-chayim', '1', 'שולחן ערוך', 'Halakhah'], ['chasidut-tanya', '1.1', 'תניא', 'Chasidut']].filter(x => WORKS[x[0]]).map(x => `<a class="start" href="#/read/${x[0]}/${x[1]}"><b class="he">${x[2]}</b><span>${x[3]}</span></a>`).join('')}</div></section>
   ${libraryTiles(bc)}
   <div class="feats"><a class="feat" href="#/find"><span class="ic">⌕</span><span><b>Find a sefer</b><span class="d">By author, subject, time or the sefer it explains</span></span></a><a class="feat" href="#/shiurim"><span class="ic">🎧</span><span><b>Shiurim</b><span class="d">Listen, read transcripts, search them</span></span></a><a class="feat" href="#/links"><span class="ic">↗</span><span><b>Torah sites &amp; links</b><span class="d">YUTorah, OU, Chabad, Kol Halashon and more</span></span></a><a class="feat" href="#/search"><span class="ic">⌕</span><span><b>Search the texts</b><span class="d">Words and phrases across all ${total} books</span></span></a><a class="feat" href="#/mefarshim"><span class="ic">❖</span><span><b>Mefarshim shelf</b><span class="d">Read each commentary on its own</span></span></a><a class="feat" href="#/chavrusa"><span class="ic">⚭</span><span><b>Find a chavrusa</b><span class="d">Learn with a partner, now or scheduled</span></span></a><a class="feat" href="#/bookmarks"><span class="ic">★</span><span><b>Bookmarks</b><span class="d">Pick up where you left off</span></span></a></div>
@@ -614,6 +616,7 @@ async function readPage(work, sec, sel) {
   if (window.avigdorShiur) window.avigdorShiur(work, sec);
   if (window.dafDigest) window.dafDigest(work, sec);
   if (window.realClearDaf) window.realClearDaf(work, sec);
+  if (window.yuTorah) window.yuTorah(work, sec);
   if (WORKS[work] && WORKS[work].partial) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote"><span dir="rtl">${esc(WORKS[work].partial.he)}</span><br><span dir="ltr">${esc(WORKS[work].partial.en)}</span></p>`);
   if (data.sources && /machine[- ]read/i.test(data.sources.text.version || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">Read from the print by a computer. Expect some wrong words; check the printed sefer before relying on it.</p>`);
   if (data.sources && /toratemetfreeware/i.test(data.sources.text.source || '')) $('#rmain').insertAdjacentHTML('afterbegin', `<p class="mrnote">כל הזכויות שמורות לתורת אמת, בכפוף לתנאי רשיון <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a> - אסור בשימוש מסחרי. <a href="http://www.toratemetfreeware.com" target="_blank" rel="noopener">תורת אמת</a></p>`);   // their condition: this notice at the head of every book

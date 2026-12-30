@@ -85,3 +85,7 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 * Before new work on a sefer: look whether it is live already under another name or in another edition.
 * Never lose live text: keep section ids and notes, keep the old files, write how to undo.
 * Test on the live site after every change, on a computer and at phone width.
+
+## Download without internet (30 December 2026)
+* The online sites have a button and a page (`#/download`) from which the offline version is downloaded.
+* There is also a downloadable version of "Haredi · strict", in a repository of its own.
