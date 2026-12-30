@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
   const [site, ws, pdf, out] = process.argv.slice(2), local = process.argv.includes('--local');
   if (!out) { console.log('usage: node check_avigdor_card.js SITE WORK/SEC PDF_ADDRESS OUT_DIR [--local]'); process.exit(2); }
   fs.mkdirSync(out, { recursive: true });
-  const { chromium } = require('playwright'), b = await chromium.launch(), ok = [];
+  const { chromium } = require('playwright'), br = await chromium.launch(), b = await br.newContext({ serviceWorkers: 'block' }), ok = [];   // the site's service worker would hide the swapped files
   for (const lang of ['he', 'en']) {
     const p = await b.newPage({ viewport: { width: 1280, height: 900 } }), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => /avigdor/.test(r.url()) && errs.push('failed ' + r.url()));
@@ -25,5 +25,5 @@ const fs = require('fs'), path = require('path');
     console.log(`${lang}: card with ${hrefs.length} links; Hebrew booklet ${hit ? 'linked as "' + hit[1] + '"' : 'MISSING'}`);
     await card.screenshot({ path: `${out}/card-${lang}.png` }); ok.push(!!hit); await p.close();
   }
-  await b.close(); process.exit(ok.every(Boolean) ? 0 : 1);
+  await br.close(); process.exit(ok.every(Boolean) ? 0 : 1);
 })().catch(e => { console.log('ERROR', e.message); process.exit(1); });
