@@ -93,3 +93,4 @@ What he asked for: do not copy a file and then edit the original; **move the ori
 ## The version without internet: notes and updates (30 December 2026)
 * Notes in it: own notes; in the fuller version also shared notes; in the strict version only notes of certified people.
 * Every new download is the newest. A later download should be a much smaller update only, in the way of a GitHub update.
+* Who is certified is decided by the owner: people the owner knows, well-known rabbanim, yeshiva lists and the like. No lists of names in this repository.
