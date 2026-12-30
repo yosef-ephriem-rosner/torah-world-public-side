@@ -9,13 +9,15 @@ const fs = require('fs'), path = require('path');
   fs.mkdirSync(out, { recursive: true });
   const { chromium } = require('playwright'), b = await chromium.launch(), ok = [];
   for (const lang of ['he', 'en']) {
-    const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    const p = await b.newPage({ viewport: { width: 1280, height: 900 } }), errs = [];
+    p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => /avigdor/.test(r.url()) && errs.push('failed ' + r.url()));
     await p.addInitScript(l => { localStorage.lang = l; }, lang);
     if (local) for (const f of ['avigdor.js', 'toras-avigdor.json'])
       await p.route(new RegExp('/' + f.replace('.', '\\.') + '(\\?|$)'), r => r.fulfill({ body: fs.readFileSync(path.join(__dirname, '..', '..', 'public', f)), contentType: f.endsWith('.js') ? 'text/javascript' : 'application/json' }));
     await p.goto(site.replace(/\/$/, '') + '/#/read/' + ws, { waitUntil: 'domcontentloaded' });
     const card = await p.waitForSelector('#avig', { timeout: 45000 }).catch(() => null);
-    if (!card) { console.log(`${lang}: NO CARD`); await p.screenshot({ path: `${out}/card-${lang}.png` }); ok.push(false); continue; }
+    if (!card) { const why = await p.evaluate(() => ({ hash: location.hash, rmain: !!document.getElementById('rmain'), fn: typeof window.avigdorShiur, above: typeof window.abovePage, cards: [...document.querySelectorAll('details.card summary, .card h3')].map(e => e.textContent.slice(0, 50)).slice(0, 8), text: document.body.innerText.slice(0, 300) })).catch(e => e.message);
+      console.log(`${lang}: NO CARD`, JSON.stringify(why), errs.slice(0, 5).join(' | ')); await p.screenshot({ path: `${out}/card-${lang}.png` }); ok.push(false); continue; }
     await p.evaluate(() => { const d = document.getElementById('avig'); d.open = true; d.scrollIntoView(); });
     const hrefs = await p.$$eval('#avig a', a => a.map(x => [decodeURI(x.href), x.textContent.trim()]));
     const hit = hrefs.find(([h]) => h === pdf);
