@@ -20,7 +20,8 @@ const fs = require('fs'), path = require('path');
       console.log(`${lang}: NO CARD`, JSON.stringify(why), errs.slice(0, 5).join(' | ')); await p.screenshot({ path: `${out}/card-${lang}.png` }); ok.push(false); continue; }
     await p.evaluate(() => { const d = document.getElementById('avig'); for (let e = d; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true; d.scrollIntoView(); });
     const hrefs = await p.$$eval('#avig a', a => a.map(x => [decodeURI(x.href), x.textContent.trim()]));
-    const hit = hrefs.find(([h]) => h === pdf);
+    const norm = u => { try { return decodeURIComponent(u).normalize('NFC'); } catch { return u; } }, hit = hrefs.find(([h]) => norm(h) === norm(pdf));
+    if (!hit) console.log('  links on the card:', JSON.stringify(hrefs), 'wanted:', pdf);
     console.log(`${lang}: card with ${hrefs.length} links; Hebrew booklet ${hit ? 'linked as "' + hit[1] + '"' : 'MISSING'}`);
     await card.screenshot({ path: `${out}/card-${lang}.png` }); ok.push(!!hit); await p.close();
   }
