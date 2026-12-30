@@ -1,4 +1,4 @@
-// Phone line (Twilio-compatible voice webhooks, TwiML). Callers: 1 = listen to shiurim, 2 = ask a question (AI answer + source), 3 = hear a text read aloud.
+// Phone line (Twilio-compatible voice webhooks, TwiML). Callers: 1 = listen to shiurim, 2 = ask a question (the nearest sources are read out; no AI answer since 30 December 2026), 3 = hear a text read aloud.
 // Setup: see docs/PHONE.md. Needs Worker secret TWILIO_AUTH_TOKEN (requests are signature-checked; without it the line is off). Shiurim played are only those marked ok with an https audio link (rights-attested).
 import { searchText } from './search.js';
 const x = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -45,9 +45,8 @@ export async function phoneApi({ req, env, url }) {
     return xml((t ? say('נמצא: ' + t.slice(0, 1200)) : say('לא נמצא טקסט מתאים.')) + '<Redirect>/api/phone</Redirect>');
   }
   if (p === '/api/phone/ask') {
-    const hs = await top(env, S), ctx = hs.map(body).filter(Boolean).join('\n---\n').slice(0, 3000); let a = '';
-    if (env.AI && ctx) { try { const o = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', { messages: [{ role: 'system', content: 'ענה בעברית, קצר (עד 4 משפטים), רק על סמך המקורות. אם אין תשובה במקורות אמור זאת. ציין שזו תשובה אוטומטית ויש לשאול רב להלכה למעשה.' }, { role: 'user', content: 'שאלה: ' + S + '\n\nמקורות:\n' + ctx }], max_tokens: 300 }); a = String(o.response || '').trim(); } catch (e) { } }
-    return xml(say(a || (ctx ? 'המקור הקרוב ביותר: ' + ctx.slice(0, 600) : 'לא מצאתי תשובה.')) + '<Redirect>/api/phone</Redirect>');
+    const hs = (await top(env, S)).map(body).filter(Boolean).slice(0, 2);   // the sources themselves, no written answer: no risk of a wrong halacha answer
+    return xml(say(hs.length ? 'המקורות הקרובים לשאלה. ' + hs.map((t, i) => (i ? 'מקור שני: ' : 'מקור ראשון: ') + t.slice(0, 500)).join(' ') + ' להלכה למעשה יש לשאול רב.' : 'לא מצאתי מקור מתאים.') + '<Redirect>/api/phone</Redirect>');
   }
   return null;
 }
