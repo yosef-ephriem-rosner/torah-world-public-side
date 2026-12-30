@@ -48,3 +48,4 @@ const tally = (reqs, isNew) => ({ total: reqs.length, worker: isNew ? reqs.filte
     out.checks.strictLiveLeft = await bs.page.evaluate(() => ['Acharonim on Tanakh', 'Netziv (Wikisource)', 'Mikra Mevoar', 'Kaufmann manuscript', 'Megillat Taanit'].filter(x => document.body.innerText.includes(x))); await bs.ctx.close(); }
   await b.close(); fs.writeFileSync('shots/result.json', JSON.stringify(out, null, 1)); console.log(JSON.stringify(out, null, 1));
 })();
+// run 2

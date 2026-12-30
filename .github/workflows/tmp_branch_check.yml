@@ -16,13 +16,15 @@ jobs:
         with: { node-version: '22' }
       - run: npm ci && node scripts/strict/build.mjs
       - run: |
-          (npx wrangler dev --local --port 8787 > wd1.log 2>&1 &)
-          (npx wrangler dev -c wrangler.strict.toml --local --port 8788 > wd2.log 2>&1 &)
+          export WRANGLER_SEND_METRICS=false
+          (npx wrangler dev --local --port 8787 --inspector-port 9231 > wd1.log 2>&1 &)
+          sleep 15
+          (npx wrangler dev -c wrangler.strict.toml --local --port 8788 --inspector-port 9232 --persist-to .wrangler/state2 > wd2.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:8787/ >/dev/null && curl -sf http://127.0.0.1:8788/ >/dev/null && break; sleep 2; done
-          curl -s -o /dev/null -w "local main %{http_code}\n" http://127.0.0.1:8787/app.js; curl -s -o /dev/null -w "local strict %{http_code}\n" http://127.0.0.1:8788/strict.js
+          cat wd1.log | tail -n 15; curl -s -o /dev/null -w "local main %{http_code}\n" http://127.0.0.1:8787/app.js || true; curl -s -o /dev/null -w "local strict %{http_code}\n" http://127.0.0.1:8788/strict.js
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - run: node .github/tmp-check/check.js
-      - run: tail -20 wd1.log wd2.log
+      - run: tail -n 30 wd1.log wd2.log
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()
