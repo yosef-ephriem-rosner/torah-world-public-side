@@ -1,0 +1,20 @@
+{
+ "done": {
+  "5787 Shemos": {
+   "at": "2026-12-30T15:04+02:00",
+   "page": "https://torasavigdor.org/parshah-booklets/shemos-5787-the-gift-of-difficulty/",
+   "card": "tanakh-exodus/1",
+   "en": "https://torasavigdor.org/wp-content/uploads/2026/12/TA_Shemos_5787-1.pdf",
+   "enj": "https://torasavigdor.org/wp-content/uploads/2026/12/TA_JR_Shemos_5787.pdf",
+   "he": "https://torasavigdor.org/wp-content/uploads/2026/12/16_שמות.pdf"
+  }
+ },
+ "runs": [
+  {
+   "at": "2026-12-30T15:04+02:00",
+   "for": "2026-12-30",
+   "week": "5787 Shemos",
+   "result": "added 3: Shemos en, Shemos enj, Shemos he"
+  }
+ ]
+}
