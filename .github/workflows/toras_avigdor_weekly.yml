@@ -1,0 +1,59 @@
+name: Toras Avigdor weekly booklet
+# A script, no AI. Wednesday evening (Israel) it adds this week's Toras Avigdor booklets, Hebrew first, to that parsha's card:
+# links to their own PDF files, unaltered (permission in writing, 27.12.2026). Thursday and Friday morning runs are retries.
+# Each run stops at once when the week is done, on Shabbat or on Yom Tov. On a change: commit to main, deploy, check the live page.
+# Script: scripts/gilyonos/weekly_toras_avigdor.py (source: their public parsha pages, no mail). Card check: scripts/gilyonos/check_avigdor_card.js
+on:
+  schedule:
+    - cron: '0 16 * * 3'   # Wednesday 18:00 Israel winter time (19:00 in summer)
+    - cron: '0 8 * * 4'    # Thursday, retry
+    - cron: '0 5 * * 5'    # Friday morning, last retry before Shabbat
+  workflow_dispatch:
+    inputs:
+      date: { description: 'Act as on this date, YYYY-MM-DD (empty: today in Israel)', required: false, default: '' }
+permissions: { contents: write, actions: write }
+concurrency: { group: toras-avigdor-weekly, cancel-in-progress: false }
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { DATE: '${{ inputs.date }}', SITE: 'https://torah-world.yosefrosner39.workers.dev' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pyluach==2.3.0
+      - name: Find and add this week's booklets
+        id: find
+        run: |
+          set +e
+          python3 scripts/gilyonos/weekly_toras_avigdor.py ${DATE:+--date "$DATE"} | tee -a "$GITHUB_STEP_SUMMARY"; code=${PIPESTATUS[0]}
+          if git diff --quiet public/toras-avigdor.json; then echo changed=no >> "$GITHUB_OUTPUT"; else echo changed=yes >> "$GITHUB_OUTPUT"; fi
+          if [ "$code" != 0 ] && [ "$(TZ=Asia/Jerusalem date +%u)" != 5 ]; then echo "::warning::Not on their site yet; the next run tries again."; exit 0; fi
+          exit $code
+      - name: Commit the new links
+        if: steps.find.outputs.changed == 'yes'
+        run: |
+          git config user.name "toras-avigdor-weekly"; git config user.email "actions@users.noreply.github.com"
+          git add public/toras-avigdor.json data/gilyonos/toras_avigdor_weekly.json
+          git commit -m "Toras Avigdor: this week's booklets [skip ci]"; git pull --rebase origin main; git push
+      - name: Deploy (a push by this workflow does not start the deploy by itself)
+        if: steps.find.outputs.changed == 'yes'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          before=$(gh run list --workflow deploy.yml --limit 1 --json databaseId --jq '.[0].databaseId // 0')
+          gh workflow run deploy.yml --ref main
+          for i in $(seq 30); do sleep 10; id=$(gh run list --workflow deploy.yml --limit 1 --json databaseId --jq '.[0].databaseId // 0'); [ "$id" != "$before" ] && break; done
+          gh run watch "$id" --exit-status --interval 30
+      - name: Check the live page
+        if: steps.find.outputs.changed == 'yes'
+        run: |
+          sleep 20
+          line=$(python3 scripts/gilyonos/weekly_toras_avigdor.py --verify "$SITE" ${DATE:+--date "$DATE"} | tee -a "$GITHUB_STEP_SUMMARY" | grep '^CARD ')
+          set -- $line
+          npm i --no-save playwright >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          node scripts/gilyonos/check_avigdor_card.js "$SITE" "$2" "$3" card-out | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.find.outputs.changed == 'yes'
+        with: { name: card-pictures, path: card-out, if-no-files-found: ignore }

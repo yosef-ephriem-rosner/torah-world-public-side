@@ -1,8 +1,8 @@
-// Booklets of Toras Avigdor (Rav Avigdor Miller zt"l) beside the parsha. Permission in writing, 27.12.2026: unaltered, with the name of Toras Avigdor. Links to their own PDF files.
+// Booklets of Toras Avigdor (Rav Avigdor Miller zt"l) beside the parsha. Permission in writing, 27.12.2026: unaltered, with the name of Toras Avigdor. Links to their own PDF files. Each week's new booklets come from scripts/gilyonos/weekly_toras_avigdor.py.
 (function () {
   const he = () => document.documentElement.lang === 'he', T = (e, h) => he() ? h : e, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let D = null; const data = () => D || (D = fetch('/toras-avigdor.json').then(r => r.json()).catch(() => { D = null; return {}; }));
-  const KIND = { en: ['English', 'אנגלית'], enj: ['English, children', 'אנגלית, לילדים'], yi: ['Yiddish', 'יידיש'], yij: ['Yiddish, children', 'יידיש, לילדים'], hej: ['Hebrew, children', 'עברית, לילדים'] };
+  const KIND = { he: ['Hebrew', 'עברית'], en: ['English', 'אנגלית'], enj: ['English, children', 'אנגלית, לילדים'], yi: ['Yiddish', 'יידיש'], yij: ['Yiddish, children', 'יידיש, לילדים'], hej: ['Hebrew, children', 'עברית, לילדים'] };
   const Y = y => !y ? '' : he() ? ` תש״פ${y === 5780 ? '' : ' ' + 'אבגדהוז'[y - 5781]}`.replace('תש״פ ', 'תשפ״') : ' ' + y;
   const out = () => typeof PROFILE !== 'undefined' && PROFILE.pageOut('shiurim');
   const links = v => v[4].map(t => `<a class="btnlink ghost" style="padding:4px 10px" href="${esc(encodeURI(t[2]))}" target="_blank" rel="noopener">${T(...KIND[t[0]])}${Y(t[1])} (PDF)</a>`).join(' ');
