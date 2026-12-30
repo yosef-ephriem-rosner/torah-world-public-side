@@ -1,5 +1,7 @@
 # PROJECT_STATE (updated 2026-12-25). Start with docs/HANDOFF.md
 
+30 December 2026: download page `#/download` on both addresses; YUTorah daf links (links only).
+
 ## Goal
 Torah-learning site: real text + mefarshim, notes/Q&A anchored to exact words, fixed "tzuras hadaf" for Gemara, bookshelf of mefarshim, chavrusa board. Non-commercial, legal, sources credited.
 

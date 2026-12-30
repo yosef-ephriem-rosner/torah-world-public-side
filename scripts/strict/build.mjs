@@ -18,7 +18,7 @@ const html = edit('public/index.html')
   .rep('<a href="#/requests">Request a sefer</a>', '').line('<h4>Community</h4>')
   .cut('<a href="#/hizma">', '</div></div>\n').cut('<p id="ftlic" class="ftlic">', '</footer>', '<p id="ftlic" class="ftlic"></p>')
   .rep('<script src="/versions.js"></script>', '<script src="/strict.js"></script>')
-  .cut('<script>if("serviceWorker"', '</body>', '').get().replace(/<script src="\/(links|shiurim|visuals|harbracha|yg|avigdor|daf-digest|real-clear-daf|shiurim-dl|handwriting|topics|hizma|chavrusa)\.js"><\/script>\n/g, '');
+  .cut('<script>if("serviceWorker"', '</body>', '').get().replace(/<script src="\/(links|shiurim|visuals|harbracha|yg|avigdor|daf-digest|real-clear-daf|yutorah|shiurim-dl|handwriting|topics|hizma|chavrusa)\.js"><\/script>\n/g, '');
 // ---- app.js
 const LIC = /<a href="\$\{esc\(x\.source\)\}" target="_blank" rel="noopener">source<\/a>/g;
 const app = edit('public/app.js')
@@ -61,7 +61,7 @@ const abovePage = (() => { const s = rd('public/shiurim.js'), a = s.indexOf('win
 const finder = edit('public/finder.js').cut('<label class="chk"><input type="checkbox" id="fsh"', '<label>${T(\'Order\'').rep("$('#fsh').onchange = e => { st.sh = e.target.checked; draw(); };", '').get();
 const files = {}, T = { '.txt': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const put = (n, body) => { const x = path.extname(n); files['/' + n] = typeof body === 'string' ? { type: T[x], body } : { type: T[x], b64: body.toString('base64') }; };
-put('index.html', html); put('app.js', app); put('i18n-he.js', i18n); put('finder.js', finder); put('strict.js', rd('scripts/strict/page.js') + '\n' + abovePage); put('robots.txt', 'User-agent: *\nDisallow:\n');
+put('index.html', html); put('app.js', app); put('i18n-he.js', i18n); put('finder.js', finder); put('download.js', rd('public/download.js')); put('strict.js', rd('scripts/strict/page.js') + '\n' + abovePage); put('robots.txt', 'User-agent: *\nDisallow:\n');
 put('manifest.webmanifest', JSON.stringify({ ...JSON.parse(rd('public/manifest.webmanifest')), name: NAME, short_name: NAME, description: 'תנ״ך, משנה, גמרא וספרי קודש עם מפרשים' })); files['/manifest.webmanifest'].type = 'application/manifest+json; charset=utf-8';
 // the main site had a service worker; here none
 for (const f of ['daf-renderer.js', 'layouts.js', 'extras.js', 'companions.js', 'editions.js', 'styles.css', 'fonts.css', 'icon.svg', 'logo-mark.svg', 'licenses/gfdl-1.3.txt']) put(f, rd('public/' + f));
