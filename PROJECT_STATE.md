@@ -26,7 +26,7 @@ Chumash: Bereishis from Vayishlach (Gen 32:4) to end + all Shemos. Gemara: Berak
 
 ## Known issues / notes
 - D1 free-plan write limit (100k/day) was mostly used by the first import.
-- Static-asset upload via wrangler fails behind the sandbox proxy, so site files are embedded in the Worker (`scripts/embed.py`).
+- Site files are Cloudflare static assets since 30 December 2026 (`[assets]` in both wrangler files; the deploy runs in GitHub Actions, where the upload works). `scripts/embed.py` and `worker/assets.js` are gone.
 - daf-renderer needs a CORS-enabled font stylesheet (`crossorigin="anonymous"`) or it throws when reading CSS rules.
 
 ## Status log

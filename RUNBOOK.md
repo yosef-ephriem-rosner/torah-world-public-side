@@ -8,10 +8,11 @@ Plain-language guide for running, deploying and restoring Torah World. Nothing h
 - Optional: `ANTHROPIC_API_KEY` as a Worker secret enables AI topic tagging (`npx wrangler secret put ANTHROPIC_API_KEY`).
 
 ## Deploy
+Normally a push to `main` deploys both addresses (workflow `Deploy site`). Site files are Cloudflare static assets since 30 December 2026: their requests are free and do not count toward the 100,000 Worker requests a day; the Worker runs only for `/api/`, `/img/`, `/offline/`. The full list of workflows and scripts, and where each runs: `docs/SCRIPTS.md`.
 ```bash
 npm install
-python3 scripts/embed.py        # embeds public/ into worker/assets.js (needed: static-asset upload is not used)
-npx wrangler deploy
+npx wrangler deploy             # uploads the Worker and public/ as free static assets ([assets] in wrangler.toml)
+node scripts/strict/build.mjs && npx wrangler deploy -c wrangler.strict.toml   # the strict address
 ```
 Environment for CLI: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 
@@ -23,7 +24,7 @@ Environment for CLI: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 ## Restore
 1. Create a new D1 database, put its id in `wrangler.toml`.
 2. `wrangler d1 execute <db> --remote --file backup.sql`.
-3. `python3 scripts/embed.py && npx wrangler deploy`.
+3. `npx wrangler deploy`.
 
 ## Local test
 `npx wrangler dev --local` (needs a local copy of the data loaded with `--local`).
