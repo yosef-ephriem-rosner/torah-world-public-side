@@ -7,3 +7,9 @@ workers_dev = true
 [[r2_buckets]]
 binding = "R2"
 bucket_name = "torah-world-data"
+
+# Site files of the strict address, written by scripts/strict/build.mjs; served as free static assets (security headers in its _headers file).
+[assets]
+directory = "./build/strict/public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/img/*", "/offline/*"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Builds the strict address (wrangler.strict.toml) from the same sources as the main site: build/strict/{strict.js, index.js, ..., assets.js}.
+/* Builds the strict address (wrangler.strict.toml) from the same sources as the main site: build/strict/{strict.js, index.js, ...} and the site files in build/strict/public/ (free static assets).
    What is not wanted is cut out of the pages and is missing on the server too (scripts/strict/worker.js). Each cut must fit exactly once; if the main site changed there, the build stops. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 const ROOT = path.resolve(import.meta.dirname, '../..'), OUT = ROOT + '/build/strict', rd = p => fs.readFileSync(ROOT + '/' + p, 'utf8');
@@ -73,7 +73,12 @@ const { ruleOut } = await import('./rules.mjs'); { const d = JSON.parse(rd('publ
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 for (const [n, f] of Object.entries(files)) { if (!f.type) throw new Error('no type: ' + n); if (n.endsWith('.js')) new vm.Script(f.body, { filename: n });
   const bad = !/licenses|layouts/.test(n) && f.body && f.body.match(/chavrusa\.js|getUserMedia|RTCPeer|data-fb|\/api\/(notes|chav|feedback|shiurim|topics)|api\([`'"]\/(notes|groups|login|register|topics|chav|feedback|me)|href="https?:/i); if (bad) throw new Error(`${n}: still there: ${f.body.slice(bad.index - 150, bad.index + 120)}`); }
-fs.writeFileSync(OUT + '/assets.js', 'export default ' + JSON.stringify(files) + ';\n');
-for (const f of fs.readdirSync(ROOT + '/worker')) if (f !== 'assets.js') fs.copyFileSync(ROOT + '/worker/' + f, OUT + '/' + f);
+fs.mkdirSync(OUT + '/public', { recursive: true });
+for (const [n, f] of Object.entries(files)) { const p = OUT + '/public' + n; fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, f.b64 ? Buffer.from(f.b64, 'base64') : f.body); }
+// the headers that scripts/strict/worker.js gives its own answers, for the static files too
+const { HEAD } = await import('./headers.mjs');
+fs.writeFileSync(OUT + '/public/_headers', '/*\n' + Object.entries(HEAD).map(([k, v]) => `  ${k}: ${v}\n`).join('') + '/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n');
+for (const f of fs.readdirSync(ROOT + '/worker')) if (f.endsWith('.js') && f !== 'assets.js') fs.copyFileSync(ROOT + '/worker/' + f, OUT + '/' + f);
+fs.copyFileSync(ROOT + '/scripts/strict/headers.mjs', OUT + '/headers.js');
 const { WHO, ST } = await import('./rules.mjs'); fs.writeFileSync(OUT + '/rules.js', `export const WHO = ${JSON.stringify(WHO)}, ST = ${ST};\n`);
 fs.copyFileSync(ROOT + '/scripts/strict/worker.js', OUT + '/strict.js'); console.log('strict:', Object.keys(files).length, 'files', Math.round(JSON.stringify(files).length / 1024), 'KB');

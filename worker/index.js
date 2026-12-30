@@ -1,4 +1,3 @@
-import ASSETS from './assets.js';
 import { offline } from './download.js';
 import { searchText } from './search.js';
 import { looksEnglish, expandEnglish } from './enquery.js';
@@ -6,7 +5,6 @@ import { topicsApi } from './topics.js';
 import { hwApi } from './hw.js';
 import { phoneApi } from './phone.js';
 import { chavApi } from './chavrusa.js';
-const bin = {};
 // Torah World API — Cloudflare Worker + D1
 const PRO = ['avreich', 'rav', 'talmid_chacham', 'rosh_yeshiva'];
 const LEVELS = ['student', 'working_man', 'avreich', 'talmid_chacham', 'rav', 'rosh_yeshiva'];
@@ -585,12 +583,9 @@ export default {
       return o.body ? new Response(req.method === 'HEAD' ? null : o.body, { headers: hd }) : new Response(null, { status: 304, headers: hd });
     }
     if (url.pathname.startsWith('/offline/')) return offline(req, env, url.pathname.slice(9));
-    if (!url.pathname.startsWith('/api/')) {
-      const a = ASSETS[url.pathname] || ASSETS['/index.html'];
-      const font = url.pathname.startsWith('/fonts/');
-      let body = a.body;
-      if (a.b64) { bin[url.pathname] = bin[url.pathname] || Uint8Array.from(atob(a.b64), c => c.charCodeAt(0)); body = bin[url.pathname]; }
-      return new Response(body, { headers: { 'content-type': a.type, 'cache-control': font ? 'public, max-age=31536000, immutable' : 'no-cache' } });
+    if (!url.pathname.startsWith('/api/')) {   // site files are Cloudflare static assets (wrangler.toml [assets]); a path with no file gets the app page
+      if (env.ASSETS) return env.ASSETS.fetch(new Request(new URL('/index.html', url), { headers: req.headers }));
+      return new Response('not found', { status: 404 });
     }
     try {
       const gone = await withdrawn(env); if (gone.has(url.searchParams.get('work'))) return err('not found', 404);

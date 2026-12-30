@@ -18,3 +18,4 @@ ocr/cache/
 auto_out/
 lead_state.json
 build/
+worker/assets.js

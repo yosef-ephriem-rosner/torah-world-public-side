@@ -1,0 +1,2 @@
+// Security headers of the strict address: scripts/strict/worker.js adds them to its answers, scripts/strict/build.mjs writes them into _headers for the static files.
+export const HEAD = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'permissions-policy': 'camera=(), microphone=(), geolocation=()', 'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; form-action 'self'; base-uri 'none'" };
