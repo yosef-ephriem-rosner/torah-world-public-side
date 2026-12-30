@@ -7,9 +7,9 @@ const fs = require('fs'), path = require('path');
   const [site, ws, pdf, out] = process.argv.slice(2), local = process.argv.includes('--local');
   if (!out) { console.log('usage: node check_avigdor_card.js SITE WORK/SEC PDF_ADDRESS OUT_DIR [--local]'); process.exit(2); }
   fs.mkdirSync(out, { recursive: true });
-  const { chromium } = require('playwright'), br = await chromium.launch(), b = await br.newContext({ serviceWorkers: 'block' }), ok = [];   // the site's service worker would hide the swapped files
+  const { chromium } = require('playwright'), br = await chromium.launch(), b = await br.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } }), ok = [];   // the site's service worker would hide the swapped files
   for (const lang of ['he', 'en']) {
-    const p = await b.newPage({ viewport: { width: 1280, height: 900 } }), errs = [];
+    const p = await b.newPage(), errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => /avigdor/.test(r.url()) && errs.push('failed ' + r.url()));
     await p.addInitScript(l => { localStorage.lang = l; }, lang);
     if (local) for (const f of ['avigdor.js', 'toras-avigdor.json'])
