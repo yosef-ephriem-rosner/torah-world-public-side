@@ -27,12 +27,17 @@ const tally = (reqs, isNew) => ({ total: reqs.length, worker: isNew ? reqs.filte
     await v.page.waitForTimeout(1500);
     const r = await v.page.evaluate(() => { const s = document.querySelector('#side'); if (!s) return null; const b = s.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, h: innerHeight, open: s.classList.contains('open'), vis: getComputedStyle(s).visibility, text: s.innerText.slice(0, 120) }; });
     out.checks.phonePanel = { ...r, inView: !!r && r.open && r.top < r.h && r.bottom > 0 && r.top >= 0 }; await v.page.screenshot({ path: 'shots/gemara-tap-390.png' }); await v.ctx.close(); }
+  { const v = await view(b, LIVE, '#/read/bavli-berakhot/2a', { mobile: true });
+    const sg = await v.page.$('.sg[data-idx="3"]') || await v.page.$('.sg'); if (sg) { await sg.scrollIntoViewIfNeeded(); await sg.tap().catch(() => sg.click()); }
+    await v.page.waitForTimeout(1500);
+    out.checks.phonePanelLive = await v.page.evaluate(() => { const s = document.querySelector('#side'); const b = s.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, h: innerHeight, inView: s.classList.contains('open') && b.top < innerHeight && b.top >= 0 }; }); await v.ctx.close(); }
   // search: book filter box and topic labels
   { const v = await view(b, LOC, '#/search/' + encodeURIComponent('ואהבת לרעך כמוך'), { proxy: LIVE });
     const info = await v.page.evaluate(() => ({ box: !!document.querySelector('input#so-b[list=so-bl]'), opts: document.querySelectorAll('#so-bl option').length, select: !!document.querySelector('select#so-b'),
       conf: /confidence|Seed location|ודאות|מיקום יסוד/.test(document.body.innerHTML), badges: [...document.querySelectorAll('.tp-badge')].map(x => x.textContent).slice(0, 6) }));
-    await v.page.fill('#so-b', 'מסילת ישרים').catch(() => {}); const sel = await v.page.$('#so-g'); if (sel) await sel.click(); await v.page.waitForTimeout(3000);
-    info.filtered = await v.page.evaluate(() => { const links = [...document.querySelectorAll('#so-r a[href^="#/read/"]')].map(a => a.getAttribute('href')); return { n: links.length, sample: links.slice(0, 3), boxValue: document.querySelector('#so-b') && document.querySelector('#so-b').value }; });
+    const apiq = []; v.page.on('request', r => { if (r.url().includes('/api/search')) apiq.push(decodeURIComponent(r.url().split('?')[1] || '')); });
+    await v.page.fill('#so-b', 'ויקרא').catch(() => {}); const sel = await v.page.$('#so-g'); if (sel) await sel.click(); await v.page.waitForTimeout(3000);
+    info.searchCalls = apiq; info.filtered = await v.page.evaluate(() => { const links = [...document.querySelectorAll('#so-r a[href^="#/read/"]')].map(a => a.getAttribute('href')); return { n: links.length, sample: links.slice(0, 3), boxValue: document.querySelector('#so-b') && document.querySelector('#so-b').value }; });
     out.checks.search = info; await v.page.screenshot({ path: 'shots/search-filter-390.png', fullPage: false }); await v.ctx.close(); }
   // strict address: Hebrew, title, English leftovers on the library list
   { const v = await view(b, LOCS, '', { proxy: LIVES, vp: { width: 1366, height: 900 } });
@@ -48,4 +53,4 @@ const tally = (reqs, isNew) => ({ total: reqs.length, worker: isNew ? reqs.filte
     out.checks.strictLiveLeft = await bs.page.evaluate(() => ['Acharonim on Tanakh', 'Netziv (Wikisource)', 'Mikra Mevoar', 'Kaufmann manuscript', 'Megillat Taanit'].filter(x => document.body.innerText.includes(x))); await bs.ctx.close(); }
   await b.close(); fs.writeFileSync('shots/result.json', JSON.stringify(out, null, 1)); console.log(JSON.stringify(out, null, 1));
 })();
-// run 2
+// run 3
