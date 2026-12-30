@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+// Opens a parsha page of Torah World in a real browser and checks the Toras Avigdor card: it is there, and it links the Hebrew booklet given.
+// Usage: node check_avigdor_card.js SITE WORK/SEC PDF_ADDRESS OUT_DIR [--local]   (--local: the page gets this checkout's public/avigdor.js and
+// public/toras-avigdor.json instead of the live ones, so a branch is seen as visitors will see it, without deploying). Exit 0 = card fine, 1 = not.
+const fs = require('fs'), path = require('path');
+(async () => {
+  const [site, ws, pdf, out] = process.argv.slice(2), local = process.argv.includes('--local');
+  if (!out) { console.log('usage: node check_avigdor_card.js SITE WORK/SEC PDF_ADDRESS OUT_DIR [--local]'); process.exit(2); }
+  fs.mkdirSync(out, { recursive: true });
+  const { chromium } = require('playwright'), b = await chromium.launch(), ok = [];
+  for (const lang of ['he', 'en']) {
+    const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+    await p.addInitScript(l => { localStorage.lang = l; }, lang);
+    if (local) for (const f of ['avigdor.js', 'toras-avigdor.json'])
+      await p.route(new RegExp('/' + f.replace('.', '\\.') + '(\\?|$)'), r => r.fulfill({ body: fs.readFileSync(path.join(__dirname, '..', '..', 'public', f)), contentType: f.endsWith('.js') ? 'text/javascript' : 'application/json' }));
+    await p.goto(site.replace(/\/$/, '') + '/#/read/' + ws, { waitUntil: 'domcontentloaded' });
+    const card = await p.waitForSelector('#avig', { timeout: 45000 }).catch(() => null);
+    if (!card) { console.log(`${lang}: NO CARD`); await p.screenshot({ path: `${out}/card-${lang}.png` }); ok.push(false); continue; }
+    await p.evaluate(() => { const d = document.getElementById('avig'); d.open = true; d.scrollIntoView(); });
+    const hrefs = await p.$$eval('#avig a', a => a.map(x => [decodeURI(x.href), x.textContent.trim()]));
+    const hit = hrefs.find(([h]) => h === pdf);
+    console.log(`${lang}: card with ${hrefs.length} links; Hebrew booklet ${hit ? 'linked as "' + hit[1] + '"' : 'MISSING'}`);
+    await card.screenshot({ path: `${out}/card-${lang}.png` }); ok.push(!!hit); await p.close();
+  }
+  await b.close(); process.exit(ok.every(Boolean) ? 0 : 1);
+})().catch(e => { console.log('ERROR', e.message); process.exit(1); });
