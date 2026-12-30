@@ -16,7 +16,7 @@ async function view(browser, base, hash, opts = {}) {
 const tally = (reqs, isNew) => ({ total: reqs.length, worker: isNew ? reqs.filter(workerPath).length : reqs.length, static: isNew ? reqs.filter(p => !workerPath(p)).length : 0, api: reqs.filter(workerPath) });
 (async () => {
   const b = await chromium.launch(); const LOC = 'http://127.0.0.1:8787', LOCS = 'http://127.0.0.1:8788';
-  for (const [name, hash] of [['home', ''], ['gemara', '#/read/bavli-berakhot/2a'], ['chumash', '#/read/tanakh-genesis/1'], ['search', '#/search/' + encodeURIComponent('ואהבת לרעך כמוך')]]) {
+  for (const [name, hash] of [['home', ''], ['gemara', '#/read/bavli-berakhot/2a'], ['chumash', '#/read/tanakh-genesis/1'], ['search', '#/search?q=' + encodeURIComponent('ואהבת לרעך כמוך')]]) {
     const before = await view(b, LIVE, hash); out.counts[name] = { before: tally(before.reqs, false) }; await before.ctx.close();
     const after = await view(b, LOC, hash, { proxy: LIVE }); out.counts[name].after = tally(after.reqs, true);
     await after.page.screenshot({ path: `shots/${name}-390.png` }); await after.ctx.close();
@@ -32,7 +32,7 @@ const tally = (reqs, isNew) => ({ total: reqs.length, worker: isNew ? reqs.filte
     await v.page.waitForTimeout(1500);
     out.checks.phonePanelLive = await v.page.evaluate(() => { const s = document.querySelector('#side'); const b = s.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, h: innerHeight, inView: s.classList.contains('open') && b.top < innerHeight && b.top >= 0 }; }); await v.ctx.close(); }
   // search: book filter box and topic labels
-  { const v = await view(b, LOC, '#/search/' + encodeURIComponent('ואהבת לרעך כמוך'), { proxy: LIVE });
+  { const v = await view(b, LOC, '#/search?q=' + encodeURIComponent('ואהבת לרעך כמוך'), { proxy: LIVE });
     const info = await v.page.evaluate(() => ({ box: !!document.querySelector('input#so-b[list=so-bl]'), opts: document.querySelectorAll('#so-bl option').length, select: !!document.querySelector('select#so-b'),
       conf: /confidence|Seed location|ודאות|מיקום יסוד/.test(document.body.innerHTML), badges: [...document.querySelectorAll('.tp-badge')].map(x => x.textContent).slice(0, 6) }));
     const apiq = []; v.page.on('request', r => { if (r.url().includes('/api/search')) apiq.push(decodeURIComponent(r.url().split('?')[1] || '')); });
@@ -53,4 +53,4 @@ const tally = (reqs, isNew) => ({ total: reqs.length, worker: isNew ? reqs.filte
     out.checks.strictLiveLeft = await bs.page.evaluate(() => ['Acharonim on Tanakh', 'Netziv (Wikisource)', 'Mikra Mevoar', 'Kaufmann manuscript', 'Megillat Taanit'].filter(x => document.body.innerText.includes(x))); await bs.ctx.close(); }
   await b.close(); fs.writeFileSync('shots/result.json', JSON.stringify(out, null, 1)); console.log(JSON.stringify(out, null, 1));
 })();
-// run 3
+// run 4
