@@ -1,0 +1,74 @@
+name: Site check
+# One workflow for the live-site checks (replaces watchdog.yml and qa.yml, 30 December 2026). No Claude, no secrets.
+#  - every 3 hours (GitHub often skips scheduled runs, so expect a few a day): smoke test of both addresses, an issue if broken,
+#    and a rerun of recently failed import / links / layout / search runs (at most 2 reruns per run, so a real bug never loops).
+#  - weekly, Sunday night: the browser QA crawl of sampled sections (desktop + phone). It was daily; weekly saves Cloudflare requests.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+    - cron: '41 0 * * 0'
+  workflow_dispatch:
+    inputs:
+      what:
+        description: 'smoke = smoke test + reruns, qa = browser crawl'
+        type: choice
+        options: [smoke, qa]
+        default: smoke
+      n:
+        description: 'QA: sections to sample'
+        required: false
+        default: '300'
+
+permissions:
+  actions: write
+  contents: read
+  issues: write
+
+jobs:
+  smoke:
+    if: ${{ github.event.schedule == '17 */3 * * *' || inputs.what == 'smoke' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test the live site
+        id: smoke
+        run: bash scripts/smoke.sh && bash scripts/strict/smoke.sh
+      - name: Open an issue if the live site is broken
+        if: ${{ failure() && steps.smoke.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search "Live site smoke test failing in:title" --json number --jq 'length')
+          if [ "$n" = "0" ]; then gh issue create --title "Live site smoke test failing" --body "The 'Site check' workflow could not pass scripts/smoke.sh or scripts/strict/smoke.sh against the live site. See the failed run for the failing route."; fi
+      - name: Re-run recently failed jobs (max 2 reruns per run)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '8 hours ago' +%FT%TZ)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?status=failure&per_page=60" \
+            --jq ".workflow_runs[] | select(.created_at > \"$since\" and .run_attempt < 3 and (.name | test(\"^(Import|Build links|Precompute|Build search)\"))) | .id" |
+          while read -r id; do
+            echo "re-running failed jobs of run $id"
+            gh run rerun "$id" --failed || true
+          done
+
+  qa:
+    if: ${{ github.event.schedule == '41 0 * * 0' || inputs.what == 'qa' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node scripts/ai/qa_crawl.js --n "${{ inputs.n || '300' }}" --conc 4 --out qa-out
+      - name: Summary
+        if: always()
+        run: |
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"; cat qa-out/summary.json >> "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-out, path: qa-out }

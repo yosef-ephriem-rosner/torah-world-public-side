@@ -3,6 +3,7 @@
    Book names, commentator names, license/source lines and the texts themselves are data and stay as they are. */
 (function () {
   const E = {
+    "Acharonim on Tanakh": "אחרונים על התנ״ך", "Netziv (Wikisource)": "הנצי״ב (ויקיטקסט)", "Mikra Mevoar": "מקרא מבואר", "Kaufmann manuscript": "כתב יד קאופמן", "Megillat Taanit": "מגילת תענית",
     "Skip to content": "דלג לתוכן", "Learn": "לימוד", "Chavrusa": "חברותא", "Log in": "התחברות", "Log out": "התנתקות", "Search": "חיפוש", "Find": "חיפוש",
     "Home": "בית", "Bookmarks": "סימניות", "Terms": "תנאי שימוש", "Privacy": "פרטיות", "Mefarshim": "מפרשים", "About & licenses": "אודות ורישיונות",
     "Answered": "נענו", "Unanswered": "ללא מענה", "Any answer state": "כל מצב תשובה", "Any author": "כל מחבר", "Any level": "כל רמה", "Any topic": "כל נושא", "All types": "כל הסוגים",

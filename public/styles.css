@@ -167,7 +167,7 @@ details.cm[open]>summary{border-bottom:1px solid var(--line);background:color-mi
 .cmt{padding:8px 12px;line-height:1.75}
 /* motion */
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#app>*{animation:fadeup .38s ease both}#app>*:nth-child(2){animation-delay:.04s}#app>*:nth-child(3){animation-delay:.08s}
+#app>*{animation:fadeup .38s ease backwards}#app>*:nth-child(2){animation-delay:.04s}#app>*:nth-child(3){animation-delay:.08s}
 ::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mut) 45%,transparent);border-radius:8px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-track{background:transparent}
 ::selection{background:color-mix(in srgb,var(--acc2) 35%,transparent)}
 footer{margin-top:30px;padding:18px 16px;border-top:1px solid var(--line);color:var(--mut)}

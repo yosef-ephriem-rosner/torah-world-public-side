@@ -11,7 +11,7 @@ function edit(name) {
 const NAME = 'עולם התורה';
 // ---- index.html
 const html = edit('public/index.html')
-  .rep('<html lang="en" dir="ltr">', '<html lang="he" dir="rtl">').rep('Free Tanach, Mishnah, Gemara and sefarim with mefarshim, notes and chavrusa.', 'תנ״ך, משנה, גמרא וספרי קודש עם מפרשים, בחינם')
+  .rep('<html lang="en" dir="ltr">', '<html lang="he" dir="rtl">').rep('<title>Torah World · עולם התורה</title>', '<title>עולם התורה</title>').rep('Free Tanach, Mishnah, Gemara and sefarim with mefarshim, notes and chavrusa.', 'תנ״ך, משנה, גמרא וספרי קודש עם מפרשים, בחינם')
   .line('<a href="#/chavrusa" data-t="chavrusa">').rep('<a href="#/topics" class="navx">Topics</a><a href="#/shiurim" class="navx">Shiurim</a><a href="#/links" class="navx">Links</a>', '')
   .cut('<button id="verbtn"', '<div class="schemewrap">').rep('<span id="who"></span>', '<span id="who" hidden></span>')
   .rep('<button type="button" class="ftbtn" onclick="PROFILE.open()">Choose your version</button> <button type="button" class="ftbtn" data-fb-btn>Report a bug / suggest a feature</button>', '')

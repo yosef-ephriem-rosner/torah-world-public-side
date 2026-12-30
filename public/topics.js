@@ -8,8 +8,8 @@
     'Matching topics': 'נושאים תואמים', 'Open topic': 'פתיחת הנושא', 'passages': 'קטעים', 'Suggest a passage for this topic': 'הצעת קטע לנושא זה', 'Book': 'ספר', 'Section (e.g. 21a, 4, 259)': 'פרק / דף / סימן (למשל 21א, 4, 259)',
     'Line / verse number (optional)': 'מספר שורה / פסוק (לא חובה)', 'Why does it belong here? (optional)': 'למה זה שייך לכאן? (לא חובה)', 'Send suggestion': 'שליחת הצעה', 'Thanks! Your suggestion is saved as a community suggestion and is not published until reviewed.': 'תודה! ההצעה נשמרה כהצעת הקהילה ולא תפורסם לפני בדיקה.',
     'Please log in to suggest a topic tag': 'יש להתחבר כדי להציע תיוג', 'Community suggestions (not reviewed)': 'הצעות הקהילה (טרם נבדקו)', 'community suggestion': 'הצעת קהילה', 'No passages are tagged for this topic yet.': 'עדיין אין קטעים מתויגים לנושא זה.',
-    'Topics are not available right now.': 'הנושאים אינם זמינים כרגע.', 'Loading…': 'טוען…', 'Seed location': 'מיקום יסוד', 'Heading match': 'התאמת כותרת', 'Linked': 'קישור', 'AI suggestion': 'הצעת בינה מלאכותית', 'Community': 'קהילה',
-    'Tanakh': 'תנ״ך', 'Mishnah': 'משנה', 'Talmud': 'תלמוד', 'Rishonim': 'ראשונים ומפרשים', 'Halacha': 'הלכה', 'Other': 'אחר', 'Seed locations are assigned by the editors; headings are matched automatically; links follow cross-references; AI suggestions are labeled and checked on a sample.': 'מיקומי יסוד נקבעים על ידי העורכים; כותרות מותאמות אוטומטית; קישורים עוקבים אחר הפניות; הצעות בינה מלאכותית מסומנות ונבדקות במדגם.',
+    'Topics are not available right now.': 'הנושאים אינם זמינים כרגע.', 'Loading…': 'טוען…', 'Main source': 'מקור עיקרי', 'Title match': 'לפי כותרת', 'Related': 'קשור', 'Computer suggestion': 'הצעת מחשב', 'Community': 'קהילה',
+    'Tanakh': 'תנ״ך', 'Mishnah': 'משנה', 'Talmud': 'תלמוד', 'Rishonim': 'ראשונים ומפרשים', 'Halacha': 'הלכה', 'Other': 'אחר', 'Main sources are chosen by the editors; title matches and related places are found automatically; computer suggestions are marked as such.': 'המקורות העיקריים נבחרו על ידי העורכים; התאמות לפי כותרת ומקומות קשורים נמצאו אוטומטית; הצעות מחשב מסומנות.',
     'Home': 'בית', 'confidence': 'ודאות', 'No topic matches.': 'אין נושא תואם.', 'More topics': 'נושאים נוספים', 'sections': 'חלקים'
   };
   if (window.HE && HE.E) Object.assign(HE.E, D);
@@ -17,7 +17,7 @@
   const E = s => (typeof esc === 'function' ? esc(s) : String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const A = (p, o) => (typeof api === 'function' ? api(p, o) : fetch('/api' + p).then(r => r.json()));
   const CORP = ['Tanakh', 'Mishnah', 'Talmud', 'Rishonim', 'Halacha', 'Other'];
-  const BADGE = { anchor: 'Seed location', heading: 'Heading match', link: 'Linked', ai: 'AI suggestion', lex: 'Heading match', user: 'Community' };
+  const BADGE = { anchor: 'Main source', heading: 'Title match', link: 'Related', ai: 'Computer suggestion', lex: 'Title match', user: 'Community' };   // plain words, no scores (review of 30 December)
   const name = x => he() ? (x.he || x.en) : (x.en || x.he);
   const alt = x => he() ? x.en : x.he;
   const css = document.createElement('style');
@@ -37,7 +37,7 @@
     return s;
   };
   const href = x => `#/read/${x.w}/${encodeURIComponent(x.s)}${x.i ? '/' + x.i : ''}`;
-  const badge = x => `<span class="tp-badge ${E(x.p)}" title="${E(t('confidence'))} ${Math.round((x.c || 0) * 100)}%">${E(t(BADGE[x.p] || x.p))}</span>`;
+  const badge = x => `<span class="tp-badge ${E(x.p)}">${E(t(BADGE[x.p] || x.p))}</span>`;
   const row = x => `<li><a class="tp-ref" href="${href(x)}">${E(wlabel(x))}</a>${badge(x)}${x.p === 'heading' || x.p === 'link' ? `<div class="mut" style="font-size:12px">${E(x.r || '')}</div>` : ''}</li>`;
 
   /* ---------- topic cards above the search results ---------- */
@@ -72,7 +72,7 @@
     const lab = x => `<a href="#/topics/${E(x.id)}" class="he">${E(name(x))}</a><span class="tp-n">${E(alt(x) || '')} · ${tot(x)}</span>`;
     const node = x => (kids[x.id] ? `<li class="tp-par"><button type="button" class="ghost sm tp-tg" aria-expanded="false" aria-label="${E(name(x))} — ${E(t('Sub-topics'))}">▸</button> ${lab(x)}<ul hidden>${kids[x.id].map(node).join('')}</ul></li>` : `<li>${lab(x)}</li>`);
     app.innerHTML = `<h1 style="font-size:30px">${E(t('Browse by topic'))}</h1>
-      <p class="mut">${E(t('Seed locations are assigned by the editors; headings are matched automatically; links follow cross-references; AI suggestions are labeled and checked on a sample.'))}</p>
+      <p class="mut">${E(t('Main sources are chosen by the editors; title matches and related places are found automatically; computer suggestions are marked as such.'))}</p>
       <form id="tp-f" role="search" class="row"><label for="tp-q" class="mut">${E(t('Search by idea or topic'))}</label><input id="tp-q" type="search" autocomplete="off" placeholder="${E(he() ? 'כיבוד הורים, רצון חופשי, השבת אבדה…' : 'honoring parents, כיבוד אב ואם, free will…')}"><button class="sm">⌕</button></form>
       <div id="tp-res"></div><div class="card tp-tree" id="tp-tree"><ul>${(kids[''] || []).map(node).join('')}</ul></div>`;
     app.querySelectorAll('.tp-tg').forEach(b => b.onclick = () => { const ul = b.parentElement.querySelector('ul'); const open = ul.hidden; ul.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '▾' : '▸'; });
