@@ -6,6 +6,7 @@ import { topicsApi } from './topics.js';
 import { hwApi } from './hw.js';
 import { phoneApi } from './phone.js';
 import { chavApi } from './chavrusa.js';
+import { HIDDEN, HIDDEN_SRC } from './hidden.js';
 const bin = {};
 // Torah World API — Cloudflare Worker + D1
 const PRO = ['avreich', 'rav', 'talmid_chacham', 'rosh_yeshiva'];
@@ -107,11 +108,15 @@ async function getKindDoc(env, work, kind, sec) {
 }
 const IMG_KEY = /^img\/[a-z]{3,14}-[a-z0-9-]{1,120}\/[0-9A-Za-z._-]{1,40}\.webp$/;
 // Books whose permission was withdrawn: R2 config/withdrawn.json {"books": [id, ...]}. Their files may still be in R2; the site answers 404 for text, pages, photos and leaves them out of the search.
+// Also left out: texts with no written permission and no open license (worker/hidden.js, made by scripts/hidden/build_hidden.py from docs/permissions/hidden_sources.json).
+// HIDDEN.books = books whose main text is such a source; HIDDEN.who[book] = such commentaries on a book; HIDDEN_SRC = their source sites. Nothing is deleted.
 let GONE = null, GONE_AT = 0;
 async function withdrawn(env) {
-  if (!GONE || Date.now() - GONE_AT > 300000) try { const o = await env.R2.get('config/withdrawn.json'); GONE = new Set(o ? (await o.json()).books : []); GONE_AT = Date.now(); } catch (e) { GONE = GONE || new Set(); }
+  if (!GONE || Date.now() - GONE_AT > 300000) try { const o = await env.R2.get('config/withdrawn.json'); GONE = new Set([...(o ? (await o.json()).books : []), ...HIDDEN.books]); GONE_AT = Date.now(); } catch (e) { GONE = GONE || new Set(HIDDEN.books); }
   return GONE;
 }
+const srcHidden = x => { try { return !!(x && x.source && HIDDEN_SRC.test(new URL(x.source).hostname.toLowerCase())); } catch (e) { return false; } };
+const whoHidden = (work, who) => !!(who && HIDDEN.who[work] && HIDDEN.who[work].includes(who));
 const routes = [];
 const R = (m, p, f) => routes.push([m, new RegExp('^' + p.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$'), f]);
 
@@ -148,7 +153,8 @@ R('GET', '/api/section', async ({ url, env }) => {
   const work = url.searchParams.get('work'), sec = url.searchParams.get('sec');
   if (!WORKS[work] || !sec || !/^[0-9A-Za-z.:_-]{1,30}$/.test(sec)) return err('bad ref');
   const [doc, pobj, cobj] = await Promise.all([getSectionDoc(env, work, sec), getKindDoc(env, work, 'placement', sec), getKindDoc(env, work, 'clauses', sec).catch(() => null)]);
-  if (!doc) return err('not found', 404);
+  if (!doc || srcHidden(doc.text)) return err('not found', 404);
+  doc.commentary = doc.commentary.filter(c => !srcHidden(c) && !whoHidden(work, c.who));
   const pl = pobj || null; // corrections for commentaries whose own numbering is not the base-text segment numbering
   const segments = doc.text.segments.map((he, i) => ({ idx: i + 1, he })).filter(s => s.he);
   const comments = [], cl = (cobj && cobj.comments) || {};
@@ -195,14 +201,15 @@ R('GET', '/api/catalog', async ({ env }) => {
 R('GET', '/api/manifest', async ({ url, env }) => {
   const work = url.searchParams.get('work'); if (!WORKS[work]) return err('bad book');
   const o = await env.R2.get('manifest/' + work + '.json'); if (!o) return err('no manifest for this book', 404);
-  const m = await o.json();
-  return json({ book: m.book, base: m.base, commentaries: (m.commentaries || []).map(c => ({ who: c.who, title: c.title, version: c.version, license: c.license, source: c.source })), skipped: m.skipped || [], note: m.note }, 200, { 'cache-control': 'public, max-age=600' });
+  const m = await o.json(); if (srcHidden(m.base)) return err('not found', 404);
+  return json({ book: m.book, base: m.base, commentaries: (m.commentaries || []).filter(c => !srcHidden(c) && !whoHidden(work, c.who)).map(c => ({ who: c.who, title: c.title, version: c.version, license: c.license, source: c.source })), skipped: m.skipped || [], note: m.note }, 200, { 'cache-control': 'public, max-age=600' });
 });
 R('GET', '/api/links', async ({ url, env }) => {
   const work = url.searchParams.get('work'), sec = url.searchParams.get('sec');
   if (!WORKS[work] || !sec || !/^[0-9A-Za-z.:_-]{1,30}$/.test(sec)) return err('bad ref');
   const [a, b] = await Promise.all([getKindDoc(env, work, 'links', sec), getKindDoc(env, work, 'linksin', sec)]);
-  const out = { links: a ? a.links : [], incoming: b ? b.links : [] };
+  const gone = await withdrawn(env), ok = t => !t || !t.work || (!gone.has(t.work) && !whoHidden(t.work, t.who));
+  const out = { links: (a ? a.links : []).filter(l => ok(l.to)), incoming: (b ? b.links : []).filter(l => ok(l.from)) };
   return json(out, 200, { 'cache-control': 'public, max-age=300' });
 });
 // English translation versions + photos of the original printed page for one section (both optional; written by scripts/import_en.py and scripts/scans/)
@@ -241,8 +248,8 @@ const TIE = new Map();
 R('GET', '/api/tie', async ({ url, env }) => {
   const work = url.searchParams.get('work') || '', sec = url.searchParams.get('sec') || ''; if (!WORKS[work]) return err('bad book');
   let c = TIE.get(work); if (!c || Date.now() - c.at > 600000) { const o = await r2get(env, 'tie/' + work + '.json'); c = { at: Date.now(), d: o ? await o.json() : null }; if (TIE.size > 6) TIE.clear(); TIE.set(work, c); }
-  const l = c.d && Object.hasOwn(c.d.secs, sec) ? c.d.secs[sec] : [];
-  return json({ list: l.map(x => [c.d.books[x[0]], ...x.slice(1)]) }, 200, { 'cache-control': 'public, max-age=600' });
+  const l = c.d && Object.hasOwn(c.d.secs, sec) ? c.d.secs[sec] : [], gone = await withdrawn(env);
+  return json({ list: l.map(x => [c.d.books[x[0]], ...x.slice(1)]).filter(x => !gone.has(x[0])) }, 200, { 'cache-control': 'public, max-age=600' });
 });
 R('GET', '/api/layouts', async ({ url, env }) => {
   const work = url.searchParams.get('work'); if (!WORKS[work]) return err('bad book');
@@ -270,7 +277,7 @@ R('GET', '/api/search', async ({ url, env, u }) => {
       if (!idx) idx = await searchText(env, url);
     } catch (e) { idx = null; }
   }  // static R2 index (worker/search.js); null -> old D1 LIKE search below
-  if (idx) { const gone = await withdrawn(env); idx.text = idx.text.filter(x => !gone.has(x.work)); }
+  if (idx) { const gone = await withdrawn(env); idx.text = idx.text.filter(x => !gone.has(x.work) && !whoHidden(x.work, x.who)); }
   const text = idx ? { results: idx.text } : await env.DB.prepare('SELECT work,sec,idx,he FROM segments WHERE plain LIKE ? LIMIT 40').bind(like).all();
   if (idx && url.searchParams.get('after')) return json({ text: idx.text, notes: [], more: idx.more, next: idx.next, meta: idx.meta, ...(idx.suggest ? { suggest: idx.suggest } : {}) });
   const g = await groupIds(env, u), v = visSql(u, g);

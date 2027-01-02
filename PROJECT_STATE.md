@@ -1,5 +1,7 @@
 # PROJECT_STATE (updated 2026-12-25). Start with docs/HANDOFF.md
 
+2 January 2027: texts with no permission hidden on both addresses (Friedberg 1,423 versions, On Your Way 241; reversible, docs/permissions/HIDDEN.md).
+
 30 December 2026: download page `#/download` on both addresses; YUTorah daf links (links only).
 
 ## Goal

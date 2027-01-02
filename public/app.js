@@ -194,6 +194,7 @@ const CAT_TITLES = { Tanakh: 'Tanach · תנ״ך', Mishnah: 'Mishnah · משנה
 const LIB = () => Object.entries(WORKS).filter(([, w]) => !w.hid); // the books of the chosen version (public/versions.js); w.hid = left out by "Lean", still openable from a link
 function catList() { const seen = []; for (const [, w] of LIB()) if (!seen.includes(w.cat)) seen.push(w.cat); const base = ['Tanakh', 'Mishnah', 'Talmud']; return [...base.filter(c => seen.includes(c)), ...seen.filter(c => !base.includes(c))].map(c => [c, CAT_TITLES[c] || c]); }
 let HIER = {};
+const HIDBOOKS = new Set((window.HIDDEN && window.HIDDEN.books) || []);
 async function loadCatalog(fresh) {
   try { HIER = await (await fetch('/hier.json')).json(); } catch { HIER = {}; }
   try {
@@ -201,7 +202,7 @@ async function loadCatalog(fresh) {
     const cat = await r.json(); if (!cat.books || !cat.books.length) return;
     for (const k of Object.keys(WORKS)) delete WORKS[k];
     for (const b of cat.books) {
-      if (PROFILE.bookOut(b.id)) continue;
+      if (PROFILE.bookOut(b.id) || HIDBOOKS.has(b.id)) continue;   // HIDBOOKS: no permission (public/hidden.js)
       const daf = b.type === 'daf';
       WORKS[b.id] = { cat: b.cat, group: b.group, order: b.order, photo: b.photo, orig: b.orig, partial: b.partial, he: (daf ? 'גמרא ' : '') + b.he + (b.photo ? ' (צילום)' : ''), en: (daf ? 'Gemara ' : '') + b.title + (b.photo ? ' (photos)' : ''), type: b.type, secs: b.secs,
         label: daf ? dafLabel : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWord || 'פרק') + ' ' + (/^\d+$/.test(r) ? gem(+r) : r); }), lab2: daf ? (s => 'Daf ' + s) : (s => { const r = b.secLabels && b.secLabels[s] != null ? String(b.secLabels[s]).trim() : s; return /[A-Za-z\u0590-\u05FF]/.test(r) ? r : (b.secWordEn || 'Chapter') + ' ' + r; }), num: daf ? (i => i) : (i => gem(i)), targum: b.id === 'tanakh-exodus', commentaries: b.commentaries, secLabels: b.secLabels, hid: !PROFILE.inLean(b) };

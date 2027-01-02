@@ -1,0 +1,7 @@
+{
+  "note": "Sources taken out of view because no written permission and no open license covers them. Nothing is deleted: the texts stay in R2. To bring one back, remove its entry, run python3 scripts/hidden/build_hidden.py and push to main. Made 2027-01-02 on the owner's words 'hide anything done without permission'.",
+  "sources": [
+    {"id": "friedberg", "name": "Friedberg Jewish Manuscript Society (fjms.genizah.org)", "match": "(^|\\.)genizah\\.org$", "asked": "2026-12-25", "why": "no answer to the permission request; their portal terms say research only"},
+    {"id": "on-your-way", "name": "On Your Way / Uvelechtecha BaDerech (tora.ws)", "match": "(^|\\.)tora\\.ws$", "asked": "2026-12-25", "why": "no answer to the permission request; the source gives no license text"}
+  ]
+}
